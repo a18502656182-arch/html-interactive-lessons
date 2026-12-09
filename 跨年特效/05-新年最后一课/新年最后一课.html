@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新年最后一课</title>
+<meta name="claude:search" content="班主任用的新年班会游戏包，投在教室大屏或一体机上用。包含随机点名的新年签、新年知识小组抢答、新年词语你比划我猜、击鼓传花抽任务卡四个游戏，共用一个小组积分榜，最后有新年快乐颁奖和烟花。红色剪纸和暖白底的课堂风格，类似班会课件、课堂互动游戏。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion：期末前的新年班会，热闹、喜庆、教室后排也看得清
+   IDEA 教室里的红纸剪窗花和黑板报：暖白纸面、红色剪纸边角、金色点缀
+   PICTURE 每个游戏一件大道具：签筒、题板、词卡、大鼓
+   COLOUR 暖白 #fff7ea 底，中国红 #d6282f 主色，金 #f2b632 点缀，深棕字
+   TYPE 宋体做大标题和题目，黑体做按钮和数字
+   LAYOUT 顶部红色横幅，中间游戏区，底部常驻小组积分条；窄屏纵向堆叠 */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{color-scheme:light;--bg:#fff7ea;--paper:#fffdf7;--red:#d6282f;--red2:#a5151d;--gold:#f2b632;--ink:#3b1f16;--muted:#8a6a58;--line:#f0dcc4;--green:#1f9d63}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{height:100%;display:flex;flex-direction:column}
+.corner{position:fixed;width:clamp(64px,10vmin,140px);height:clamp(64px,10vmin,140px);pointer-events:none;z-index:0;opacity:.9}
+.corner.bl{left:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:rotate(-90deg)}
+.corner.br{right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:rotate(180deg)}
+#top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:max(10px,env(safe-area-inset-top)) max(3vw,16px,env(safe-area-inset-right)) 10px max(3vw,16px,env(safe-area-inset-left));background:linear-gradient(180deg,var(--red),var(--red2));color:#fff;box-shadow:0 4px 0 var(--gold)}
+#back{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:700;white-space:nowrap}
+#topT{font-size:clamp(20px,3vmin,30px);font-weight:800;letter-spacing:.1em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topT small{font-size:.6em;font-weight:500;opacity:.85;margin-left:.8em;letter-spacing:.05em}
+.tb{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);font-size:15px;white-space:nowrap}
+.tb.gold{background:var(--gold);color:var(--red2);font-weight:800}
+#main{flex:1;position:relative;z-index:1;overflow:auto;padding:clamp(12px,2.4vh,28px) max(3vw,16px,env(safe-area-inset-right)) 12px max(3vw,16px,env(safe-area-inset-left))}
+.view{height:100%;display:flex;flex-direction:column}
+
+/* 首页 */
+#home{align-items:center;justify-content:center;gap:clamp(14px,3vh,34px)}
+.hero{text-align:center}
+.hero .y{display:inline-block;color:var(--red);border:2px solid var(--red);padding:2px 14px;border-radius:6px;font-weight:700;letter-spacing:.3em;font-size:clamp(13px,1.8vmin,18px)}
+.hero h1{margin:8px 0 2px;font-size:clamp(44px,9vmin,104px);line-height:1.05;letter-spacing:.12em;color:var(--red);text-shadow:0 4px 0 #f6d9b5}
+.hero .c{font-size:clamp(17px,2.6vmin,28px);color:var(--muted);letter-spacing:.2em}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px);width:min(1200px,100%)}
+.tile{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:16px 12px 18px;text-align:center;box-shadow:0 8px 0 #f1dfc5;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}
+.tile:active{transform:translateY(3px);box-shadow:0 3px 0 #f1dfc5}
+.tile svg{width:min(150px,70%);height:auto;display:block;margin:0 auto 8px}
+.tile b{display:block;font-size:clamp(20px,2.8vmin,30px);letter-spacing:.08em}
+.tile span{display:block;font-size:clamp(13px,1.7vmin,16px);color:var(--muted);margin-top:2px}
+
+/* 积分条 */
+#score{position:relative;z-index:2;display:flex;gap:10px;align-items:center;padding:10px max(3vw,16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(3vw,16px,env(safe-area-inset-left));background:#fff0dc;border-top:2px solid var(--line);overflow-x:auto}
+#score .lab{flex:none;font-weight:800;color:var(--red);white-space:nowrap;letter-spacing:.1em}
+.grp{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px;white-space:nowrap;position:relative}
+.grp .n{font-weight:700}
+.grp .v{font-family:"DIN Alternate","Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:24px;color:var(--red);min-width:2ch;text-align:right}
+.grp button{width:34px;height:34px;border-radius:10px;background:#fff3e2;font-weight:800;color:var(--red2)}
+.grp.lead{border-color:var(--gold);box-shadow:0 0 0 3px #fde7b0}
+.grp.lead::before{content:"👑";position:absolute;top:-16px;left:6px;font-size:16px}
+.grp.bump{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.15);background:#fff1c8}}
+.plus{position:fixed;z-index:30;font-weight:900;color:var(--red);font-size:30px;pointer-events:none;animation:plus 1s ease-out forwards}
+@keyframes plus{to{transform:translateY(-60px);opacity:0}}
+
+/* 通用 */
+.big{background:var(--red);color:#fff;font-weight:800;border-radius:16px;padding:14px 30px;font-size:clamp(18px,2.6vmin,26px);letter-spacing:.1em;box-shadow:0 6px 0 var(--red2)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red2)}
+.big:disabled{opacity:.45}
+.big.gold{background:var(--gold);color:var(--red2);box-shadow:0 6px 0 #c98d14}
+.big.ghost{background:#fff;color:var(--red);box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.opt{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--muted)}
+.opt select{font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.pickg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pickg button{padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:18px}
+.pickg button.on{border-color:var(--red);background:#ffecea;color:var(--red)}
+
+/* 点名 */
+#roll{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3vw;align-items:center}
+#tube{width:min(100%,46vh);margin:0 auto;display:block;transform-origin:50% 90%}
+#tube.shake{animation:tshake 1.3s ease-in-out}
+@keyframes tshake{10%,30%,50%,70%{transform:rotate(-9deg)}20%,40%,60%,80%{transform:rotate(9deg)}90%{transform:rotate(-3deg)}}
+#lots{display:flex;gap:2vw;justify-content:center;flex-wrap:wrap;min-height:42vh;align-items:center}
+.lot{width:clamp(120px,14vw,210px);aspect-ratio:.42;background:linear-gradient(180deg,#e43a3a,#b31b22);border-radius:16px 16px 10px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;padding:16px 8px;box-shadow:0 10px 0 #7d0f14,0 14px 24px rgba(0,0,0,.18);position:relative;animation:lotin .8s cubic-bezier(.2,1.4,.4,1) both;border:3px solid var(--gold)}
+@keyframes lotin{from{transform:translateY(60px) scale(.4) rotate(-10deg);opacity:0}}
+.lot .k{font-size:clamp(13px,1.7vmin,17px);letter-spacing:.3em;color:#ffe3a6;padding-left:.3em}
+.lot .nm{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.08;gap:.04em}
+.lot .nm span{display:block;white-space:nowrap}
+.lot .w{background:var(--gold);color:var(--red2);border-radius:8px;padding:6px 8px;font-weight:800;font-size:clamp(13px,1.8vmin,18px);line-height:1.35;text-align:center;letter-spacing:.1em;width:100%}
+.rollinfo{text-align:center;color:var(--muted);font-size:16px;margin-top:8px}
+
+/* 抢答 */
+#quiz{gap:2vh}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qtag{background:#ffecea;color:var(--red);padding:4px 14px;border-radius:99px;font-weight:700;font-size:16px}
+.qno{color:var(--muted);font-size:16px}
+#qText{font-size:clamp(26px,4.6vmin,54px);line-height:1.35;font-weight:800;text-align:center;margin:1vh auto;max-width:1200px}
+#qOpts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px);max-width:1200px;width:100%;margin:0 auto}
+.qo{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:clamp(10px,1.8vh,20px) 18px;font-size:clamp(20px,3.2vmin,36px);font-weight:700;text-align:left}
+.qo i{font-style:normal;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#fff0dc;color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900}
+.qo.right{border-color:var(--green);background:#e9f8ef;animation:bump .6s}
+.qo.right i{background:var(--green);color:#fff}
+.qo.dim{opacity:.4}
+#qExp{text-align:center;font-size:clamp(16px,2.3vmin,24px);color:var(--muted);max-width:1100px;margin:0 auto;min-height:1.5em}
+#qTimer{position:relative;width:64px;height:64px;flex:none}
+#qTimer svg{width:100%;height:100%;transform:rotate(-90deg)}
+#qTimer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--red)}
+#qWho{display:flex;flex-direction:column;align-items:center;gap:10px}
+
+/* 比划 */
+#charade{align-items:center;justify-content:center;gap:2.4vh;text-align:center}
+#cWord{font-size:clamp(64px,15vmin,190px);font-weight:900;color:var(--red);letter-spacing:.1em;line-height:1.1;text-shadow:0 6px 0 #f6d9b5}
+#cWord.pop{animation:wpop .35s}
+@keyframes wpop{from{transform:scale(.7);opacity:.3}}
+#cTime{font-family:"DIN Alternate","Helvetica Neue",Arial,sans-serif;font-size:clamp(40px,8vmin,90px);font-weight:800}
+#cTime.hurry{color:var(--red);animation:bump .5s infinite}
+.cnt{font-size:clamp(18px,2.6vmin,28px);color:var(--muted)}
+.cnt b{color:var(--green);font-size:1.5em}
+.okb{background:var(--green);box-shadow:0 6px 0 #127a4a}
+
+/* 击鼓 */
+#drum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3vw;align-items:center}
+#drumSvg{width:min(100%,52vh);display:block;margin:0 auto}
+#drumSvg.hit{animation:dhit .14s}
+@keyframes dhit{50%{transform:scale(1.04) translateY(4px)}}
+#flower{width:clamp(70px,10vmin,120px);margin:0 auto;display:block}
+#flower.hop{animation:hop .5s infinite}
+@keyframes hop{50%{transform:translateY(-14px) rotate(14deg)}}
+#stop{font-size:clamp(60px,14vmin,170px);font-weight:900;color:var(--red);text-align:center;animation:wpop .4s}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px);perspective:900px}
+.tc{aspect-ratio:.72;position:relative;transform-style:preserve-3d;transition:transform .7s}
+.tc.flip{transform:rotateY(180deg)}
+.tc>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.tc .bk{background:linear-gradient(160deg,#e43a3a,#b31b22);border:3px solid var(--gold);color:var(--gold);font-size:clamp(30px,5vmin,56px);font-weight:900}
+.tc .ft{background:#fff;border:3px solid var(--red);transform:rotateY(180deg);font-size:clamp(16px,2.4vmin,26px);font-weight:800;line-height:1.4;color:var(--ink)}
+.tc.dim{opacity:.35}
+
+/* 结尾 */
+#finale{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,#c81e28,#6e0b10);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;padding:20px}
+#finale h1{margin:0;font-size:clamp(56px,13vmin,170px);letter-spacing:.15em;color:#ffe3a6;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+#finale .c{font-size:clamp(18px,3vmin,32px);letter-spacing:.3em}
+#podium{display:flex;gap:2vw;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin-top:2vh}
+.pd{background:rgba(255,255,255,.12);border:2px solid rgba(255,227,166,.5);border-radius:16px;padding:12px 22px;min-width:130px}
+.pd b{display:block;font-size:clamp(20px,3vmin,32px)}
+.pd span{font-size:clamp(28px,4.6vmin,52px);font-weight:900;color:#ffe3a6;font-family:"DIN Alternate",Arial,sans-serif}
+.pd.first{transform:scale(1.18);background:rgba(255,227,166,.22);border-color:#ffe3a6}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* 设置 */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(40,20,10,.5);display:flex;align-items:center;justify-content:center;padding:16px;-webkit-user-select:text;user-select:text}
+.pane{width:min(860px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pane .hd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.pane h2{margin:0;font-size:22px}
+.pane .bd{padding:18px 22px}
+.fld{margin-bottom:16px}
+.fld>label,.lbl{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.pane input[type=text],.pane input[type=number],.pane textarea,.pane select{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1.5px solid #e2cdb2;border-radius:10px;color:var(--ink);background:#fff}
+.pane textarea{resize:vertical;line-height:1.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:13px;color:var(--muted);line-height:1.6;margin-top:4px}
+.ft2{display:flex;justify-content:space-between;gap:10px;padding:14px 22px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:10px;border:1.5px solid #e2cdb2;background:#fff;font-weight:700;font-size:15px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.warn{color:var(--red);border-color:#f3b8b8}
+#ask{position:fixed;inset:0;z-index:80;background:rgba(40,20,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#ask .box{background:#fff;border-radius:16px;padding:22px;width:min(400px,100%)}
+#ask p{color:var(--muted);margin:8px 0 18px;white-space:pre-line}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:90;background:rgba(59,31,22,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:820px){.corner{display:none}#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#roll,#drum{grid-template-columns:1fr}#qOpts{grid-template-columns:1fr}.two{grid-template-columns:1fr}#lots{min-height:30vh}}
+@media(max-width:600px){#topT small{display:none}.tb.hide-s{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="cut" viewBox="0 0 100 100"><g fill="#d6282f"><path d="M0 0h100C70 4 50 14 38 30 26 46 18 70 0 100z" opacity=".95"/><circle cx="26" cy="26" r="10" fill="#fff7ea"/><circle cx="26" cy="26" r="5"/><path d="M48 8c6 6 6 14 0 18-6-4-6-12 0-18zM8 48c6 6 14 6 18 0-4-6-12-6-18 0z" fill="#fff7ea"/><path d="M58 4c4 4 4 9 0 12-4-3-4-8 0-12zM4 58c4 4 9 4 12 0-3-4-8-4-12 0z" fill="#fff7ea"/></g><path d="M0 0h100C70 4 50 14 38 30 26 46 18 70 0 100" fill="none" stroke="#f2b632" stroke-width="2"/></symbol>
+</defs></svg>
+<svg class="corner bl"><use href="#cut"/></svg><svg class="corner br"><use href="#cut"/></svg>
+<div id="app">
+  <div id="top"><button id="back" hidden>← 返回</button><div id="topT" class="serif"></div><button class="tb hide-s" id="bFull">全屏</button><button class="tb" id="bSet">设置</button><button class="tb gold" id="bEnd">新年快乐</button></div>
+  <div id="main">
+    <!-- 首页 -->
+    <div class="view" id="home">
+      <div class="hero"><span class="y">2027 · 丁未羊年</span><h1 class="serif">新年最后一课</h1><div class="c" id="hClass"></div></div>
+      <div id="tiles">
+        <button class="tile" data-go="roll"><svg viewBox="0 0 160 140"><g transform="translate(80 132)"><path d="M-34 0h68l6-78h-80z" fill="#d6282f"/><path d="M-40-78h80v-8h-80z" fill="#f2b632"/><path d="M-26-30h52" stroke="#f2b632" stroke-width="4"/><text y="-40" text-anchor="middle" font-size="26" font-weight="900" fill="#f2b632" font-family="serif">签</text><g fill="#e9c48a" stroke="#b8894a"><rect x="-26" y="-128" width="9" height="56" rx="2" transform="rotate(-10)"/><rect x="-10" y="-132" width="9" height="60" rx="2"/><rect x="6" y="-126" width="9" height="54" rx="2" transform="rotate(8)"/><rect x="18" y="-118" width="9" height="46" rx="2" transform="rotate(16)"/></g><rect x="-10" y="-132" width="9" height="12" fill="#d6282f"/></g></svg><b class="serif">新年签</b><span>随机点名</span></button>
+        <button class="tile" data-go="quiz"><svg viewBox="0 0 160 140"><rect x="22" y="16" width="116" height="84" rx="10" fill="#fff" stroke="#d6282f" stroke-width="5"/><text x="80" y="76" text-anchor="middle" font-size="56" font-weight="900" fill="#d6282f" font-family="serif">?</text><path d="M60 100l-8 28M100 100l8 28" stroke="#8a6a58" stroke-width="5" stroke-linecap="round"/><circle cx="128" cy="22" r="16" fill="#f2b632"/><path d="M121 22l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b class="serif">新年知识</b><span>小组抢答</span></button>
+        <button class="tile" data-go="charade"><svg viewBox="0 0 160 140"><rect x="36" y="20" width="88" height="56" rx="8" fill="#d6282f"/><text x="80" y="58" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="serif">饺子</text><circle cx="56" cy="102" r="14" fill="#f2b632"/><path d="M42 140c0-14 6-22 14-22s14 8 14 22" fill="#f2b632"/><path d="M70 120l22-26" stroke="#f2b632" stroke-width="8" stroke-linecap="round"/><circle cx="114" cy="104" r="12" fill="#e9c48a"/><path d="M102 140c0-12 5-20 12-20s12 8 12 20" fill="#e9c48a"/><text x="128" y="98" font-size="20" font-weight="900" fill="#8a6a58">?</text></svg><b class="serif">你比划我猜</b><span>新年词语</span></button>
+        <button class="tile" data-go="drum"><svg viewBox="0 0 160 140"><ellipse cx="80" cy="60" rx="54" ry="16" fill="#f6e2c0" stroke="#a5151d" stroke-width="4"/><path d="M26 60v44c0 9 24 16 54 16s54-7 54-16V60" fill="#d6282f" stroke="#a5151d" stroke-width="4"/><path d="M26 74c20 10 88 10 108 0M26 96c20 10 88 10 108 0" stroke="#f2b632" stroke-width="3" fill="none"/><path d="M118 10l-28 42M136 22l-36 34" stroke="#8a5a32" stroke-width="6" stroke-linecap="round"/><circle cx="118" cy="10" r="6" fill="#f2b632"/><circle cx="136" cy="22" r="6" fill="#f2b632"/><g transform="translate(34 24)"><circle r="9" fill="#ff8fb0"/><circle cx="9" cy="-6" r="8" fill="#ff8fb0"/><circle cx="-9" cy="-6" r="8" fill="#ff8fb0"/><circle cx="6" cy="9" r="8" fill="#ff8fb0"/><circle cx="-6" cy="9" r="8" fill="#ff8fb0"/><circle r="5" fill="#f2b632"/></g></svg><b class="serif">击鼓传花</b><span>新年任务卡</span></button>
+      </div>
+    </div>
+
+    <!-- 新年签 -->
+    <div class="view" id="roll" hidden>
+      <div><svg id="tube" viewBox="0 0 200 260"><g transform="translate(100 250)"><ellipse cx="0" cy="0" rx="58" ry="8" fill="#000" opacity=".08"/><path d="M-50 0h100l8-150h-116z" fill="#d6282f"/><path d="M-50 0h100l8-150h-116z" fill="url(#tg)" opacity=".25"/><path d="M-60-150h120v-12h-120z" fill="#f2b632"/><path d="M-46-40h92M-48-100h96" stroke="#f2b632" stroke-width="5"/><text y="-60" text-anchor="middle" font-size="40" font-weight="900" fill="#f2b632" font-family="serif">新年签</text><g fill="#e9c48a" stroke="#b8894a" stroke-width="1.5"><rect x="-40" y="-232" width="12" height="88" rx="3" transform="rotate(-12)"/><rect x="-22" y="-240" width="12" height="96" rx="3" transform="rotate(-5)"/><rect x="-5" y="-246" width="12" height="102" rx="3"/><rect x="12" y="-238" width="12" height="94" rx="3" transform="rotate(5)"/><rect x="28" y="-228" width="12" height="84" rx="3" transform="rotate(12)"/></g><g fill="#d6282f"><rect x="-22" y="-240" width="12" height="16" transform="rotate(-5)"/><rect x="12" y="-238" width="12" height="16" transform="rotate(5)"/></g></g><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient></defs></svg>
+        <div class="row" style="margin-top:2vh"><button class="big" id="rGo">摇签</button></div>
+        <div class="row" style="margin-top:14px"><label class="opt">每次抽<select id="rN"><option>1</option><option>2</option><option>3</option><option>4</option></select>人</label><label class="opt"><input type="checkbox" id="rNoRep" checked>不重复</label><button class="btn" id="rReset">重新开始</button></div>
+        <div class="rollinfo" id="rInfo"></div></div>
+      <div id="lots"><div class="rollinfo">摇一摇签筒，看看谁被新年“选中”</div></div>
+    </div>
+
+    <!-- 抢答 -->
+    <div class="view" id="quiz" hidden>
+      <div class="qhead"><span class="qtag" id="qTag"></span><span class="qno" id="qNo"></span><div id="qTimer"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#f0dcc4" stroke-width="4"/><circle id="qArc" cx="20" cy="20" r="17" fill="none" stroke="#d6282f" stroke-width="4" stroke-dasharray="106.8" stroke-dashoffset="0" stroke-linecap="round"/></svg><b id="qSec"></b></div></div>
+      <div id="qText" class="serif"></div>
+      <div id="qOpts"></div>
+      <div id="qExp"></div>
+      <div id="qWho"><div class="row"><button class="big ghost" id="qTime">开始计时</button><button class="big" id="qShow">显示答案</button><button class="big ghost" id="qNext">下一题 →</button></div><div class="pickg" id="qGroups" hidden></div></div>
+    </div>
+
+    <!-- 比划 -->
+    <div class="view" id="charade" hidden>
+      <div id="cSetup"><div class="cnt" style="margin-bottom:12px">选择上场的小组 · 猜词的同学<b style="color:var(--red);font-size:1em">背对屏幕</b>，队友比划</div><div class="pickg" id="cGroups"></div>
+        <div class="row" style="margin-top:22px"><label class="opt">时间<select id="cDur"><option value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></label><button class="big" id="cStart">开始</button></div></div>
+      <div id="cPlay" hidden><div id="cTime"></div><div id="cWord" class="serif"></div><div class="cnt">答对 <b id="cOk">0</b> 个</div>
+        <div class="row" style="margin-top:8px"><button class="big okb" id="cYes">答对了 ✓</button><button class="big ghost" id="cSkip">跳过</button><button class="btn" id="cQuit">提前结束</button></div></div>
+      <div id="cDone" hidden><div class="serif" style="font-size:clamp(28px,5vmin,52px);font-weight:900" id="cRes"></div><div class="cnt" id="cWords" style="max-width:1000px"></div><div class="row" style="margin-top:20px"><button class="big gold" id="cAdd"></button><button class="big ghost" id="cAgain">下一组</button></div></div>
+    </div>
+
+    <!-- 击鼓 -->
+    <div class="view" id="drum" hidden>
+      <div><svg id="drumSvg" viewBox="0 0 240 220"><ellipse cx="120" cy="206" rx="96" ry="10" fill="#000" opacity=".08"/><ellipse cx="120" cy="70" rx="96" ry="28" fill="#f6e2c0" stroke="#a5151d" stroke-width="6"/><ellipse cx="120" cy="70" rx="60" ry="16" fill="none" stroke="#e4c08a" stroke-width="3"/><path d="M24 70v90c0 16 43 30 96 30s96-14 96-30V70" fill="#d6282f" stroke="#a5151d" stroke-width="6"/><path d="M24 94c32 18 160 18 192 0M24 150c32 18 160 18 192 0" stroke="#f2b632" stroke-width="5" fill="none"/><g fill="#f2b632"><circle cx="44" cy="120" r="5"/><circle cx="84" cy="128" r="5"/><circle cx="120" cy="130" r="5"/><circle cx="156" cy="128" r="5"/><circle cx="196" cy="120" r="5"/></g><text x="120" y="135" text-anchor="middle" font-size="34" font-weight="900" fill="#ffe3a6" font-family="serif">福</text></svg>
+        <svg id="flower" viewBox="-30 -30 60 60"><g fill="#ff8fb0"><circle cx="0" cy="-14" r="11"/><circle cx="13" cy="-4" r="11"/><circle cx="8" cy="12" r="11"/><circle cx="-8" cy="12" r="11"/><circle cx="-13" cy="-4" r="11"/></g><circle r="7" fill="#f2b632"/></svg>
+        <div class="row" style="margin-top:14px"><button class="big" id="dGo">开始击鼓</button><button class="big ghost" id="dStop" hidden>停！</button></div>
+        <div class="rollinfo">鼓声响起时传花，鼓声随机停下，花在谁手里，谁抽任务卡</div></div>
+      <div id="dRight"><div id="dHint" class="rollinfo" style="font-size:20px">准备好一朵“花”（或者一个小玩偶、一支笔）</div><div id="stop" hidden>停！</div><div id="cards" hidden></div><div id="dAfter" hidden style="margin-top:16px"><div class="rollinfo" style="margin-bottom:8px">完成任务的同学是哪一组？加 5 分</div><div class="pickg" id="dGroups"></div><div class="row" style="margin-top:14px"><button class="big ghost" id="dAgain">再来一轮</button></div></div></div>
+    </div>
+  </div>
+  <div id="score"><span class="lab serif">小组积分</span><div id="grps" style="display:flex;gap:10px;flex:none"></div></div>
+</div>
+<canvas id="fx"></canvas>
+<div id="finale" hidden><div class="c serif" id="fClass"></div><h1 class="serif">新年快乐</h1><div class="c">2027 · 愿每个人都心想事成</div><div id="podium"></div><div class="row" style="margin-top:3vh"><button class="big gold" id="fBack">返回</button></div></div>
+
+<div class="sheet" id="set" hidden><div class="pane">
+  <div class="hd"><h2>设置</h2><button class="btn" id="sX">关闭</button></div>
+  <div class="bd">
+    <div class="two"><div class="fld"><label for="sClass">班级名称</label><input type="text" id="sClass" maxlength="16"></div>
+      <div class="fld"><label for="sLevel">题目难度</label><select id="sLevel"><option value="p">小学</option><option value="m">初中</option></select></div></div>
+    <div class="fld"><label for="sNames">学生名单（可选，每行一个；不填就按学号抽）</label><textarea id="sNames" rows="4" placeholder="张小雨&#10;李明&#10;王子涵"></textarea>
+      <div class="two" style="margin-top:8px"><div><label class="lbl" for="sCount">不填名单时，全班人数</label><input type="number" id="sCount" min="2" max="99"></div><div><label class="lbl" for="sGroups">小组数量</label><select id="sGroups"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div></div></div>
+    <div class="fld"><label for="sGNames">小组名称（可选，用逗号隔开）</label><input type="text" id="sGNames" placeholder="例如：红鲤鱼,小羊队,学霸组,欢乐组"></div>
+    <div class="fld"><label for="sQ">自己出的题（可选）</label><textarea id="sQ" rows="3" placeholder="每行一题，格式：题目|选项A|选项B|选项C|选项D|正确答案字母&#10;例如：我们班的班主任姓什么？|王|李|张|刘|C"></textarea><div class="hint">自己出的题会排在最前面，之后接着内置题库。</div></div>
+    <div class="two"><div class="fld"><label for="sW">自己加的比划词语（可选，逗号或换行隔开）</label><textarea id="sW" rows="3" placeholder="班长,运动会,春游"></textarea></div>
+      <div class="fld"><label for="sT">自己加的任务卡（可选，每行一个）</label><textarea id="sT" rows="3" placeholder="给后桌同学一个新年拥抱"></textarea></div></div>
+    <div class="fld"><label class="opt" style="color:var(--ink)"><input type="checkbox" id="sSound">开启声音</label></div>
+  </div>
+  <div class="ft2"><button class="btn warn" id="sReset">积分清零</button><div style="display:flex;gap:10px"><button class="btn" id="sCancel">取消</button><button class="btn pri" id="sSave">保存</button></div></div>
+</div></div>
+<div id="ask" hidden><div class="box"><b id="askT"></b><p id="askM"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="askNo">取消</button><button class="btn pri" id="askYes">确定</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+{
+"use strict";
+const $ = s => document.querySelector(s);
+const rand = (a, b) => a + Math.random() * (b - a);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------------- 内置题库（已核对） ---------------- */
+const QB = {
+  p: [
+    ['元旦是哪一天？', ['1月1日', '农历正月初一', '12月31日', '2月1日'], 0, '元旦是公历新年的第一天。农历正月初一是春节。', '元旦'],
+    ['2027 年是什么生肖年？', ['马年', '羊年', '猴年', '龙年'], 1, '2026 年是马年，2027 年是羊年。', '生肖'],
+    ['十二生肖中排第一的是？', ['牛', '虎', '鼠', '龙'], 2, '鼠、牛、虎、兔、龙、蛇、马、羊、猴、鸡、狗、猪。', '生肖'],
+    ['羊在十二生肖中排第几？', ['第六', '第七', '第八', '第九'], 2, '鼠牛虎兔龙蛇马羊，羊排第八。', '生肖'],
+    ['春节前一天的晚上叫什么？', ['元宵', '除夕', '小年', '立春'], 1, '除夕是农历一年的最后一天晚上。', '春节'],
+    ['除夕夜一家人不睡觉、迎接新年，这个习俗叫？', ['守岁', '拜年', '赶集', '踏青'], 0, '守岁表达了对新一年的期盼。', '春节'],
+    ['过年时长辈给晚辈的钱叫什么？', ['零花钱', '压岁钱', '奖学金', '红利'], 1, '压岁钱寓意平平安安度过一岁。', '春节'],
+    ['饺子的形状像古代的什么，寓意招财进宝？', ['元宝', '铜镜', '月亮', '灯笼'], 0, '饺子形似元宝，过年吃饺子寓意招财进宝。', '春节'],
+    ['很多人把“福”字倒过来贴，寓意是？', ['贴错了', '福到了', '福没了', '好看'], 1, '“倒”和“到”同音，“福倒了”就是“福到了”。', '春节'],
+    ['下面哪一个不是春节的习俗？', ['贴春联', '吃粽子', '放鞭炮', '拜年'], 1, '吃粽子是端午节的习俗。', '春节'],
+    ['正月十五是什么节？', ['中秋节', '端午节', '元宵节', '重阳节'], 2, '正月十五元宵节，要吃元宵、赏花灯。', '节日'],
+    ['元宵节一般吃什么？', ['月饼', '粽子', '元宵（汤圆）', '饺子'], 2, '元宵节吃元宵，象征团团圆圆。', '节日'],
+    ['农历的“腊月”是第几个月？', ['十月', '十一月', '十二月', '一月'], 2, '腊月是农历十二月。', '节日'],
+    ['腊八节要喝什么？', ['腊八粥', '豆浆', '鸡汤', '奶茶'], 0, '农历腊月初八喝腊八粥。', '节日'],
+    ['“爆竹声中一岁除”的下一句是？', ['春风送暖入屠苏', '千门万户曈曈日', '总把新桃换旧符', '一年好景君须记'], 0, '出自王安石《元日》。', '古诗'],
+    ['《元日》的作者是？', ['李白', '杜甫', '王安石', '苏轼'], 2, '王安石，北宋文学家、政治家。', '古诗'],
+    ['二十四节气中的第一个节气是？', ['冬至', '立春', '春分', '雨水'], 1, '二十四节气以立春为首。', '节气'],
+    ['2027 年的元旦是星期几？', ['星期四', '星期五', '星期六', '星期日'], 1, '2027 年 1 月 1 日是星期五。', '元旦'],
+    ['2027 年的二月有多少天？', ['28 天', '29 天', '30 天', '31 天'], 0, '2027 年不是闰年，二月有 28 天。', '日历'],
+    ['一个平年有多少天？', ['360 天', '364 天', '365 天', '366 天'], 2, '平年 365 天，闰年 366 天。', '日历'],
+    ['雪花一般有几个角？', ['四个', '五个', '六个', '八个'], 2, '雪花是六角形的冰晶。', '冬天'],
+    ['舞龙舞狮通常在什么节日表演？', ['春节', '清明节', '端午节', '中秋节'], 0, '舞龙舞狮是春节、元宵节期间常见的庆祝活动。', '春节'],
+    ['我们国家的农历新年也叫？', ['元旦', '春节', '新年夜', '小年'], 1, '农历正月初一是春节。', '春节'],
+    ['“春风送暖入屠苏”中的“屠苏”是指？', ['一种酒', '一种房子', '一种花', '一个人'], 0, '屠苏是古代过年时喝的一种药酒。', '古诗']
+  ],
+  m: [
+    ['“总把新桃换旧符”中的“桃符”，后来演变成了？', ['春联', '年画', '窗花', '灯笼'], 0, '桃符是挂在门上的桃木板，后来演变成春联。', '古诗'],
+    ['“春风送暖入屠苏”中的“屠苏”指？', ['一种酒', '一座城', '一种草', '一个地名'], 0, '屠苏酒，古代过年时饮用。', '古诗'],
+    ['“元旦”中的“元”是什么意思？', ['开始、第一', '圆满', '元宝', '元气'], 0, '“元”是开始、第一；“旦”指早晨、一天。', '元旦'],
+    ['我国传统的农历属于哪种历法？', ['纯阴历', '纯阳历', '阴阳合历', '星历'], 2, '农历兼顾月相变化和太阳运动，是阴阳合历。', '历法'],
+    ['二十四节气是根据什么划分的？', ['月亮的圆缺', '太阳在黄道上的位置', '潮汐变化', '北斗星的方向'], 1, '二十四节气反映太阳在黄道上的位置，也就是地球公转的位置。', '历法'],
+    ['2027 年按干支纪年是什么年？', ['丙午年', '丁未年', '戊申年', '乙巳年'], 1, '2026 年丙午（马），2027 年丁未（羊）。', '历法'],
+    ['干支纪年多少年一个循环？', ['12 年', '24 年', '60 年', '100 年'], 2, '十天干与十二地支依次相配，60 年一循环，叫“六十甲子”。', '历法'],
+    ['生肖羊对应十二地支中的哪一个？', ['午', '未', '申', '巳'], 1, '子鼠丑牛寅虎卯兔辰龙巳蛇午马未羊。', '历法'],
+    ['2024 年 12 月，“春节”被列入了什么名录？', ['世界自然遗产名录', '人类非物质文化遗产代表作名录', '世界记忆名录', '世界地质公园名录'], 1, '“春节——中国人庆祝传统新年的社会实践”被列入联合国教科文组织人类非物质文化遗产代表作名录。', '文化'],
+    ['“一年之计在于春”的下一句是？', ['一日之计在于晨', '一生之计在于勤', '一家之计在于和', '一年好景君须记'], 0, '出自南朝梁萧绎《纂要》。', '名句'],
+    ['公历闰年的规则是？', ['每 4 年一闰', '四年一闰，百年不闰，四百年再闰', '每 3 年一闰', '每 5 年一闰'], 1, '所以 1900 年不是闰年，2000 年是闰年。', '历法'],
+    ['冬至这一天，北半球的白昼？', ['最长', '最短', '与黑夜一样长', '无法确定'], 1, '冬至太阳直射南回归线，北半球昼最短、夜最长。', '地理'],
+    ['北京时间采用的是哪个时区的时间？', ['东七区', '东八区', '东九区', '零时区'], 1, '北京时间是东八区的区时。', '地理'],
+    ['全球最早迎来新年的地方之一是？', ['基里巴斯的莱恩群岛', '英国伦敦', '美国纽约', '巴西里约'], 0, '基里巴斯的莱恩群岛采用 UTC+14，是全球最早进入新一天的地方之一。', '地理'],
+    ['“东风夜放花千树”描写的是哪个节日？', ['春节', '元宵节', '中秋节', '七夕'], 1, '出自辛弃疾《青玉案·元夕》，元夕即元宵节。', '古诗'],
+    ['《青玉案·元夕》的作者是？', ['苏轼', '李清照', '辛弃疾', '陆游'], 2, '辛弃疾，南宋豪放派词人。', '古诗'],
+    ['烟花能呈现五颜六色，主要利用了？', ['光的折射', '焰色反应', '电磁感应', '光的反射'], 1, '不同金属元素灼烧时呈现不同颜色，叫焰色反应。', '化学'],
+    ['烟花中呈现红色，常加入哪种元素？', ['钠', '锶', '铜', '钾'], 1, '锶呈红色，钠呈黄色，铜呈绿色或蓝色。', '化学'],
+    ['“春节”的英文通常是？', ['Spring Festival', 'Lantern Festival', 'Mid-Autumn Festival', 'Dragon Boat Festival'], 0, 'Lantern Festival 是元宵节。', '英语'],
+    ['2027 是质数吗？', ['是', '不是，能被 3 整除', '不是，能被 7 整除', '不是，能被 11 整除'], 0, '2027 没有 1 和它本身以外的因数，是质数。', '数学'],
+    ['2027 年 1 月 1 日是星期五，那么 2027 年 1 月 31 日是星期几？', ['星期六', '星期日', '星期一', '星期五'], 1, '相隔 30 天，30 ÷ 7 余 2，星期五往后 2 天是星期日。', '数学'],
+    ['“辞旧迎新”中“辞”的意思是？', ['言辞', '告别', '推辞', '文辞'], 1, '辞旧迎新：告别旧的一年，迎接新的一年。', '语文'],
+    ['下列诗句描写春节的是？', ['爆竹声中一岁除', '清明时节雨纷纷', '遥知兄弟登高处', '但愿人长久'], 0, '其他三句分别写清明、重阳、中秋。', '古诗'],
+    ['地球绕太阳公转一周大约需要？', ['365 天', '约 365 天 6 小时', '366 天', '360 天'], 1, '多出来的约 6 小时，每四年攒成一天，就是闰年的由来。', '地理']
+  ]
+};
+const WORDS = '饺子,鞭炮,舞狮,舞龙,贴春联,红包,年夜饭,守岁,拜年,灯笼,放烟花,汤圆,糖葫芦,堆雪人,打雪仗,滑冰,倒计时,逛庙会,贴福字,剪窗花,压岁钱,放寒假,写寒假作业,期末考试,许愿,吹蜡烛,包饺子,敲锣打鼓,抢红包,自拍,拥抱,跳绳,踢毽子,打喷嚏,春运,挤火车,看春晚,生肖羊,小老鼠,老虎,兔子,猴子,公鸡,小狗,小猪,戴围巾,戴手套,冻得发抖,烤红薯,吃火锅,嗑瓜子,恭喜发财,学霸,赖床,早读,升国旗,眼保健操,广播体操,值日扫地,课间十分钟,班主任来了,交作业,举手发言,睡懒觉,打哈欠,照镜子,打篮球,跳舞,弹钢琴,刷牙,捂耳朵,堆积木,放风筝,讲悄悄话'.split(',');
+const TASKS = ['说一句新年祝福送给全班', '唱一句和新年有关的歌', '模仿一种生肖动物，让大家猜', '分享这学期最开心的一件事', '真诚地夸一夸你的同桌', '用三个词形容这个学期', '说出一个春节习俗，并讲讲它的意思', '给老师说一句新年祝福', '讲一个冷笑话', '说出你 2027 年的一个小目标', '用最快的速度说三遍：四是四，十是十', '做一个拜年的动作，并说“新年好”', '模仿一位老师的口头禅（要友好哦）', '向全班推荐一本书或一部电影', '说出三种冬天的水果'];
+const BLESS = ['上上签 · 学业进步', '上上签 · 心想事成', '上上签 · 万事胜意', '上上签 · 步步高升', '上上签 · 笑口常开', '上上签 · 身体健康', '上上签 · 好运连连', '上上签 · 前程似锦', '上上签 · 一鸣惊人', '上上签 · 天天开心', '上上签 · 作业全对', '上上签 · 考试顺利', '上上签 · 羊年大吉', '上上签 · 朋友满满'];
+
+/* ---------------- 设置与存储 ---------------- */
+const KEY = 'lastClass.v1';
+const DEF = { cls: '初二（3）班', level: 'm', names: '', count: 45, groups: 4, gnames: '', q: '', w: '', t: '', sound: true, scores: [], drawn: [] };
+let S; try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const gName = i => { const n = S.gnames.split(/[,，、\s]+/).map(x => x.trim()).filter(Boolean); return n[i] || `第${'一二三四五六七八'[i]}组`; };
+function fixScores() { while (S.scores.length < S.groups) S.scores.push(0); S.scores.length = S.groups; }
+const students = () => { const l = S.names.split(/\n/).map(x => x.trim()).filter(Boolean); return l.length ? l : Array.from({ length: S.count }, (_, i) => `${i + 1} 号`); };
+
+/* ---------------- 声音 ---------------- */
+let ac = null, NB = null;
+function au() { if (!S.sound) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); NB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, dur, vol = .15, type = 'sine') { const a = au(); if (!a) return; const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05); }
+function noiseHit(t0, dur, freq, vol, type = 'bandpass') { const a = au(); if (!a) return; const t = a.currentTime + t0, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; f.type = type; f.frequency.value = freq; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t, Math.random() * .5); s.stop(t + dur + .05); }
+const sDing = () => { tone(880, 0, .35, .16); tone(1320, .08, .5, .14); };
+const sBuzz = () => tone(160, 0, .35, .12, 'sawtooth');
+const sTick = hi => tone(hi ? 1200 : 900, 0, .08, .1, 'square');
+const sFan = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .11, .45, .14, 'triangle'));
+function sDrum(acc = 1) { const a = au(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(48, t + .25); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.7 * acc, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .4); noiseHit(0, .08, 900, .25 * acc); }
+const sRattle = () => { for (let i = 0; i < 18; i++) noiseHit(i * .07 + rand(0, .03), .04, rand(2000, 3500), .25); };
+const sCrackle = (n = 40, d = 1.6) => { for (let i = 0; i < n; i++) noiseHit(Math.random() * d, .05, rand(1500, 4000), rand(.1, .3)); };
+
+/* ---------------- 特效 ---------------- */
+const fx = $('#fx'), fg = fx.getContext('2d'); let P = [], fxRun = false, fxLast = 0;
+function sizeFx() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+const COLS = ['#d6282f', '#f2b632', '#ff8fb0', '#ffffff', '#ff6a3d'];
+function confetti(n = 120) { for (let i = 0; i < n; i++) P.push({ k: 0, x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-30, 30), vy: rand(120, 240), r: rand(0, 6), vr: rand(-6, 6), c: COLS[i % 5], t: 0, life: rand(3, 4.5) }); go(); }
+function firework(x, y) { const c1 = COLS[Math.floor(Math.random() * 5)], c2 = COLS[Math.floor(Math.random() * 5)]; for (let i = 0; i < 110; i++) { const a = i / 110 * 6.283, v = rand(200, 330); P.push({ k: 1, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: i % 2 ? c1 : c2, t: 0, life: rand(1.1, 1.7) }); } go(); }
+function go() { if (fxRun) return; fxRun = true; fxLast = performance.now(); requestAnimationFrame(step); }
+function step(now) { const dt = Math.min(.05, (now - fxLast) / 1000); fxLast = now; fg.clearRect(0, 0, innerWidth, innerHeight); P = P.filter(p => (p.t += dt) < p.life);
+  for (const p of P) { if (p.k === 0) { p.x += (p.vx + Math.sin(p.t * 3 + p.r) * 30) * dt; p.y += p.vy * dt; p.r += p.vr * dt; fg.save(); fg.translate(p.x, p.y); fg.rotate(p.r); fg.fillStyle = p.c; const s = Math.abs(Math.cos(p.t * 5 + p.r)); fg.fillRect(-5, -8 * s, 10, 16 * s + 1); fg.restore(); }
+    else { p.vx *= .965; p.vy = p.vy * .965 + 130 * dt; p.x += p.vx * dt; p.y += p.vy * dt; fg.globalAlpha = 1 - p.t / p.life; fg.fillStyle = p.c; fg.beginPath(); fg.arc(p.x, p.y, 3.2, 0, 6.283); fg.fill(); fg.globalAlpha = 1; } }
+  if (P.length) requestAnimationFrame(step); else { fxRun = false; fg.clearRect(0, 0, innerWidth, innerHeight); } }
+
+/* ---------------- 通用 ---------------- */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); }
+function ask(t, m, y = '确定') { return new Promise(r => { $('#askT').textContent = t; $('#askM').textContent = m; $('#askYes').textContent = y; $('#ask').hidden = false; const d = v => { $('#ask').hidden = true; r(v); }; $('#askYes').onclick = () => d(true); $('#askNo').onclick = () => d(false); }); }
+function renderScores(bumpI = -1) {
+  fixScores(); const max = Math.max(...S.scores);
+  $('#grps').innerHTML = S.scores.map((v, i) => `<div class="grp${max > 0 && v === max ? ' lead' : ''}${i === bumpI ? ' bump' : ''}" data-i="${i}"><span class="n">${esc(gName(i))}</span><span class="v">${v}</span><button data-d="-1" aria-label="减分">−</button><button data-d="1" aria-label="加分">＋</button></div>`).join('');
+}
+function addScore(i, d, el) { fixScores(); S.scores[i] = Math.max(0, S.scores[i] + d); persist(); renderScores(i); if (d > 0) { sDing(); const g = document.querySelector(`.grp[data-i="${i}"]`), r = (el || g).getBoundingClientRect(); const p = document.createElement('div'); p.className = 'plus'; p.textContent = '+' + d; p.style.left = (r.left + r.width / 2 - 14) + 'px'; p.style.top = (r.top - 10) + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 1000); } }
+$('#grps').onclick = e => { const b = e.target.closest('button'); if (!b) return; addScore(+b.closest('.grp').dataset.i, +b.dataset.d, b); };
+function groupPicker(box, onPick, label = '') { box.innerHTML = S.scores.map((_, i) => `<button data-i="${i}">${esc(gName(i))}${label}</button>`).join(''); box.onclick = e => { const b = e.target.closest('button'); if (b) onPick(+b.dataset.i, b); }; }
+
+let cur = 'home';
+const TITLES = { home: '新年最后一课', roll: '新年签 · 随机点名', quiz: '新年知识 · 小组抢答', charade: '你比划我猜 · 新年词语', drum: '击鼓传花 · 新年任务卡' };
+function show(v) { cur = v; ['home', 'roll', 'quiz', 'charade', 'drum'].forEach(k => $('#' + k).hidden = k !== v); $('#back').hidden = v === 'home'; $('#topT').innerHTML = `${TITLES[v]}<small>${esc(S.cls)}</small>`; au();
+  if (v === 'quiz') quizStart(); if (v === 'charade') charSetup(); if (v === 'drum') drumReset(); if (v === 'roll') rollInfo(); stopAll(); }
+function stopAll() { clearInterval(qT); clearInterval(cT); drumStop(true); }
+$('#tiles').onclick = e => { const t = e.target.closest('.tile'); if (t) show(t.dataset.go); };
+$('#back').onclick = () => show('home');
+$('#bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => toast('这个浏览器不支持全屏，可以按 F11')); };
+
+/* ---------------- 新年签 ---------------- */
+function rollInfo() { const all = students(), left = all.filter(n => !S.drawn.includes(n)); $('#rInfo').textContent = $('#rNoRep').checked ? `还没被抽到 ${left.length} / ${all.length} 人` : `共 ${all.length} 人`; }
+$('#rGo').onclick = async () => {
+  const all = students(), noRep = $('#rNoRep').checked; let pool = noRep ? all.filter(n => !S.drawn.includes(n)) : all; const k = +$('#rN').value;
+  if (!pool.length) { toast('全班都抽过了，点「重新开始」'); return; }
+  $('#rGo').disabled = true; $('#lots').innerHTML = ''; const t = $('#tube'); t.classList.remove('shake'); void t.getBBox(); t.classList.add('shake'); sRattle();
+  await sleep(1350); t.classList.remove('shake');
+  const pick = shuffle(pool).slice(0, Math.min(k, pool.length)); if (noRep) S.drawn.push(...pick); persist();
+  const bl = shuffle(BLESS);
+  $('#lots').innerHTML = pick.map((n, i) => `<div class="lot" style="animation-delay:${i * .18}s"><span class="k">新年签</span><span class="nm serif">${(String(n).match(/\d+|\S/g) || []).map(t => `<span>${esc(t)}</span>`).join('')}</span><span class="w">${esc(bl[i % bl.length]).replace(' · ', '<br>')}</span></div>`).join('');
+  document.querySelectorAll('.lot').forEach(l => { const nm = l.querySelector('.nm'), k = nm.children.length || 1, h = nm.clientHeight || l.clientHeight * .6, w = l.clientWidth; nm.style.fontSize = Math.max(18, Math.min(h * .9 / (k * 1.12), w * .62, 72)) + 'px'; });
+  sFan(); confetti(80); rollInfo(); $('#rGo').disabled = false;
+};
+$('#rReset').onclick = () => { S.drawn = []; persist(); $('#lots').innerHTML = '<div class="rollinfo">摇一摇签筒，看看谁被新年“选中”</div>'; rollInfo(); toast('已重新开始，所有人都可以被抽到'); };
+$('#rNoRep').onchange = rollInfo;
+
+/* ---------------- 抢答 ---------------- */
+let QS = [], qi = 0, qT = 0, qShown = false;
+function parseCustomQ() { return S.q.split(/\n/).map(l => l.split('|').map(x => x.trim())).filter(a => a.length >= 6 && a[0]).map(a => [a[0], a.slice(1, 5), Math.max(0, 'ABCD'.indexOf((a[5] || 'A').toUpperCase())), '', '老师出题']); }
+function quizStart() { QS = [...parseCustomQ(), ...shuffle(QB[S.level] || QB.m)]; qi = 0; renderQ(); }
+function renderQ() {
+  clearInterval(qT); qShown = false; const q = QS[qi % QS.length];
+  $('#qTag').textContent = q[4] || '新年知识'; $('#qNo').textContent = `第 ${qi + 1} 题 · 共 ${QS.length} 题`;
+  $('#qText').textContent = q[0]; $('#qExp').textContent = ''; $('#qSec').textContent = '20'; $('#qArc').style.strokeDashoffset = 0;
+  $('#qOpts').innerHTML = q[1].map((o, i) => `<button class="qo" data-i="${i}"><i>${'ABCD'[i]}</i><span>${esc(o)}</span></button>`).join('');
+  $('#qGroups').hidden = true; $('#qShow').hidden = false; $('#qTime').hidden = false;
+}
+$('#qTime').onclick = () => { clearInterval(qT); let s = 20; const tick = () => { $('#qSec').textContent = s; $('#qArc').style.strokeDashoffset = 106.8 * (1 - s / 20); if (s <= 5 && s > 0) sTick(s <= 3); if (s <= 0) { clearInterval(qT); sBuzz(); } s--; }; tick(); qT = setInterval(tick, 1000); };
+$('#qShow').onclick = () => {
+  if (qShown) return; qShown = true; clearInterval(qT); const q = QS[qi % QS.length];
+  [...$('#qOpts').children].forEach((b, i) => b.classList.add(i === q[2] ? 'right' : 'dim')); $('#qExp').textContent = q[3] ? '💡 ' + q[3] : ''; sDing();
+  $('#qShow').hidden = true; $('#qTime').hidden = true; $('#qGroups').hidden = false;
+  groupPicker($('#qGroups'), (i, b) => { addScore(i, 10, b); b.classList.add('on'); }, ' 答对 +10');
+};
+$('#qNext').onclick = () => { qi++; renderQ(); };
+
+/* ---------------- 你比划我猜 ---------------- */
+let cG = 0, cT = 0, cLeft = 0, cOk = 0, cList = [], cDeck = [], cWordsOk = [];
+function charSetup() { $('#cSetup').hidden = false; $('#cPlay').hidden = true; $('#cDone').hidden = true; groupPicker($('#cGroups'), i => { cG = i; [...$('#cGroups').children].forEach((b, j) => b.classList.toggle('on', j === i)); }); $('#cGroups').children[cG % S.groups]?.classList.add('on'); }
+function nextWord() { if (!cDeck.length) cDeck = shuffle([...S.w.split(/[,，、\n]+/).map(x => x.trim()).filter(Boolean), ...WORDS]); const w = cDeck.pop(); const el = $('#cWord'); el.textContent = w; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); return w; }
+let cCur = '';
+$('#cStart').onclick = () => { cLeft = +$('#cDur').value; cOk = 0; cWordsOk = []; $('#cOk').textContent = 0; $('#cSetup').hidden = true; $('#cPlay').hidden = false; cCur = nextWord(); tickC(); clearInterval(cT); cT = setInterval(tickC, 1000); };
+function tickC() { const el = $('#cTime'); el.textContent = cLeft + ' 秒'; el.classList.toggle('hurry', cLeft <= 10); if (cLeft <= 5 && cLeft > 0) sTick(true); if (cLeft <= 0) return endC(); cLeft--; }
+$('#cYes').onclick = () => { cOk++; cWordsOk.push(cCur); $('#cOk').textContent = cOk; sDing(); cCur = nextWord(); };
+$('#cSkip').onclick = () => { sBuzz(); cCur = nextWord(); };
+$('#cQuit').onclick = () => endC();
+function endC() { clearInterval(cT); $('#cPlay').hidden = true; $('#cDone').hidden = false; $('#cRes').textContent = `${gName(cG)} 答对了 ${cOk} 个！`; $('#cWords').textContent = cWordsOk.length ? '猜对的词：' + cWordsOk.join('、') : '';
+  $('#cAdd').textContent = `给${gName(cG)}加 ${cOk * 5} 分`; $('#cAdd').disabled = !cOk; sFan(); if (cOk >= 5) confetti(120); }
+$('#cAdd').onclick = e => { addScore(cG, cOk * 5, e.target); $('#cAdd').disabled = true; };
+$('#cAgain').onclick = () => { cG = (cG + 1) % S.groups; charSetup(); };
+
+/* ---------------- 击鼓传花 ---------------- */
+let dTimer = 0, dEnd = 0, dRunning = false;
+function drumReset() { drumStop(true); $('#stop').hidden = true; $('#cards').hidden = true; $('#dAfter').hidden = true; $('#dHint').hidden = false; $('#dGo').hidden = false; $('#dStop').hidden = true; }
+function drumStop(silent) { clearTimeout(dTimer); dRunning = false; $('#flower').classList.remove('hop'); }
+$('#dGo').onclick = () => { drumReset(); dRunning = true; $('#dGo').hidden = true; $('#dStop').hidden = false; $('#dHint').textContent = '咚咚咚……快传！'; $('#flower').classList.add('hop');
+  const t0 = performance.now(); dEnd = t0 + rand(8000, 22000);
+  const beat = () => { if (!dRunning) return; const now = performance.now(); if (now >= dEnd) return drumHalt(); const d = $('#drumSvg'); d.classList.remove('hit'); void d.getBBox(); d.classList.add('hit'); sDrum(rand(.7, 1)); const tempo = 260 + 180 * Math.sin((now - t0) / 1800) ** 2; dTimer = setTimeout(beat, tempo); };
+  beat(); };
+$('#dStop').onclick = () => drumHalt();
+async function drumHalt() { if (!dRunning) return; drumStop(); $('#dStop').hidden = true; sDrum(1.2); setTimeout(() => sDrum(1.3), 160); $('#dHint').hidden = true; $('#stop').hidden = false;
+  await sleep(1400); $('#stop').hidden = true;
+  const all = shuffle([...S.t.split(/\n/).map(x => x.trim()).filter(Boolean), ...TASKS]).slice(0, 6);
+  $('#cards').innerHTML = all.map(t => `<div class="tc"><div class="bk serif">福</div><div class="ft">${esc(t)}</div></div>`).join(''); $('#cards').hidden = false; $('#dHint').hidden = false; $('#dHint').textContent = '拿到花的同学，选一张任务卡'; }
+$('#cards').onclick = e => { const c = e.target.closest('.tc'); if (!c || $('#cards').dataset.done === '1') return; $('#cards').dataset.done = '1'; c.classList.add('flip'); sDing(); [...$('#cards').children].forEach(x => { if (x !== c) x.classList.add('dim'); });
+  setTimeout(() => { $('#dHint').textContent = '完成任务就能为小组加分！'; $('#dAfter').hidden = false; groupPicker($('#dGroups'), (i, b) => { addScore(i, 5, b); b.classList.add('on'); }, ' +5'); }, 700); };
+$('#dAgain').onclick = () => { $('#cards').dataset.done = ''; drumReset(); $('#dHint').textContent = '准备好了就再来一轮'; };
+
+/* ---------------- 新年快乐 ---------------- */
+$('#bEnd').onclick = () => { stopAll(); fixScores(); const order = S.scores.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v);
+  $('#fClass').textContent = S.cls; $('#podium').innerHTML = order.map((o, k) => `<div class="pd${k === 0 && o.v > 0 ? ' first' : ''}">${k === 0 && o.v > 0 ? '🏆 ' : ''}<b>${esc(gName(o.i))}</b><span>${o.v}</span></div>`).join('');
+  $('#finale').hidden = false; sFan(); sCrackle(60, 2.4); confetti(200); for (let i = 0; i < 9; i++) setTimeout(() => { firework(rand(.12, .88) * innerWidth, rand(.1, .45) * innerHeight); }, 300 + i * 420); };
+$('#fBack').onclick = () => { $('#finale').hidden = true; };
+
+/* ---------------- 设置 ---------------- */
+$('#bSet').onclick = () => { $('#sClass').value = S.cls; $('#sLevel').value = S.level; $('#sNames').value = S.names; $('#sCount').value = S.count; $('#sGroups').value = S.groups; $('#sGNames').value = S.gnames; $('#sQ').value = S.q; $('#sW').value = S.w; $('#sT').value = S.t; $('#sSound').checked = S.sound; $('#set').hidden = false; };
+$('#sX').onclick = $('#sCancel').onclick = () => $('#set').hidden = true;
+$('#sSave').onclick = () => { const namesChanged = S.names !== $('#sNames').value || S.count !== (+$('#sCount').value || 45);
+  Object.assign(S, { cls: $('#sClass').value.trim() || '我们班', level: $('#sLevel').value, names: $('#sNames').value, count: Math.max(2, Math.min(99, +$('#sCount').value || 45)), groups: +$('#sGroups').value, gnames: $('#sGNames').value, q: $('#sQ').value, w: $('#sW').value, t: $('#sT').value, sound: $('#sSound').checked });
+  if (namesChanged) S.drawn = []; fixScores(); persist(); $('#set').hidden = true; renderScores(); $('#hClass').textContent = S.cls; show(cur); toast('已保存'); };
+$('#sReset').onclick = async () => { if (!(await ask('积分清零', '所有小组的积分都会变成 0。', '清零'))) return; S.scores = S.scores.map(() => 0); persist(); renderScores(); toast('积分已清零'); };
+
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('#finale').hidden = true; $('#set').hidden = true; } });
+addEventListener('resize', sizeFx);
+sizeFx(); fixScores(); renderScores(); $('#hClass').textContent = S.cls; show('home');
+}
+</script>
+</body>
+</html>

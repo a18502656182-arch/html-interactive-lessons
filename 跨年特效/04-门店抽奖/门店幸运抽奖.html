@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>门店幸运抽奖</title>
+<meta name="claude:search" content="门店活动抽奖页面，放在店里的平板或电视上让顾客自己抽奖。有大转盘、拆盲盒、刮刮乐三种玩法，可换店名、logo、配色、奖品、库存和中奖概率，店员凭密码进入设置并发放抽奖次数，中奖后显示核销编号。类似商家幸运大转盘、营销抽奖工具。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: 门店节日活动，热闹但要体面
+   IDEA 商场里那台闪着灯泡的抽奖机，换成店里的品牌色
+   PICTURE 占满中部的大转盘 / 盲盒堆 / 刮刮卡
+   COLOUR 由主题决定：底色渐变 + 主色 + 金色点缀
+   TYPE 系统黑体加粗做标题，宋体做奖品名
+   LAYOUT 顶部店名，标题，中间游戏区，底部规则；竖屏同样纵向排列 */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{color-scheme:light;--bg1:#d3122d;--bg2:#7c0818;--pri:#ffd56b;--ink:#fff;--muted:rgba(255,255,255,.75);--card:#fff;--cardInk:#3a1a12;--btn:#ffd56b;--btnInk:#7c0818;--box1:#ffd56b;--box2:#e2a93a;--rib:#d3122d}
+body.t-milk{--bg1:#f6e7d4;--bg2:#e2c29e;--pri:#7a4a2a;--ink:#4a2e1a;--muted:rgba(74,46,26,.7);--btn:#7a4a2a;--btnInk:#fff7ec;--box1:#fff7ec;--box2:#e9d3b6;--rib:#a8774e}
+body.t-pink{--bg1:#ffe3ea;--bg2:#ffb0c5;--pri:#e6457a;--ink:#6b1d3a;--muted:rgba(107,29,58,.7);--btn:#e6457a;--btnInk:#fff;--box1:#fff;--box2:#ffd3e0;--rib:#e6457a}
+body.t-green{--bg1:#e4f7ec;--bg2:#b4e4ca;--pri:#1f9d63;--ink:#0f4a31;--muted:rgba(15,74,49,.7);--btn:#1f9d63;--btnInk:#fff;--box1:#fff;--box2:#d4f0e1;--rib:#1f9d63}
+body.t-black{--bg1:#232323;--bg2:#050505;--pri:#e8c77a;--ink:#f5ecd9;--muted:rgba(245,236,217,.65);--btn:#e8c77a;--btnInk:#1a1205;--box1:#2b2b2b;--box2:#161616;--rib:#e8c77a}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,var(--bg1),var(--bg2));color:var(--ink);overflow:hidden;
+  font:16px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;-webkit-user-select:none;user-select:none}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left))}
+#head{display:flex;align-items:center;gap:12px;align-self:stretch}
+#logo{width:clamp(40px,5.5vmin,60px);height:clamp(40px,5.5vmin,60px);border-radius:50%;background:var(--pri);color:var(--btnInk);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3em;overflow:hidden;flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 35%,transparent)}
+#logo img{width:100%;height:100%;object-fit:cover}
+#store{font-size:clamp(17px,2.4vmin,24px);font-weight:700;letter-spacing:.06em}
+#title{margin:clamp(6px,1.6vh,18px) 0 2px;font-size:clamp(28px,6vmin,62px);font-weight:900;letter-spacing:.08em;text-align:center;line-height:1.15;color:var(--pri);text-shadow:0 3px 0 rgba(0,0,0,.12)}
+#rules{font-size:clamp(13px,1.8vmin,17px);color:var(--muted);text-align:center;max-width:52em}
+#stage{flex:1;align-self:stretch;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+#foot{min-height:30px;font-size:clamp(13px,1.8vmin,16px);color:var(--muted);text-align:center;display:flex;gap:10px;align-items:center;justify-content:center}
+#chancePill{background:color-mix(in srgb,var(--pri) 20%,transparent);color:var(--ink);padding:4px 14px;border-radius:99px;font-weight:700}
+#gear{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;opacity:.35;display:flex;align-items:center;justify-content:center;z-index:30}
+#gear:hover{opacity:.8}
+.big{background:var(--btn);color:var(--btnInk);font-weight:800;border-radius:99px;padding:14px 38px;font-size:clamp(17px,2.6vmin,24px);letter-spacing:.12em;box-shadow:0 6px 0 color-mix(in srgb,var(--btn) 60%,#000),0 12px 24px rgba(0,0,0,.2)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--btn) 60%,#000)}
+.big:disabled{opacity:.5}
+
+/* 转盘 */
+#wheelWrap{position:relative}
+#wheel{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;will-change:transform}
+#rim{position:absolute;inset:-4.5%;width:109%;height:109%;pointer-events:none}
+#pointer{position:absolute;left:50%;top:-6.5%;width:13%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+#go{position:absolute;left:50%;top:50%;width:24%;height:24%;transform:translate(-50%,-50%);border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--btn) 60%,#fff),var(--btn) 60%,color-mix(in srgb,var(--btn) 70%,#000));
+  color:var(--btnInk);font-weight:900;font-size:clamp(18px,4vmin,40px);letter-spacing:.06em;box-shadow:0 0 0 6px color-mix(in srgb,var(--btnInk) 25%,transparent),0 8px 20px rgba(0,0,0,.35)}
+#go::after{content:"";position:absolute;left:50%;top:-22%;transform:translateX(-50%);border:solid transparent;border-width:0 14% 30%;border-bottom-color:var(--btn);width:0;height:0}
+#go:disabled{filter:grayscale(.4) brightness(.9)}
+.bulb{transition:fill .1s}
+
+/* 盲盒 */
+#boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vmin,28px)}
+.gbox{position:relative;cursor:pointer;animation:float 3.2s ease-in-out infinite}
+.gbox:nth-child(3n+2){animation-delay:-1s}.gbox:nth-child(3n){animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-5%)}}
+.gbox .body{position:absolute;left:8%;right:8%;top:32%;bottom:0;border-radius:6%;background:linear-gradient(160deg,var(--box1),var(--box2));box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 10px 18px rgba(0,0,0,.18)}
+.gbox .lid{position:absolute;left:2%;right:2%;top:18%;height:18%;border-radius:8%;background:linear-gradient(170deg,var(--box1),var(--box2));box-shadow:0 4px 8px rgba(0,0,0,.15);z-index:2;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s .3s}
+.gbox .rv{position:absolute;left:44%;width:12%;top:18%;bottom:0;background:var(--rib);z-index:3;border-radius:2px}
+.gbox .rh{position:absolute;left:8%;right:8%;top:58%;height:12%;background:var(--rib);z-index:1}
+.gbox .bow{position:absolute;left:50%;top:4%;width:46%;height:20%;transform:translateX(-50%);z-index:4;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s .3s}
+.gbox .bow::before,.gbox .bow::after{content:"";position:absolute;top:10%;width:46%;height:80%;border:5px solid var(--rib);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.gbox .bow::before{left:2%;transform:rotate(-18deg)}.gbox .bow::after{right:2%;transform:rotate(18deg)}
+.gbox .q{position:absolute;left:0;right:0;top:46%;text-align:center;z-index:2;font-weight:900;color:var(--rib);font-size:clamp(20px,4.6vmin,48px);opacity:.9}
+.gbox.shake{animation:shake .7s ease-in-out}
+@keyframes shake{20%,60%{transform:rotate(-7deg) scale(1.06)}40%,80%{transform:rotate(7deg) scale(1.06)}}
+.gbox.open .lid{transform:translateY(-160%) rotate(-28deg);opacity:0}
+.gbox.open .bow{transform:translateY(-260%) rotate(22deg);opacity:0}
+.gbox.open .q{opacity:0}
+.gbox .rays{position:absolute;left:50%;top:40%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);border-radius:50%;z-index:0;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--pri) 55%,transparent) 0 8deg,transparent 8deg 20deg);mask:radial-gradient(circle,#000 20%,transparent 68%);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);transition:transform .6s}
+.gbox.open .rays{transform:translate(-50%,-50%) scale(1);animation:spin 6s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.gbox.dim{opacity:.25;filter:grayscale(.6);transition:opacity .4s}
+.gbox .pop{position:absolute;left:50%;top:40%;width:44%;transform:translate(-50%,-10%) scale(.2);opacity:0;z-index:5;transition:all .7s .25s cubic-bezier(.2,1.5,.4,1);color:var(--pri)}
+.gbox.open .pop{transform:translate(-50%,-120%) scale(1);opacity:1}
+
+/* 刮刮乐 */
+#scratch{display:flex;flex-direction:column;align-items:center;gap:18px}
+.scard{position:relative;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 70%,transparent),0 18px 40px rgba(0,0,0,.28)}
+.scard .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4%;color:var(--cardInk);padding:0 6%}
+.scard .face svg,.scard .face img{width:26%;height:auto;max-height:70%;object-fit:contain}
+.scard .face .pn{font-weight:900;letter-spacing:.06em}
+.scard canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.scard .lockmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,3.4vmin,28px);color:#fff;letter-spacing:.2em;pointer-events:none;background:rgba(40,30,30,.55);backdrop-filter:blur(2px)}
+.scard .lockmsg:empty{display:none}
+
+/* 结果 */
+#result{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
+#result .rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.16) 0 7deg,transparent 7deg 18deg);animation:spin 18s linear infinite;pointer-events:none}
+#result.thanks .rays{display:none}
+#rcard{position:relative;width:min(92vw,440px);background:var(--card);color:var(--cardInk);border-radius:24px;padding:28px 26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:rin .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rin{from{transform:scale(.6) translateY(40px);opacity:0}}
+#rcard .ic{width:120px;height:120px;margin:-90px auto 8px;border-radius:50%;background:var(--bg1);color:var(--pri);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--card),0 10px 24px rgba(0,0,0,.25);overflow:hidden}
+#rcard .ic svg{width:62%}#rcard .ic img{width:100%;height:100%;object-fit:cover}
+#rcard .k{font-size:15px;letter-spacing:.3em;color:#b07b3a;margin-top:6px}
+#rcard .pn{font-size:clamp(28px,7vmin,40px);font-weight:900;margin:4px 0 10px;letter-spacing:.04em}
+#rcard .code{display:inline-block;font-family:"DIN Alternate",Menlo,monospace;font-size:20px;letter-spacing:.12em;border:2px dashed #d9b98a;border-radius:10px;padding:6px 16px;color:#7a4a2a;margin-bottom:8px}
+#rcard .tip{font-size:14px;color:#8a7a6a;margin-bottom:18px}
+#rcard .row{display:flex;gap:10px}
+#rcard .row button{flex:1;padding:14px;border-radius:14px;font-weight:800;font-size:17px}
+#rcard .ok{background:var(--btn);color:var(--btnInk)}
+#rcard .again{background:#f3ebe0;color:#7a4a2a}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+
+/* 店员面板 */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,14,10,.55);display:flex;align-items:center;justify-content:center;padding:16px;-webkit-user-select:text;user-select:text}
+.pane{width:min(820px,100%);max-height:100%;overflow:auto;background:#fffaf3;color:#3a2a1c;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.pane h2{margin:0;font-size:20px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 0}
+.tabs{display:flex;gap:6px;padding:14px 22px 0;border-bottom:1px solid #eadfce;overflow-x:auto}
+.tabs button{padding:10px 16px;border-radius:10px 10px 0 0;color:#8a7360;font-weight:600;white-space:nowrap}
+.tabs button.on{background:#fff;color:#3a2a1c;box-shadow:0 -1px 0 #eadfce inset,1px 0 0 #eadfce,-1px 0 0 #eadfce}
+.pb{padding:18px 22px 22px;background:#fff}
+.fld{margin-bottom:16px}
+.fld>label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.pane input[type=text],.pane input[type=number],.pane input[type=password],.pane textarea,.pane select{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid #dccbb3;border-radius:10px;background:#fff;color:#3a2a1c}
+.pane textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modes,.themes{display:flex;gap:10px;flex-wrap:wrap}
+.modes button{flex:1;min-width:120px;border:2px solid #eadfce;border-radius:12px;padding:12px;font-weight:700;text-align:center}
+.modes button small{display:block;font-weight:400;color:#8a7360;font-size:12px}
+.modes button.on,.themes button.on{border-color:#c8102e;background:#fff3f0}
+.themes button{border:2px solid #eadfce;border-radius:12px;padding:6px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
+.themes i{display:block;width:54px;height:26px;border-radius:7px}
+.tog{display:flex;align-items:center;gap:10px;font-size:15px}
+.tog input{width:20px;height:20px}
+.hint{font-size:13px;color:#8a7360;line-height:1.6}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th{text-align:left;font-weight:600;color:#8a7360;padding:6px 4px;white-space:nowrap}
+.ptab td{padding:5px 4px;vertical-align:middle}
+.ptab input[type=number]{width:74px}
+.ptab .icb{width:44px;height:44px;border:1px solid #dccbb3;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#c8102e;overflow:hidden}
+.ptab .icb svg{width:28px}.ptab .icb img{width:100%;height:100%;object-fit:cover}
+.ptab .pct{font-weight:700;color:#c8102e;white-space:nowrap}
+.mini{padding:6px 9px;border-radius:8px;color:#8a7360}
+.mini:hover{background:#f3ebe0}
+.scroll{overflow-x:auto}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid #eadfce;background:#fffaf3;position:sticky;bottom:0;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:10px;font-weight:700;border:1px solid #dccbb3;background:#fff}
+.btn.pri{background:#c8102e;color:#fff;border-color:#c8102e}
+.btn.warn{color:#c8102e;border-color:#f0b9b9}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat div{background:#fdf6ec;border-radius:12px;padding:10px 12px;font-size:13px;color:#8a7360}
+.stat b{display:block;font-size:20px;color:#3a2a1c}
+.log{font-size:14px;width:100%;border-collapse:collapse}
+.log td,.log th{padding:6px 6px;border-bottom:1px solid #f1e7d9;text-align:left;white-space:nowrap}
+.iconpick{display:grid;grid-template-columns:repeat(auto-fill,52px);gap:8px;margin-top:8px}
+.iconpick button{width:52px;height:52px;border:1px solid #dccbb3;border-radius:10px;color:#c8102e;display:flex;align-items:center;justify-content:center}
+.iconpick button svg{width:30px}
+/* 密码 */
+#pinPad{width:min(340px,100%);background:#fffaf3;color:#3a2a1c;border-radius:20px;padding:22px;text-align:center}
+#pinDots{display:flex;justify-content:center;gap:14px;margin:14px 0 18px}
+#pinDots i{width:14px;height:14px;border-radius:50%;border:2px solid #c8102e}
+#pinDots i.on{background:#c8102e}
+#pinDots.err{animation:shake .4s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{height:58px;border-radius:14px;background:#fff;border:1px solid #eadfce;font-size:22px;font-weight:700}
+#give{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+#give button{width:72px;height:72px;border-radius:16px;border:2px solid #c8102e;color:#c8102e;font-size:22px;font-weight:800}
+#give button small{display:block;font-size:12px;font-weight:500}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:60;background:rgba(30,20,14,.9);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#ask{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(20,14,10,.5);padding:16px}
+#ask .box{background:#fff;color:#3a2a1c;border-radius:16px;padding:22px;width:min(380px,100%)}
+#ask p{margin:6px 0 18px;color:#6a5a4a;white-space:pre-line}
+@media(max-width:600px){.two{grid-template-columns:1fr}#boxes{gap:10px}}
+@media (prefers-reduced-motion:reduce){.gbox{animation:none}#result .rays{animation:none}}
+</style>
+</head>
+<body class="t-red">
+<div id="app">
+  <div id="head"><div id="logo"></div><div id="store"></div></div>
+  <div id="title"></div>
+  <div id="rules"></div>
+  <div id="stage">
+    <div id="wheelWrap" hidden>
+      <canvas id="wheel"></canvas>
+      <svg id="rim" viewBox="0 0 100 100"></svg>
+      <svg id="pointer" viewBox="0 0 40 52"><path d="M20 50 L4 16 A18 18 0 1 1 36 16 Z" fill="var(--btn)" stroke="#fff" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg>
+      <button id="go">抽奖</button>
+    </div>
+    <div id="boxes" hidden></div>
+    <div id="scratch" hidden><div class="scard" id="scard"><div class="face" id="sface"></div><canvas id="scv"></canvas><div class="lockmsg" id="slock" hidden></div></div><button class="big" id="sStart">开始刮奖</button></div>
+  </div>
+  <div id="foot"><span id="footTxt"></span><span id="chancePill" hidden></span></div>
+</div>
+<button id="gear" aria-label="店员设置"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
+<canvas id="fx"></canvas>
+
+<div id="result" hidden><div class="rays"></div><div id="rcard"><div class="ic" id="rIc"></div><div class="k" id="rK"></div><div class="pn serif" id="rName"></div><div class="code" id="rCode"></div><div class="tip" id="rTip"></div>
+  <div class="row"><button class="again" id="rAgain" hidden></button><button class="ok" id="rOk">完成</button></div></div></div>
+
+<div class="sheet" id="pinSheet" hidden><div id="pinPad"><h2>店员验证</h2><div class="hint" id="pinHint">请输入管理密码</div><div id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button data-k="x">取消</button><button>0</button><button data-k="b">⌫</button></div></div></div>
+
+<div class="sheet" id="giveSheet" hidden><div id="pinPad" style="width:min(380px,100%)"><h2>发放抽奖次数</h2><div class="hint">顾客消费后，选择给 TA 几次抽奖机会</div>
+  <div id="give"><button data-n="1">1<small>次</small></button><button data-n="2">2<small>次</small></button><button data-n="3">3<small>次</small></button><button data-n="5">5<small>次</small></button></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:18px"><button class="btn" id="giveSet">进入设置</button><button class="btn" id="giveClose">关闭</button></div></div></div>
+
+<div class="sheet" id="setSheet" hidden><div class="pane">
+  <div class="ph"><h2>店员设置</h2><button class="mini" id="setX">关闭</button></div>
+  <div class="tabs"><button data-t="a" class="on">活动设置</button><button data-t="p">奖品与库存</button><button data-t="r">抽奖记录</button></div>
+  <div class="pb" id="tabA">
+    <div class="two"><div class="fld"><label for="fStore">店名</label><input type="text" id="fStore" maxlength="16"></div>
+      <div class="fld"><span class="lbl">Logo</span><div style="display:flex;gap:10px;align-items:center"><button class="btn" id="fLogoBtn">上传图片</button><button class="mini" id="fLogoDel">移除</button><input type="file" id="fLogo" accept="image/*" hidden></div></div></div>
+    <div class="fld"><label for="fTitle">活动标题</label><input type="text" id="fTitle" maxlength="20"></div>
+    <div class="fld"><label for="fRules">活动规则（显示在标题下方）</label><textarea id="fRules" rows="2" maxlength="120"></textarea></div>
+    <div class="fld"><span class="lbl">玩法</span><div class="modes" id="fModes"><button data-m="wheel">大转盘<small>最经典，转起来最热闹</small></button><button data-m="box">拆盲盒<small>九个礼盒任选一个</small></button><button data-m="scratch">刮刮乐<small>用手指刮开，适合平板</small></button></div></div>
+    <div class="fld"><span class="lbl">配色</span><div class="themes" id="fThemes"></div></div>
+    <div class="fld"><label class="tog"><input type="checkbox" id="fUnlock">需要店员发放抽奖次数</label><div class="hint">开启后，顾客不能自己随便抽。店员点右下角齿轮、输入密码，给顾客 1～5 次机会。</div></div>
+    <div class="two"><div class="fld"><label for="fPin">管理密码（4 位数字）</label><input type="text" id="fPin" inputmode="numeric" maxlength="4"></div>
+      <div class="fld"><span class="lbl">声音</span><label class="tog"><input type="checkbox" id="fSound">开启音效</label></div></div>
+  </div>
+  <div class="pb" id="tabP" hidden>
+    <div class="hint" style="margin-bottom:10px">中奖概率 = 这个奖品的权重 ÷ 所有可抽奖品权重之和。库存为 0 的奖品不会再被抽中；库存留空表示不限量。转盘上的格子大小一样，和概率无关。</div>
+    <div class="scroll"><table class="ptab"><thead><tr><th>图标</th><th>奖品名称</th><th>库存</th><th>权重</th><th>概率</th><th>谢谢参与</th><th></th></tr></thead><tbody id="pRows"></tbody></table></div>
+    <button class="btn" id="pAdd" style="margin-top:10px">＋ 添加奖品</button>
+    <div id="iconPick" class="fld" hidden style="margin-top:14px"><span class="lbl">选择图标（或上传奖品照片）</span><div class="iconpick" id="iconGrid"></div><input type="file" id="pImg" accept="image/*" hidden></div>
+  </div>
+  <div class="pb" id="tabR" hidden>
+    <div class="stat" id="rStat"></div>
+    <div class="scroll"><table class="log"><thead><tr><th>时间</th><th>奖品</th><th>核销编号</th></tr></thead><tbody id="rLog"></tbody></table></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="rExport">导出记录（CSV）</button><button class="btn warn" id="rClear">清空记录</button></div>
+  </div>
+  <div class="pf"><span class="hint">所有设置只保存在这台设备的浏览器里</span><div style="display:flex;gap:10px"><button class="btn" id="setCancel">取消</button><button class="btn pri" id="setSave">保存</button></div></div>
+</div></div>
+<div id="ask" hidden><div class="box"><b id="askT"></b><p id="askM"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="askNo">取消</button><button class="btn pri" id="askYes">确定</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+{
+"use strict";
+const $ = s => document.querySelector(s);
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function rnd(n) { const a = new Uint32Array(1); const lim = Math.floor(0x100000000 / n) * n; let x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim); return x % n; }
+
+/* ---------------- 图标（48×48，可直接画在 canvas 上） ---------------- */
+const ICONS = {
+  gift: ['M8 20h32v6H8z', 'M10 26h28v16a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z', 'M22 20h4v24h-4z', 'M24 20c-3-8-13-11-14-5-1 5 9 5 14 5zm0 0c3-8 13-11 14-5 1 5-9 5-14 5z'],
+  coupon: ['M6 14a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v6a4 4 0 0 0 0 8v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-6a4 4 0 0 0 0-8z', 'M30 14h2v20h-2z'],
+  cup: ['M12 14h24l-3 28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z', 'M10 10h28v5H10z', 'M27 2l2 1-3 8h-2z'],
+  cake: ['M8 26h32v14a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z', 'M10 18h28v8H10z', 'M23 8h2v10h-2z', 'M24 2c2 2 2 4 0 5-2-1-2-3 0-5z'],
+  flower: ['M24 14a6 6 0 1 1 0 .01M14 22a6 6 0 1 1 0 .01M34 22a6 6 0 1 1 0 .01M18 33a6 6 0 1 1 0 .01M30 33a6 6 0 1 1 0 .01', 'M23 34h2v12h-2z'],
+  star: ['M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z'],
+  packet: ['M10 6h28a2 2 0 0 1 2 2v32a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z', 'M8 8c6 9 26 9 32 0v6c-6 8-26 8-32 0z'],
+  percent: ['M6 24 22 8h18v18L24 42z', 'M32 15a3 3 0 1 1 0 .01'],
+  heart: ['M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z'],
+  smile: ['M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm-7 14a3 3 0 1 0 0 .01zm14 0a3 3 0 1 0 0 .01zM14 28c3 7 17 7 20 0z']
+};
+const ICON_NAMES = { gift: '礼物', coupon: '优惠券', cup: '饮品', cake: '甜点', flower: '鲜花', star: '星星', packet: '红包', percent: '折扣', heart: '爱心', smile: '谢谢' };
+const iconSVG = (k, color = 'currentColor') => `<svg viewBox="0 0 48 48" fill="${color}" fill-rule="evenodd">${(ICONS[k] || ICONS.gift).map(d => `<path d="${d}"/>`).join('')}</svg>`;
+const PATHS = {}; for (const k in ICONS) PATHS[k] = ICONS[k].map(d => new Path2D(d));
+
+/* ---------------- 数据 ---------------- */
+const THEMES = {
+  red: { name: '喜庆红', seg: ['#e8293b', '#fff3d6', '#c8142c', '#ffe1a6'], sw: 'linear-gradient(90deg,#d3122d,#ffd56b)', rim: '#ffd56b', bulbOn: '#fff7c2', bulbOff: '#b98a2a' },
+  milk: { name: '奶茶', seg: ['#fff7ec', '#c99a6b', '#f2dcc2', '#a8774e'], sw: 'linear-gradient(90deg,#f6e7d4,#7a4a2a)', rim: '#7a4a2a', bulbOn: '#fff4d2', bulbOff: '#5a3620' },
+  pink: { name: '甜粉', seg: ['#ffffff', '#ff8fb0', '#ffe3ec', '#f25d8e'], sw: 'linear-gradient(90deg,#ffe3ea,#e6457a)', rim: '#e6457a', bulbOn: '#fff', bulbOff: '#b52d5c' },
+  green: { name: '清新绿', seg: ['#ffffff', '#5cc08e', '#e8f8ef', '#2fa46e'], sw: 'linear-gradient(90deg,#e4f7ec,#1f9d63)', rim: '#1f9d63', bulbOn: '#f6fff9', bulbOff: '#14774a' },
+  black: { name: '黑金', seg: ['#2a2a2a', '#e8c77a', '#1b1b1b', '#c9a24f'], sw: 'linear-gradient(90deg,#232323,#e8c77a)', rim: '#e8c77a', bulbOn: '#fff3cf', bulbOff: '#7a6330' }
+};
+const DEFAULT = {
+  store: '糖糖甜品屋', logo: '', title: '新春好礼 · 幸运抽奖', rules: '单笔消费满 58 元抽奖一次 · 奖品当日有效 · 请向店员出示中奖页面领取',
+  mode: 'wheel', theme: 'red', unlock: false, pin: '8888', sound: true,
+  prizes: [
+    { id: 'a', name: '免单券', icon: 'packet', stock: 2, weight: 1, thanks: false },
+    { id: 'b', name: '20元代金券', icon: 'coupon', stock: 20, weight: 8, thanks: false },
+    { id: 'c', name: '招牌甜品一份', icon: 'cake', stock: 30, weight: 12, thanks: false },
+    { id: 'd', name: '饮品第二杯半价', icon: 'cup', stock: '', weight: 25, thanks: false },
+    { id: 'e', name: '精美小礼品', icon: 'gift', stock: 50, weight: 14, thanks: false },
+    { id: 'f', name: '谢谢参与', icon: 'smile', stock: '', weight: 40, thanks: true }
+  ]
+};
+const K = { cfg: 'storeDraw.cfg.v1', rec: 'storeDraw.rec.v1', st: 'storeDraw.st.v1' };
+const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('存储空间不足，图片可能太大'); } };
+let CFG = load(K.cfg, null) || JSON.parse(JSON.stringify(DEFAULT));
+let REC = load(K.rec, []);
+let ST = load(K.st, { chances: 0 });
+const persist = () => { save(K.cfg, CFG); save(K.rec, REC); save(K.st, ST); };
+const unlimited = p => p.stock === '' || p.stock === null || p.stock === undefined;
+const available = p => p.thanks || unlimited(p) || +p.stock > 0;
+function totalW() { return CFG.prizes.filter(available).reduce((s, p) => s + Math.max(0, +p.weight || 0), 0); }
+function drawPrize() {
+  const cand = CFG.prizes.filter(p => available(p) && +p.weight > 0); const sum = cand.reduce((s, p) => s + +p.weight, 0);
+  if (!sum) return null;
+  let r = rnd(sum * 1000) / 1000; for (const p of cand) { r -= +p.weight; if (r < 0) return p; } return cand[cand.length - 1];
+}
+const bigPrizeId = () => { const ps = CFG.prizes.filter(p => !p.thanks && +p.weight > 0); return ps.length ? ps.reduce((a, b) => (+a.weight <= +b.weight ? a : b)).id : null; };
+function commit(p) {
+  if (!p.thanks && !unlimited(p)) p.stock = Math.max(0, +p.stock - 1);
+  const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const today = REC.filter(r => r.md === md).length + 1;
+  const code = p.thanks ? '' : `${md}-${String(today).padStart(3, '0')}`;
+  REC.push({ t: Date.now(), md, pid: p.id, name: p.name, code, thanks: p.thanks });
+  if (CFG.unlock) ST.chances = Math.max(0, ST.chances - 1);
+  persist(); return code;
+}
+
+/* ---------------- 声音 ---------------- */
+let ac = null, NB = null;
+function au() { if (!CFG.sound) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); NB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, dur, vol = .15, type = 'sine') { const a = au(); if (!a) return; const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05); }
+const sTick = () => tone(1400, 0, .05, .08, 'square');
+const sWin = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .5, .16, 'triangle'));
+const sBig = () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .09, .7, .15, 'triangle')); crackle(40, 1.5, .5); };
+const sThanks = () => { tone(660, 0, .3, .12); tone(523, .18, .45, .12); };
+const sPop = () => { const a = au(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(880, t + .15); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.0001, t + .25); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .3); };
+function crackle(n, dur, delay = 0) { const a = au(); if (!a) return; for (let i = 0; i < n; i++) { const t = a.currentTime + delay + Math.random() * dur, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; f.type = 'bandpass'; f.frequency.value = rand(1500, 4500); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(rand(.1, .35), t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .06); s.connect(f); f.connect(g); g.connect(a.destination); s.start(t, Math.random() * .8); s.stop(t + .1); } }
+let scrNode = null;
+function scratchSound(on) { const a = au(); if (!a) return; if (on && !scrNode) { const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; s.loop = true; f.type = 'highpass'; f.frequency.value = 2500; g.gain.value = .05; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); scrNode = { s, g }; } else if (!on && scrNode) { scrNode.g.gain.setTargetAtTime(0, a.currentTime, .05); const n = scrNode; scrNode = null; setTimeout(() => n.s.stop(), 200); } }
+
+/* ---------------- 彩带 / 烟花 ---------------- */
+const fx = $('#fx'), fg = fx.getContext('2d'); let parts = [], fxOn = false;
+function sizeFx() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+function themeColors() { const t = THEMES[CFG.theme]; return [...t.seg, t.rim, '#ffffff']; }
+function confetti(n = 160) { const cs = themeColors(); for (let i = 0; i < n; i++) parts.push({ k: 'c', x: rand(0, innerWidth), y: rand(-innerHeight * .5, -10), vx: rand(-40, 40), vy: rand(120, 260), r: rand(0, 6.28), vr: rand(-6, 6), w: rand(6, 11), h: rand(10, 18), c: cs[i % cs.length], t: 0, life: rand(3, 5) }); runFx(); }
+function burst(x, y, n = 90) { const cs = ['#ffd56b', '#ff5a5a', '#fff2c2', '#ff9f43', themeColors()[0]]; for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = rand(180, 340); parts.push({ k: 'f', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: cs[i % cs.length], t: 0, life: rand(1, 1.6) }); } runFx(); }
+let fxLast = 0;
+function runFx() { if (fxOn) return; fxOn = true; fxLast = performance.now(); requestAnimationFrame(stepFx); }
+function stepFx(now) {
+  const dt = Math.min(.05, (now - fxLast) / 1000); fxLast = now; fg.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => (p.t += dt) < p.life);
+  for (const p of parts) {
+    if (p.k === 'c') { p.x += (p.vx + Math.sin(p.t * 3 + p.r) * 30) * dt; p.y += p.vy * dt; p.r += p.vr * dt; fg.save(); fg.translate(p.x, p.y); fg.rotate(p.r); fg.globalAlpha = Math.min(1, (p.life - p.t) * 2); fg.fillStyle = p.c; fg.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(p.t * 5 + p.r)), p.w, p.h * Math.abs(Math.cos(p.t * 5 + p.r)) + 1); fg.restore(); }
+    else { p.vx *= .965; p.vy = p.vy * .965 + 140 * dt; p.x += p.vx * dt; p.y += p.vy * dt; fg.globalAlpha = 1 - p.t / p.life; fg.fillStyle = p.c; fg.beginPath(); fg.arc(p.x, p.y, 3, 0, 6.283); fg.fill(); }
+  }
+  fg.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(stepFx); else { fxOn = false; fg.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* ---------------- 页面 ---------------- */
+function toast(t, ms = 2400) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), ms); }
+function ask(title, msg, yes = '确定') { return new Promise(res => { $('#askT').textContent = title; $('#askM').textContent = msg; $('#askYes').textContent = yes; $('#ask').hidden = false; const done = v => { $('#ask').hidden = true; res(v); }; $('#askYes').onclick = () => done(true); $('#askNo').onclick = () => done(false); }); }
+const imgCache = {};
+function prizeImg(p, cb) { if (!p.img) return null; let im = imgCache[p.img]; if (!im) { im = new Image(); im.onload = () => cb && cb(); im.src = p.img; imgCache[p.img] = im; } return im.complete && im.naturalWidth ? im : null; }
+const prizeIconHTML = p => p.img ? `<img src="${esc(p.img)}" alt="">` : iconSVG(p.icon);
+let busy = false;
+function canPlay() {
+  if (busy) return false;
+  if (CFG.unlock && ST.chances <= 0) { toast('请先找店员开启抽奖'); return false; }
+  if (!totalW()) { toast('奖品已全部送完，感谢参与'); return false; }
+  au(); return true;
+}
+function renderChrome() {
+  document.body.className = 't-' + CFG.theme;
+  $('#store').textContent = CFG.store; $('#title').textContent = CFG.title; $('#rules').textContent = CFG.rules;
+  $('#logo').innerHTML = CFG.logo ? `<img src="${esc(CFG.logo)}" alt="">` : esc((CFG.store || '店').slice(0, 1));
+  renderFoot();
+}
+function renderFoot() {
+  const pill = $('#chancePill');
+  if (CFG.unlock) { pill.hidden = false; pill.textContent = ST.chances > 0 ? `剩余 ${ST.chances} 次抽奖机会` : '请店员开启抽奖'; $('#footTxt').textContent = ''; }
+  else { pill.hidden = true; $('#footTxt').textContent = CFG.mode === 'wheel' ? '点击中间的「抽奖」开始' : CFG.mode === 'box' ? '任选一个礼盒，点一下打开' : '点「开始刮奖」，用手指刮开涂层'; }
+  if (CFG.mode === 'scratch') updateScratchLock();
+}
+function renderStage() {
+  $('#wheelWrap').hidden = CFG.mode !== 'wheel'; $('#boxes').hidden = CFG.mode !== 'box'; $('#scratch').hidden = CFG.mode !== 'scratch';
+  layoutStage();
+}
+function layoutStage() {
+  const st = $('#stage'), W = st.clientWidth, H = st.clientHeight;
+  if (CFG.mode === 'wheel') { const s = Math.max(200, Math.min(W * .92, H * .86)); const w = $('#wheelWrap'); w.style.width = w.style.height = s + 'px'; drawWheel(s); drawRim(); }
+  if (CFG.mode === 'box') { const s = Math.max(240, Math.min(W * .95, H * .94)); const b = $('#boxes'); b.style.width = s + 'px'; [...b.children].forEach(c => { c.style.width = c.style.height = (s - 2 * parseFloat(getComputedStyle(b).gap)) / 3 + 'px'; }); }
+  if (CFG.mode === 'scratch') { const w = Math.max(260, Math.min(W * .92, (H - 90) * 1.75, 620)); const c = $('#scard'); c.style.width = w + 'px'; c.style.height = w / 1.75 + 'px'; sizeScratch(); }
+}
+
+/* ---------- 大转盘 ---------- */
+const wheel = $('#wheel'), wg = wheel.getContext('2d'); let rot = 0, spinning = false;
+function lum(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000; }
+function drawWheel(S) {
+  const d = Math.min(devicePixelRatio || 1, 2); wheel.width = S * d; wheel.height = S * d; const g = wg; g.setTransform(d, 0, 0, d, 0, 0);
+  const R = S / 2, ps = CFG.prizes, n = ps.length, seg = Math.PI * 2 / n, T = THEMES[CFG.theme];
+  g.clearRect(0, 0, S, S); g.translate(R, R);
+  g.beginPath(); g.arc(0, 0, R, 0, 6.283); g.fillStyle = T.rim; g.fill();
+  ps.forEach((p, i) => {
+    const a0 = -Math.PI / 2 + i * seg, col = T.seg[i % T.seg.length] + (n % T.seg.length === 1 && i === n - 1 ? '' : '');
+    const c = (n % 2 === 1 && i === n - 1 && T.seg.length % 2 === 0) ? T.seg[1 + (i % 2)] : T.seg[i % T.seg.length];
+    g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * .92, a0, a0 + seg); g.closePath(); g.fillStyle = c; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.5; g.stroke();
+    const ink = lum(c) > 150 ? '#7a1a12' : '#fff8e6';
+    g.save(); g.rotate(a0 + seg / 2 + Math.PI / 2);
+    const chord = 2 * R * .62 * Math.sin(seg / 2), fs = clamp(Math.min(chord / Math.max(3, p.name.length) * .95, R * .085), 10, 30);
+    g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${fs}px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif`;
+    const name = p.name.length > 7 ? [p.name.slice(0, Math.ceil(p.name.length / 2)), p.name.slice(Math.ceil(p.name.length / 2))] : [p.name];
+    name.forEach((ln, k) => g.fillText(ln, 0, -R * .76 + k * fs * 1.1));
+    const is = Math.min(R * .2, chord * .55), iy = -R * .5;
+    const im = prizeImg(p, () => drawWheel(S));
+    if (im) { g.save(); g.beginPath(); g.arc(0, iy, is / 2, 0, 6.283); g.clip(); g.drawImage(im, -is / 2, iy - is / 2, is, is); g.restore(); }
+    else { g.save(); g.translate(-is / 2, iy - is / 2); g.scale(is / 48, is / 48); g.fillStyle = ink; PATHS[p.icon || 'gift'].forEach(pp => g.fill(pp, 'evenodd')); g.restore(); }
+    g.restore();
+  });
+  g.beginPath(); g.arc(0, 0, R * .92, 0, 6.283); g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 3; g.stroke();
+  wheel.style.transform = `rotate(${rot}rad)`;
+}
+let bulbs = [];
+function drawRim() { const T = THEMES[CFG.theme], n = 24; let h = ''; for (let i = 0; i < n; i++) { const a = i / n * 6.283; h += `<circle class="bulb" cx="${50 + Math.cos(a) * 47.2}" cy="${50 + Math.sin(a) * 47.2}" r="1.9"/>`; } $('#rim').innerHTML = h; bulbs = [...$('#rim').children]; lights(0); }
+function lights(ph) { const T = THEMES[CFG.theme]; bulbs.forEach((b, i) => b.setAttribute('fill', (i + ph) % 2 ? T.bulbOff : T.bulbOn)); }
+let lightPh = 0; setInterval(() => { if (!spinning && CFG.mode === 'wheel') lights(++lightPh); }, 600);
+$('#go').onclick = async () => {
+  if (spinning || !canPlay()) return; const p = drawPrize(); if (!p) return;
+  busy = spinning = true; $('#go').disabled = true;
+  const n = CFG.prizes.length, seg = 360 / n, i = CFG.prizes.indexOf(p), off = rand(-.38, .38) * seg;
+  const cur = rot * 180 / Math.PI, base = Math.ceil(cur / 360) * 360 + 360 * 7, target = base - (i + .5) * seg + off;
+  const code = commit(p); renderFoot();
+  const t0 = performance.now(), dur = 5600, from = cur; let lastSeg = Math.floor(from / seg), lp = 0;
+  await new Promise(res => { const f = now => { const u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 4); const deg = from + (target - from) * e; rot = deg * Math.PI / 180; wheel.style.transform = `rotate(${deg}deg)`;
+    const sNow = Math.floor((deg + seg / 2) / seg); if (sNow !== lastSeg) { lastSeg = sNow; sTick(); } if (++lp % 3 === 0) lights(lp / 3 | 0);
+    if (u < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  spinning = false; $('#go').disabled = false;
+  await sleep(350); showResult(p, code);
+};
+
+/* ---------- 盲盒 ---------- */
+function buildBoxes() { const b = $('#boxes'); b.innerHTML = Array.from({ length: 9 }, (_, i) => `<div class="gbox" data-i="${i}"><div class="rays"></div><div class="body"></div><div class="rh"></div><div class="lid"></div><div class="rv"></div><div class="bow"></div><div class="pop"></div></div>`).join('');
+  [...b.children].forEach(el => el.onclick = () => openBox(el)); layoutStage(); }
+async function openBox(el) {
+  if (!canPlay()) return; const p = drawPrize(); if (!p) return; busy = true;
+  const code = commit(p); renderFoot();
+  [...$('#boxes').children].forEach(c => { if (c !== el) c.classList.add('dim'); });
+  el.style.animation = 'none'; el.classList.add('shake'); sTick(); setTimeout(sTick, 180); setTimeout(sTick, 360);
+  await sleep(750); el.classList.remove('shake'); el.querySelector('.pop').innerHTML = prizeIconHTML(p); el.classList.add('open'); sPop();
+  const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .35, 50);
+  await sleep(1300); showResult(p, code);
+}
+function resetBoxes() { [...$('#boxes').children].forEach(c => { c.className = 'gbox'; c.style.animation = ''; c.querySelector('.pop').innerHTML = ''; }); }
+
+/* ---------- 刮刮乐 ---------- */
+const scv = $('#scv'), sg = scv.getContext('2d'); let scratchOn = false, scratchP = null, scratchCode = '', scratched = false;
+function sizeScratch() { const c = $('#scard'), d = Math.min(devicePixelRatio || 1, 2); scv.width = c.clientWidth * d; scv.height = c.clientHeight * d; sg.setTransform(d, 0, 0, d, 0, 0); paintCoat(); }
+function paintCoat() {
+  const w = scv.clientWidth, h = scv.clientHeight; sg.globalCompositeOperation = 'source-over';
+  const gr = sg.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d9d9d9'); gr.addColorStop(.5, '#f4f4f4'); gr.addColorStop(1, '#bdbdbd'); sg.fillStyle = gr; sg.fillRect(0, 0, w, h);
+  sg.fillStyle = 'rgba(0,0,0,.06)'; for (let x = -h; x < w; x += 18) { sg.save(); sg.translate(x, 0); sg.rotate(.5); sg.fillRect(0, 0, 6, h * 2); sg.restore(); }
+  sg.fillStyle = '#9a9a9a'; sg.textAlign = 'center'; sg.textBaseline = 'middle'; sg.font = `900 ${h * .16}px "PingFang SC","Microsoft YaHei",sans-serif`; sg.fillText('刮 开 有 奖', w / 2, h / 2);
+  sg.font = `${h * .07}px "PingFang SC","Microsoft YaHei",sans-serif`; sg.fillText(CFG.store, w / 2, h * .76);
+}
+function updateScratchLock() { const l = $('#slock'); if (scratchOn) { l.hidden = true; return; } l.hidden = false; l.textContent = CFG.unlock && ST.chances <= 0 ? '请店员开启抽奖' : ''; $('#sStart').disabled = scratchOn; }
+$('#sStart').onclick = () => {
+  if (scratchOn || !canPlay()) return; const p = drawPrize(); if (!p) return;
+  scratchP = p; scratchCode = commit(p); renderFoot(); scratched = false;
+  $('#sface').innerHTML = `${prizeIconHTML(p)}<div><div class="pn serif" style="font-size:${$('#scard').clientHeight * .17}px">${esc(p.name)}</div><div style="color:#9a7a5a;font-size:${$('#scard').clientHeight * .07}px">${p.thanks ? '下次好运' : '恭喜中奖'}</div></div>`;
+  paintCoat(); scv.style.opacity = 1; scv.style.transition = ''; scratchOn = true; busy = true; updateScratchLock(); $('#sStart').disabled = true; $('#sStart').textContent = '用手指刮开涂层';
+};
+let drag = null, moves = 0;
+function scr(x, y) { const r = scv.getBoundingClientRect(), px = x - r.left, py = y - r.top, rad = Math.max(18, r.height * .09); sg.globalCompositeOperation = 'destination-out'; sg.lineCap = 'round'; sg.lineWidth = rad * 2;
+  sg.beginPath(); if (drag) sg.moveTo(drag.x, drag.y); else sg.moveTo(px, py); sg.lineTo(px + .1, py + .1); sg.stroke(); drag = { x: px, y: py }; if (++moves % 8 === 0) checkCleared(); }
+scv.addEventListener('pointerdown', e => { if (!scratchOn) return; scv.setPointerCapture(e.pointerId); drag = null; scr(e.clientX, e.clientY); scratchSound(true); });
+scv.addEventListener('pointermove', e => { if (!scratchOn || !scv.hasPointerCapture(e.pointerId)) return; scr(e.clientX, e.clientY); });
+const endScr = () => { drag = null; scratchSound(false); if (scratchOn) checkCleared(); };
+scv.addEventListener('pointerup', endScr); scv.addEventListener('pointercancel', endScr);
+function checkCleared() {
+  if (scratched) return; const w = scv.width, h = scv.height, d = sg.getImageData(0, 0, w, h).data; let clear = 0, tot = 0;
+  for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { tot++; if (d[(y * w + x) * 4 + 3] < 40) clear++; }
+  if (clear / tot > .4) { scratched = true; scratchSound(false); scv.style.transition = 'opacity .6s'; scv.style.opacity = 0; setTimeout(() => { scratchOn = false; showResult(scratchP, scratchCode); }, 700); }
+}
+function resetScratch() { scratchOn = false; scv.style.transition = ''; scv.style.opacity = 1; paintCoat(); $('#sface').innerHTML = ''; $('#sStart').textContent = '开始刮奖'; $('#sStart').disabled = false; updateScratchLock(); }
+
+/* ---------- 结果 ---------- */
+function showResult(p, code) {
+  const big = p.id === bigPrizeId();
+  $('#result').className = p.thanks ? 'thanks' : ''; $('#rIc').innerHTML = prizeIconHTML(p);
+  $('#rK').textContent = p.thanks ? '感谢参与' : (big ? '恭喜获得大奖' : '恭喜获得'); $('#rName').textContent = p.thanks ? '下次好运！' : p.name;
+  $('#rCode').hidden = p.thanks; $('#rCode').textContent = '核销编号 ' + code;
+  $('#rTip').textContent = p.thanks ? `祝您${new Date().getMonth() < 2 ? '新春' : ''}快乐，欢迎再次光临${CFG.store}` : '请向店员出示此画面领取奖品';
+  const again = CFG.unlock && ST.chances > 0; $('#rAgain').hidden = !again; $('#rAgain').textContent = CFG.unlock ? `再抽一次（剩 ${ST.chances} 次）` : '再抽一次';
+  $('#result').hidden = false;
+  if (p.thanks) sThanks(); else { sWin(); confetti(big ? 260 : 150); if (big) { sBig(); for (let i = 0; i < 5; i++) setTimeout(() => burst(rand(.15, .85) * innerWidth, rand(.12, .4) * innerHeight, 80), i * 320); } }
+}
+function closeResult() { $('#result').hidden = true; busy = false; if (CFG.mode === 'box') resetBoxes(); if (CFG.mode === 'scratch') resetScratch(); renderFoot(); }
+$('#rOk').onclick = closeResult;
+$('#rAgain').onclick = () => { closeResult(); if (CFG.mode === 'wheel') setTimeout(() => $('#go').click(), 200); if (CFG.mode === 'scratch') setTimeout(() => $('#sStart').click(), 200); };
+
+/* ---------------- 店员：密码 / 发放 / 设置 ---------------- */
+let pin = '', pinNext = null;
+function needPin(next) { pin = ''; pinNext = next; dots(); $('#pinHint').textContent = '请输入管理密码'; $('#pinSheet').hidden = false; }
+function dots() { [...$('#pinDots').children].forEach((d, i) => d.classList.toggle('on', i < pin.length)); }
+$('#pinPad .keys').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
+  if (k === 'x') { $('#pinSheet').hidden = true; return; } if (k === 'b') { pin = pin.slice(0, -1); dots(); return; }
+  if (pin.length >= 4) return; pin += b.textContent; dots();
+  if (pin.length === 4) setTimeout(() => { if (pin === String(CFG.pin || '8888')) { $('#pinSheet').hidden = true; pinNext && pinNext(); } else { $('#pinDots').classList.remove('err'); void $('#pinDots').offsetWidth; $('#pinDots').classList.add('err'); $('#pinHint').textContent = '密码不对，请重试'; pin = ''; dots(); } }, 120); };
+$('#gear').onclick = () => needPin(() => { if (CFG.unlock) $('#giveSheet').hidden = false; else openSet(); });
+$('#give').onclick = e => { const b = e.target.closest('button'); if (!b) return; ST.chances += +b.dataset.n; persist(); $('#giveSheet').hidden = true; renderFoot(); toast(`已发放 ${b.dataset.n} 次抽奖机会`); };
+$('#giveClose').onclick = () => $('#giveSheet').hidden = true;
+$('#giveSet').onclick = () => { $('#giveSheet').hidden = true; openSet(); };
+
+let D = null, pickRow = -1;
+function openSet() {
+  D = JSON.parse(JSON.stringify(CFG));
+  $('#fStore').value = D.store; $('#fTitle').value = D.title; $('#fRules').value = D.rules; $('#fUnlock').checked = D.unlock; $('#fPin').value = D.pin; $('#fSound').checked = D.sound;
+  $('#fThemes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-th="${k}"><i style="background:${t.sw}"></i>${t.name}</button>`).join('');
+  markSet(); renderPRows(); tab('a'); $('#setSheet').hidden = false;
+}
+function markSet() { [...$('#fModes').children].forEach(b => b.classList.toggle('on', b.dataset.m === D.mode)); [...$('#fThemes').children].forEach(b => b.classList.toggle('on', b.dataset.th === D.theme)); }
+$('#fModes').onclick = e => { const b = e.target.closest('button'); if (b) { D.mode = b.dataset.m; markSet(); } };
+$('#fThemes').onclick = e => { const b = e.target.closest('button'); if (b) { D.theme = b.dataset.th; markSet(); } };
+function tab(t) { [...document.querySelectorAll('.tabs button')].forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#tabA').hidden = t !== 'a'; $('#tabP').hidden = t !== 'p'; $('#tabR').hidden = t !== 'r'; if (t === 'r') renderRec(); }
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.t); };
+function renderPRows() {
+  const sum = D.prizes.filter(available).reduce((s, p) => s + Math.max(0, +p.weight || 0), 0);
+  $('#pRows').innerHTML = D.prizes.map((p, i) => `<tr data-i="${i}"><td><button class="icb" data-a="ic" title="换图标">${p.img ? `<img src="${esc(p.img)}" alt="">` : iconSVG(p.icon)}</button></td>
+    <td><input type="text" data-k="name" value="${esc(p.name)}" maxlength="10" style="min-width:120px"></td><td><input type="number" data-k="stock" min="0" placeholder="不限" value="${esc(p.stock)}"${p.thanks ? ' disabled' : ''}></td>
+    <td><input type="number" data-k="weight" min="0" value="${esc(p.weight)}"></td><td class="pct">${sum && available(p) ? (Math.max(0, +p.weight || 0) / sum * 100).toFixed(1) + '%' : '—'}</td>
+    <td><input type="checkbox" data-k="thanks"${p.thanks ? ' checked' : ''}></td><td style="white-space:nowrap"><button class="mini" data-a="up">↑</button><button class="mini" data-a="dn">↓</button><button class="mini" data-a="rm">删除</button></td></tr>`).join('');
+}
+$('#pRows').addEventListener('input', e => { const tr = e.target.closest('tr'), i = +tr.dataset.i, k = e.target.dataset.k; if (!k) return; const p = D.prizes[i];
+  if (k === 'thanks') { p.thanks = e.target.checked; if (p.thanks) { p.stock = ''; if (!p.icon || p.icon === 'gift') p.icon = 'smile'; } renderPRows(); return; }
+  p[k] = k === 'name' ? e.target.value : (e.target.value === '' ? '' : Math.max(0, parseInt(e.target.value) || 0));
+  if (k !== 'name') { const sum = D.prizes.filter(available).reduce((s, q) => s + Math.max(0, +q.weight || 0), 0); [...$('#pRows').children].forEach((r, j) => { const q = D.prizes[j]; r.querySelector('.pct').textContent = sum && available(q) ? (Math.max(0, +q.weight || 0) / sum * 100).toFixed(1) + '%' : '—'; }); } });
+$('#pRows').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('tr').dataset.i, a = b.dataset.a, P = D.prizes;
+  if (a === 'up' && i > 0) [P[i - 1], P[i]] = [P[i], P[i - 1]]; if (a === 'dn' && i < P.length - 1) [P[i + 1], P[i]] = [P[i], P[i + 1]];
+  if (a === 'rm') { if (P.length <= 2) return toast('至少保留 2 个奖品'); P.splice(i, 1); }
+  if (a === 'ic') { pickRow = i; $('#iconGrid').innerHTML = Object.keys(ICONS).map(k => `<button data-ic="${k}" title="${ICON_NAMES[k]}">${iconSVG(k)}</button>`).join('') + `<button data-ic="__up" title="上传照片" style="font-size:12px;color:#8a7360">上传<br>照片</button>`; $('#iconPick').hidden = false; $('#iconPick').scrollIntoView({ block: 'nearest' }); return; }
+  renderPRows(); });
+$('#iconGrid').onclick = e => { const b = e.target.closest('button'); if (!b || pickRow < 0) return; if (b.dataset.ic === '__up') { $('#pImg').click(); return; } D.prizes[pickRow].icon = b.dataset.ic; D.prizes[pickRow].img = ''; $('#iconPick').hidden = true; renderPRows(); };
+function shrink(file, size) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, size / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .85)); }; im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u; }); }
+$('#pImg').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || pickRow < 0) return; try { D.prizes[pickRow].img = await shrink(f, 240); $('#iconPick').hidden = true; renderPRows(); } catch (x) { toast('这张图片读取不了，请换 JPG 或 PNG'); } };
+$('#pAdd').onclick = () => { if (D.prizes.length >= 10) return toast('最多 10 个奖品'); D.prizes.splice(D.prizes.length - (D.prizes[D.prizes.length - 1].thanks ? 1 : 0), 0, { id: 'p' + Date.now(), name: '新奖品', icon: 'gift', stock: 10, weight: 10, thanks: false }); renderPRows(); };
+$('#fLogoBtn').onclick = () => $('#fLogo').click();
+$('#fLogo').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { D.logo = await shrink(f, 200); toast('Logo 已选好，保存后生效'); } catch (x) { toast('这张图片读取不了，请换 JPG 或 PNG'); } };
+$('#fLogoDel').onclick = () => { D.logo = ''; toast('保存后移除 Logo'); };
+function renderRec() {
+  const ps = CFG.prizes, cnt = {}; REC.forEach(r => cnt[r.pid] = (cnt[r.pid] || 0) + 1);
+  $('#rStat').innerHTML = `<div>总抽奖次数<b>${REC.length}</b></div>` + ps.map(p => `<div>${esc(p.name)}<b>${cnt[p.id] || 0}</b>${p.thanks ? '' : (unlimited(p) ? '库存不限' : '剩余 ' + p.stock)}</div>`).join('');
+  $('#rLog').innerHTML = REC.slice(-80).reverse().map(r => `<tr><td>${new Date(r.t).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.name)}</td><td>${esc(r.code || '—')}</td></tr>`).join('') || '<tr><td colspan="3" class="hint">还没有抽奖记录</td></tr>';
+}
+$('#rExport').onclick = () => { const rows = [['时间', '奖品', '核销编号']].concat(REC.map(r => [new Date(r.t).toLocaleString('zh-CN'), r.name, r.code || ''])); const csv = '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'lucky-draw-records.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('已导出（如果没有下载，请直接用浏览器打开本文件再导出）'); };
+$('#rClear').onclick = async () => { if (!(await ask('清空抽奖记录', '记录清空后不能恢复。奖品库存不会自动恢复，需要的话请在「奖品与库存」里改。', '清空'))) return; REC = []; persist(); renderRec(); };
+$('#setX').onclick = $('#setCancel').onclick = () => { $('#setSheet').hidden = true; $('#iconPick').hidden = true; };
+$('#setSave').onclick = () => {
+  const pinV = $('#fPin').value.trim(); if (!/^\d{4}$/.test(pinV)) return toast('密码请填 4 位数字');
+  if (!D.prizes.some(p => +p.weight > 0)) return toast('至少要有一个奖品的权重大于 0');
+  D.store = $('#fStore').value.trim() || '本店'; D.title = $('#fTitle').value.trim() || '幸运抽奖'; D.rules = $('#fRules').value.trim(); D.unlock = $('#fUnlock').checked; D.pin = pinV; D.sound = $('#fSound').checked;
+  D.prizes.forEach(p => { p.name = (p.name || '').trim() || '奖品'; });
+  CFG = D; persist(); $('#setSheet').hidden = true; $('#iconPick').hidden = true; applyAll(); toast('已保存');
+};
+
+/* ---------------- 启动 ---------------- */
+function applyAll() { renderChrome(); if (CFG.mode === 'box') buildBoxes(); renderStage(); if (CFG.mode === 'scratch') resetScratch(); }
+addEventListener('resize', () => { sizeFx(); layoutStage(); });
+sizeFx(); applyAll();
+}
+</script>
+</body>
+</html>
