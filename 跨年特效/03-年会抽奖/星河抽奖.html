@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星河抽奖</title>
+<meta name="claude:search" content="一个春节年会抽奖大屏页面，默认红金配色，挂着红灯笼、飘着金箔和梅花，可切换成黑金星河风格。所有参与者的名字漂浮在旋转的金色星河里，按空格开始和停止，中奖者化作带光尾的星星飞出，落成红包后拆开露出烫金名字；单人大奖有镜头推进、锣声和烟花揭晓。支持粘贴名单、设置奖项、补抽、临时加奖、撤销、彩排模式和导出中奖名单，类似公司年会抽奖软件、幸运大转盘。">
+<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--gold:#e8c77a;--gold2:#f6e2b3;--gold3:#b8893a;--ink:#05060c;--glass:rgba(255,255,255,.05);--line:rgba(232,199,122,.35);--muted:rgba(255,255,255,.55)}
+:root{color-scheme:dark;--gold:#e8c77a;--gold2:#f6e2b3;--gold3:#b8893a;--ink:#05060c;--glass:rgba(255,255,255,.05);--line:rgba(232,199,122,.35);--muted:rgba(255,255,255,.55)}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:#fff;
   font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;-webkit-font-smoothing:antialiased}
 canvas{display:block}
@@ -25,6 +27,51 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #brand .s{margin-top:.6vh;font-size:clamp(11px,.85vw,14px);letter-spacing:.42em;color:var(--muted);text-transform:uppercase}
 #brand .bar{width:2.2vw;height:2px;background:var(--gold);margin-top:1.2vh}
 #prize{text-align:center;min-width:30vw}
+/* ===== 鸿运红金主题 ===== */
+body.theme-red{background:radial-gradient(ellipse at 50% 42%,#4d0d16 0%,#2a060c 42%,#0e0205 100%)}
+body.theme-gold{background:#05060c}
+body.theme-red #vignette{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 38%,rgba(10,1,3,.72) 100%)}
+body.theme-red.showing #vignette{background:radial-gradient(ellipse at 50% 55%,rgba(20,2,5,.3) 0%,rgba(10,1,3,.82) 100%)}
+body.theme-red #brand{padding-left:clamp(60px,7.4vw,160px)}
+body.theme-red #meta{padding-right:clamp(60px,7.4vw,160px)}
+body.theme-red #bar{background:rgba(40,6,12,.66);border-color:rgba(245,200,110,.2)}
+body.theme-red .panel{background:linear-gradient(180deg,#2a0f15,#1a080c);border-color:rgba(245,200,110,.16)}
+body.theme-red #toast{background:rgba(48,10,16,.94)}
+#yz{display:none;vertical-align:middle;margin-left:.7em;padding:.28em .32em;border-radius:4px;background:#b3121f;color:#ffe6c4;font-size:.5em;line-height:1.08;letter-spacing:0;text-align:center;box-shadow:inset 0 0 0 1.5px rgba(255,220,180,.55)}
+body.theme-red #yz{display:inline-block}
+#deco{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.lantern{position:fixed;z-index:3;top:-2px;width:clamp(58px,6.2vw,140px);pointer-events:none;transform-origin:50% 0;animation:sway 4.6s ease-in-out infinite;display:none}
+.lantern.l{left:clamp(6px,1.2vw,26px)}
+.lantern.r{right:clamp(6px,1.2vw,26px);animation-delay:-2.3s}
+body.theme-red .lantern{display:block}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.cloud{position:fixed;z-index:2;bottom:0;width:clamp(140px,17vw,340px);pointer-events:none;display:none;opacity:.5}
+.cloud.l{left:0}
+.cloud.r{right:0;transform:scaleX(-1)}
+body.theme-red .cloud{display:block}
+/* 红包名牌 */
+.card.hb{overflow:visible;perspective:900px;background:linear-gradient(165deg,#de1d33 0%,#b0102a 55%,#850a1e 100%);border:1px solid rgba(246,206,120,.85);
+  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 3px rgba(130,8,24,.9),inset 0 0 0 4px rgba(246,206,120,.35),0 1.4vmin 3.6vmin rgba(20,0,4,.55)}
+.card.hb::before{display:none}
+.hb .face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 120%,rgba(255,190,90,.22),rgba(0,0,0,0) 60%)}
+.hb .face::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,190,.35) 48%,transparent 62%);transform:translateX(-120%);pointer-events:none}
+.hb:not(.closed) .face::before{animation:sheen 1.4s .55s ease both}
+.hb .face>*{transition:opacity .5s .28s,transform .6s .28s cubic-bezier(.2,.8,.2,1)}
+.hb.closed .face>*{opacity:0;transform:translateY(12px)}
+.hb .nm{background:linear-gradient(180deg,#fff6d8 0%,#ffd77a 50%,#e9a93e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,0,12,.55))}
+.hb .dp{color:rgba(255,226,190,.85)}
+.hb .no{color:rgba(255,214,140,.7)}
+.hb .tag{color:#ffd98a}
+.hb .flap{position:absolute;left:-1px;right:-1px;top:-1px;height:56%;z-index:2;transform-origin:50% 0;border:1px solid rgba(246,206,120,.85);border-top-left-radius:inherit;border-top-right-radius:inherit;
+  border-bottom-left-radius:50% 70%;border-bottom-right-radius:50% 70%;background:linear-gradient(180deg,#c3132c,#960c22);box-shadow:0 .6vmin 1.2vmin rgba(60,0,10,.45);
+  transition:transform .75s cubic-bezier(.35,.7,.2,1),opacity .4s .45s;backface-visibility:visible}
+.hb:not(.closed) .flap{transform:rotateX(-172deg);opacity:0}
+.hb .seal{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;
+  color:#9a0c20;background:radial-gradient(circle at 35% 30%,#fff1bf,#eab64e 58%,#b5801f);box-shadow:0 .3vmin .8vmin rgba(60,0,10,.5),inset 0 0 0 2px rgba(255,240,200,.6)}
+.hb:not(.closed) .seal{animation:sealPop .5s ease-out forwards}
+@keyframes sealPop{0%{transform:translate(-50%,50%) scale(1)}35%{transform:translate(-50%,50%) scale(1.25) rotate(-8deg)}100%{transform:translate(-50%,50%) scale(1.7) rotate(12deg);opacity:0}}
+.card.hb.big{box-shadow:inset 0 0 0 4px rgba(130,8,24,.9),inset 0 0 0 5px rgba(246,206,120,.4),0 3vmin 8vmin rgba(20,0,4,.6),0 0 12vmin rgba(255,120,60,.35)}
 #prize .lv{font-size:clamp(30px,min(4.6vw,9.5vh),88px);font-weight:700;letter-spacing:.22em;line-height:1.1;padding-left:.22em;filter:drop-shadow(0 0 24px rgba(232,199,122,.25))}
 #prize .gift{margin-top:1vh;font-size:clamp(13px,min(1.25vw,2.6vh),22px);letter-spacing:.2em;color:rgba(255,240,215,.85)}
 #prize .prog{margin-top:1.2vh;display:inline-flex;align-items:center;gap:.8em;font-size:clamp(12px,.95vw,16px);color:var(--muted);letter-spacing:.12em}
@@ -68,7 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 
 /* 底部操作栏 */
-#bar{position:fixed;z-index:8;left:50%;bottom:3vh;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;
+#bar{position:fixed;z-index:8;left:50%;bottom:max(3vh,env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;display:flex;align-items:center;gap:6px;padding:7px;border-radius:999px;
   background:rgba(12,13,22,.6);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:opacity .4s}
 body.spinning #bar,body.idlehide #bar{opacity:0;pointer-events:none}
 #bar button{padding:9px 16px;border-radius:999px;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.8);white-space:nowrap}
@@ -125,12 +172,17 @@ body.spinning #bar,body.idlehide #bar{opacity:0;pointer-events:none}
 </head>
 <body>
 <canvas id="gl"></canvas>
+<canvas id="deco"></canvas>
+<svg class="lantern l" viewBox="0 0 100 200" aria-hidden="true"><defs><radialGradient id="lgB" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffb35c"/><stop offset=".35" stop-color="#ff4a32"/><stop offset=".75" stop-color="#c50f2a"/><stop offset="1" stop-color="#7a0618"/></radialGradient><radialGradient id="lgG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a3c" stop-opacity=".5"/><stop offset="1" stop-color="#ff3a20" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="88" rx="50" ry="62" fill="url(#lgG)"/><line x1="50" y1="0" x2="50" y2="26" stroke="#e9b85a" stroke-width="2"/><rect x="31" y="24" width="38" height="11" rx="3" fill="#e2ad4c"/><ellipse cx="50" cy="86" rx="44" ry="50" fill="url(#lgB)"/><ellipse cx="50" cy="86" rx="29" ry="50" fill="none" stroke="#8d0a1d" stroke-opacity=".45" stroke-width="2"/><ellipse cx="50" cy="86" rx="13" ry="50" fill="none" stroke="#8d0a1d" stroke-opacity=".45" stroke-width="2"/><text x="50" y="99" text-anchor="middle" font-size="34" font-weight="700" fill="#ffd98a" font-family="Noto Serif SC,Songti SC,STSong,SimSun,serif">福</text><rect x="33" y="134" width="34" height="10" rx="3" fill="#e2ad4c"/><line x1="50" y1="144" x2="50" y2="156" stroke="#e9b85a" stroke-width="2"/><g fill="#e2ad4c"><rect x="41" y="156" width="18" height="6" rx="2"/></g><g stroke="#d9433a" stroke-width="1.6"><line x1="43" y1="162" x2="42" y2="196"/><line x1="46.5" y1="162" x2="46" y2="198"/><line x1="50" y1="162" x2="50" y2="199"/><line x1="53.5" y1="162" x2="54" y2="198"/><line x1="57" y1="162" x2="58" y2="196"/></g></svg>
+<svg class="lantern r" viewBox="0 0 100 200" aria-hidden="true"><ellipse cx="50" cy="88" rx="50" ry="62" fill="url(#lgG)"/><line x1="50" y1="0" x2="50" y2="26" stroke="#e9b85a" stroke-width="2"/><rect x="31" y="24" width="38" height="11" rx="3" fill="#e2ad4c"/><ellipse cx="50" cy="86" rx="44" ry="50" fill="url(#lgB)"/><ellipse cx="50" cy="86" rx="29" ry="50" fill="none" stroke="#8d0a1d" stroke-opacity=".45" stroke-width="2"/><ellipse cx="50" cy="86" rx="13" ry="50" fill="none" stroke="#8d0a1d" stroke-opacity=".45" stroke-width="2"/><text x="50" y="99" text-anchor="middle" font-size="34" font-weight="700" fill="#ffd98a" font-family="Noto Serif SC,Songti SC,STSong,SimSun,serif">福</text><rect x="33" y="134" width="34" height="10" rx="3" fill="#e2ad4c"/><line x1="50" y1="144" x2="50" y2="156" stroke="#e9b85a" stroke-width="2"/><g fill="#e2ad4c"><rect x="41" y="156" width="18" height="6" rx="2"/></g><g stroke="#d9433a" stroke-width="1.6"><line x1="43" y1="162" x2="42" y2="196"/><line x1="46.5" y1="162" x2="46" y2="198"/><line x1="50" y1="162" x2="50" y2="199"/><line x1="53.5" y1="162" x2="54" y2="198"/><line x1="57" y1="162" x2="58" y2="196"/></g></svg>
+<svg class="cloud l" viewBox="0 0 320 140" aria-hidden="true"><g fill="none" stroke="#e9c27a" stroke-width="2.2" stroke-linecap="round"><path d="M-10 132 C40 132 60 120 70 104 C56 106 44 96 48 82 C52 68 70 64 80 74 C82 52 108 42 126 54 C136 36 166 34 178 52 C196 46 214 58 210 76 C226 76 236 90 228 104 C246 108 262 120 330 122"/><path d="M80 74 C78 86 90 94 100 88 C108 82 104 70 94 72"/><path d="M178 52 C172 66 184 76 196 70 C204 64 200 54 190 56"/><path d="M48 82 C50 92 60 96 66 90"/><path d="M126 54 C120 64 128 72 136 68"/><path d="M-10 118 C30 118 52 110 58 98"/><path d="M228 104 C214 112 196 112 186 104"/></g></svg>
+<svg class="cloud r" viewBox="0 0 320 140" aria-hidden="true"><g fill="none" stroke="#e9c27a" stroke-width="2.2" stroke-linecap="round"><path d="M-10 132 C40 132 60 120 70 104 C56 106 44 96 48 82 C52 68 70 64 80 74 C82 52 108 42 126 54 C136 36 166 34 178 52 C196 46 214 58 210 76 C226 76 236 90 228 104 C246 108 262 120 330 122"/><path d="M80 74 C78 86 90 94 100 88 C108 82 104 70 94 72"/><path d="M178 52 C172 66 184 76 196 70 C204 64 200 54 190 56"/><path d="M48 82 C50 92 60 96 66 90"/><path d="M126 54 C120 64 128 72 136 68"/><path d="M-10 118 C30 118 52 110 58 98"/><path d="M228 104 C214 112 196 112 186 104"/></g></svg>
 <div id="vignette"></div>
 <canvas id="fx"></canvas>
 <div id="flash"></div><div id="ring"></div>
 
 <div id="top">
-  <div id="brand"><div class="t serif"></div><div class="s"></div><div class="bar"></div></div>
+  <div id="brand"><div class="t serif"><span id="bt"></span><span id="yz" class="serif">丁未<br>羊年</span></div><div class="s"></div><div class="bar"></div></div>
   <div id="prize"><div class="lv serif goldtxt"></div><div class="gift"></div><div class="prog"><span>已抽出</span><b class="c"></b><i></i><span class="pool"></span></div></div>
   <div id="meta"><div>奖池 <b id="poolN">0</b> 人</div><div id="mode" hidden>彩排模式 · 结果不计入</div></div>
 </div>
@@ -167,6 +219,10 @@ body.spinning #bar,body.idlehide #bar{opacity:0;pointer-events:none}
     <table class="ptable"><thead><tr><th>奖项</th><th>奖品</th><th>总人数</th><th>每次抽</th><th></th></tr></thead><tbody id="sPrizes"></tbody></table>
     <button class="ib" id="sAddPrize" style="margin-top:6px">＋ 添加奖项</button>
     <div class="hint">建议从小奖抽到大奖。「每次抽」填 1 的奖项，会用单人揭晓的特写动画。</div>
+  </div>
+  <div class="sec"><h3>画面风格</h3>
+    <div class="switch"><button id="sThemeRed">鸿运红金（过年）</button><button id="sThemeGold">星河黑金</button></div>
+    <div class="hint">红金：红灯笼、祥云、拆红包揭晓、锣声鞭炮。黑金：发布会风格，适合不想太喜庆的场合。</div>
   </div>
   <div class="sec"><h3>模式</h3>
     <div class="switch"><button id="sModeReal">正式</button><button id="sModeTest">彩排</button></div>
@@ -206,6 +262,7 @@ body.spinning #bar,body.idlehide #bar{opacity:0;pointer-events:none}
   <div class="hint" style="margin-top:16px">中奖人不在场：把鼠标移到他的名牌上，点「补抽」，会作废并当场补抽一人。<br>进度每一步都自动保存，浏览器意外关掉，重新打开会接着上次的进度。</div>
   <div class="foot"><span></span><button class="btn pri" id="kClose">知道了</button></div>
 </div></div>
+<div class="modal" id="mAsk" hidden><div class="panel" style="width:min(460px,92vw)"><h2 id="askT">请确认</h2><div class="sub" id="askM" style="white-space:pre-line;font-size:14px;color:rgba(255,255,255,.78)"></div><div class="foot"><span></span><div style="display:flex;gap:10px"><button class="btn" id="askNo">取消</button><button class="btn pri" id="askYes">确定</button></div></div></div></div>
 <div id="toast"></div>
 
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -241,7 +298,7 @@ function demoPeople() {
   return out;
 }
 const DEFAULT = {
-  title: '2027 新春年会', sub: 'GALAXY LUCKY DRAW',
+  title: '2027 新春年会', sub: '鸿运当头 · 新春大吉', theme: 'red',
   people: demoPeople(), exclude: '',
   prizes: [
     { id: 'p3', name: '三等奖', gift: '精选好礼', total: 30, per: 10 },
@@ -274,9 +331,10 @@ function dupNames() { const c = {}; CFG.people.forEach(p => c[p.n] = (c[p.n] || 
    3D 星河
    ============================================================ */
 const T = THREE;
-const renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
+const renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' });
 let DPR = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(DPR);
-renderer.setClearColor('#05060c');
+renderer.setClearColor(0x000000, 0);
+const isRed = () => (CFG.theme || 'red') === 'red';
 const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(50, 1, .1, 1000);
 const CAM0 = new T.Vector3(0, 30, 62), LOOK0 = new T.Vector3(0, -3, 0);
@@ -286,9 +344,10 @@ galaxy.rotation.x = .08;
 
 const STAR_N = 18000, R = 58;
 const starGeo = new T.BufferGeometry();
+const STAR_U = new Float32Array(STAR_N), STAR_R = new Float32Array(STAR_N), STAR_W = new Float32Array(STAR_N);
 {
   const pos = new Float32Array(STAR_N * 3), col = new Float32Array(STAR_N * 3), size = new Float32Array(STAR_N), seed = new Float32Array(STAR_N);
-  const cIn = new T.Color('#ffd9a0'), cMid = new T.Color('#e8b86a'), cOut = new T.Color('#6f86ff'), cVio = new T.Color('#b47cff'), c = new T.Color();
+  const c = new T.Color();
   for (let i = 0; i < STAR_N; i++) {
     const arm = i % 4, r = Math.pow(Math.random(), 1.5) * R, a = arm / 4 * Math.PI * 2 + r * .11;
     const spread = Math.pow(Math.random(), 2.6) * (Math.random() < .5 ? 1 : -1);
@@ -296,13 +355,26 @@ const starGeo = new T.BufferGeometry();
     const oy = Math.pow(Math.random(), 3) * (Math.random() < .5 ? 1 : -1) * (1.6 + (R - r) * .04);
     pos[i * 3] = Math.cos(a) * r + ox; pos[i * 3 + 1] = oy; pos[i * 3 + 2] = Math.sin(a) * r + oz;
     const u = r / R;
-    if (u < .35) c.copy(cIn).lerp(cMid, u / .35); else c.copy(cMid).lerp(Math.random() < .3 ? cVio : cOut, (u - .35) / .65);
-    if (Math.random() < .08) c.set('#ffffff');
+    STAR_U[i] = u; STAR_R[i] = Math.random(); STAR_W[i] = Math.random();
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
     size[i] = Math.random() < .03 ? rand(3, 5) : rand(.6, 2.1); seed[i] = Math.random();
   }
   starGeo.setAttribute('position', new T.BufferAttribute(pos, 3)); starGeo.setAttribute('color', new T.BufferAttribute(col, 3));
   starGeo.setAttribute('aSize', new T.BufferAttribute(size, 1)); starGeo.setAttribute('aSeed', new T.BufferAttribute(seed, 1));
+}
+function paintGalaxy() {
+  const col = starGeo.getAttribute('color'), c = new T.Color(), red = isRed();
+  const A = red ? ['#fff0c8', '#ffc45e', '#ff6a3a', '#d81e3a', '#ffb347'] : ['#ffd9a0', '#e8b86a', '#6f86ff', '#6f86ff', '#b47cff'];
+  const P = A.map(h => new T.Color(h));
+  for (let i = 0; i < STAR_N; i++) {
+    const u = STAR_U[i], r = STAR_R[i];
+    if (red) { if (u < .3) c.copy(P[0]).lerp(P[1], u / .3); else if (u < .62) c.copy(P[1]).lerp(P[2], (u - .3) / .32); else c.copy(P[2]).lerp(r < .25 ? P[4] : P[3], (u - .62) / .38); }
+    else { if (u < .35) c.copy(P[0]).lerp(P[1], u / .35); else c.copy(P[1]).lerp(r < .3 ? P[4] : P[2], (u - .35) / .65); }
+    if (STAR_W[i] < .08) c.set(red ? '#fff3d6' : '#ffffff');
+    col.setXYZ(i, c.r, c.g, c.b);
+  }
+  col.needsUpdate = true;
+  nebulae.forEach((s, i) => s.material.color.setHSL(red ? (i % 3 ? rand(.98, 1.0) % 1 : rand(.06, .1)) : (i % 3 ? rand(.62, .75) : rand(.07, .11)), red ? .85 : .7, .5));
 }
 const starMat = new T.ShaderMaterial({
   uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uPR: { value: DPR }, uBright: { value: 1 } },
@@ -329,9 +401,10 @@ function softTex(stops) { const c = document.createElement('canvas'); c.width = 
 const coreTex = softTex([[0, 'rgba(255,248,230,1)'], [.12, 'rgba(255,220,160,.8)'], [.4, 'rgba(232,170,90,.18)'], [1, 'rgba(0,0,0,0)']]);
 const core = new T.Sprite(new T.SpriteMaterial({ map: coreTex, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); core.scale.setScalar(34); galaxy.add(core);
 const nebTex = softTex([[0, 'rgba(255,255,255,.55)'], [.5, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,0)']]);
+const nebulae = [];
 for (let i = 0; i < 14; i++) {
   const m = new T.SpriteMaterial({ map: nebTex, color: new T.Color().setHSL(i % 3 ? rand(.62, .75) : rand(.07, .11), .7, .5), blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: rand(.05, .11) });
-  const s = new T.Sprite(m); const a = rand(0, 6.28), r = rand(8, 46); s.position.set(Math.cos(a) * r, rand(-2, 2), Math.sin(a) * r); s.scale.setScalar(rand(26, 52)); galaxy.add(s);
+  const s = new T.Sprite(m); const a = rand(0, 6.28), r = rand(8, 46); s.position.set(Math.cos(a) * r, rand(-2, 2), Math.sin(a) * r); s.scale.setScalar(rand(26, 52)); galaxy.add(s); nebulae.push(s);
 }
 
 // 名字星（漂浮在星河里的名字）
@@ -340,8 +413,8 @@ const labels = [];
 function drawLabel(lb, text, gold) {
   const g = lb.ctx; g.clearRect(0, 0, 384, 96);
   g.font = `600 44px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.shadowColor = gold ? 'rgba(255,200,110,1)' : 'rgba(160,180,255,.9)'; g.shadowBlur = 16;
-  g.fillStyle = gold ? '#ffe7b0' : 'rgba(235,238,255,.95)'; g.fillText(text, 192, 50);
+  const red = isRed(); g.shadowColor = gold ? 'rgba(255,200,110,1)' : red ? 'rgba(255,90,50,.9)' : 'rgba(160,180,255,.9)'; g.shadowBlur = 16;
+  g.fillStyle = gold ? '#ffe7b0' : red ? 'rgba(255,232,205,.95)' : 'rgba(235,238,255,.95)'; g.fillText(text, 192, 50);
   lb.tex.needsUpdate = true; lb.text = text;
 }
 for (let i = 0; i < LABEL_N; i++) {
@@ -363,8 +436,15 @@ let FW = 0, FH = 0; const FDPR = Math.min(window.devicePixelRatio || 1, 2);
 const sparks = [], comets = [];
 const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
   gr.addColorStop(0, 'rgba(255,250,235,1)'); gr.addColorStop(.25, 'rgba(255,214,140,.9)'); gr.addColorStop(.6, 'rgba(232,170,80,.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c; })();
-function spark(x, y, vx, vy, life, s, g = 0, drag = .96) { if (sparks.length > 2600) return; sparks.push({ x, y, vx, vy, t: 0, life, s, g, drag }); }
-function goldBurst(x, y, n = 140, sp = 1) { const k = Math.min(FW, FH) / 900; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = rand(80, 620) * sp * k * Math.pow(Math.random(), .5); spark(x, y, Math.cos(a) * v, Math.sin(a) * v, rand(.8, 1.8), rand(3, 7) * k + 2, 160 * k, .955); } }
+function mkDot(c1, c2) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, 'rgba(255,250,240,1)'); gr.addColorStop(.25, c1); gr.addColorStop(.6, c2); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c; }
+const dotRed = mkDot('rgba(255,70,60,.95)', 'rgba(220,20,40,.3)'), dotOrange = mkDot('rgba(255,150,60,.95)', 'rgba(240,90,30,.3)');
+const palette = () => isRed() ? [dot, dot, dotRed, dotOrange] : [dot];
+function spark(x, y, vx, vy, life, s, g = 0, drag = .96, img = dot) { if (sparks.length > 2600) return; sparks.push({ x, y, vx, vy, t: 0, life, s, g, drag, img }); }
+function firework(x, y, scale = 1) { const k = Math.min(FW, FH) / 900, n = 130, pal = Math.random() < .5 ? [dotRed, dotRed, dot] : [dot, dot, dotOrange], img0 = pal[0];
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rand(-.03, .03), v = rand(330, 380) * scale * k; spark(x, y, Math.cos(a) * v, Math.sin(a) * v, rand(1.1, 1.6), rand(4, 7) * k + 2, 120 * k, .955, pal[i % pal.length]); }
+  for (let i = 0; i < 40; i++) { const a = Math.random() * 6.283, v = rand(60, 200) * scale * k; spark(x, y, Math.cos(a) * v, Math.sin(a) * v, rand(.8, 1.2), rand(3, 6) * k + 2, 120 * k, .95, dot); } }
+function goldBurst(x, y, n = 140, sp = 1) { const pal = palette(); const k = Math.min(FW, FH) / 900; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = rand(80, 620) * sp * k * Math.pow(Math.random(), .5); spark(x, y, Math.cos(a) * v, Math.sin(a) * v, rand(.8, 1.8), rand(3, 7) * k + 2, 160 * k, .955, pal[i % pal.length]); } }
 function comet(sx, sy, tx, ty, dur, ease) { return new Promise(res => comets.push({ sx, sy, tx, ty, t: 0, dur, ease, res, lx: sx, ly: sy })); }
 function stepFx(dt) {
   fg.globalCompositeOperation = 'destination-out'; fg.fillStyle = 'rgba(0,0,0,.28)'; fg.fillRect(0, 0, FW, FH);
@@ -383,11 +463,25 @@ function stepFx(dt) {
     const p = sparks[i]; p.t += dt; if (p.t >= p.life) { sparks[i] = sparks[sparks.length - 1]; sparks.pop(); continue; }
     const d = Math.pow(p.drag, f60); p.vx *= d; p.vy = p.vy * d + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
     const u = p.t / p.life; fg.globalAlpha = Math.pow(1 - u, 1.3) * (Math.random() < .15 ? .4 : 1); const s = p.s * (1 - u * .4);
-    fg.drawImage(dot, p.x - s / 2, p.y - s / 2, s, s);
+    fg.drawImage(p.img || dot, p.x - s / 2, p.y - s / 2, s, s);
   }
   fg.globalAlpha = 1;
 }
 
+const deco = $('#deco'), dg = deco.getContext('2d'); let flakes = [];
+function initDeco() { flakes = Array.from({ length: 46 }, () => newFlake(true)); }
+function newFlake(any) { return { x: Math.random() * innerWidth, y: any ? Math.random() * innerHeight : -20, v: rand(16, 42), sw: rand(.4, 1.2), ph: rand(0, 6.28), rot: rand(0, 6.28), vr: rand(-1.5, 1.5), petal: Math.random() < .45, s: rand(4, 8) * Math.max(.7, Math.min(innerWidth, innerHeight) / 900) }; }
+function stepDeco(dt, t) {
+  dg.clearRect(0, 0, innerWidth, innerHeight); if (!isRed()) return;
+  for (const f of flakes) {
+    f.y += f.v * dt; f.x += Math.sin(t * f.sw + f.ph) * 12 * dt; f.rot += f.vr * dt; if (f.y > innerHeight + 20) Object.assign(f, newFlake(false));
+    dg.save(); dg.translate(f.x, f.y); dg.rotate(f.rot);
+    if (f.petal) { dg.globalAlpha = .55; dg.fillStyle = '#ffc9d2'; for (let k = 0; k < 5; k++) { dg.beginPath(); dg.ellipse(0, -f.s * .55, f.s * .38, f.s * .55, 0, 0, 6.283); dg.fill(); dg.rotate(1.2566); } dg.fillStyle = '#f2c14e'; dg.beginPath(); dg.arc(0, 0, f.s * .18, 0, 6.283); dg.fill(); }
+    else { const fl = Math.cos(t * 3 + f.ph); dg.globalAlpha = .45 + .45 * Math.abs(fl); dg.fillStyle = fl > 0 ? '#f6d68a' : '#c99a45'; dg.fillRect(-f.s * .6, -f.s * .3 * Math.abs(fl) - .5, f.s * 1.2, f.s * .6 * Math.abs(fl) + 1); }
+    dg.restore();
+  }
+  dg.globalAlpha = 1;
+}
 /* ============================================================
    声音（实时合成）
    ============================================================ */
@@ -416,6 +510,15 @@ function sfxChime(i = 0, vol = .16) { if (!sOK()) return; const notes = [523.25,
 function sfxWhoosh(d = .7) { if (!sOK()) return; const t = ac.currentTime, s = ac.createBufferSource(); s.buffer = NB; const f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'bandpass'; f.Q.value = 1;
   f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(3000, t + d); env(g, t, .18, d * .6, d * .5); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + d + .2); }
 function sfxBeat(v = .8) { if (!sOK()) return; const t = ac.currentTime; [[0, 1], [.18, .6]].forEach(([dt, k]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(70, t + dt); o.frequency.exponentialRampToValueAtTime(38, t + dt + .25); env(g, t + dt, v * k, .01, .3); o.connect(g); g.connect(master); o.start(t + dt); o.stop(t + dt + .4); }); }
+function sfxGong() { if (!sOK()) return; const t = ac.currentTime, f0 = 98;
+  const s = ac.createBufferSource(); s.buffer = NB; const hp = ac.createBiquadFilter(), sg = ac.createGain(); hp.type = 'bandpass'; hp.frequency.value = 900; hp.Q.value = .8; env(sg, t, .35, .002, .12); s.connect(hp); hp.connect(sg); sg.connect(master); s.start(t); s.stop(t + .3);
+  [[1, .55, 4.5], [1.48, .32, 3.6], [2.06, .26, 3], [2.62, .16, 2.4], [3.17, .12, 2], [4.1, .07, 1.5]].forEach(([m, v, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(f0 * m * 1.015, t); o.frequency.exponentialRampToValueAtTime(f0 * m, t + 1.2); env(g, t, v, .008, d); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .2); }); }
+function sfxCrackle(n = 30, dur = 1.2, delay = 0) { if (!sOK()) return; const t0 = ac.currentTime + delay;
+  for (let i = 0; i < n; i++) { const t = t0 + Math.random() * dur, s = ac.createBufferSource(); s.buffer = NB; const f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'bandpass'; f.frequency.value = rand(1500, 4500); f.Q.value = .7;
+    env(g, t, rand(.15, .5), .001, rand(.03, .08)); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 2); s.stop(t + .12); } }
+function sfxBoomSoft() { if (!sOK()) return; const t = ac.currentTime, s = ac.createBufferSource(); s.buffer = NB; const f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass';
+  f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(120, t + .8); env(g, t, .32, .005, 1.1); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + 1.3); }
 function sfxImpact() { if (!sOK()) return; const t = ac.currentTime;
   const s = ac.createBufferSource(); s.buffer = NB; const f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(90, t + 1.6); env(g, t, .9, .005, 2.2); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 2.5);
   const o = ac.createOscillator(), og = ac.createGain(); o.frequency.setValueAtTime(80, t); o.frequency.exponentialRampToValueAtTime(30, t + .8); env(og, t, .8, .005, .9); o.connect(og); og.connect(master); o.start(t); o.stop(t + 1);
@@ -424,9 +527,11 @@ function sfxImpact() { if (!sOK()) return; const t = ac.currentTime;
 /* ============================================================
    画面：顶部信息 / 名牌布局
    ============================================================ */
+function ask(msg, title = '请确认', yes = '确定') { return new Promise(res => { $('#askT').textContent = title; $('#askM').textContent = msg; $('#askYes').textContent = yes; $('#mAsk').hidden = false;
+  const done = v => { $('#mAsk').hidden = true; $('#askYes').onclick = $('#askNo').onclick = null; res(v); }; $('#askYes').onclick = () => done(true); $('#askNo').onclick = () => done(false); setTimeout(() => $('#askYes').focus(), 30); }); }
 function toast(t, ms = 2600) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), ms); }
 function renderTop() {
-  $('#brand .t').textContent = CFG.title; $('#brand .s').textContent = CFG.sub;
+  $('#bt').textContent = CFG.title; $('#brand .s').textContent = CFG.sub;
   const p = curPrize(); const ok = p ? prizeOk(p.id) : 0;
   $('#prize .lv').textContent = p ? p.name : '请先设置奖项'; $('#prize .gift').textContent = p ? p.gift : '';
   $('#prize .c').textContent = p ? `${ok} / ${p.total}` : ''; $('#prize .prog i').style.setProperty('--p', p ? (ok / p.total * 100) + '%' : '0%');
@@ -456,15 +561,19 @@ function layout(n, big) {
   const slots = []; for (let i = 0; i < n; i++) { const row = Math.floor(i / c), col = i % c, inRow = Math.min(c, n - row * c), rowOff = (c - inRow) * (cw + gap) / 2; slots.push({ x: x0 + rowOff + col * (cw + gap), y: y0 + row * (ch + gap), w: cw, h: ch }); }
   return slots;
 }
-function cardHTML(w, idx, rec, big, p) {
+function cardHTML(w, idx, rec, big, p, closed = false) {
   const dup = dupNames(); const sub = [rec.d, (dup[rec.n] > 1 && rec.id) ? '工号 ' + String(rec.id).slice(-4) : ''].filter(Boolean).join(' · ');
-  const el = document.createElement('div'); el.className = 'card' + (big ? ' big' : '') + (rec.st === 'void' ? ' void' : '');
+  const red = isRed(), h = w / (big ? 2.1 : 2.5);
+  const el = document.createElement('div'); el.className = 'card' + (big ? ' big' : '') + (red ? ' hb' : '') + (red && closed ? ' closed' : '') + (rec.st === 'void' ? ' void' : '');
   const fs = big ? w * .16 : w * .17;
-  el.innerHTML = (big ? `<div class="tag" style="font-size:${Math.max(12, w * .032)}px">${p.name} · ${p.gift}</div>` : `<div class="no" style="font-size:${Math.max(10, w * .045)}px">${String(idx + 1).padStart(2, '0')}</div>`) +
-    `<div class="nm serif goldtxt" style="font-size:${Math.max(14, fs)}px">${esc(rec.n)}</div>` + (sub ? `<div class="dp" style="font-size:${Math.max(10, w * (big ? .04 : .058))}px">${esc(sub)}</div>` : '') +
+  const inner = (big ? `<div class="tag" style="font-size:${Math.max(12, w * .032)}px">${esc(p.name)} · ${esc(p.gift)}</div>` : `<div class="no" style="font-size:${Math.max(10, w * .045)}px">${String(idx + 1).padStart(2, '0')}</div>`) +
+    `<div class="nm serif${red ? '' : ' goldtxt'}" style="font-size:${Math.max(14, fs)}px">${esc(rec.n)}</div>` + (sub ? `<div class="dp" style="font-size:${Math.max(10, w * (big ? .04 : .058))}px">${esc(sub)}</div>` : '') +
     (UI.test || rec.st === 'void' ? '' : `<button class="act">补抽</button>`);
+  if (red) { const ss = Math.min(h * (big ? .34 : .42), w * .2); el.innerHTML = `<div class="face">${inner}</div><div class="flap"><i class="seal serif" style="width:${ss}px;height:${ss}px;font-size:${ss * .56}px">福</i></div>`; }
+  else el.innerHTML = inner;
   return el;
 }
+function openEnv(el) { if (el && el.classList.contains('closed')) el.classList.remove('closed'); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ============================================================
@@ -523,14 +632,16 @@ async function revealMany(list, p) {
     await sleep(260);
     const sl = slots[i];
     if (lb) anim(.6, k => { lb.sp.material.opacity = 1 - k; }).then(() => { lb.busy = false; lb.sp.scale.set(6.4 * lb.base, 1.6 * lb.base, 1); });
-    const el = cardHTML(sl.w, i, rec, false, p); el.style.width = sl.w + 'px'; el.style.height = sl.h + 'px'; el.style.transform = `translate(${sl.x}px,${sl.y}px)`; el.dataset.key = rec.key; box.appendChild(el); bindCard(el, rec, p);
+    const el = cardHTML(sl.w, i, rec, false, p, true); el.style.width = sl.w + 'px'; el.style.height = sl.h + 'px'; el.style.transform = `translate(${sl.x}px,${sl.y}px)`; el.dataset.key = rec.key; box.appendChild(el); bindCard(el, rec, p);
     el.animate([{ transform: `translate(${s.x - sl.w / 2}px,${s.y - sl.h / 2}px) scale(.12)`, opacity: 0, filter: 'blur(8px)' }, { opacity: 1, offset: .3 }, { transform: `translate(${sl.x}px,${sl.y}px) scale(1)`, opacity: 1, filter: 'blur(0)' }],
       { duration: dur * 1000, easing: 'cubic-bezier(.2,.75,.2,1)' });
     comet(s.x, s.y, sl.x + sl.w / 2, sl.y + sl.h / 2, dur * .92, t => 1 - Math.pow(1 - t, 3)).then(() => goldBurst(sl.x + sl.w / 2, sl.y + sl.h / 2, 26, .5));
     await sleep(dur * 1000);
+    if (isRed()) { await sleep(120); openEnv(el); sfxCrackle(4, .25); goldBurst(sl.x + sl.w / 2, sl.y + sl.h * .5, 18, .4); }
   });
   await Promise.all(jobs);
   const cx = innerWidth / 2, cy = innerHeight * .55; goldBurst(cx, cy, 90, 1.1); sfxChime(5, .14);
+  if (isRed()) { await sleep(500); sfxCrackle(36, 1.4); for (let i = 0; i < 3; i++) setTimeout(() => firework(rand(.15, .85) * innerWidth, rand(.1, .25) * innerHeight, .8), i * 300); }
 }
 async function revealSingle(rec, p) {
   const [lb] = pickLabels(1);
@@ -547,18 +658,25 @@ async function revealSingle(rec, p) {
   const f = $('#flash'), rg = $('#ring'); f.classList.remove('go'); rg.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); rg.classList.add('go');
   sfxImpact(); goldBurst(innerWidth / 2, innerHeight * .53, 320, 1.6);
   const [sl] = layout(1, true);
-  const el = cardHTML(sl.w, 0, rec, true, p); el.style.width = sl.w + 'px'; el.style.height = sl.h + 'px'; el.style.transform = `translate(${sl.x}px,${sl.y}px)`; el.dataset.key = rec.key; box.appendChild(el); bindCard(el, rec, p);
+  const el = cardHTML(sl.w, 0, rec, true, p, true); el.style.width = sl.w + 'px'; el.style.height = sl.h + 'px'; el.style.transform = `translate(${sl.x}px,${sl.y}px)`; el.dataset.key = rec.key; box.appendChild(el); bindCard(el, rec, p);
   el.animate([{ transform: `translate(${sl.x}px,${sl.y}px) scale(.3)`, opacity: 0, filter: 'blur(14px) brightness(3)' }, { transform: `translate(${sl.x}px,${sl.y}px) scale(1.04)`, opacity: 1, filter: 'blur(0) brightness(1.4)', offset: .55 }, { transform: `translate(${sl.x}px,${sl.y}px) scale(1)`, filter: 'blur(0) brightness(1)' }],
     { duration: 1100, easing: 'cubic-bezier(.2,.9,.2,1)' });
   if (lb) { const fromP = camPos.clone(), fromL = camLook.clone(); anim(2.4, k => { camPos.lerpVectors(fromP, CAM0, k); camLook.lerpVectors(fromL, LOOK0, k); }, easeIO).then(() => { lb.busy = false; lb.sp.scale.set(6.4 * lb.base, 1.6 * lb.base, 1); }); starMat.uniforms.uBright.value = 1; }
-  for (let i = 0; i < 4; i++) setTimeout(() => goldBurst(rand(.25, .75) * innerWidth, rand(.3, .7) * innerHeight, 70, .8), 500 + i * 380);
-  await sleep(1200);
+  if (isRed()) {
+    await sleep(1150); sfxGong(); openEnv(el); goldBurst(sl.x + sl.w / 2, sl.y + sl.h * .56, 220, 1.3);
+    sfxCrackle(70, 2.2, .25);
+    for (let i = 0; i < 7; i++) setTimeout(() => { firework(rand(.12, .88) * innerWidth, rand(.12, .45) * innerHeight, rand(.8, 1.2)); sfxBoomSoft(); }, 250 + i * 330);
+    await sleep(1400);
+  } else {
+    for (let i = 0; i < 4; i++) setTimeout(() => goldBurst(rand(.25, .75) * innerWidth, rand(.3, .7) * innerHeight, 70, .8), 500 + i * 380);
+    await sleep(1200);
+  }
 }
 function bindCard(el, rec, p) {
   const b = el.querySelector('.act'); if (!b) return;
   b.onclick = async e => {
     e.stopPropagation(); if (state !== 'shown') return;
-    if (!confirm(`确认「${rec.n}」不在场，作废并补抽一人？`)) return;
+    if (!(await ask(`「${rec.n}」不在场？\n确认后这张名牌作废，并当场补抽一人。`, '补抽', '作废并补抽'))) return;
     const pl = pool(); if (!pl.length) return toast('奖池里已经没有人可以补抽了');
     rec.st = 'void'; const real = recs().find(r => r.key === rec.key && r.round === rec.round); if (real) real.st = 'void';
     const [w] = sample(pl, 1); const nr = { pid: p.id, pname: p.name, gift: p.gift, round: rec.round, n: w.n, d: w.d || '', id: w.id || '', key: keyOf(w), st: 'ok', t: Date.now(), redraw: true };
@@ -567,8 +685,9 @@ function bindCard(el, rec, p) {
     const r = el.getBoundingClientRect(); await sleep(700);
     el.animate([{ opacity: 1 }, { opacity: 0, transform: el.style.transform + ' scale(.9)' }], { duration: 350, fill: 'forwards' }); await sleep(350);
     const big = el.classList.contains('big'), idx = [...el.parentNode.children].indexOf(el);
-    const ne = cardHTML(r.width, idx, nr, big, p); ne.style.width = r.width + 'px'; ne.style.height = r.height + 'px'; ne.style.transform = `translate(${r.left}px,${r.top}px)`; ne.dataset.key = nr.key;
+    const ne = cardHTML(r.width, idx, nr, big, p, true); ne.style.width = r.width + 'px'; ne.style.height = r.height + 'px'; ne.style.transform = `translate(${r.left}px,${r.top}px)`; ne.dataset.key = nr.key;
     el.replaceWith(ne); bindCard(ne, nr, p);
+    setTimeout(() => { openEnv(ne); if (isRed()) sfxCrackle(5, .3); }, 420);
     ne.animate([{ opacity: 0, filter: 'blur(10px) brightness(2.5)', transform: `translate(${r.left}px,${r.top}px) scale(.8)` }, { opacity: 1, filter: 'blur(0) brightness(1)', transform: `translate(${r.left}px,${r.top}px) scale(1)` }], { duration: 700, easing: 'cubic-bezier(.2,.9,.2,1)' });
     goldBurst(r.left + r.width / 2, r.top + r.height / 2, big ? 200 : 60, big ? 1.2 : .6); sfxChime(4, .14);
     if (shownRound) shownRound.recs = shownRound.recs.map(x => x === rec ? nr : x);
@@ -579,11 +698,11 @@ function switchPrize(i) {
   if (state !== 'idle' && state !== 'shown') return;
   UI.cur = clamp(i, 0, CFG.prizes.length - 1); save(LS.ui, UI); clearCards(); state = 'idle'; renderTop();
 }
-function undoRound() {
+async function undoRound() {
   if (state !== 'idle' && state !== 'shown') return;
   const R = recs(); if (!R.length) return toast('还没有抽奖记录');
   const last = Math.max(...R.map(r => r.round)); const rs = R.filter(r => r.round === last);
-  if (!confirm(`撤销最近一轮（${rs[0].pname}，${rs.length} 条记录：${rs.slice(0, 6).map(r => r.n).join('、')}${rs.length > 6 ? '…' : ''}）？\n撤销后这些人会回到奖池。`)) return;
+  if (!(await ask(`${rs[0].pname}，共 ${rs.length} 条记录：${rs.slice(0, 6).map(r => r.n).join('、')}${rs.length > 6 ? '…' : ''}\n撤销后这些人会回到奖池。`, '撤销最近一轮', '撤销'))) return;
   const keep = R.filter(r => r.round !== last); R.length = 0; R.push(...keep); if (!UI.test) persist();
   clearCards(); state = 'idle'; renderTop(); toast('已撤销');
 }
@@ -596,10 +715,13 @@ let EP = null;
 function openSet() {
   EP = JSON.parse(JSON.stringify(CFG.prizes));
   $('#sTitle').value = CFG.title; $('#sSub').value = CFG.sub; $('#sPeople').value = CFG.people.map(p => [p.n, p.d, p.id].filter(Boolean).join('\t')).join('\n'); $('#sExclude').value = CFG.exclude;
-  peopleInfo(); renderPrizeRows(); modeBtns(UI.test); $('#mSet').hidden = false;
+  peopleInfo(); renderPrizeRows(); modeBtns(UI.test); themeBtns(CFG.theme || 'red'); $('#mSet').hidden = false;
 }
 let modeDraft = false;
 function modeBtns(t) { modeDraft = t; $('#sModeReal').className = t ? '' : 'on'; $('#sModeTest').className = t ? 'on' : ''; }
+let themeDraft = 'red';
+function themeBtns(t) { themeDraft = t; $('#sThemeRed').className = t === 'red' ? 'on' : ''; $('#sThemeGold').className = t === 'gold' ? 'on' : ''; }
+$('#sThemeRed').onclick = () => themeBtns('red'); $('#sThemeGold').onclick = () => themeBtns('gold');
 $('#sModeReal').onclick = () => modeBtns(false); $('#sModeTest').onclick = () => modeBtns(true);
 function peopleInfo() { const ps = parsePeople($('#sPeople').value); const c = {}; ps.forEach(p => c[p.n] = (c[p.n] || 0) + 1); const d = Object.entries(c).filter(([, v]) => v > 1);
   $('#sPeopleInfo').innerHTML = `共 <b>${ps.length}</b> 人` + (d.length ? `　·　有 ${d.length} 组重名（${d.slice(0, 5).map(x => x[0]).join('、')}${d.length > 5 ? '…' : ''}），中奖时会自动显示部门和工号区分` : ''); }
@@ -610,20 +732,20 @@ function renderPrizeRows() {
     tr.innerHTML = `<td><input value="${esc(p.name)}" data-k="name"></td><td><input value="${esc(p.gift)}" data-k="gift"></td><td><input class="num" type="number" min="1" value="${p.total}" data-k="total"></td><td><input class="num" type="number" min="1" value="${p.per}" data-k="per"></td>
       <td style="white-space:nowrap"><button class="ib" data-a="up">↑</button><button class="ib" data-a="dn">↓</button><button class="ib" data-a="rm">删除</button></td>`;
     tr.querySelectorAll('input').forEach(inp => inp.oninput = () => { const k = inp.dataset.k; p[k] = (k === 'total' || k === 'per') ? Math.max(1, parseInt(inp.value) || 1) : inp.value; });
-    tr.querySelectorAll('button').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'up' && i > 0) [EP[i - 1], EP[i]] = [EP[i], EP[i - 1]]; if (a === 'dn' && i < EP.length - 1) [EP[i + 1], EP[i]] = [EP[i], EP[i + 1]];
-      if (a === 'rm') { if (recs().some(r => r.pid === p.id) && !confirm(`「${p.name}」已经有中奖记录，确定删除这个奖项？`)) return; EP.splice(i, 1); } renderPrizeRows(); });
+    tr.querySelectorAll('button').forEach(b => b.onclick = async () => { const a = b.dataset.a; if (a === 'up' && i > 0) [EP[i - 1], EP[i]] = [EP[i], EP[i - 1]]; if (a === 'dn' && i < EP.length - 1) [EP[i + 1], EP[i]] = [EP[i], EP[i + 1]];
+      if (a === 'rm') { if (recs().some(r => r.pid === p.id) && !(await ask(`「${p.name}」已经有中奖记录，确定删除这个奖项？`, '删除奖项', '删除'))) return; EP.splice(i, 1); } renderPrizeRows(); });
     tb.appendChild(tr); });
 }
 $('#sAddPrize').onclick = () => { EP.push({ id: 'p' + Date.now(), name: '新奖项', gift: '', total: 5, per: 5 }); renderPrizeRows(); };
 $('#sCancel').onclick = () => $('#mSet').hidden = true;
 $('#sSave').onclick = () => {
-  const ps = parsePeople($('#sPeople').value); if (!ps.length) return alert('名单是空的，请先粘贴参与人员名单');
-  if (!EP.length) return alert('请至少设置一个奖项');
-  CFG.title = $('#sTitle').value.trim() || '年会抽奖'; CFG.sub = $('#sSub').value.trim(); CFG.people = ps; CFG.exclude = $('#sExclude').value; CFG.prizes = EP.map(p => ({ ...p, per: Math.min(p.per, p.total) }));
+  const ps = parsePeople($('#sPeople').value); if (!ps.length) return toast('名单是空的，请先粘贴参与人员名单');
+  if (!EP.length) return toast('请至少设置一个奖项');
+  const themeChanged = (CFG.theme || 'red') !== themeDraft; CFG.theme = themeDraft; CFG.title = $('#sTitle').value.trim() || '年会抽奖'; CFG.sub = $('#sSub').value.trim(); CFG.people = ps; CFG.exclude = $('#sExclude').value; CFG.prizes = EP.map(p => ({ ...p, per: Math.min(p.per, p.total) }));
   if (modeDraft !== UI.test) { if (!modeDraft) { TEST = []; toast('已切换到正式模式，彩排结果已清除'); } else { TEST = []; toast('已切换到彩排模式：抽出的结果不会被记录'); } UI.test = modeDraft; }
-  UI.cur = clamp(UI.cur, 0, CFG.prizes.length - 1); persist(); refreshLabels(); clearCards(); state = 'idle'; renderTop(); $('#mSet').hidden = true;
+  UI.cur = clamp(UI.cur, 0, CFG.prizes.length - 1); persist(); if (themeChanged) applyTheme(); else refreshLabels(); clearCards(); state = 'idle'; renderTop(); $('#mSet').hidden = true;
 };
-$('#sReset').onclick = () => { if (!confirm('确定清空全部中奖记录？此操作不能恢复。')) return; if (!confirm('再确认一次：清空后所有人都会回到奖池。')) return; REC = []; TEST = []; UI.round = 0; persist(); clearCards(); state = 'idle'; renderTop(); toast('中奖记录已清空'); };
+$('#sReset').onclick = async () => { $('#mSet').hidden = true; if (!(await ask('所有中奖结果都会被清掉，不能恢复。', '清空全部中奖记录', '清空'))) return; if (!(await ask('再确认一次：清空后所有人都会回到奖池。', '清空全部中奖记录', '确认清空'))) return; REC = []; TEST = []; UI.round = 0; persist(); clearCards(); state = 'idle'; renderTop(); toast('中奖记录已清空'); };
 
 function openAdd() { if (state !== 'idle' && state !== 'shown') return; $('#mAdd').hidden = false; setTimeout(() => $('#aGift').select(), 50); }
 $('#aCancel').onclick = () => $('#mAdd').hidden = true;
@@ -657,7 +779,7 @@ $('#bKeys').onclick = () => $('#mKeys').hidden = false;
 $('#bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
 const anyModal = () => [...document.querySelectorAll('.modal')].some(m => !m.hidden);
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { document.querySelectorAll('.modal').forEach(m => m.hidden = true); return; }
+  if (e.key === 'Escape') { if (!$('#mAsk').hidden) { $('#askNo').click(); return; } document.querySelectorAll('.modal').forEach(m => m.hidden = true); return; }
   if (anyModal() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   audioInit();
   if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); toggle(); }
@@ -677,6 +799,7 @@ $('#bGo').addEventListener('mousedown', e => e.preventDefault());
 function resize() {
   const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
   camera.fov = w / h < 1.2 ? 64 : 50; camera.updateProjectionMatrix();
+  deco.width = Math.round(w * FDPR); deco.height = Math.round(h * FDPR); dg.setTransform(FDPR, 0, 0, FDPR, 0, 0);
   FW = w; FH = h; fxc.width = Math.round(w * FDPR); fxc.height = Math.round(h * FDPR); fg.setTransform(FDPR, 0, 0, FDPR, 0, 0);
   if (shownRound && state === 'shown') { const box = $('#cards'), big = shownRound.recs.length === 1, sl = layout(shownRound.recs.length, big); const p = CFG.prizes.find(q => q.id === shownRound.pid);
     box.innerHTML = ''; shownRound.recs.forEach((r, i) => { const s = sl[i], el = cardHTML(s.w, i, r, big, p); el.style.width = s.w + 'px'; el.style.height = s.h + 'px'; el.style.transform = `translate(${s.x}px,${s.y}px)`; box.appendChild(el); bindCard(el, r, p); }); }
@@ -702,11 +825,12 @@ function loop(now) {
   const P = CFG.people;
   for (const lb of labels) { if (lb.busy) continue; const target = state === 'spinning' ? .85 : (state === 'idle' ? lb.op : lb.op * .35); lb.sp.material.opacity = lerp(lb.sp.material.opacity, target, .06); }
   if (state === 'spinning' && labelT <= 0 && P.length) { labelT = .06; for (let i = 0; i < 6; i++) { const lb = labels[rnd(labels.length)]; if (!lb.busy) drawLabel(lb, P[rnd(P.length)].n, false); } }
-  stepFx(dt);
+  stepFx(dt); stepDeco(dt, t);
   renderer.render(scene, camera);
   requestAnimationFrame(loop);
 }
-resize(); refreshLabels(); renderTop();
+function applyTheme() { const red = isRed(); document.body.classList.toggle('theme-red', red); document.body.classList.toggle('theme-gold', !red); paintGalaxy(); refreshLabels(); }
+resize(); initDeco(); applyTheme(); renderTop();
 requestAnimationFrame(t => { last = t; loop(t); });
 if (!load(LS.ui, null)) setTimeout(() => { $('#mKeys').hidden = false; }, 600);
 // 测试用
