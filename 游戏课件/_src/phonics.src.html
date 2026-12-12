@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拼读打地鼠</title>
+<meta name="claude:search" content="少儿英语自然拼读课堂游戏，练短元音 CVC 单词。戴安全帽的地鼠举着木牌从花园的洞里冒出来，学生听读音、看图片，用锤子敲中正确的元音或单词，答对后字母糖果砖拆开再拼回去。有单人和红蓝双人 PK，可粘贴自己的单词表，结束给星级评价并列出错词，能错词再练。类似 phonics 打地鼠、拼读小游戏。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*__FONT__*/
+/* VOICE occasion：少儿英语课堂的热闹小游戏，像一款真正的手游
+   IDEA 阳光花园里的打地鼠：戴安全帽的地鼠举着木牌冒出来，用玩具锤敲
+   PICTURE 晴天花园全景：转动的太阳、云、山丘、木栅栏和花；上方挂着一块木招牌（图片+字母糖果砖），下方一排土洞
+   COLOUR 晴空蓝、青草绿、木头暖棕；元音一律番茄红糖果；红蓝两队用珊瑚红和湖蓝；胡萝卜橙做分数
+   TYPE 英文和数字用内嵌的 Fredoka；中文标题做游戏 logo 式粗描边
+   LAYOUT 上 HUD，中招牌，下地鼠洞；PK 时左右两块草地 */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{color-scheme:light;--ink:#2b2350;--ink2:#5b4f86;--wood:#c98a4b;--woodL:#f1c27f;--woodD:#8a5627;--vowel:#ff4b4b;--vowelD:#c92a2a;--red:#ff5b5b;--redD:#d63a44;--blue:#3d8bff;--blueD:#2a64d6;--gold:#ffc83d;--carrot:#ff8a1f;--green:#3cc36b}
+html,body{height:100%;margin:0}
+body{background:#8fdcff;color:var(--ink);font:18px/1.4 "Fredoka","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.f{font-family:"Fredoka",sans-serif;font-weight:700}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.rays{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloudm{animation:drift 70s linear infinite}
+.cloudm.s{animation-duration:100s}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+.sway{animation:sway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.scr{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(2.4vw,16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(2.4vw,16px,env(safe-area-inset-left))}
+
+.cta{position:relative;overflow:hidden;background:linear-gradient(180deg,#8ff07a,#3cc36b 60%,#22a352);color:#fff;border-radius:999px;padding:.55em 1.8em;font-size:clamp(22px,3.4vmin,36px);font-weight:700;letter-spacing:.06em;
+  box-shadow:0 .2em 0 #157a3a,0 .45em .9em rgba(10,60,30,.35),inset 0 .12em 0 rgba(255,255,255,.6);text-shadow:0 2px 0 rgba(0,80,30,.45)}
+.cta::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-40%}100%{left:130%}}
+.cta:active{transform:translateY(.15em);box-shadow:0 .05em 0 #157a3a}
+.soft{background:#fff;color:var(--ink);border-radius:999px;padding:.5em 1.2em;font-weight:700;font-size:clamp(15px,2vmin,19px);box-shadow:0 .2em 0 rgba(43,35,80,.2)}
+.round{width:clamp(44px,6vmin,58px);height:clamp(44px,6vmin,58px);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 .2em 0 rgba(43,35,80,.22);color:var(--ink)}
+.round svg{width:46%;height:46%}
+
+.logo{position:relative;display:inline-block;font-weight:900;letter-spacing:.06em;line-height:1.05;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif}
+.logo::before{content:attr(data-t);position:absolute;inset:0;-webkit-text-stroke:.22em #5a2d0c;color:#5a2d0c;z-index:0;text-shadow:0 .12em 0 #5a2d0c,0 .2em .3em rgba(0,0,0,.3)}
+.logo span{position:relative;z-index:1;background:linear-gradient(180deg,#fffbe0 0%,#ffe14d 40%,#ff9a1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#5fb6ff,#2f86e8);color:#fff;padding:.25em 1.4em;font-weight:700;letter-spacing:.08em;position:relative;box-shadow:0 .15em 0 #1f5fb0;font-size:clamp(14px,2.2vmin,22px)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:.3em;border:.75em solid #2369c0;z-index:-1}
+.ribbon::before{left:-1em;border-left-color:transparent}
+.ribbon::after{right:-1em;border-right-color:transparent}
+
+/* 首页 */
+#home{align-items:center;justify-content:center;overflow:auto}
+#home .topbar{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(2.4vw,16px);display:flex;gap:10px;align-items:center}
+#voiceNote{font-size:13px;color:#fff;background:rgba(43,35,80,.45);border-radius:999px;padding:.3em .9em}
+.homeGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3vw;align-items:center;width:min(1300px,100%)}
+.brand{text-align:center}
+.brand .logo{font-size:clamp(54px,10vmin,124px)}
+.brand .bigMole{width:clamp(200px,32vmin,340px);display:block;margin:0 auto}
+.panel{background:rgba(255,255,255,.97);border-radius:28px;padding:clamp(14px,2.4vmin,26px);box-shadow:0 .5em 0 rgba(43,35,80,.2),0 1.4em 2.4em rgba(20,60,30,.25);border:4px solid #fff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.mode{border-radius:20px;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;background:#eef8ff;border:3px solid transparent}
+.mode.on{background:#eaffe8;border-color:var(--green);box-shadow:0 .25em 0 #22a352}
+.mode svg{width:58px;height:58px;flex:none}
+.mode b{display:block;font-size:clamp(18px,2.4vmin,24px)}
+.mode span{font-size:14px;color:var(--ink2)}
+.rows{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}
+.r>b{font-size:15px;color:var(--ink2);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:.42em 1em;background:#eef3fb;color:var(--ink2);font-weight:700;font-size:clamp(13px,1.7vmin,16px);white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(43,35,80,.07)}
+.chip.on{background:linear-gradient(180deg,#ffb04a,#ff8a1f);color:#fff;box-shadow:0 3px 0 #c85f00}
+.chip .v{color:var(--vowel)}.chip.on .v{color:#fff;text-decoration:underline}
+#sCustom{width:100%;font:inherit;font-family:"Fredoka",sans-serif;font-size:17px;border:3px solid #e3ecf7;border-radius:14px;padding:8px 12px;resize:vertical;-webkit-user-select:text;user-select:text;color:var(--ink)}
+.note{font-size:13px;color:var(--ink2);margin-top:4px}
+.go{display:flex;justify-content:center;margin-top:16px}
+
+/* HUD */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:8}
+.badge{display:flex;align-items:center;gap:.35em;background:rgba(43,35,80,.5);border:3px solid rgba(255,255,255,.6);border-radius:999px;padding:.12em .9em .12em .2em;color:#fff;font-size:clamp(22px,3.4vmin,36px);font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.badge svg{width:1.5em;height:1.5em}
+#combo{background:linear-gradient(180deg,#ff8a3d,#ff4f2e);border-color:#ffd2a6}
+#combo.pop{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.2)}}
+.ring{position:relative;width:clamp(62px,9vmin,92px);height:clamp(62px,9vmin,92px)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(20px,3.2vmin,32px);text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.hudR{display:flex;gap:10px}
+
+/* 招牌 */
+#target{flex:none;display:flex;flex-direction:column;align-items:center;position:relative;z-index:6;margin-top:-1vh}
+.boardWrap{position:relative;padding-top:clamp(18px,3vh,34px)}
+.boardWrap::before,.boardWrap::after{content:"";position:absolute;top:-40px;height:calc(clamp(18px,3vh,34px) + 50px);width:6px;background:repeating-linear-gradient(170deg,#c59a5e 0 6px,#9a6b35 6px 10px);border-radius:3px}
+.boardWrap::before{left:14%}.boardWrap::after{right:14%}
+.signboard{position:relative;background:linear-gradient(180deg,#e6a866,#c98a4b 50%,#b0733a);border-radius:26px;padding:clamp(8px,1.2vmin,14px);box-shadow:inset 0 3px 0 rgba(255,230,190,.6),inset 0 -6px 0 rgba(0,0,0,.2),0 14px 24px rgba(30,60,20,.3)}
+.signboard .nail{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,#c89a2a);top:10px}
+.signboard .nail.l{left:12%}.signboard .nail.rr{right:12%}
+.inner{background:radial-gradient(ellipse at 50% 30%,#fffdf3,#fff2d6);border-radius:20px;padding:clamp(8px,1.4vh,16px) clamp(14px,2.6vw,36px);display:flex;align-items:center;gap:clamp(14px,2.6vw,40px);box-shadow:inset 0 0 0 3px rgba(201,138,75,.25)}
+#pic{width:clamp(96px,17vmin,180px);height:clamp(96px,17vmin,180px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,#e7f6ff);box-shadow:0 0 0 6px #ffd85a,0 0 0 10px #fff,0 8px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:clamp(60px,11vmin,118px);line-height:1;flex:none}
+#pic.none{display:none}
+#word{font-size:clamp(56px,12vmin,140px);display:flex;gap:.1em}
+#word.blend .tile{margin:0 -.05em}
+.tile{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.18em;height:1.3em;border-radius:.26em;font-family:"Fredoka",sans-serif;font-weight:700;color:var(--ink);
+  background:linear-gradient(180deg,#ffffff,#eef2ff 60%,#d9e0fb);box-shadow:0 .07em 0 #b8c2ea,0 .12em .16em rgba(0,0,0,.15),inset 0 .03em 0 #fff;transition:transform .45s cubic-bezier(.3,1.4,.5,1),margin .45s;line-height:1}
+.tile::before{content:"";position:absolute;left:12%;right:12%;top:6%;height:24%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))}
+.tile.v{color:#fff;background:linear-gradient(180deg,#ff9b8f,#ff4b4b 55%,#e03131);box-shadow:0 .07em 0 #a61e1e,0 .12em .16em rgba(0,0,0,.2),inset 0 .03em 0 rgba(255,255,255,.6);text-shadow:0 .04em 0 rgba(120,0,0,.35)}
+.tile.blank{background:linear-gradient(180deg,#fff7d1,#ffe48a);box-shadow:0 .07em 0 #e0a800,0 0 0 .05em #ffc83d inset;color:#d79a00;animation:pulse 1.2s ease-in-out infinite}
+.tile.blank::after{content:"";position:absolute;inset:-.08em;border-radius:.32em;border:.045em dashed #ffb800}
+@keyframes pulse{50%{transform:scale(1.07) rotate(-2deg)}}
+.tile.fill{animation:fill .5s}
+@keyframes fill{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.22) rotate(6deg)}}
+#say{width:clamp(66px,10vmin,104px);height:clamp(66px,10vmin,104px);border-radius:50%;background:linear-gradient(180deg,#ffd25a,#ff9a1f);box-shadow:0 6px 0 #c86a00,inset 0 3px 0 rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+#say:active{transform:translateY(4px);box-shadow:0 2px 0 #c86a00}
+#say svg{width:52%;height:52%;filter:drop-shadow(0 2px 0 rgba(150,60,0,.5))}
+#say.playing{animation:pulse .6s 2}
+#tip{margin-top:-8px;position:relative;z-index:2;background:#2b2350;color:#fff;border-radius:999px;padding:.2em 1.2em;font-weight:700;font-size:clamp(16px,2.4vmin,24px);white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+#tip:empty{display:none}
+#tip .v{color:#ff8a8a}
+#teach{position:absolute;right:-12px;top:0;transform:translateX(100%);background:#fff;border-radius:14px;padding:6px 12px;font-size:13px;color:var(--ink2);box-shadow:0 4px 0 rgba(0,0,0,.12);text-align:center}
+#teach b{display:block;color:var(--ink);font-size:24px;filter:blur(7px);transition:filter .2s}
+#teach:hover b,#teach:active b{filter:none}
+#flag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);padding:.15em .8em;border-radius:16px;color:#fff;font-weight:900;font-size:clamp(30px,5vmin,54px);z-index:9;animation:flagIn .5s cubic-bezier(.2,1.6,.4,1);box-shadow:0 6px 0 rgba(0,0,0,.25);white-space:nowrap}
+@keyframes flagIn{from{transform:translate(-50%,-50%) scale(.3) rotate(-20deg)}}
+
+/* 地鼠场 */
+#field{--w:min(300px,18vw,31vh);flex:1;min-height:0;display:flex;gap:2vw;align-items:flex-end;position:relative;z-index:5}
+#field.pk{--w:min(210px,8.8vw,27vh)}
+.lane{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.lane .head{display:flex;justify-content:space-between;align-items:center;z-index:7;pointer-events:none;padding:0 8px}
+.pk .holes{padding-top:calc(var(--w) * .92)}
+.lane .nm{color:#fff;font-weight:700;font-size:clamp(16px,2.2vmin,22px);padding:.15em 1em;border-radius:999px;background:var(--tc);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.lane .sc{font-size:clamp(34px,5.6vmin,58px);color:#fff;-webkit-text-stroke:3px var(--tc);paint-order:stroke;text-shadow:0 4px 0 var(--tc)}
+.lane.lock::after{content:"敲错啦 · 等一下";position:absolute;inset:-6px -6px 0;border-radius:24px 24px 0 0;background:rgba(30,20,60,.55);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(20px,3vmin,30px);color:#fff;z-index:9}
+.holes{display:flex;justify-content:space-around;align-items:flex-end;gap:.6vw}
+.hole{position:relative;width:var(--w);height:calc(var(--w) * 1.02);flex:none;cursor:pointer;touch-action:none}
+.hole .back{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:1}
+.hole .front{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:4;pointer-events:none}
+.hole .clip{position:absolute;left:-6%;right:-6%;top:-95%;bottom:14%;overflow:hidden;z-index:2;pointer-events:none}
+.mole{position:absolute;left:20%;right:20%;bottom:0;transform:translateY(190%);transition:transform .32s cubic-bezier(.3,1.5,.5,1)}
+.mole>svg{width:100%;display:block}
+.hole.up .mole{transform:translateY(8%)}
+.plank{position:absolute;left:50%;bottom:86%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.plank .bd{position:relative;background:linear-gradient(180deg,#ffe0a6,#f1c27f 55%,#dba25c);border-radius:14px;padding:.02em .4em .06em;font-family:"Fredoka",sans-serif;font-weight:700;color:var(--ink);white-space:nowrap;font-size:calc(var(--w) * .3);line-height:1.15;min-width:1.5em;text-align:center;
+  box-shadow:0 .07em 0 #a86b32,0 .1em .14em rgba(0,0,0,.25),inset 0 .03em 0 rgba(255,255,255,.7);border:2px solid #b97a3a}
+.plank .bd .v{color:var(--vowel)}
+.plank .bd small{position:absolute;right:-.5em;top:-.5em;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;font-size:calc(var(--w) * .075);display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.plank .stick{width:calc(var(--w) * .05);height:calc(var(--w) * .2);background:linear-gradient(90deg,#9a6b35,#c59a5e,#9a6b35);border-radius:0 0 4px 4px}
+.hole.hit .mole{animation:bonk .45s}
+@keyframes bonk{0%{transform:translateY(8%)}25%{transform:translateY(26%) scale(1.15,.78)}60%{transform:translateY(5%) scale(.95,1.06)}100%{transform:translateY(8%)}}
+.hole.good .plank .bd{background:linear-gradient(180deg,#d8ffd9,#8ae79a);border-color:#2ea44f;box-shadow:0 .07em 0 #1f7a38,0 0 .3em #8affa0}
+.hole.bad .mole{animation:laugh .55s}
+@keyframes laugh{25%,75%{transform:translateY(8%) rotate(-7deg)}50%{transform:translateY(8%) rotate(7deg)}}
+.hole.bad .plank .bd{background:linear-gradient(180deg,#ffe1e1,#ffaaaa);border-color:var(--redD)}
+.hole.show .plank .bd{animation:glow 1s 2;box-shadow:0 0 0 5px #fff,0 0 0 9px var(--green),0 .1em .3em rgba(0,0,0,.3)}
+@keyframes glow{50%{transform:scale(1.12)}}
+.hole.good .mole .eyeO{opacity:0}.hole.good .mole .eyeX{opacity:1}
+.hole.bad .mole .tongue{opacity:1}
+.hammer{position:fixed;left:0;top:0;width:clamp(100px,16vmin,170px);z-index:30;pointer-events:none;transform-origin:20% 85%}
+.pow{position:fixed;left:0;top:0;width:clamp(110px,16vmin,170px);z-index:29;pointer-events:none;animation:pow .5s ease-out forwards}
+@keyframes pow{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:1}40%{transform:translate(-50%,-50%) scale(1.1) rotate(0)}100%{transform:translate(-50%,-50%) scale(1) rotate(4deg);opacity:0}}
+
+/* 倒计时 */
+#count{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(20,60,30,.2);pointer-events:none}
+#count b{font-size:clamp(130px,30vmin,300px);color:#fff;-webkit-text-stroke:.06em #5a2d0c;text-shadow:0 .08em 0 #5a2d0c;paint-order:stroke;animation:cd .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cd{from{transform:scale(2.2);opacity:0}}
+
+/* 结果 */
+#result{align-items:center;justify-content:center;overflow:auto}
+.res{width:min(920px,100%);background:linear-gradient(180deg,#fffdf3,#ffefc9);border-radius:30px;padding:clamp(18px,3vmin,34px);text-align:center;position:relative;box-shadow:0 .5em 0 #d39a52,0 1.6em 3em rgba(20,60,30,.35);border:5px solid #fff}
+.res .ribbon{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font-size:clamp(20px,3.2vmin,32px);white-space:nowrap}
+.stars{display:flex;justify-content:center;gap:2vmin;margin:2vh 0 1vh}
+.stars svg{width:clamp(64px,11vmin,120px);opacity:.25;transform:scale(.6)}
+.stars svg.on{opacity:1;animation:star .6s cubic-bezier(.2,1.8,.4,1) forwards}
+.stars svg:nth-child(2){margin-top:-2vmin}
+@keyframes star{from{transform:scale(.2) rotate(-40deg)}to{transform:scale(1)}}
+.rhead{font-size:clamp(26px,4.4vmin,46px);font-weight:900;color:var(--ink)}
+.rhead small{display:block;font-size:.5em;color:var(--ink2);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.rstats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.rs{background:#fff;border-radius:18px;padding:10px 18px;min-width:120px;box-shadow:0 4px 0 #f0d9a8}
+.rs b{display:block;font-size:clamp(28px,4.4vmin,44px);color:var(--ink)}
+.rs span{font-size:14px;color:#8a7350}
+.weak h4{margin:6px 0 10px;font-size:18px;color:#8a5627}
+#wrongList{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ww{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#ffe0a6,#f1c27f);border:2px solid #b97a3a;border-radius:14px;padding:4px 14px;font-size:30px;box-shadow:0 4px 0 #a86b32}
+.ww small{font-size:13px;color:#7a4a1c;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:600}
+.ww .v{color:var(--vowel)}
+.rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.winMole{width:clamp(130px,20vmin,200px);margin:1vh auto 0;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(43,35,80,.92);color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media(max-width:900px){.homeGrid{grid-template-columns:1fr}.brand .bigMole{width:180px}#teach{position:static;transform:none;margin-top:6px}}
+@media(max-width:640px){.modes{grid-template-columns:1fr}.r{grid-template-columns:1fr}#field{flex-direction:column}.lane{height:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<!-- 背景：阳光花园 -->
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4cc3ff"/><stop offset=".6" stop-color="#9fe2ff"/><stop offset="1" stop-color="#e3f8ff"/></linearGradient>
+    <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7b0"/><stop offset=".7" stop-color="#ffd84a"/><stop offset="1" stop-color="#ffb81f"/></radialGradient>
+    <linearGradient id="h1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a7ec8f"/><stop offset="1" stop-color="#7fd66a"/></linearGradient>
+    <linearGradient id="h2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#78d65e"/><stop offset="1" stop-color="#4fbb48"/></linearGradient>
+    <linearGradient id="h3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5cc84f"/><stop offset="1" stop-color="#36a03b"/></linearGradient>
+    <g id="cl"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-40" cy="8" rx="44" ry="20"/><ellipse cx="44" cy="10" rx="46" ry="18"/><ellipse cx="10" cy="-16" rx="38" ry="22"/></g>
+    <g id="flw"><path d="M0 0v-34" stroke="#2f9a3e" stroke-width="4"/><g transform="translate(0 -38)"><circle r="7" cx="0" cy="-9"/><circle r="7" cx="9" cy="-2"/><circle r="7" cx="5" cy="8"/><circle r="7" cx="-5" cy="8"/><circle r="7" cx="-9" cy="-2"/><circle r="5.5" fill="#ffd23a"/></g></g>
+    <g id="tree"><rect x="-8" y="-30" width="16" height="60" rx="6" fill="#9a6b35"/><circle cx="0" cy="-60" r="44" fill="#3fae4a"/><circle cx="-30" cy="-36" r="30" fill="#45b850"/><circle cx="30" cy="-38" r="32" fill="#3aa646"/><circle cx="-12" cy="-74" r="16" fill="#6fd26a" opacity=".6"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g transform="translate(170 150)"><g class="rays"><g fill="#fff6b0" opacity=".45">
+    <path d="M0 0L-18 -230L18 -230Z"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(30)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(60)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(90)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(120)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(150)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(180)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(210)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(240)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(270)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(300)"/><path d="M0 0L-18 -230L18 -230Z" transform="rotate(330)"/></g></g>
+    <circle r="82" fill="url(#sunG)"/><circle r="82" fill="none" stroke="#ffb81f" stroke-width="5"/>
+    <ellipse cx="-26" cy="-6" rx="8" ry="11" fill="#5a2d0c"/><ellipse cx="26" cy="-6" rx="8" ry="11" fill="#5a2d0c"/><circle cx="-23" cy="-10" r="3" fill="#fff"/><circle cx="29" cy="-10" r="3" fill="#fff"/><path d="M-22 22 Q0 40 22 22" fill="none" stroke="#5a2d0c" stroke-width="6" stroke-linecap="round"/><ellipse cx="-46" cy="16" rx="12" ry="7" fill="#ff8a6b" opacity=".6"/><ellipse cx="46" cy="16" rx="12" ry="7" fill="#ff8a6b" opacity=".6"/>
+  </g>
+  <g fill="#fff"><use href="#cl" class="cloudm" x="300" y="150"/><use href="#cl" class="cloudm s" x="900" y="110" transform="scale(.8)"/><use href="#cl" class="cloudm" x="1300" y="230" style="animation-delay:-35s"/></g>
+  <path d="M0 560 C200 470 400 520 560 500 C760 470 900 540 1100 500 C1300 460 1450 520 1600 490 L1600 900 L0 900Z" fill="url(#h1)"/>
+  <use href="#tree" x="1380" y="520"/><use href="#tree" x="1480" y="540" transform="translate(0 0)"/><use href="#tree" x="120" y="540"/>
+  <path d="M0 620 C260 570 520 610 800 590 C1080 570 1340 620 1600 590 L1600 900 L0 900Z" fill="url(#h2)"/>
+  <!-- 栅栏 -->
+  <g fill="#fff3dc" stroke="#d8b98a" stroke-width="3">
+    <rect x="-10" y="628" width="1620" height="12" rx="4"/><rect x="-10" y="656" width="1620" height="12" rx="4"/>
+    <g id="pk"><path d="M20 690v-80l14-14 14 14v80z"/></g>
+    <use href="#pk" x="70"/><use href="#pk" x="140"/><use href="#pk" x="210"/><use href="#pk" x="280"/><use href="#pk" x="350"/><use href="#pk" x="420"/><use href="#pk" x="490"/><use href="#pk" x="560"/><use href="#pk" x="630"/><use href="#pk" x="700"/><use href="#pk" x="770"/><use href="#pk" x="840"/><use href="#pk" x="910"/><use href="#pk" x="980"/><use href="#pk" x="1050"/><use href="#pk" x="1120"/><use href="#pk" x="1190"/><use href="#pk" x="1260"/><use href="#pk" x="1330"/><use href="#pk" x="1400"/><use href="#pk" x="1470"/><use href="#pk" x="1540"/>
+  </g>
+  <g><use href="#flw" class="sway" x="60" y="700" fill="#ff7aa8"/><use href="#flw" class="sway" x="250" y="706" fill="#ffffff" style="animation-delay:-1s"/><use href="#flw" class="sway" x="1290" y="700" fill="#ff7aa8" style="animation-delay:-.5s"/><use href="#flw" class="sway" x="1530" y="706" fill="#b38bff" style="animation-delay:-1.6s"/><use href="#flw" class="sway" x="760" y="702" fill="#ffffff" style="animation-delay:-2s"/></g>
+  <path d="M0 690 C300 670 600 700 900 685 C1200 670 1400 700 1600 690 L1600 900 L0 900Z" fill="url(#h3)"/>
+  <g fill="#7fe070" opacity=".7"><path d="M90 760 l6 -18 6 18z"/><path d="M420 800 l6 -18 6 18z"/><path d="M700 770 l6 -18 6 18z"/><path d="M1000 810 l6 -18 6 18z"/><path d="M1240 770 l6 -18 6 18z"/><path d="M1500 800 l6 -18 6 18z"/></g>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#c98f5e"/><stop offset=".7" stop-color="#9a6238"/><stop offset="1" stop-color="#7a4a26"/></radialGradient>
+  <linearGradient id="helm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe56b"/><stop offset="1" stop-color="#ffb81f"/></linearGradient>
+  <linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffb51c"/></linearGradient>
+  <symbol id="carrot" viewBox="0 0 40 40"><path d="M22 10c-8 2-15 12-17 24 10-4 19-10 22-18z" fill="#ff8a1f" stroke="#c85f00" stroke-width="2" stroke-linejoin="round"/><path d="M12 24l4 2M16 18l4 2" stroke="#c85f00" stroke-width="2" stroke-linecap="round"/><path d="M24 12c0-6 4-9 8-9-1 4-3 6-6 8 4-2 8-1 10 2-4 2-8 2-11 1z" fill="#3cc36b"/></symbol>
+  <symbol id="starI" viewBox="0 0 100 100"><path d="M50 6l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 38l30-4z" fill="#ffd23a" stroke="#e59a12" stroke-width="5" stroke-linejoin="round"/><path d="M50 18l8 18" stroke="#fff8c8" stroke-width="6" stroke-linecap="round" opacity=".8"/></symbol>
+  <!-- 地鼠：戴安全帽 -->
+  <symbol id="moleS" viewBox="0 0 120 130">
+    <path d="M14 130 C10 70 26 34 60 34 C94 34 110 70 106 130Z" fill="url(#fur)"/>
+    <ellipse cx="60" cy="104" rx="30" ry="28" fill="#f4d3ad"/>
+    <ellipse cx="28" cy="44" rx="9" ry="8" fill="#9a6238"/><ellipse cx="92" cy="44" rx="9" ry="8" fill="#9a6238"/><ellipse cx="28" cy="44" rx="4.5" ry="4" fill="#f08aa0"/><ellipse cx="92" cy="44" rx="4.5" ry="4" fill="#f08aa0"/>
+    <path d="M20 46 C22 12 98 12 100 46 Z" fill="url(#helm)" stroke="#d88a00" stroke-width="2"/>
+    <rect x="14" y="42" width="92" height="9" rx="4.5" fill="#ffb81f" stroke="#d88a00" stroke-width="2"/>
+    <rect x="54" y="15" width="12" height="30" rx="5" fill="#fff2a6" opacity=".8"/>
+    <circle cx="60" cy="26" r="7" fill="#fff" stroke="#d88a00" stroke-width="2"/><circle cx="60" cy="26" r="3.5" fill="#bdf3ff"/>
+    <g class="eyeO"><ellipse cx="42" cy="68" rx="8" ry="9.5" fill="#1d1430"/><ellipse cx="78" cy="68" rx="8" ry="9.5" fill="#1d1430"/><circle cx="45" cy="64" r="3.2" fill="#fff"/><circle cx="81" cy="64" r="3.2" fill="#fff"/><circle cx="40" cy="72" r="1.6" fill="#fff"/><circle cx="76" cy="72" r="1.6" fill="#fff"/></g>
+    <g class="eyeX" opacity="0" stroke="#1d1430" stroke-width="3.4" stroke-linecap="round"><path d="M36 62l12 12M48 62l-12 12M72 62l12 12M84 62l-12 12"/></g>
+    <ellipse cx="30" cy="84" rx="9" ry="5.5" fill="#ff8a8a" opacity=".6"/><ellipse cx="90" cy="84" rx="9" ry="5.5" fill="#ff8a8a" opacity=".6"/>
+    <ellipse cx="60" cy="83" rx="10" ry="7.5" fill="#ff6f91"/><ellipse cx="57" cy="80.5" rx="3.5" ry="2.2" fill="#fff" opacity=".7"/>
+    <path d="M50 92 Q60 99 70 92" fill="none" stroke="#5a2d0c" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="54.5" y="94" width="11" height="10" rx="2.5" fill="#fff" stroke="#e0d6c8"/><line x1="60" y1="94" x2="60" y2="104" stroke="#e0d6c8"/>
+    <path class="tongue" opacity="0" d="M64 99 q6 10 12 2" fill="#ff6f91" stroke="#c94b6c" stroke-width="1.5"/>
+    <g stroke="#5a2d0c" stroke-width="1.8" stroke-linecap="round" opacity=".7"><path d="M44 86l-18-3M44 90l-18 3M76 86l18-3M76 90l18 3"/></g>
+    <ellipse cx="40" cy="118" rx="12" ry="9" fill="#c98f5e"/><ellipse cx="80" cy="118" rx="12" ry="9" fill="#c98f5e"/>
+    <g stroke="#7a4a26" stroke-width="1.6" stroke-linecap="round"><path d="M34 114v5M40 112v6M46 114v5M74 114v5M80 112v6M86 114v5"/></g>
+  </symbol>
+  <symbol id="holeBack" viewBox="0 0 200 70"><ellipse cx="100" cy="40" rx="96" ry="28" fill="#6b3f1e"/><ellipse cx="100" cy="42" rx="84" ry="21" fill="#2e180a"/><ellipse cx="100" cy="47" rx="70" ry="14" fill="#1a0d05"/></symbol>
+  <symbol id="holeFront" viewBox="0 0 200 70"><path d="M2 40 C10 58 50 70 100 70 C150 70 190 58 198 40 C186 54 150 62 100 62 C50 62 14 54 2 40Z" fill="#8a5627"/><path d="M4 42 C14 56 52 66 100 66 C148 66 186 56 196 42 C190 60 150 70 100 70 C50 70 10 60 4 42Z" fill="#5e3415"/>
+    <g fill="#4fbb48"><path d="M10 52 l6 -16 5 14 5 -12 4 16z"/><path d="M168 54 l5 -14 5 12 5 -16 5 18z"/></g><g fill="#a8723c"><circle cx="40" cy="62" r="4"/><circle cx="150" cy="63" r="3.5"/><circle cx="100" cy="66" r="3"/></g></symbol>
+  <symbol id="hammerS" viewBox="0 0 120 120"><rect x="16" y="48" width="78" height="13" rx="6" fill="#ffd23a" stroke="#c88a00" stroke-width="3" transform="rotate(-40 20 96)"/>
+    <g transform="rotate(-40 20 96) translate(70 22)"><rect x="0" y="0" width="34" height="62" rx="12" fill="#ff4b4b" stroke="#a61e1e" stroke-width="3"/><rect x="-4" y="0" width="42" height="12" rx="6" fill="#3d8bff" stroke="#1f5fb0" stroke-width="3"/><rect x="-4" y="50" width="42" height="12" rx="6" fill="#3d8bff" stroke="#1f5fb0" stroke-width="3"/><rect x="6" y="16" width="6" height="28" rx="3" fill="#fff" opacity=".6"/></g></symbol>
+  <symbol id="powS" viewBox="0 0 200 160"><path d="M100 4l16 36 40-22-12 40 50 6-40 26 34 34-48-8 2 42-36-30-30 36-6-44-48 14 28-38L2 76l44-14-24-40 44 14z" fill="#fff35a" stroke="#ff7a1f" stroke-width="6" stroke-linejoin="round"/><text x="100" y="98" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="46" fill="#ff4b4b" stroke="#fff" stroke-width="6" paint-order="stroke">POW!</text></symbol>
+</defs></svg>
+
+<!-- 首页 -->
+<div class="scr" id="home">
+  <div class="topbar"><span id="voiceNote"></span><button class="round" id="hSound" aria-label="声音开关"></button><button class="round" id="hFull" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="homeGrid">
+    <div class="brand">
+      <span class="ribbon f">Phonics · CVC 短元音</span>
+      <div style="margin-top:1.6vh"><span class="logo" data-t="拼读打地鼠"><span>拼读打地鼠</span></span></div>
+      <svg class="bigMole" viewBox="0 0 220 240">
+        <g transform="translate(10 150)"><use href="#holeBack" width="200" height="70"/></g>
+        <g transform="translate(50 46)"><use href="#moleS" width="120" height="130"/></g>
+        <g transform="translate(10 150)"><use href="#holeFront" width="200" height="70"/></g>
+        <g transform="translate(110 30) rotate(-5)"><rect x="-62" y="-30" width="124" height="54" rx="12" fill="#f1c27f" stroke="#b97a3a" stroke-width="3"/><text x="0" y="12" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#2b2350">c<tspan fill="#ff4b4b">a</tspan>t</text></g>
+      </svg>
+    </div>
+    <div class="panel">
+      <div class="modes">
+        <button class="mode" data-m="solo"><svg viewBox="0 0 120 130"><use href="#moleS"/></svg><div><b>单人挑战</b><span>连对越多，胡萝卜越多</span></div></button>
+        <button class="mode" data-m="pk"><svg viewBox="0 0 60 60"><path d="M6 8h22v20c0 12-10 20-11 22C16 48 6 40 6 28z" fill="#ff5b5b"/><path d="M32 8h22v20c0 12-10 20-11 22-1-2-11-10-11-22z" fill="#3d8bff"/><text x="30" y="36" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff" stroke="#2b2350" stroke-width="3" paint-order="stroke">VS</text></svg><div><b>红蓝 PK</b><span>两边各一排地鼠，抢着敲</span></div></button>
+      </div>
+      <div class="rows">
+        <div class="r"><b>玩法</b><div class="chips" id="sPlay"><button class="chip" data-v="vowel">补元音 <span class="f">c _ t</span></button><button class="chip" data-v="word">听音选单词</button></div></div>
+        <div class="r"><b>单词组</b><div class="chips" id="sGroup"></div></div>
+        <div class="r" id="customWrap" hidden><b>我的单词</b><div><textarea id="sCustom" rows="3" placeholder="每行一个，或用逗号隔开：cat, map, bed, pig"></textarea><div class="note" id="customNote">“补元音”只用三个字母、中间是元音的单词（如 cat、bed）；其他单词只在“听音选单词”里出现。</div></div></div>
+        <div class="r"><b>读音</b><div class="chips" id="sVoice"><button class="chip" data-v="tts">电脑读</button><button class="chip" data-v="teacher">老师读</button></div></div>
+        <div class="r"><b>时长</b><div class="chips" id="sTime"><button class="chip" data-v="60">60 秒</button><button class="chip" data-v="90">90 秒</button><button class="chip" data-v="q15">15 题</button></div></div>
+      </div>
+      <div class="go"><button class="cta" id="homeGo">开始游戏</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 游戏 -->
+<div class="scr" id="game" hidden>
+  <div class="hud">
+    <div style="display:flex;gap:10px;align-items:center"><div class="badge f" id="pScore"><svg><use href="#carrot"/></svg><span>0</span></div><div class="badge f" id="combo" hidden></div></div>
+    <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="rgba(43,35,80,.5)" stroke="rgba(255,255,255,.5)" stroke-width="3"/><circle id="ringArc" cx="20" cy="20" r="17" fill="none" stroke="#ffd23a" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8"/></svg><b class="f" id="ringT"></b></div>
+    <div class="hudR"><button class="round" id="gSound" aria-label="声音开关"></button><button class="round" id="gBack" aria-label="结束"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  </div>
+  <div id="target">
+    <div class="boardWrap"><div class="signboard"><i class="nail l"></i><i class="nail rr"></i><div class="inner"><div id="pic"></div><div id="word"></div><button id="say" aria-label="再听一遍"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div></div>
+      <div id="teach" hidden>老师看<br>（按住显示）<b class="f"></b></div></div>
+    <div id="tip"></div>
+  </div>
+  <div id="field"></div>
+</div>
+
+<!-- 结果 -->
+<div class="scr" id="result" hidden>
+  <div class="res">
+    <span class="ribbon" id="rRib">Great Job!</span>
+    <div id="rTop"></div>
+    <div class="rstats f" id="rStats"></div>
+    <div class="weak"><h4>需要再练的单词</h4><div id="wrongList"></div></div>
+    <div class="rbtns"><button class="cta" id="rAgain" style="font-size:clamp(18px,2.6vmin,26px)">再来一局</button><button class="soft" id="rWrong">错词再练</button><button class="soft" id="rHome">返回设置</button></div>
+  </div>
+</div>
+<div id="count" hidden><b class="f"></b></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>
+{
+"use strict";
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const V = 'aeiou';
+const isCVC = w => /^[a-z]{3}$/.test(w) && !V.includes(w[0]) && V.includes(w[1]) && !V.includes(w[2]) && w[2] !== 'y' && w[2] !== 'w';
+
+/* ---------------- 词表（短元音 CVC，已逐个核对） ---------------- */
+const GROUPS = {
+  a: { name: '短元音 a', words: 'cat bat hat map bag van can cap rat ram pan man sad tag mat' },
+  e: { name: '短元音 e', words: 'bed hen pen net jet web leg ten red wet pet vet men peg yes' },
+  i: { name: '短元音 i', words: 'pig pin lip zip six fin bin kid wig dig fix big sit hit mix' },
+  o: { name: '短元音 o', words: 'dog log fox box pot hot top mop hop rod dot job pop cot nod' },
+  u: { name: '短元音 u', words: 'sun bus cup bug mug nut rug hug gum tub cub pup run jug mud' }
+};
+// 只给意思明确的词配图（系统自带表情，不同电脑样式略有差别）
+const PIC = { cat: '🐱', bat: '🦇', hat: '🎩', map: '🗺️', bag: '👜', van: '🚐', can: '🥫', cap: '🧢', rat: '🐀', ram: '🐏', pan: '🍳', man: '👨', sad: '😢', tag: '🏷️',
+  bed: '🛏️', hen: '🐔', pen: '🖊️', net: '🥅', jet: '✈️', web: '🕸️', leg: '🦵', ten: '🔟', red: '🟥', wet: '💦', yes: '✅',
+  pig: '🐷', pin: '📌', lip: '👄', zip: '🤐', six: '6️⃣', bin: '🗑️', kid: '🧒', dig: '⛏️', fix: '🔧',
+  dog: '🐶', fox: '🦊', box: '📦', pot: '🍲', hot: '🔥', hop: '🐇', rod: '🎣', dot: '⚫', job: '💼',
+  sun: '☀️', bus: '🚌', cup: '☕', bug: '🐛', nut: '🥜', hug: '🤗', tub: '🛁', cub: '🐻', run: '🏃' };
+// 常见 CVC 真词，用来生成“听音选单词”的干扰项（只换元音，尽量用真词）
+const DICT = new Set((Object.values(GROUPS).map(g => g.words).join(' ') + ' bad bed bid bud bag beg big bog bug bat bet bit but cap cop cup cut cot kit pat pet pit pot put pan pen pin pun ran rib rob rub rug rag rid red rod sat set sit sun sin tan ten tin ton tip top tap hat hit hot hut ham him hum hem hop hip hug hag jam jet jog jug lap lip lop log leg lag let lit lot mad mud men man mat met mix mop map nap net nut not nip pal peg pig pod pug sap sip sob sub tag tug ten van vet wag wig wet win web yam yes yet zip').split(' '));
+
+/* ---------------- 设置 ---------------- */
+const KEY = 'phonicsMole.v1';
+let S = { mode: 'solo', play: 'vowel', group: 'a', voice: 'tts', time: '60', sound: true, custom: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function words() {
+  let ws = S.group === 'mix' ? Object.values(GROUPS).flatMap(g => g.words.split(' ')) : S.group === 'custom' ? S.custom.toLowerCase().split(/[\s,，;；]+/).filter(w => /^[a-z]+$/.test(w)) : GROUPS[S.group].words.split(' ');
+  ws = [...new Set(ws)]; if (S.play === 'vowel') ws = ws.filter(isCVC); return ws;
+}
+
+/* ---------------- 声音 ---------------- */
+let ac = null, voice = null, NB = null;
+function au() { if (!S.sound) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); NB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, d, v = .12, ty = 'sine', f2) { const a = au(); if (!a) return; const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); }
+function noise(t0, d, f, v) { const a = au(); if (!a) return; const t = a.currentTime + t0, s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; fl.type = 'bandpass'; fl.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t); s.stop(t + d + .05); }
+const sBonk = () => { tone(300, 0, .14, .3, 'triangle', 90); noise(0, .08, 1800, .25); tone(1600, .02, .12, .06, 'sine', 2400); };
+const sGood = () => { tone(784, .05, .16, .14, 'triangle'); tone(1047, .13, .16, .14, 'triangle'); tone(1568, .21, .35, .12, 'triangle'); };
+const sBad = () => { tone(330, 0, .12, .12, 'square', 300); tone(262, .13, .25, .1, 'square', 220); };
+const sPop = () => tone(300, 0, .12, .08, 'sine', 800);
+const sTick = () => tone(880, 0, .08, .12, 'square');
+const sWin = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .35, .12, 'triangle'));
+function pickVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; const en = vs.filter(v => /^en(-|_)/i.test(v.lang));
+  voice = en.find(v => /en-US/i.test(v.lang) && v.localService) || en.find(v => v.localService) || en.find(v => /en-US/i.test(v.lang)) || en[0] || null;
+  $('#voiceNote').textContent = voice ? `英文语音：${voice.name}` : '这台电脑没有英文语音，请选“老师读”';
+  if (!voice && S.voice === 'tts') { S.voice = 'teacher'; renderHome(); } }
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 800); } else setTimeout(pickVoice, 0);
+function say(w) { if (S.voice !== 'tts' || !S.sound || !voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .78; u.pitch = 1.05; speechSynthesis.speak(u); $('#say').classList.remove('playing'); void $('#say').offsetWidth; $('#say').classList.add('playing'); } catch (e) {} }
+const speaker = on => on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function soundIcons() { $('#hSound').innerHTML = $('#gSound').innerHTML = speaker(S.sound); }
+$('#hSound').onclick = $('#gSound').onclick = () => { S.sound = !S.sound; persist(); soundIcons(); };
+$('#hFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* ---------------- 首页 ---------------- */
+function chipSet(box, val, fn) { [...box.children].forEach(b => b.classList.toggle('on', b.dataset.v === val)); box.onclick = e => { const b = e.target.closest('.chip'); if (b) { fn(b.dataset.v); renderHome(); } }; }
+function renderHome() {
+  document.querySelectorAll('.mode').forEach(m => m.classList.toggle('on', m.dataset.m === S.mode));
+  $('#sGroup').innerHTML = Object.entries(GROUPS).map(([k, g]) => `<button class="chip" data-v="${k}">短 <span class="f v">${k}</span></button>`).join('') + '<button class="chip" data-v="mix">五个混合</button><button class="chip" data-v="custom">我的单词</button>';
+  chipSet($('#sPlay'), S.play, v => S.play = v); chipSet($('#sGroup'), S.group, v => S.group = v);
+  chipSet($('#sVoice'), S.voice, v => { if (v === 'tts' && !voice) { toast('这台电脑没有英文语音，只能用“老师读”'); return; } S.voice = v; }); chipSet($('#sTime'), S.time, v => S.time = v);
+  $('#customWrap').hidden = S.group !== 'custom'; if (document.activeElement !== $('#sCustom')) $('#sCustom').value = S.custom;
+  persist();
+}
+document.querySelector('.modes').onclick = e => { const m = e.target.closest('.mode'); if (m) { S.mode = m.dataset.m; renderHome(); } };
+$('#sCustom').addEventListener('input', () => { S.custom = $('#sCustom').value; persist(); const ws = words(); $('#customNote').textContent = `可用于当前玩法的单词：${ws.length} 个${ws.length < 4 ? '（至少需要 4 个）' : ''}`; });
+
+/* ---------------- 游戏 ---------------- */
+const MOLE = document.getElementById('moleS').innerHTML;
+const vowelHL = w => w.replace(/[aeiou]/g, m => `<span class="v">${m}</span>`);
+let G = null;
+function show(id) { ['home', 'game', 'result'].forEach(k => $('#' + k).hidden = k !== id); }
+async function start() {
+  const W = words(); if (W.length < 4) { toast(S.play === 'vowel' ? '“补元音”至少需要 4 个三字母 CVC 单词' : '至少需要 4 个单词'); show('home'); renderHome(); return; }
+  au(); const pk = S.mode === 'pk';
+  G = { W, deck: shuffle(W), pk, score: 0, n: 0, right: 0, combo: 0, maxCombo: 0, wrong: {}, red: 0, blue: 0, lock: { r: 0, b: 0 }, busy: true, left: S.time.startsWith('q') ? 0 : +S.time, qLeft: S.time.startsWith('q') ? +S.time.slice(1) : null };
+  show('game'); buildField(); $('#pScore').hidden = pk; $('#teach').hidden = S.voice !== 'teacher'; $('#say').hidden = S.voice !== 'tts';
+  $('#word').innerHTML = '<span class="tile blank">?</span><span class="tile blank">?</span><span class="tile blank">?</span>'; $('#pic').textContent = ''; $('#pic').className = 'none'; $('#tip').textContent = ''; hud();
+  const c = $('#count'), b = c.querySelector('b'); c.hidden = false;
+  for (const k of ['3', '2', '1', 'GO!']) { b.textContent = k; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; sTick(); await sleep(k === 'GO!' ? 450 : 620); }
+  c.hidden = true; if (!G) return;
+  G.end = G.left ? performance.now() + G.left * 1000 : 0; next(); tick();
+}
+function tick() { if (!G || $('#game').hidden) return; if (G.end) { const r = Math.max(0, G.end - performance.now()); $('#ringT').textContent = Math.ceil(r / 1000); $('#ringArc').style.strokeDashoffset = 106.8 * (1 - r / (G.left * 1000)); if (r <= 0) return finish(); } requestAnimationFrame(tick); }
+function hud() {
+  $('#pScore span').textContent = G.score;
+  if (!G.left) { $('#ringT').textContent = `${Math.min(G.n + 1, G.qLeft)}/${G.qLeft}`; $('#ringT').style.fontSize = 'clamp(14px,2vmin,20px)'; $('#ringArc').style.strokeDashoffset = 106.8 * (G.n / G.qLeft); }
+  else $('#ringT').style.fontSize = '';
+  const cb = $('#combo'); cb.hidden = G.pk || G.combo < 3; cb.textContent = `连对 ×${G.combo}`;
+  if (G.pk) { $('#rSc').textContent = G.red; $('#bSc').textContent = G.blue; }
+}
+function options(w) {
+  if (S.play === 'vowel') return V.split('');
+  const swaps = V.split('').filter(v => v !== w[1]).map(v => w[0] + v + w.slice(2)).filter(x => x !== w && DICT.has(x));
+  let opts = [w, ...shuffle(swaps).slice(0, 3)];
+  const others = shuffle(G.W.filter(x => !opts.includes(x) && (x[0] === w[0] || x.slice(-1) === w.slice(-1))));
+  for (const x of [...others, ...shuffle(G.W)]) { if (opts.length >= 4) break; if (!opts.includes(x)) opts.push(x); }
+  return shuffle(opts.slice(0, 4));
+}
+function buildField() {
+  const n = S.play === 'vowel' ? 5 : 4;
+  const lane = side => `<div class="lane ${side ? 't' + side.toUpperCase() : ''}" style="${side ? `--tc:${side === 'r' ? 'var(--redD)' : 'var(--blueD)'}` : ''}">${side ? `<div class="head"><span class="nm">${side === 'r' ? '红队' : '蓝队'}</span><span class="sc f" id="${side}Sc">0</span></div>` : ''}<div class="holes">${Array.from({ length: n }, (_, i) =>
+    `<div class="hole" data-i="${i}" data-s="${side || ''}"><svg class="back" viewBox="0 0 200 70"><use href="#holeBack"/></svg><div class="clip"><div class="mole"><div class="plank"><div class="bd"></div><div class="stick"></div></div><svg viewBox="0 0 120 130">${MOLE}</svg></div></div><svg class="front" viewBox="0 0 200 70"><use href="#holeFront"/></svg></div>`).join('')}</div></div>`;
+  $('#field').className = G.pk ? 'pk' : ''; $('#field').innerHTML = G.pk ? lane('r') + lane('b') : lane('');
+}
+function next() {
+  if (!G) return; if (G.qLeft && G.n >= G.qLeft) return finish();
+  if (!G.deck.length) G.deck = shuffle(G.W); let w = G.deck.pop(); if (w === G.prev && G.deck.length) w = G.deck.pop(); G.prev = w; G.cur = w; G.busy = false; G.lock = { r: 0, b: 0 };
+  const opts = options(w); G.opts = opts;
+  const pic = PIC[w]; $('#pic').textContent = pic || ''; $('#pic').className = pic ? '' : 'none';
+  if (S.play === 'vowel') $('#word').innerHTML = w.split('').map((c, i) => `<span class="tile${i === 1 ? ' blank' : ''}">${i === 1 ? '?' : c}</span>`).join('');
+  else $('#word').innerHTML = w.split('').map(() => `<span class="tile blank">?</span>`).join('');
+  $('#word').classList.remove('blend'); $('#tip').textContent = S.play === 'vowel' ? '中间缺了哪个元音？敲它！' : '听一听，敲中这个单词';
+  $('#teach b').textContent = w;
+  document.querySelectorAll('.lane').forEach(l => l.classList.remove('lock')); $('#flag')?.remove();
+  document.querySelectorAll('.holes').forEach(hs => { const o = G.pk ? shuffle(opts) : opts; [...hs.children].forEach((h, i) => { h.className = 'hole'; h.dataset.v = o[i];
+    const side = h.dataset.s, kl = side === 'r' ? '12345'[i] : side === 'b' ? '67890'[i] : (S.play === 'vowel' ? '' : String(i + 1));
+    h.querySelector('.bd').innerHTML = vowelHL(o[i]) + (kl ? `<small>${kl}</small>` : '');
+    setTimeout(() => { h.classList.add('up'); sPop(); }, 120 + i * 110); }); });
+  setTimeout(() => say(w), 350);
+  if (G.pk) { clearTimeout(G.to); G.to = setTimeout(() => { if (G && !G.busy) reveal(); }, 12000); }
+  hud();
+}
+function hammerAt(x, y) {
+  const h = document.createElement('div'); h.className = 'hammer'; h.innerHTML = '<svg viewBox="0 0 120 120"><use href="#hammerS"/></svg>'; document.body.appendChild(h);
+  const w = h.offsetWidth, ox = x - w * .78, oy = y - w * .62;
+  h.animate([{ transform: `translate(${ox + w * .3}px,${oy - w * .3}px) rotate(-50deg)` }, { transform: `translate(${ox}px,${oy}px) rotate(18deg)`, offset: .55 }, { transform: `translate(${ox}px,${oy}px) rotate(8deg)`, offset: .75 }, { transform: `translate(${ox}px,${oy}px) rotate(10deg)`, opacity: 0 }], { duration: 420, easing: 'ease-in' }).onfinish = () => h.remove();
+}
+function powAt(x, y) { const p = document.createElement('div'); p.className = 'pow'; p.innerHTML = '<svg viewBox="0 0 200 160"><use href="#powS"/></svg>'; p.style.left = x + 'px'; p.style.top = y + 'px'; document.body.appendChild(p); setTimeout(() => p.remove(), 520); }
+function whack(h, x, y) {
+  if (!G || G.busy || !h.classList.contains('up')) return; const side = h.dataset.s;
+  if (G.pk && G.lock[side] > performance.now()) return;
+  if (x != null) hammerAt(x, y); sBonk(); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+  const v = h.dataset.v, ok = S.play === 'vowel' ? v === G.cur[1] : v === G.cur;
+  if (ok) {
+    G.busy = true; G.n++; G.right++; h.classList.add('good');
+    setTimeout(() => { const r = h.querySelector('.bd').getBoundingClientRect(); powAt(r.left + r.width / 2, r.top + r.height / 2); burst(r.left + r.width / 2, r.top + r.height / 2); }, 160);
+    if (G.pk) { G[side === 'r' ? 'red' : 'blue']++; clearTimeout(G.to); flag(side); }
+    else { G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.score += 10 + Math.min(G.combo, 10); const cb = $('#combo'); cb.classList.remove('pop'); void cb.offsetWidth; cb.classList.add('pop'); setTimeout(() => carrots(h), 250); }
+    sGood(); blend(); hud(); setTimeout(() => { if (G) { hideMoles(); setTimeout(() => G && next(), 380); } }, 1800);
+  } else {
+    h.classList.add('bad'); sBad(); (G.wrong[G.cur] = (G.wrong[G.cur] || 0) + 1);
+    if (G.pk) { G.lock[side] = performance.now() + 1300; const l = h.closest('.lane'); l.classList.add('lock'); setTimeout(() => { l.classList.remove('lock'); h.classList.remove('bad'); }, 1300); }
+    else { G.combo = 0; G.n++; G.busy = true; hud(); setTimeout(() => reveal(), 650); }
+  }
+}
+function reveal() {
+  G.busy = true; document.querySelectorAll('.hole').forEach(h => { if ((S.play === 'vowel' ? h.dataset.v === G.cur[1] : h.dataset.v === G.cur)) h.classList.add('show'); });
+  if (G.pk) { G.n++; G.wrong[G.cur] = (G.wrong[G.cur] || 0) + 1; }
+  blend(); setTimeout(() => { if (G) { hideMoles(); setTimeout(() => G && next(), 380); } }, 2000);
+}
+async function blend() { // 字母砖补齐 → 拆开 → 拼回去
+  const w = G.cur, box = $('#word');
+  box.innerHTML = w.split('').map((c, i) => `<span class="tile${V.includes(c) ? ' v' : ''}${(S.play === 'vowel' ? i === 1 : true) ? ' fill' : ''}">${c}</span>`).join('');
+  $('#tip').innerHTML = `<span class="f">${w.split('').map(c => V.includes(c) ? `<span class="v">${c}</span>` : c).join(' - ')}  →  ${vowelHL(w)}</span>`;
+  await sleep(700); box.classList.add('blend'); say(w);
+}
+function hideMoles() { document.querySelectorAll('.hole').forEach(h => h.classList.remove('up', 'hit', 'good', 'bad', 'show')); }
+function flag(side) { const f = document.createElement('div'); f.id = 'flag'; f.style.background = side === 'r' ? 'linear-gradient(180deg,#ff8a8a,#e5484d)' : 'linear-gradient(180deg,#86b6ff,#3d7cf0)'; f.textContent = side === 'r' ? '红队 +1' : '蓝队 +1'; $('#target').appendChild(f); }
+$('#field').addEventListener('pointerdown', e => { const h = e.target.closest('.hole'); if (h) { e.preventDefault(); whack(h, e.clientX, e.clientY); } });
+$('#say').onclick = () => G && say(G.cur);
+addEventListener('keydown', e => {
+  if (!G || $('#game').hidden || e.repeat) return; const k = e.key.toLowerCase(); let h = null;
+  if (e.key === ' ') { e.preventDefault(); say(G.cur); return; }
+  if (G.pk) { let i = '12345'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.lane.tR .hole')[i]; else { i = '67890'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.lane.tB .hole')[i]; } }
+  else if (S.play === 'vowel') { const i = V.indexOf(k); if (i >= 0) h = [...document.querySelectorAll('.hole')].find(x => x.dataset.v === k); }
+  else { const i = '1234'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.hole')[i]; }
+  if (h) { const r = h.querySelector('.bd').getBoundingClientRect(); whack(h, r.left + r.width / 2, r.top + r.height / 2); }
+});
+
+function finish() {
+  if (!G || $('#game').hidden) return; clearTimeout(G.to); const g = G; G = null; try { speechSynthesis.cancel(); } catch (e) {} show('result');
+  const acc = g.n ? Math.round(g.right / g.n * 100) : 0;
+  const star = n => `<svg viewBox="0 0 100 100" class="${n}"><use href="#starI"/></svg>`;
+  const moleWin = `<svg class="winMole" viewBox="0 0 220 200"><g transform="translate(10 120)"><use href="#holeBack" width="200" height="70"/></g><g transform="translate(50 30)"><use href="#moleS" width="120" height="130"/></g><g transform="translate(10 120)"><use href="#holeFront" width="200" height="70"/></g></svg>`;
+  if (g.pk) {
+    const w = g.red === g.blue ? null : g.red > g.blue ? 'r' : 'b';
+    $('#rRib').textContent = w ? (w === 'r' ? '红队获胜！' : '蓝队获胜！') : '平局！'; $('#rRib').style.background = w === 'b' ? '' : w === 'r' ? 'linear-gradient(180deg,#ff7a8a,#e5484d)' : '';
+    $('#rTop').innerHTML = moleWin;
+    $('#rStats').innerHTML = `<div class="rs"><b style="color:var(--red)">${g.red}</b><span>红队</span></div><div class="rs"><b style="color:var(--blue)">${g.blue}</b><span>蓝队</span></div><div class="rs"><b>${g.n}</b><span>总题数</span></div>`;
+  } else {
+    const st = acc >= 90 ? 3 : acc >= 70 ? 2 : acc >= 50 ? 1 : 0;
+    $('#rRib').textContent = ['Keep Going!', 'Good!', 'Great Job!', 'Super Star!'][st]; $('#rRib').style.background = '';
+    $('#rTop').innerHTML = `<div class="stars">${[0, 1, 2].map(i => star(i < st ? 'on' : '')).join('')}</div><div class="rhead">${['继续加油！', '不错哦！', '很棒！', '太厉害了！'][st]}</div>`;
+    $('#rStats').innerHTML = `<div class="rs"><b>${g.score}</b><span>胡萝卜</span></div><div class="rs"><b>${acc}%</b><span>正确率 ${g.right}/${g.n}</span></div><div class="rs"><b>×${g.maxCombo}</b><span>最多连对</span></div>`;
+    document.querySelectorAll('.stars svg.on').forEach((s, i) => { s.style.animationDelay = (.25 + i * .3) + 's'; setTimeout(() => tone(1047 + i * 260, 0, .2, .1, 'triangle'), 250 + i * 300); });
+  }
+  const ws = Object.entries(g.wrong).sort((a, b) => b[1] - a[1]);
+  $('#wrongList').innerHTML = ws.length ? ws.map(([w, n]) => `<div class="ww f">${PIC[w] ? `<span>${PIC[w]}</span>` : ''}<span>${vowelHL(w)}</span><small>错 ${n} 次</small></div>`).join('') : '<div style="color:#8a7350">这一局没有错词，全部答对！</div>';
+  $('#rWrong').hidden = !ws.length;
+  $('#rWrong').onclick = () => { const list = ws.map(x => x[0]); let extra = shuffle(words().filter(w => !list.includes(w))); while (list.length < 4 && extra.length) list.push(extra.pop()); S.custom = list.join(', '); S.group = 'custom'; persist(); renderHome(); start(); };
+  sWin(); confetti(g.pk || acc >= 70 ? 180 : 60);
+}
+$('#gBack').onclick = finish; $('#homeGo').onclick = start; $('#rAgain').onclick = start; $('#rHome').onclick = () => { show('home'); renderHome(); };
+
+/* ---------------- 粒子 ---------------- */
+const fx = $('#fx'), fg = fx.getContext('2d'); let P = [], run = false, last = 0;
+const COLS = ['#ff4b4b', '#ff9a2e', '#ffd23a', '#3cc36b', '#3d8bff', '#a35bff'];
+function sizeFx() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+function go() { if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); } }
+function burst(x, y) { for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, v = rand(180, 420); P.push({ k: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: COLS[i % 6], t: 0, life: rand(.5, .9), s: rand(6, 12) }); } go(); }
+function carrots(h) { const tr = $('#pScore').getBoundingClientRect(), r = h.getBoundingClientRect(); for (let i = 0; i < 4; i++) setTimeout(() => { P.push({ k: 'c', x: r.left + r.width / 2, y: r.top, tx: tr.left + 28, ty: tr.top + tr.height / 2, t: 0, life: .65, ox: rand(-60, 60), oy: rand(-120, -40) }); go(); }, i * 60); }
+function confetti(n) { for (let i = 0; i < n; i++) P.push({ k: 'f', x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-30, 30), vy: rand(150, 280), r: rand(0, 6), vr: rand(-6, 6), c: COLS[i % 6], t: 0, life: rand(2.6, 4) }); go(); }
+function starPath(g, s) { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * .45 : s, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }
+function step(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; fg.clearRect(0, 0, innerWidth, innerHeight); P = P.filter(p => (p.t += dt) < p.life);
+  for (const p of P) { const u = p.t / p.life;
+    if (p.k === 's') { p.vx *= .92; p.vy = p.vy * .92 + 300 * dt; p.x += p.vx * dt; p.y += p.vy * dt; fg.save(); fg.translate(p.x, p.y); fg.rotate(u * 4); fg.globalAlpha = 1 - u; fg.fillStyle = p.c; starPath(fg, p.s); fg.fill(); fg.restore(); }
+    else if (p.k === 'c') { const e = u * u, x = p.x + p.ox * Math.sin(u * Math.PI) + (p.tx - p.x) * e, y = p.y + p.oy * Math.sin(u * Math.PI) + (p.ty - p.y) * e; fg.save(); fg.translate(x, y); fg.rotate(-.6 + u * 3); fg.globalAlpha = 1; fg.fillStyle = '#ff8a1f'; fg.beginPath(); fg.moveTo(0, -12); fg.lineTo(6, 10); fg.lineTo(-6, 10); fg.closePath(); fg.fill(); fg.fillStyle = '#3cc36b'; fg.beginPath(); fg.ellipse(0, 13, 5, 4, 0, 0, 6.283); fg.fill(); fg.restore(); }
+    else { p.x += (p.vx + Math.sin(p.t * 3 + p.r) * 30) * dt; p.y += p.vy * dt; p.r += p.vr * dt; const s = Math.abs(Math.cos(p.t * 5 + p.r)); fg.save(); fg.translate(p.x, p.y); fg.rotate(p.r); fg.globalAlpha = 1; fg.fillStyle = p.c; fg.fillRect(-6, -9 * s, 12, 18 * s + 1); fg.restore(); }
+  }
+  fg.globalAlpha = 1; if (P.length) requestAnimationFrame(step); else { run = false; fg.clearRect(0, 0, innerWidth, innerHeight); }
+}
+addEventListener('resize', sizeFx);
+sizeFx(); soundIcons(); renderHome();
+window.__G = () => G;
+}
+</script>
+</body>
+</html>
