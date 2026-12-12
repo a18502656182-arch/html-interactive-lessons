@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拼读打地鼠</title>
+<meta name="claude:search" content="少儿英语自然拼读课堂游戏，练短元音 CVC 单词。地鼠举着字母或单词冒出来，学生听读音、看图片，敲中正确的元音或单词，答对后单词按字母拆开再拼回去。有单人和红蓝双人 PK，可粘贴自己的单词表，结束显示正确率和错词并能错词再练。类似 phonics 打地鼠、拼读小游戏。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion：少儿英语课堂游戏，热闹、圆润、清楚
+   IDEA 游乐场里的打地鼠机：草地上一排洞，地鼠举着牌子冒出来
+   PICTURE 上方一张“单词卡”（图片 + 字母砖），下方一排会冒出来的地鼠
+   COLOUR 天空蓝、草地绿、泥土棕；元音一律用番茄红高亮，红蓝两队用珊瑚红和湖蓝
+   TYPE 字母用圆润无衬线（系统 Arial Rounded / Verdana），中文用系统黑体
+   LAYOUT 上：分数时间；中：单词卡；下：草地和地鼠；PK 时草地左右分开 */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{color-scheme:light;--sky1:#bfe6ff;--sky2:#e9f7ff;--grass:#7ccf5b;--grassD:#4fa83a;--soil:#6b4429;--ink:#23324a;--muted:#5f6d84;--vowel:#e8452f;--red:#ef5a4c;--redD:#c23d31;--blue:#2f8fe6;--blueD:#1d6dba;--gold:#f6b83d;--green:#24a866;--edge:#dbe5ef;--paper:#fffdf6}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%);color:var(--ink);font:18px/1.45 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.en{font-family:"Arial Rounded MT Bold","Nunito","Varela Round","Verdana","Trebuchet MS",sans-serif;letter-spacing:.02em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(3vw,16px,env(safe-area-inset-right)) 0 max(3vw,16px,env(safe-area-inset-left))}
+.big{background:var(--ink);color:#fff;border-radius:18px;padding:14px 34px;font-size:clamp(18px,2.6vmin,26px);font-weight:800;letter-spacing:.06em;box-shadow:0 6px 0 #0d1426}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #0d1426}
+.ghost{background:#fff;border:2px solid var(--edge);border-radius:14px;padding:10px 18px;font-weight:700}
+.chip{background:#fff;border:2px solid var(--edge);border-radius:12px;padding:8px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.icon{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--edge);display:flex;align-items:center;justify-content:center}
+.icon svg{width:22px;height:22px}
+.top{display:flex;align-items:center;gap:12px}
+/* 草地底 */
+.ground{position:fixed;left:0;right:0;bottom:0;height:38vh;background:linear-gradient(180deg,var(--grass),var(--grassD));z-index:-1;border-radius:50% 50% 0 0/14% 14% 0 0}
+.cloud{position:fixed;z-index:-1;background:#fff;border-radius:99px;opacity:.85}
+
+/* 首页 */
+#home{align-items:center;overflow:auto;padding-bottom:16px}
+#home .top{align-self:stretch;justify-content:flex-end}
+.hero{text-align:center}
+.hero h1{margin:0;font-size:clamp(40px,7.4vmin,82px);letter-spacing:.06em;line-height:1.1}
+.hero h1 span{color:var(--vowel)}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:clamp(15px,2vmin,20px)}
+.heroWord{display:flex;gap:10px;justify-content:center;margin:1.6vh 0 0}
+.set{width:min(820px,100%);background:#fff;border:2px solid var(--edge);border-radius:20px;padding:14px 18px;margin-top:14px;display:grid;gap:12px;box-shadow:0 8px 0 rgba(35,50,74,.06)}
+.srow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.srow>b{font-size:16px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+#customWrap textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--edge);border-radius:12px;padding:8px 10px;resize:vertical;-webkit-user-select:text;user-select:text}
+.note{font-size:13px;color:var(--muted);margin-top:4px}
+#voiceNote{font-size:13px;color:var(--muted)}
+#homeGo{margin:16px 0 6px}
+
+/* 字母砖 */
+.tile{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.55em;border-radius:.28em;background:#fff;border:.06em solid #cfd9e6;box-shadow:0 .08em 0 #cfd9e6;font-weight:900;color:var(--ink);transition:transform .45s cubic-bezier(.3,1.4,.5,1),margin .45s}
+.tile.v{color:var(--vowel);border-color:#f5b3a8;background:#fff3f0}
+.tile.blank{background:#fff8d9;border-color:var(--gold);border-style:dashed;color:transparent;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.tile.fill{animation:fill .45s}
+@keyframes fill{0%{transform:scale(.4)}60%{transform:scale(1.2)}}
+
+/* 游戏 */
+#game .top{justify-content:space-between}
+.stat{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:2px solid var(--edge);border-radius:99px;padding:6px 16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill small{color:var(--muted);font-weight:600;margin-right:6px}
+#combo{color:#b87700;border-color:#f6d58a;background:#fff8e6}
+#tbar{height:10px;border-radius:99px;background:#fff;border:2px solid var(--edge);overflow:hidden;margin-top:8px}
+#tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold));transform-origin:left;transition:transform .25s linear}
+#target{flex:none;display:flex;flex-direction:column;align-items:center;padding:1.6vh 0 0;position:relative}
+.trow{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,44px)}
+#pic{font-size:clamp(80px,17vmin,180px);line-height:1;width:1.2em;text-align:center;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
+#pic.none{display:none}
+#word{font-size:clamp(60px,13.5vmin,150px);display:flex;gap:.12em}
+#word.blend .tile{margin:0 -.06em}
+#say{width:clamp(70px,11vmin,110px);height:clamp(70px,11vmin,110px);border-radius:50%;background:var(--gold);box-shadow:0 6px 0 #c98d14;display:flex;align-items:center;justify-content:center;color:#5a3b00}
+#say:active{transform:translateY(4px);box-shadow:0 2px 0 #c98d14}
+#say svg{width:52%;height:52%}
+#say.playing{animation:pulse .6s 2}
+#tip{margin-top:1vh;font-weight:800;font-size:clamp(17px,2.6vmin,26px);color:var(--muted);white-space:nowrap;min-height:1.4em}
+#teach{position:absolute;right:0;top:8px;background:#fff;border:2px dashed var(--edge);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--muted)}
+#teach b{color:var(--ink);font-size:18px;filter:blur(6px);transition:filter .2s}
+#teach:hover b,#teach:active b{filter:none}
+#field{flex:1;min-height:0;display:flex;gap:2vw;align-items:flex-end;margin-top:1vh;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.lane{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-radius:24px 24px 0 0;position:relative;padding:54px 8px 0}
+.lane.r{background:linear-gradient(180deg,rgba(239,90,76,.0),rgba(239,90,76,.18))}
+.lane.b{background:linear-gradient(180deg,rgba(47,143,230,0),rgba(47,143,230,.18))}
+.lane .head{position:absolute;top:8px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}
+.lane .nm{font-weight:900;font-size:22px}
+.lane.r .nm{color:var(--redD)}.lane.b .nm{color:var(--blueD)}
+.lane .sc{font-size:clamp(30px,5vmin,52px);font-weight:900;font-variant-numeric:tabular-nums}
+.lane.r .sc{color:var(--red)}.lane.b .sc{color:var(--blue)}
+.lane.lock::after{content:"敲错啦，等一下";position:absolute;inset:0;border-radius:24px 24px 0 0;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:var(--muted);z-index:5}
+.holes{display:flex;justify-content:space-around;align-items:flex-end;gap:1vw}
+.hole{position:relative;flex:1;max-width:300px;aspect-ratio:1/1.08;display:flex;justify-content:center;cursor:pointer;touch-action:none}
+.hole .pit{position:absolute;left:4%;right:4%;bottom:4%;height:22%;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#2b1a0e,#4a2e1a 70%);box-shadow:0 4px 0 #3a2413}
+.hole .clip{position:absolute;left:0;right:0;top:0;bottom:15%;overflow:hidden;border-radius:0 0 50% 50%/0 0 22% 22%}
+.mole{position:absolute;left:10%;right:10%;bottom:0;transform:translateY(105%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.hole.up .mole{transform:translateY(4%)}
+.mole svg{width:100%;display:block}
+.sign{position:absolute;left:50%;top:-6%;transform:translateX(-50%);background:var(--paper);border:3px solid #c99a6b;border-radius:14px;padding:.08em .42em;font-weight:900;color:var(--ink);white-space:nowrap;box-shadow:0 4px 0 #c99a6b;font-size:clamp(26px,5vmin,56px)}
+.sign .v{color:var(--vowel)}
+.sign small{position:absolute;right:4px;top:0;font-size:12px;color:#a88;font-family:sans-serif}
+.lip{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#6fc04f,#4fa83a);border-radius:50% 50% 30% 30%/60% 60% 40% 40%;z-index:3}
+.hole.hit .mole{animation:bonk .5s}
+@keyframes bonk{30%{transform:translateY(22%) scaleY(.85)}}
+.hole.good .sign{background:#dff7e9;border-color:var(--green);box-shadow:0 4px 0 var(--green)}
+.hole.bad .mole{animation:laugh .5s}
+@keyframes laugh{25%,75%{transform:translateY(4%) rotate(-6deg)}50%{transform:translateY(4%) rotate(6deg)}}
+.hole.bad .sign{background:#ffe6e1;border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.hole.show .sign{outline:5px solid var(--green);outline-offset:3px}
+.stars{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:clamp(20px,3vmin,30px);color:var(--gold);z-index:4;animation:stars .9s forwards;pointer-events:none}
+@keyframes stars{from{opacity:1;transform:translate(-50%,0) rotate(0)}to{opacity:0;transform:translate(-50%,-40px) rotate(90deg)}}
+.hammer{position:fixed;width:clamp(60px,9vmin,96px);z-index:30;pointer-events:none;transform-origin:85% 85%;animation:swing .28s ease-in forwards}
+@keyframes swing{from{transform:rotate(-55deg)}to{transform:rotate(15deg)}}
+#flag{position:absolute;left:50%;top:0;transform:translate(-50%,-40%);padding:6px 20px;border-radius:99px;color:#fff;font-weight:900;font-size:clamp(20px,3vmin,30px);z-index:6;animation:pulse .4s}
+
+/* 结果 */
+#result{align-items:center;justify-content:center;overflow:auto;text-align:center;padding-bottom:20px}
+#result h2{margin:0;font-size:clamp(34px,6vmin,64px)}
+.rstats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.rs{background:#fff;border:2px solid var(--edge);border-radius:18px;padding:12px 22px;min-width:130px}
+.rs b{display:block;font-size:clamp(28px,4.4vmin,44px);font-variant-numeric:tabular-nums}
+.rs span{color:var(--muted);font-size:15px}
+#wrongBox{background:#fff;border:2px solid var(--edge);border-radius:20px;padding:14px 18px;width:min(860px,100%);margin:0 auto}
+#wrongBox h3{margin:0 0 10px;font-size:18px}
+#wrongList{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ww{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid #f0e4cf;border-radius:14px;padding:6px 14px;font-size:30px;font-weight:900}
+.ww small{font-size:14px;color:var(--muted);font-weight:600}
+.ww .v{color:var(--vowel)}
+#count{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;font-size:clamp(120px,30vmin,260px);font-weight:900;background:rgba(255,255,255,.5)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:rgba(35,50,74,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media(max-width:760px){.srow{grid-template-columns:1fr}#field{flex-direction:column}.lane{height:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="ground"></div>
+<div class="cloud" style="width:180px;height:44px;left:6vw;top:16vh"></div><div class="cloud" style="width:120px;height:34px;right:9vw;top:11vh"></div>
+
+<!-- 首页 -->
+<div class="scr" id="home">
+  <div class="top"><span id="voiceNote"></span><span style="flex:1"></span><button class="icon" id="hSound" aria-label="声音开关"></button><button class="icon" id="hFull" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="hero"><h1>拼读<span>打地鼠</span></h1><p>Phonics · 短元音 CVC 单词 · 课堂版</p></div>
+  <div class="heroWord en" style="font-size:clamp(40px,7vmin,72px)"><span class="tile">c</span><span class="tile v">a</span><span class="tile">t</span></div>
+  <div class="set">
+    <div class="srow"><b>模式</b><div class="chips" id="sMode"><button class="chip" data-v="solo">单人挑战</button><button class="chip" data-v="pk">红蓝 PK</button></div></div>
+    <div class="srow"><b>玩法</b><div class="chips" id="sPlay"><button class="chip" data-v="vowel">补元音 c _ t</button><button class="chip" data-v="word">听音选单词</button></div></div>
+    <div class="srow"><b>单词组</b><div class="chips" id="sGroup"></div></div>
+    <div class="srow" id="customWrap" hidden><b>我的单词</b><div><textarea id="sCustom" rows="3" class="en" placeholder="每行一个，或用逗号隔开：cat, map, bed, pig"></textarea><div class="note" id="customNote">“补元音”只用三个字母、中间是元音的单词（如 cat、bed）；其他单词会自动只在“听音选单词”里出现。</div></div></div>
+    <div class="srow"><b>读音</b><div class="chips" id="sVoice"><button class="chip" data-v="tts">电脑读</button><button class="chip" data-v="teacher">老师读</button></div></div>
+    <div class="srow"><b>时长</b><div class="chips" id="sTime"><button class="chip" data-v="60">60 秒</button><button class="chip" data-v="90">90 秒</button><button class="chip" data-v="q15">15 题</button></div></div>
+  </div>
+  <button class="big" id="homeGo">开始游戏</button>
+</div>
+
+<!-- 游戏 -->
+<div class="scr" id="game" hidden>
+  <div class="top"><button class="ghost" id="gBack">结束</button><div class="stat"><span class="pill" id="pScore"><small>得分</small><b>0</b></span><span class="pill" id="combo" hidden></span><span class="pill" id="pTime"><small>剩余</small><b></b></span></div><button class="icon" id="gSound" aria-label="声音开关"></button></div>
+  <div id="tbar"><i></i></div>
+  <div id="target"><div class="trow"><div id="pic"></div><div id="word" class="en"></div><button id="say" aria-label="再听一遍"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div><div id="tip"></div><div id="teach" hidden>老师看（按住显示）：<b class="en"></b></div></div>
+  <div id="field"></div>
+</div>
+
+<!-- 结果 -->
+<div class="scr" id="result" hidden>
+  <h2 id="rTitle"></h2>
+  <div class="rstats" id="rStats"></div>
+  <div id="wrongBox"><h3>需要再练的单词</h3><div id="wrongList"></div></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button class="big" id="rAgain">再来一局</button><button class="ghost" id="rWrong">错词再练</button><button class="ghost" id="rHome">返回设置</button></div>
+</div>
+<div id="count" hidden></div>
+<canvas id="fx"></canvas>
+<div id="toast"></div>
+
+<script>
+{
+"use strict";
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = (a, b) => a + Math.random() * (b - a);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const V = 'aeiou';
+const isCVC = w => /^[a-z]{3}$/.test(w) && !V.includes(w[0]) && V.includes(w[1]) && !V.includes(w[2]) && w[2] !== 'y' && w[2] !== 'w';
+
+/* ---------------- 词表（短元音 CVC，已逐个核对） ---------------- */
+const GROUPS = {
+  a: { name: '短元音 a', words: 'cat bat hat map bag van can cap rat ram pan man sad tag mat' },
+  e: { name: '短元音 e', words: 'bed hen pen net jet web leg ten red wet pet vet men peg yes' },
+  i: { name: '短元音 i', words: 'pig pin lip zip six fin bin kid wig dig fix big sit hit mix' },
+  o: { name: '短元音 o', words: 'dog log fox box pot hot top mop hop rod dot job pop cot nod' },
+  u: { name: '短元音 u', words: 'sun bus cup bug mug nut rug hug gum tub cub pup run jug mud' }
+};
+// 只给意思明确的词配图（系统自带表情，不同电脑样式略有差别）
+const PIC = { cat: '🐱', bat: '🦇', hat: '🎩', map: '🗺️', bag: '👜', van: '🚐', can: '🥫', cap: '🧢', rat: '🐀', ram: '🐏', pan: '🍳', man: '👨', sad: '😢', tag: '🏷️',
+  bed: '🛏️', hen: '🐔', pen: '🖊️', net: '🥅', jet: '✈️', web: '🕸️', leg: '🦵', ten: '🔟', red: '🟥', wet: '💦', yes: '✅',
+  pig: '🐷', pin: '📌', lip: '👄', zip: '🤐', six: '6️⃣', bin: '🗑️', kid: '🧒', dig: '⛏️', fix: '🔧',
+  dog: '🐶', fox: '🦊', box: '📦', pot: '🍲', hot: '🔥', hop: '🐇', rod: '🎣', dot: '⚫', job: '💼',
+  sun: '☀️', bus: '🚌', cup: '☕', bug: '🐛', nut: '🥜', hug: '🤗', tub: '🛁', cub: '🐻', run: '🏃' };
+// 常见 CVC 真词，用来生成“听音选单词”的干扰项（只换元音，尽量用真词）
+const DICT = new Set((Object.values(GROUPS).map(g => g.words).join(' ') + ' bad bed bid bud bag beg big bog bug bat bet bit but cap cop cup cut cot kit pat pet pit pot put pan pen pin pun ran rib rob rub rug rag rid red rod sat set sit sun sin tan ten tin ton tip top tap hat hit hot hut ham him hum hem hop hip hug hag jam jet jog jug lap lip lop log leg lag let lit lot mad mud men man mat met mix mop map nap net nut not nip pal peg pig pod pug sap sip sob sub tag tug ten van vet wag wig wet win web yam yes yet zip').split(' '));
+
+/* ---------------- 设置 ---------------- */
+const KEY = 'phonicsMole.v1';
+let S = { mode: 'solo', play: 'vowel', group: 'a', voice: 'tts', time: '60', sound: true, custom: '' };
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function words() {
+  let ws = S.group === 'mix' ? Object.values(GROUPS).flatMap(g => g.words.split(' ')) : S.group === 'custom' ? S.custom.toLowerCase().split(/[\s,，;；]+/).filter(w => /^[a-z]+$/.test(w)) : GROUPS[S.group].words.split(' ');
+  ws = [...new Set(ws)]; if (S.play === 'vowel') ws = ws.filter(isCVC); return ws;
+}
+
+/* ---------------- 声音 ---------------- */
+let ac = null, voice = null;
+function au() { if (!S.sound) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, d, v = .12, ty = 'sine', f2) { const a = au(); if (!a) return; const t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); }
+const sBonk = () => { tone(260, 0, .14, .3, 'triangle', 90); tone(1300, 0, .05, .08, 'square'); };
+const sGood = () => { tone(784, .05, .18, .14); tone(1175, .14, .35, .14); };
+const sBad = () => { tone(330, 0, .12, .12, 'square', 300); tone(262, .13, .25, .1, 'square', 220); };
+const sPop = () => tone(300, 0, .12, .08, 'sine', 700);
+const sWin = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .35, .12, 'triangle'));
+function pickVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; const en = vs.filter(v => /^en(-|_)/i.test(v.lang));
+  voice = en.find(v => /en-US/i.test(v.lang) && v.localService) || en.find(v => v.localService) || en.find(v => /en-US/i.test(v.lang)) || en[0] || null;
+  $('#voiceNote').textContent = voice ? `英文语音：${voice.name}` : '这台电脑没有英文语音，请选“老师读”';
+  if (!voice && S.voice === 'tts') { S.voice = 'teacher'; renderHome(); } }
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; setTimeout(pickVoice, 800); } else setTimeout(pickVoice, 0);
+function say(w) { if (S.voice !== 'tts' || !S.sound || !voice) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.voice = voice; u.lang = voice.lang; u.rate = .78; u.pitch = 1.05; speechSynthesis.speak(u); $('#say').classList.remove('playing'); void $('#say').offsetWidth; $('#say').classList.add('playing'); } catch (e) {} }
+const speaker = on => on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function soundIcons() { $('#hSound').innerHTML = $('#gSound').innerHTML = speaker(S.sound); }
+$('#hSound').onclick = $('#gSound').onclick = () => { S.sound = !S.sound; persist(); soundIcons(); };
+$('#hFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* ---------------- 首页 ---------------- */
+function chipSet(box, val, fn) { [...box.children].forEach(b => b.classList.toggle('on', b.dataset.v === val)); box.onclick = e => { const b = e.target.closest('.chip'); if (b) { fn(b.dataset.v); renderHome(); } }; }
+function renderHome() {
+  $('#sGroup').innerHTML = Object.entries(GROUPS).map(([k, g]) => `<button class="chip" data-v="${k}">${g.name.replace('短元音 ', '短 ')}</button>`).join('') + '<button class="chip" data-v="mix">五个混合</button><button class="chip" data-v="custom">我的单词</button>';
+  chipSet($('#sMode'), S.mode, v => S.mode = v); chipSet($('#sPlay'), S.play, v => S.play = v); chipSet($('#sGroup'), S.group, v => S.group = v);
+  chipSet($('#sVoice'), S.voice, v => { if (v === 'tts' && !voice) { toast('这台电脑没有英文语音，只能用“老师读”'); return; } S.voice = v; }); chipSet($('#sTime'), S.time, v => S.time = v);
+  $('#customWrap').hidden = S.group !== 'custom'; if (document.activeElement !== $('#sCustom')) $('#sCustom').value = S.custom;
+  persist();
+}
+$('#sCustom').addEventListener('input', () => { S.custom = $('#sCustom').value; persist(); const ws = words(); $('#customNote').textContent = `可用于当前玩法的单词：${ws.length} 个${ws.length < 4 ? '（至少需要 4 个）' : ''}`; });
+
+/* ---------------- 地鼠 ---------------- */
+const MOLE = `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="78" rx="44" ry="46" fill="#9a6a43"/><ellipse cx="60" cy="92" rx="28" ry="26" fill="#d9b08a"/><ellipse cx="38" cy="58" rx="6.5" ry="7.5" fill="#1d1d1d" class="eye"/><ellipse cx="82" cy="58" rx="6.5" ry="7.5" fill="#1d1d1d" class="eye"/><circle cx="40" cy="55.5" r="2.2" fill="#fff"/><circle cx="84" cy="55.5" r="2.2" fill="#fff"/><ellipse cx="60" cy="72" rx="9" ry="6.5" fill="#f08aa0"/><rect x="55" y="79" width="10" height="9" rx="2" fill="#fff"/><line x1="60" y1="79" x2="60" y2="88" stroke="#ddd"/><g stroke="#5b3a22" stroke-width="2" stroke-linecap="round"><line x1="44" y1="74" x2="26" y2="70"/><line x1="44" y1="78" x2="26" y2="80"/><line x1="76" y1="74" x2="94" y2="70"/><line x1="76" y1="78" x2="94" y2="80"/></g><ellipse cx="30" cy="34" rx="9" ry="8" fill="#9a6a43"/><ellipse cx="90" cy="34" rx="9" ry="8" fill="#9a6a43"/><ellipse cx="34" cy="96" rx="11" ry="8" fill="#b9845a"/><ellipse cx="86" cy="96" rx="11" ry="8" fill="#b9845a"/></svg>`;
+const HAMMER = `<svg viewBox="0 0 100 100"><rect x="44" y="30" width="10" height="64" rx="4" fill="#a0703f" transform="rotate(35 49 62)"/><g transform="rotate(35 50 30)"><rect x="18" y="12" width="64" height="34" rx="10" fill="#ef5a4c"/><rect x="18" y="12" width="12" height="34" rx="6" fill="#f6b83d"/><rect x="70" y="12" width="12" height="34" rx="6" fill="#f6b83d"/></g></svg>`;
+const vowelHL = w => w.replace(/[aeiou]/g, m => `<span class="v">${m}</span>`);
+
+/* ---------------- 游戏 ---------------- */
+let G = null;
+function show(id) { ['home', 'game', 'result'].forEach(k => $('#' + k).hidden = k !== id); }
+async function start() {
+  const W = words(); if (W.length < 4) { toast(S.play === 'vowel' ? '“补元音”至少需要 4 个三字母 CVC 单词' : '至少需要 4 个单词'); show('home'); renderHome(); return; }
+  au(); const pk = S.mode === 'pk';
+  G = { W, deck: shuffle(W), pk, score: 0, n: 0, right: 0, combo: 0, maxCombo: 0, wrong: {}, red: 0, blue: 0, lock: { r: 0, b: 0 }, busy: true, left: S.time.startsWith('q') ? 0 : +S.time, qLeft: S.time.startsWith('q') ? +S.time.slice(1) : null };
+  show('game'); buildField(); $('#pScore').hidden = pk; $('#teach').hidden = S.voice !== 'teacher'; $('#say').hidden = S.voice !== 'tts';
+  $('#word').innerHTML = ''; $('#pic').textContent = ''; $('#tip').textContent = '';
+  const c = $('#count'); for (const k of ['3', '2', '1']) { c.textContent = k; c.hidden = false; sPop(); await sleep(650); } c.hidden = true;
+  G.end = G.left ? performance.now() + G.left * 1000 : 0; $('#pTime small').textContent = G.end ? '剩余' : '进度'; next(); tick();
+}
+function tick() { if (!G || $('#game').hidden) return; if (G.end) { const r = Math.max(0, G.end - performance.now()); $('#pTime b').textContent = Math.ceil(r / 1000) + ' 秒'; $('#tbar i').style.transform = `scaleX(${r / (G.left * 1000)})`; if (r <= 0) return finish(); } requestAnimationFrame(tick); }
+function hud() {
+  $('#pScore b').textContent = G.score; if (!G.end) { $('#pTime b').textContent = `${G.n} / ${G.qLeft} 题`; $('#tbar i').style.transform = `scaleX(${1 - G.n / G.qLeft})`; }
+  const cb = $('#combo'); cb.hidden = G.pk || G.combo < 3; cb.textContent = `连对 ${G.combo}`;
+  if (G.pk) { $('#rSc').textContent = G.red; $('#bSc').textContent = G.blue; }
+}
+function options(w) {
+  if (S.play === 'vowel') return V.split('');
+  const swaps = V.split('').filter(v => v !== w[1]).map(v => w[0] + v + w.slice(2)).filter(x => x !== w && DICT.has(x));
+  let opts = [w, ...shuffle(swaps).slice(0, 3)];
+  const others = shuffle(G.W.filter(x => !opts.includes(x) && (x[0] === w[0] || x.slice(-1) === w.slice(-1))));
+  for (const x of [...others, ...shuffle(G.W)]) { if (opts.length >= 4) break; if (!opts.includes(x)) opts.push(x); }
+  return shuffle(opts.slice(0, 4));
+}
+function buildField() {
+  const n = S.play === 'vowel' ? 5 : 4, lane = (side, keys) => `<div class="lane ${side || ''}">${side ? `<div class="head"><span class="nm">${side === 'r' ? '红队' : '蓝队'}</span><span class="sc" id="${side}Sc">0</span></div>` : ''}<div class="holes">${Array.from({ length: n }, (_, i) => `<div class="hole" data-i="${i}" data-s="${side || ''}"><div class="clip"><div class="mole">${MOLE}<div class="sign en"></div></div></div><div class="pit"></div><div class="lip"></div></div>`).join('')}</div></div>`;
+  $('#field').innerHTML = G.pk ? lane('r') + lane('b') : lane('');
+  // 地鼠的牌子在 clip 外也要可见：把牌子放到洞口上方
+  document.querySelectorAll('.hole').forEach(h => { const sg = h.querySelector('.sign'); h.appendChild(sg); sg.style.top = 'auto'; sg.style.bottom = '64%'; sg.style.zIndex = 4; });
+}
+function next() {
+  if (G.qLeft && G.n >= G.qLeft) return finish();
+  if (!G.deck.length) G.deck = shuffle(G.W); let w = G.deck.pop(); if (w === G.prev && G.deck.length) w = G.deck.pop(); G.prev = w; G.cur = w; G.busy = false; G.lock = { r: 0, b: 0 };
+  const opts = options(w); G.opts = opts;
+  // 单词卡
+  const pic = PIC[w]; $('#pic').textContent = pic || ''; $('#pic').className = pic ? '' : 'none';
+  if (S.play === 'vowel') $('#word').innerHTML = w.split('').map((c, i) => `<span class="tile${i === 1 ? ' blank' : ''}">${i === 1 ? '?' : c}</span>`).join('');
+  else $('#word').innerHTML = w.split('').map(() => `<span class="tile blank">?</span>`).join('');
+  $('#word').classList.remove('blend'); $('#tip').textContent = S.play === 'vowel' ? '中间缺了哪个元音？' : '听一听，敲中这个单词';
+  $('#teach b').textContent = w;
+  document.querySelectorAll('.lane').forEach(l => l.classList.remove('lock')); $('#flag')?.remove();
+  // 地鼠依次冒出来
+  document.querySelectorAll('.holes').forEach(hs => { const o = G.pk ? shuffle(opts) : opts; [...hs.children].forEach((h, i) => { h.className = 'hole'; h.dataset.v = o[i];
+    const sg = h.querySelector('.sign'), side = h.dataset.s, kl = side === 'r' ? '12345'[i] : side === 'b' ? '67890'[i] : (S.play === 'vowel' ? '' : String(i + 1));
+    sg.innerHTML = vowelHL(o[i]) + (kl ? `<small>${kl}</small>` : ''); sg.style.opacity = 0; setTimeout(() => { h.classList.add('up'); sg.style.opacity = 1; sg.style.transition = 'opacity .2s'; sPop(); }, 120 + i * 110); }); });
+  setTimeout(() => say(w), 350);
+  if (G.pk) { clearTimeout(G.to); G.to = setTimeout(() => { if (G && !G.busy) reveal(); }, 12000); }
+  hud();
+}
+function hammerAt(x, y) { const h = document.createElement('div'); h.className = 'hammer'; h.innerHTML = HAMMER; h.style.left = (x - 70) + 'px'; h.style.top = (y - 80) + 'px'; document.body.appendChild(h); setTimeout(() => h.remove(), 380); }
+function whack(h, x, y) {
+  if (!G || G.busy || !h.classList.contains('up')) return; const side = h.dataset.s;
+  if (G.pk && G.lock[side] > performance.now()) return;
+  if (x != null) hammerAt(x, y); sBonk(); h.classList.remove('hit'); void h.offsetWidth; h.classList.add('hit');
+  const v = h.dataset.v, ok = S.play === 'vowel' ? v === G.cur[1] : v === G.cur;
+  if (ok) {
+    G.busy = true; G.n++; G.right++; h.classList.add('good'); const st = document.createElement('div'); st.className = 'stars'; st.textContent = '★ ★ ★'; h.appendChild(st); setTimeout(() => st.remove(), 900);
+    h.querySelectorAll('.eye').forEach(e => { e.setAttribute('ry', '1.5'); });
+    if (G.pk) { G[side === 'r' ? 'red' : 'blue']++; clearTimeout(G.to); flag(side); } else { G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.score += 10 + Math.min(G.combo, 10); }
+    sGood(); blend(); hud(); setTimeout(() => { if (G) { hideMoles(); setTimeout(() => G && next(), 380); } }, 1700);
+  } else {
+    h.classList.add('bad'); sBad(); (G.wrong[G.cur] = (G.wrong[G.cur] || 0) + 1);
+    if (G.pk) { G.lock[side] = performance.now() + 1300; const l = h.closest('.lane'); l.classList.add('lock'); setTimeout(() => l.classList.remove('lock'), 1300); }
+    else { G.combo = 0; G.n++; G.busy = true; hud(); setTimeout(() => reveal(), 650); }
+  }
+}
+function reveal() { // 显示正确答案，再拼读一遍
+  G.busy = true; document.querySelectorAll('.hole').forEach(h => { if ((S.play === 'vowel' ? h.dataset.v === G.cur[1] : h.dataset.v === G.cur)) h.classList.add('show'); });
+  if (G.pk) { G.n++; G.wrong[G.cur] = (G.wrong[G.cur] || 0) + 1; }
+  blend(); setTimeout(() => { if (G) { hideMoles(); setTimeout(() => G && next(), 380); } }, 2000);
+}
+async function blend() { // 字母砖补齐 → 拆开 → 拼回去
+  const w = G.cur, box = $('#word');
+  box.innerHTML = w.split('').map((c, i) => `<span class="tile${V.includes(c) ? ' v' : ''}${(S.play === 'vowel' ? i === 1 : true) ? ' fill' : ''}">${c}</span>`).join('');
+  $('#tip').textContent = w.split('').join(' - ') + '  →  ' + w;
+  await sleep(700); box.classList.add('blend'); say(w);
+}
+function hideMoles() { document.querySelectorAll('.hole').forEach(h => { h.classList.remove('up'); h.querySelector('.sign').style.opacity = 0; h.querySelectorAll('.eye').forEach(e => e.setAttribute('ry', '7.5')); }); }
+function flag(side) { const f = document.createElement('div'); f.id = 'flag'; f.style.background = side === 'r' ? 'var(--red)' : 'var(--blue)'; f.textContent = side === 'r' ? '红队得分！' : '蓝队得分！'; $('#target').appendChild(f); }
+$('#field').addEventListener('pointerdown', e => { const h = e.target.closest('.hole'); if (h) { e.preventDefault(); whack(h, e.clientX, e.clientY); } });
+$('#say').onclick = () => G && say(G.cur);
+addEventListener('keydown', e => {
+  if (!G || $('#game').hidden || e.repeat) return; const k = e.key.toLowerCase(); let h = null;
+  if (e.key === ' ') { e.preventDefault(); say(G.cur); return; }
+  if (G.pk) { let i = '12345'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.lane.r .hole')[i]; else { i = '67890'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.lane.b .hole')[i]; } }
+  else if (S.play === 'vowel') { const i = V.indexOf(k); if (i >= 0) h = [...document.querySelectorAll('.hole')].find(x => x.dataset.v === k); }
+  else { const i = '1234'.indexOf(k); if (i >= 0) h = document.querySelectorAll('.hole')[i]; }
+  if (h) { const r = h.getBoundingClientRect(); whack(h, r.left + r.width / 2, r.top + r.height * .35); }
+});
+
+function finish() {
+  if (!G || $('#game').hidden) return; clearTimeout(G.to); const g = G; G = null; try { speechSynthesis.cancel(); } catch (e) {} show('result');
+  const acc = g.n ? Math.round(g.right / g.n * 100) : 0;
+  if (g.pk) { $('#rTitle').innerHTML = g.red === g.blue ? '平局！' : `<span style="color:${g.red > g.blue ? 'var(--red)' : 'var(--blue)'}">${g.red > g.blue ? '红队' : '蓝队'}</span> 获胜！`;
+    $('#rStats').innerHTML = `<div class="rs"><b style="color:var(--red)">${g.red}</b><span>红队</span></div><div class="rs"><b style="color:var(--blue)">${g.blue}</b><span>蓝队</span></div><div class="rs"><b>${g.n}</b><span>总题数</span></div>`; }
+  else { $('#rTitle').textContent = acc >= 90 ? 'Super! 太棒了！' : acc >= 70 ? 'Good job! 很不错！' : 'Keep going! 继续加油！';
+    $('#rStats').innerHTML = `<div class="rs"><b>${g.score}</b><span>得分</span></div><div class="rs"><b>${acc}%</b><span>正确率 ${g.right}/${g.n}</span></div><div class="rs"><b>${g.maxCombo}</b><span>最多连对</span></div>`; }
+  const ws = Object.entries(g.wrong).sort((a, b) => b[1] - a[1]);
+  $('#wrongList').innerHTML = ws.length ? ws.map(([w, n]) => `<div class="ww en">${PIC[w] ? `<span>${PIC[w]}</span>` : ''}${vowelHL(w)}<small>错 ${n} 次</small></div>`).join('') : '<div style="color:var(--muted)">这一局没有错词，全部答对！</div>';
+  $('#rWrong').hidden = !ws.length;
+  $('#rWrong').onclick = () => { const list = ws.map(x => x[0]); let extra = shuffle(words().filter(w => !list.includes(w))); while (list.length < 4 && extra.length) list.push(extra.pop()); S.custom = list.join(', '); S.group = 'custom'; persist(); renderHome(); start(); };
+  sWin(); confetti(g.pk || acc >= 70 ? 160 : 60);
+}
+$('#gBack').onclick = finish; $('#homeGo').onclick = start; $('#rAgain').onclick = start; $('#rHome').onclick = () => { show('home'); renderHome(); };
+
+/* ---------------- 彩纸 ---------------- */
+const fx = $('#fx'), fg = fx.getContext('2d'); let P = [], run = false, last = 0;
+function sizeFx() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+function confetti(n) { const C = ['#ef5a4c', '#2f8fe6', '#f6b83d', '#24a866', '#8a5cf0']; for (let i = 0; i < n; i++) P.push({ x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-30, 30), vy: rand(140, 260), r: rand(0, 6), vr: rand(-6, 6), c: C[i % 5], t: 0, life: rand(2.6, 4) }); if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); } }
+function step(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; fg.clearRect(0, 0, innerWidth, innerHeight); P = P.filter(p => (p.t += dt) < p.life);
+  for (const p of P) { p.x += (p.vx + Math.sin(p.t * 3 + p.r) * 30) * dt; p.y += p.vy * dt; p.r += p.vr * dt; const s = Math.abs(Math.cos(p.t * 5 + p.r)); fg.save(); fg.translate(p.x, p.y); fg.rotate(p.r); fg.fillStyle = p.c; fg.fillRect(-5, -8 * s, 10, 16 * s + 1); fg.restore(); }
+  if (P.length) requestAnimationFrame(step); else { run = false; fg.clearRect(0, 0, innerWidth, innerHeight); } }
+addEventListener('resize', sizeFx);
+
+sizeFx(); soundIcons(); renderHome();
+window.__G = () => G;
+}
+</script>
+</body>
+</html>
