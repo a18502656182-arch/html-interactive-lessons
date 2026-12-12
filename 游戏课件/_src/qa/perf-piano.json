@@ -1,0 +1,37 @@
+{
+  "chromium": "160.0.8195.19",
+  "throttle": 2,
+  "errors": [],
+  "trials": [
+    {
+      "game": "piano",
+      "lite": true,
+      "segments": [
+        {
+          "lo": 1,
+          "frames": 472,
+          "fps": 45.8,
+          "p95ms": 50
+        },
+        {
+          "lo": 6,
+          "frames": 461,
+          "fps": 43.2,
+          "p95ms": 50.1
+        },
+        {
+          "lo": 11,
+          "frames": 497,
+          "fps": 48.2,
+          "p95ms": 50
+        },
+        {
+          "lo": 16,
+          "frames": 458,
+          "fps": 46.1,
+          "p95ms": 50
+        }
+      ]
+    }
+  ]
+}

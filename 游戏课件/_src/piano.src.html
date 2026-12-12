@@ -6,268 +6,19 @@
 <title>识谱小勇士</title>
 <meta name="claude:search" content="五线谱识音的课堂闯关游戏。音符精灵沿着五线谱的线和间朝小勇士走来，学生按彩虹色音名按钮或钢琴键说出它是什么音，答对就发射魔法音符把它打爆。支持高音谱号、低音谱号、混合和自选音，有单人闯关和红蓝双人对战，结束给星级评价并列出最容易错的音。类似识谱打怪、音乐课游戏。">
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>
-/*__FONT__*/
-/* VOICE occasion：给琴童和小学生的闯关游戏，像一款真正的手游
-   IDEA 童话王国的魔法卷轴：五线谱是一卷羊皮纸，音符是沿着线和间走来的小精灵
-   PICTURE 黄昏的城堡山谷全景；中间一卷大卷轴；左下是小勇士；底部是木框里的彩虹音名宝石
-   COLOUR 黄昏紫蓝天空、薄荷绿山丘、羊皮纸米黄；彩虹音名色 C红 D橙 E黄 F绿 G青 A蓝 B紫；金色做分数
-   TYPE 英文和数字用内嵌的 Fredoka；中文标题做游戏 logo 式粗描边
-   LAYOUT 上 HUD，中卷轴，下答题台；PK 时答题台左右两队 */
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-:root{color-scheme:light;--ink:#2a1f5c;--ink2:#4a3f8a;--gold:#ffc83d;--goldD:#e59a12;--wood:#8a5a32;--woodD:#5e3a1c;--paper:#fbf0d2;--red:#ff5b5b;--blue:#3d8bff;
-  --cC:#ff4d5e;--cD:#ff9a2e;--cE:#ffd23a;--cF:#4ccf63;--cG:#26c6d4;--cA:#3f7bff;--cB:#a35bff}
-html,body{height:100%;margin:0}
-body{background:#5b63d8;color:var(--ink);font:18px/1.4 "Fredoka","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.f{font-family:"Fredoka",sans-serif;font-weight:700}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.cloudm{animation:drift 60s linear infinite}
-.cloudm.s{animation-duration:90s}
-@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
-.twk{animation:twk 2.4s ease-in-out infinite}
-@keyframes twk{50%{opacity:.2}}
-.flagw{animation:flag 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-@keyframes flag{50%{transform:skewY(8deg) scaleX(.9)}}
-.scr{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(2.4vw,16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(2.4vw,16px,env(safe-area-inset-left))}
-
-/* 通用按钮 */
-.cta{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffd66b,#ff9f1c 60%,#f27c00);color:#5a2a00;border-radius:999px;padding:.55em 1.8em;font-size:clamp(22px,3.4vmin,36px);font-weight:700;letter-spacing:.06em;
-  box-shadow:0 .2em 0 #b95400,0 .45em .9em rgba(60,20,0,.35),inset 0 .12em 0 rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.cta::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-40%}100%{left:130%}}
-.cta:active{transform:translateY(.15em);box-shadow:0 .05em 0 #b95400,inset 0 .12em 0 rgba(255,255,255,.7)}
-.soft{background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:.5em 1.2em;font-weight:700;font-size:clamp(15px,2vmin,19px);box-shadow:0 .2em 0 rgba(42,31,92,.25)}
-.round{width:clamp(44px,6vmin,58px);height:clamp(44px,6vmin,58px);border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 .2em 0 rgba(42,31,92,.25);color:var(--ink)}
-.round svg{width:46%;height:46%}
-
-/* LOGO 字：粗描边 + 渐变填充 */
-.logo{position:relative;display:inline-block;font-weight:900;letter-spacing:.06em;line-height:1.05;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif}
-.logo::before{content:attr(data-t);position:absolute;inset:0;-webkit-text-stroke:.22em #2a1f5c;color:#2a1f5c;z-index:0;text-shadow:0 .12em 0 #2a1f5c,0 .2em .3em rgba(0,0,0,.35)}
-.logo span{position:relative;z-index:1;background:linear-gradient(180deg,#fff7c9 0%,#ffd84a 45%,#ff9e1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ribbon{display:inline-block;background:linear-gradient(180deg,#ff6b8b,#e8406a);color:#fff;padding:.25em 1.4em;font-weight:700;letter-spacing:.2em;position:relative;box-shadow:0 .15em 0 #a81f45;font-size:clamp(14px,2.2vmin,22px)}
-.ribbon::before,.ribbon::after{content:"";position:absolute;top:.3em;border:.75em solid #c92d55;z-index:-1}
-.ribbon::before{left:-1em;border-left-color:transparent}
-.ribbon::after{right:-1em;border-right-color:transparent}
-
-/* 首页 */
-#home{align-items:center;justify-content:center;overflow:auto}
-#home .topbar{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(2.4vw,16px);display:flex;gap:10px}
-.homeGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:3vw;align-items:center;width:min(1300px,100%)}
-.brand{text-align:center;position:relative}
-.brand .logo{font-size:clamp(54px,10vmin,128px)}
-.brand .heroBig{width:clamp(150px,26vmin,280px);display:block;margin:1vh auto 0;filter:drop-shadow(0 12px 10px rgba(30,20,80,.35))}
-.brand .peek{position:absolute;right:6%;bottom:8%;width:clamp(70px,11vmin,120px);animation:hop 1.4s ease-in-out infinite}
-@keyframes hop{50%{transform:translateY(-12%)}}
-.panel{background:rgba(255,255,255,.97);border-radius:28px;padding:clamp(14px,2.4vmin,26px);box-shadow:0 .5em 0 rgba(42,31,92,.25),0 1.4em 2.4em rgba(30,20,80,.3);border:4px solid #fff}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.mode{border-radius:20px;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;background:#f1eeff;border:3px solid transparent;transition:transform .15s}
-.mode.on{background:#fff4d1;border-color:var(--gold);box-shadow:0 .25em 0 var(--goldD)}
-.mode:hover{transform:translateY(-2px)}
-.mode svg{width:58px;height:58px;flex:none}
-.mode b{display:block;font-size:clamp(18px,2.4vmin,24px);color:var(--ink)}
-.mode span{font-size:14px;color:#6b6396}
-.rows{display:grid;gap:10px}
-.r{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:10px}
-.r>b{font-size:15px;color:#6b6396;font-weight:700}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border-radius:999px;padding:.42em 1em;background:#efeaff;color:var(--ink2);font-weight:700;font-size:clamp(13px,1.7vmin,16px);white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(42,31,92,.08)}
-.chip.on{background:linear-gradient(180deg,#7d6bff,#5a46e6);color:#fff;box-shadow:0 3px 0 #3a2bb0}
-#customBox{display:flex;gap:4px;flex-wrap:wrap}
-#customBox .chip{padding:.3em .6em;font-size:13px;min-width:40px}
-.go{display:flex;justify-content:center;margin-top:16px}
-
-/* HUD */
-.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:5}
-.badge{display:flex;align-items:center;gap:.4em;background:rgba(32,20,80,.55);border:3px solid rgba(255,255,255,.5);border-radius:999px;padding:.15em .9em .15em .2em;color:#fff;font-size:clamp(22px,3.4vmin,36px);font-weight:700;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.badge svg{width:1.5em;height:1.5em}
-#combo{background:linear-gradient(180deg,#ff8a3d,#ff4f2e);border-color:#ffd2a6}
-#combo.pop{animation:bump .35s}
-@keyframes bump{50%{transform:scale(1.2)}}
-.ring{position:relative;width:clamp(62px,9vmin,92px);height:clamp(62px,9vmin,92px)}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(20px,3.2vmin,32px);text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.hudR{display:flex;gap:10px}
-
-/* 卷轴 */
-#stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
-#scroll{position:relative;width:min(88vw,calc((100vh - 360px) * 2.94));aspect-ratio:1000/340;max-height:100%}
-#scroll .paper{position:absolute;inset:0 2.6%;background:radial-gradient(ellipse at 50% 40%,#fff9e6,#f6e5bb 70%,#ecd29a);border-radius:6px;box-shadow:inset 0 0 0 3px rgba(150,100,40,.18),inset 0 -14px 26px rgba(150,100,40,.18),0 18px 30px rgba(30,20,80,.35)}
-#scroll .rod{position:absolute;top:-5%;bottom:-5%;width:4.2%;border-radius:999px;background:linear-gradient(90deg,#6b3f1c,#c98a4a 40%,#8a5a32 70%,#5e3a1c);box-shadow:0 10px 18px rgba(30,20,80,.35)}
-#scroll .rod::before,#scroll .rod::after{content:"";position:absolute;left:12%;right:12%;height:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe27a,#d99a1e)}
-#scroll .rod::before{top:-3%}#scroll .rod::after{bottom:-3%}
-#scroll .rod.l{left:0}#scroll .rod.r{right:0}
-#staff{position:absolute;inset:0 2.6%;width:94.8%;height:100%;overflow:visible}
-#hero{position:absolute;left:max(0px,calc(50% - min(44vw,calc((100vh - 360px) * 1.47)) - 2vw));bottom:0;width:clamp(100px,16vmin,180px);z-index:6;filter:drop-shadow(0 10px 8px rgba(30,20,80,.35));transform-origin:50% 100%}
-#hero.atk{animation:atk .35s}
-@keyframes atk{40%{transform:rotate(-6deg) scale(1.06)}}
-#hero.hurt{animation:hurt .5s}
-@keyframes hurt{20%,60%{transform:translateX(-10px);filter:drop-shadow(0 0 12px #ff3b3b)}40%,80%{transform:translateX(10px)}}
-#heroB{position:absolute;right:max(0px,calc(50% - min(44vw,calc((100vh - 360px) * 1.47)) - 2vw));bottom:0;width:clamp(100px,16vmin,180px);z-index:6;transform:scaleX(-1);filter:drop-shadow(0 10px 8px rgba(30,20,80,.35))}
-#heroB.atk{animation:atkB .35s}
-@keyframes atkB{40%{transform:scaleX(-1) rotate(-6deg) scale(1.06)}}
-#say{position:absolute;left:50%;top:4%;transform:translate(-50%,0);font-size:clamp(24px,4vmin,42px);font-weight:700;color:var(--ink);white-space:nowrap;background:#fff;border-radius:999px;padding:.12em .9em;box-shadow:0 .14em 0 rgba(42,31,92,.2),0 .3em .8em rgba(42,31,92,.2);z-index:6;pointer-events:none}
-#say:empty{display:none}
-#say.on{animation:sayIn .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes sayIn{from{transform:translate(-50%,0) scale(.4);opacity:0}}
-.flyNote{position:fixed;left:0;top:0;z-index:20;width:clamp(44px,6vmin,66px);pointer-events:none;filter:drop-shadow(0 0 10px #ffe17a)}
-
-/* 答题台 */
-#deck{position:relative;z-index:5;margin-top:10px}
-.board{background:linear-gradient(180deg,#a8703f,#8a5a32 40%,#6e4424);border-radius:26px;padding:clamp(10px,1.6vmin,16px);box-shadow:inset 0 3px 0 rgba(255,220,170,.4),inset 0 -6px 0 rgba(0,0,0,.25),0 10px 20px rgba(30,20,80,.35);position:relative}
-.board::before{content:"";position:absolute;inset:6px;border-radius:20px;border:2px dashed rgba(255,220,170,.25);pointer-events:none}
-.gems{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,14px);position:relative}
-.gem{--c:#999;position:relative;height:clamp(70px,13vh,118px);border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 80%,#000) 100%);
-  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#000),0 10px 14px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .08s}
-.gem::before{content:"";position:absolute;left:12%;right:12%;top:7%;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0))}
-.gem b{font-size:clamp(30px,5.4vmin,56px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-.gem small{font-size:clamp(12px,1.7vmin,17px);opacity:.92;margin-top:2px;font-weight:600}
-.gem i{position:absolute;right:8px;top:6px;font-style:normal;font-size:12px;opacity:.75}
-.gem:active,.gem.down{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000),inset 0 3px 0 rgba(255,255,255,.55)}
-.gem.right{animation:glow .7s}
-@keyframes glow{0%,100%{filter:none}40%{filter:brightness(1.3) drop-shadow(0 0 14px #fff)}}
-.gem.wrong{animation:no .4s;filter:grayscale(.6)}
-@keyframes no{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.gem.hintOn{outline:5px solid #fff;outline-offset:3px;animation:glow 1s 2}
-/* 钢琴 */
-.piano{position:relative;height:clamp(140px,24vh,230px);display:flex;background:#1b1430;border-radius:16px;padding:12px 10px 10px;box-shadow:inset 0 -6px 0 #000,0 10px 20px rgba(30,20,80,.35)}
-.piano::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:6px;background:#b3243a;border-radius:4px}
-.wk{flex:1;position:relative;margin:0 2px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#f4f2fb,#fff 30%,#fff 85%,#e6e2f2);box-shadow:inset 0 -6px 0 #d8d2ea,0 2px 0 #000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:10px}
-.wk em{width:62%;height:6px;border-radius:3px;background:var(--c);margin-bottom:6px}
-.wk span{font-size:clamp(12px,1.8vmin,18px);color:#5b5480;font-weight:700}
-.wk.down{background:linear-gradient(180deg,#e6e2f2,#f2eff9);box-shadow:inset 0 -2px 0 #d8d2ea}
-.wk.right{background:linear-gradient(180deg,#e7fff0,#b9f5cf)}
-.wk.wrong{background:linear-gradient(180deg,#ffe6e6,#ffc4c4)}
-.bk{position:absolute;top:12px;height:58%;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#3a3158,#0e0a1c);box-shadow:inset 0 -5px 0 #000,0 3px 4px rgba(0,0,0,.5);z-index:2;transform:translateX(-50%)}
-.bk.down{background:#4b4270}
-/* PK */
-.pk{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw}
-.pk .board{padding:10px}
-.pk .gems{gap:6px}
-.pk .gem{height:clamp(58px,10.5vh,96px);border-radius:16px}
-.pk .gem b{font-size:clamp(22px,3.8vmin,40px)}
-.team{display:flex;justify-content:space-between;align-items:center;margin:0 6px 6px}
-.team span:first-child{color:#fff;font-weight:700;font-size:clamp(16px,2.2vmin,22px);padding:.15em 1em;border-radius:999px;background:var(--tc);box-shadow:0 3px 0 rgba(0,0,0,.25)}
-.team .sc{color:#fff;text-shadow:0 3px 0 var(--tc),0 0 2px var(--tc);-webkit-text-stroke:2px var(--tc);paint-order:stroke}
-.team .sc{font-size:clamp(28px,4.6vmin,48px)}
-.pk .board.tR{background:linear-gradient(180deg,#ff8a8a,#e5484d 45%,#b52f35)}
-.pk .board.tB{background:linear-gradient(180deg,#86b6ff,#3d7cf0 45%,#2a58b8)}
-.pk .board.lock::after{content:"答错啦 · 冷却中";position:absolute;inset:0;border-radius:26px;background:rgba(20,10,40,.72);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(18px,2.6vmin,26px);z-index:3}
-
-/* 倒计时 */
-#count{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(30,20,80,.25);pointer-events:none}
-#count b{font-size:clamp(130px,30vmin,300px);color:#fff;-webkit-text-stroke:.06em #2a1f5c;text-shadow:0 .08em 0 #2a1f5c;animation:cd .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes cd{from{transform:scale(2.2);opacity:0}}
-
-/* 结果 */
-#result{align-items:center;justify-content:center;overflow:auto}
-.res{width:min(920px,100%);background:linear-gradient(180deg,#fffaf0,#f8ebc8);border-radius:30px;padding:clamp(18px,3vmin,34px);text-align:center;position:relative;box-shadow:0 .5em 0 #c99a4e,0 1.6em 3em rgba(30,20,80,.45);border:5px solid #fff}
-.res .ribbon{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font-size:clamp(20px,3.2vmin,32px);white-space:nowrap}
-.stars{display:flex;justify-content:center;gap:2vmin;margin:2vh 0 1vh}
-.stars svg{width:clamp(64px,11vmin,120px);opacity:.25;transform:scale(.6)}
-.stars svg.on{opacity:1;animation:star .6s cubic-bezier(.2,1.8,.4,1) forwards}
-.stars svg:nth-child(2){margin-top:-2vmin}
-@keyframes star{from{transform:scale(.2) rotate(-40deg)}to{transform:scale(1)}}
-.rhead{font-size:clamp(26px,4.4vmin,46px);font-weight:900;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei",sans-serif}
-.rstats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
-.rs{background:#fff;border-radius:18px;padding:10px 18px;min-width:120px;box-shadow:0 4px 0 #ead7a8}
-.rs b{display:block;font-size:clamp(28px,4.4vmin,44px);color:var(--ink)}
-.rs span{font-size:14px;color:#8a7a5a}
-.weak h4{margin:6px 0 10px;font-size:18px;color:#8a5a32}
-#weakList{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-.wi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 12px;text-align:left;box-shadow:0 3px 0 #ead7a8}
-.wi svg{width:92px;height:100px;flex:none}
-.wi b{font-size:24px;color:var(--ink)}
-.wi span{display:block;font-size:13px;color:#8a7a5a}
-.rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.winner{width:clamp(130px,20vmin,200px);margin:0 auto;display:block}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
-@media(max-width:900px){.homeGrid{grid-template-columns:1fr}.brand .heroBig{width:140px}}
-@media(max-width:640px){.modes{grid-template-columns:1fr}.r{grid-template-columns:1fr}.pk{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-</head>
-<body>
-<!-- 背景：黄昏城堡山谷 -->
-<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3f4fc9"/><stop offset=".45" stop-color="#7f74f0"/><stop offset=".78" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffd3a0"/></linearGradient>
-    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d0"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ff9fb0" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hill1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8d7fe0"/><stop offset="1" stop-color="#6c63c9"/></linearGradient>
-    <linearGradient id="hill2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fc7a6"/><stop offset="1" stop-color="#3aa489"/></linearGradient>
-    <linearGradient id="hill3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fdc72"/><stop offset="1" stop-color="#4cb85a"/></linearGradient>
-    <g id="cl"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-40" cy="8" rx="44" ry="20"/><ellipse cx="44" cy="10" rx="46" ry="18"/><ellipse cx="10" cy="-16" rx="38" ry="22"/></g>
-  </defs>
-  <rect width="1600" height="900" fill="url(#sky)"/>
-  <g fill="#fff"><circle class="twk" cx="120" cy="80" r="2.4"/><circle class="twk" cx="380" cy="40" r="1.8" style="animation-delay:-1s"/><circle class="twk" cx="640" cy="110" r="2"/><circle class="twk" cx="900" cy="56" r="2.6" style="animation-delay:-.6s"/><circle class="twk" cx="1180" cy="96" r="1.8" style="animation-delay:-1.6s"/><circle class="twk" cx="1460" cy="50" r="2.4"/><circle class="twk" cx="1320" cy="160" r="1.6" style="animation-delay:-.3s"/><circle class="twk" cx="260" cy="170" r="1.6" style="animation-delay:-2s"/></g>
-  <circle cx="1220" cy="600" r="260" fill="url(#sun)"/>
-  <g fill="#fff" opacity=".75"><use href="#cl" class="cloudm" x="200" y="210"/><use href="#cl" class="cloudm s" x="900" y="150" transform="scale(.8)"/><use href="#cl" class="cloudm" x="1300" y="250" style="animation-delay:-30s"/></g>
-  <path d="M0 640 L120 560 L260 610 L420 520 L560 600 L700 540 L860 610 L1000 530 L1160 600 L1300 540 L1460 600 L1600 560 L1600 900 L0 900Z" fill="url(#hill1)" opacity=".85"/>
-  <!-- 城堡 -->
-  <g transform="translate(1180 470)">
-    <path d="M-20 160 Q120 70 260 160Z" fill="#6a5fd0"/>
-    <rect x="40" y="40" width="140" height="90" fill="#efe6ff"/><rect x="40" y="40" width="140" height="90" fill="#b7a8f5" opacity=".35"/>
-    <g fill="#efe6ff"><rect x="20" y="10" width="40" height="120"/><rect x="160" y="10" width="40" height="120"/><rect x="92" y="-20" width="36" height="150"/></g>
-    <g fill="#ff6b8b"><path d="M14 12 L40 -40 L66 12Z"/><path d="M154 12 L180 -40 L206 12Z"/><path d="M86 -18 L110 -76 L134 -18Z"/></g>
-    <g stroke="#7a6ad8" stroke-width="3"><line x1="40" y1="-40" x2="40" y2="-66"/><line x1="180" y1="-40" x2="180" y2="-66"/><line x1="110" y1="-76" x2="110" y2="-104"/></g>
-    <g fill="#ffd23a"><path class="flagw" d="M40 -66 l22 6 -22 6z"/><path class="flagw" d="M180 -66 l22 6 -22 6z"/><path class="flagw" d="M110 -104 l26 7 -26 7z"/></g>
-    <g fill="#ffcf5a"><rect x="32" y="40" width="12" height="18" rx="6"/><rect x="172" y="40" width="12" height="18" rx="6"/><rect x="104" y="20" width="12" height="20" rx="6"/><rect x="70" y="70" width="14" height="20" rx="7"/><rect x="136" y="70" width="14" height="20" rx="7"/></g>
-    <path d="M98 130 v-30 a12 12 0 0 1 24 0 v30z" fill="#7a6ad8"/>
-  </g>
-  <path d="M0 720 C200 660 380 700 560 680 C760 655 940 720 1140 690 C1320 665 1480 700 1600 680 L1600 900 L0 900Z" fill="url(#hill2)"/>
-  <path d="M0 790 C240 750 480 790 760 770 C1040 750 1320 800 1600 770 L1600 900 L0 900Z" fill="url(#hill3)"/>
-  <g fill="#fff" opacity=".55"><circle cx="160" cy="800" r="5"/><circle cx="420" cy="815" r="4"/><circle cx="780" cy="800" r="5"/><circle cx="1100" cy="812" r="4"/><circle cx="1400" cy="796" r="5"/></g>
-  <g fill="#ffd23a"><circle cx="170" cy="800" r="2.4"/><circle cx="790" cy="800" r="2.4"/><circle cx="1410" cy="796" r="2.4"/></g>
-</svg>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <g id="gclef"><path d="M31 72 C25 72 23.5 65 28.5 62 C35 58.5 43 63 42 72 C41 81 30 85.5 21 81 C12 76 12.5 63 22 55 L34 44 C42 37 46 28 44 20 C42.5 13.5 36.5 12.5 34 19 C32 24 32.5 32 33.5 42 L37.5 100 C38.5 110 32 113.5 26.5 110" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.5" cy="106.5" r="4.4" fill="currentColor"/></g>
-  <g id="fclef"><path d="M12 50 C11 41 24 37.5 31 42 C40 48 38 64 26 74 C20 79 13 83 6 86" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><circle cx="13" cy="49" r="4.8" fill="currentColor"/><circle cx="44" cy="45" r="2.5" fill="currentColor"/><circle cx="44" cy="55" r="2.5" fill="currentColor"/></g>
-  <radialGradient id="mg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9d86ff"/><stop offset=".6" stop-color="#5b3fd1"/><stop offset="1" stop-color="#3a2596"/></radialGradient>
-  <linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset="1" stop-color="#ffb51c"/></linearGradient>
-  <symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e59a12"/><circle cx="20" cy="18" r="16" fill="url(#gd)"/><path d="M17 11h7l-2 8h4l-9 11 2-8h-4z" fill="#e59a12"/></symbol>
-  <symbol id="starI" viewBox="0 0 100 100"><path d="M50 6l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 38l30-4z" fill="#ffd23a" stroke="#e59a12" stroke-width="5" stroke-linejoin="round"/><path d="M50 18l8 18" stroke="#fff8c8" stroke-width="6" stroke-linecap="round" opacity=".8"/></symbol>
-  <symbol id="noteI" viewBox="-4 -4 68 68"><g stroke="#b86a00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 44V12l26-6v30" fill="none"/><ellipse cx="15" cy="45" rx="9" ry="7"/><ellipse cx="41" cy="39" rx="9" ry="7"/></g><path d="M22 44V12l26-6v30" fill="none" stroke="#ffe066" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="15" cy="45" rx="9" ry="7" fill="#ffe066"/><ellipse cx="41" cy="39" rx="9" ry="7" fill="#ffe066"/><path d="M22 12l26-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
-  <!-- 小勇士 -->
-  <symbol id="heroS" viewBox="0 0 200 250">
-    <ellipse cx="100" cy="240" rx="60" ry="9" fill="#000" opacity=".2"/>
-    <path d="M60 120 C40 170 44 210 52 232 L148 232 C156 210 160 170 140 120Z" fill="var(--cape,#e5484d)"/>
-    <path d="M60 120 C50 160 52 200 58 226 L72 226 C66 196 66 160 74 126Z" fill="#000" opacity=".12"/>
-    <rect x="70" y="140" width="60" height="70" rx="22" fill="#cfd6ef"/><rect x="70" y="140" width="60" height="70" rx="22" fill="url(#gd)" opacity=".0"/>
-    <path d="M70 172 h60" stroke="var(--cape,#e5484d)" stroke-width="10"/><rect x="92" y="166" width="16" height="12" rx="3" fill="#ffd23a"/>
-    <rect x="76" y="204" width="20" height="30" rx="8" fill="#5a4a8a"/><rect x="104" y="204" width="20" height="30" rx="8" fill="#5a4a8a"/>
-    <ellipse cx="84" cy="234" rx="16" ry="8" fill="#3a2f66"/><ellipse cx="116" cy="234" rx="16" ry="8" fill="#3a2f66"/>
-    <circle cx="100" cy="92" r="54" fill="#ffdcbf"/>
-    <path d="M46 92 C46 46 154 46 154 92 L154 70 C150 30 50 30 46 70Z" fill="#dfe4f7"/>
-    <path d="M46 86 C46 40 154 40 154 86 C150 62 50 62 46 86Z" fill="#c3cbe8"/>
-    <rect x="94" y="36" width="12" height="42" rx="6" fill="#aab4dd"/>
-    <path d="M100 38 C96 16 120 2 138 10 C126 14 118 22 116 34 C130 26 146 32 150 42 C134 40 120 42 110 48Z" fill="var(--cape,#e5484d)"/>
-    <ellipse cx="80" cy="98" rx="7" ry="9" fill="#2a1f5c"/><ellipse cx="120" cy="98" rx="7" ry="9" fill="#2a1f5c"/>
-    <circle cx="82.5" cy="95" r="2.6" fill="#fff"/><circle cx="122.5" cy="95" r="2.6" fill="#fff"/>
-    <ellipse cx="68" cy="114" rx="9" ry="5" fill="#ff9e9e" opacity=".7"/><ellipse cx="132" cy="114" rx="9" ry="5" fill="#ff9e9e" opacity=".7"/>
-    <path d="M90 116 Q100 126 110 116" fill="none" stroke="#2a1f5c" stroke-width="4" stroke-linecap="round"/>
-    <g transform="rotate(-28 150 150)"><rect x="146" y="70" width="9" height="104" rx="4" fill="#8a5a32"/><circle cx="150" cy="174" r="12" fill="#ffd9bd"/>
-      <g transform="translate(132 30)"><path d="M14 40V8l22-5v28" fill="none" stroke="#ffd23a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9" cy="41" rx="10" ry="8" fill="#ffd23a"/><ellipse cx="31" cy="35" rx="10" ry="8" fill="#ffd23a"/></g></g>
-  </symbol>
-  <!-- 音符精灵（首页用） -->
-  <symbol id="sprite" viewBox="0 0 100 80"><ellipse cx="50" cy="46" rx="40" ry="30" transform="rotate(-16 50 46)" fill="url(#mg)"/><ellipse cx="36" cy="40" rx="8" ry="10" fill="#fff"/><ellipse cx="62" cy="34" rx="8" ry="10" fill="#fff"/><circle cx="38" cy="42" r="4.5" fill="#1b1035"/><circle cx="64" cy="36" r="4.5" fill="#1b1035"/><path d="M42 58 Q52 64 62 54" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="34" cy="22" rx="10" ry="5" fill="#fff" opacity=".35" transform="rotate(-20 34 22)"/></symbol>
-</defs></svg>
-
+<!--__LICENSE__-->
+<style>/*__STYLE__*/</style>
+</head><body class="forest">
+<!--__SCENE__-->
 <!-- 首页 -->
 <div class="scr" id="home">
-  <div class="topbar"><button class="round" id="hSound" aria-label="声音开关"></button><button class="round" id="hFull" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="topbar"><button class="round" id="hSound" aria-label="声音开关"></button><button class="round" id="hFull" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 9V6Q3 3 6 3H9M15 3H18Q21 3 21 6V9M3 15V18Q3 21 6 21H9M15 21H18Q21 21 21 18V15"/></svg></button></div>
   <div class="homeGrid">
-    <div class="brand">
-      <span class="ribbon">五线谱识音大冒险</span>
-      <div style="margin-top:1.6vh"><span class="logo" data-t="识谱小勇士"><span>识谱小勇士</span></span></div>
-      <svg class="heroBig" viewBox="0 0 200 250"><use href="#heroS"/></svg>
-      <svg class="peek" viewBox="0 0 100 80"><use href="#sprite"/></svg>
-    </div>
+    <div class="brand"><!--__POSTER__--></div>
     <div class="panel">
       <div class="modes">
-        <button class="mode" data-m="solo"><svg viewBox="0 0 200 250"><use href="#heroS"/></svg><div><b>单人闯关</b><span>打败走来的音符精灵</span></div></button>
-        <button class="mode" data-m="pk"><svg viewBox="0 0 60 60"><path d="M6 8h22v20c0 12-10 20-11 22C16 48 6 40 6 28z" fill="#ff5b5b"/><path d="M32 8h22v20c0 12-10 20-11 22-1-2-11-10-11-22z" fill="#3d8bff"/><text x="30" y="36" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#fff" stroke="#2a1f5c" stroke-width="3" paint-order="stroke">VS</text></svg><div><b>红蓝对战</b><span>两人抢答，先答对得分</span></div></button>
+        <button class="mode" data-m="solo"><!--__solo__--><div><b>单人闯关</b><span>打败走来的音符精灵</span></div></button>
+        <button class="mode" data-m="pk"><!--__pk__--><div><b>红蓝对战</b><span>两人抢答，先答对得分</span></div></button>
       </div>
       <div class="rows">
         <div class="r"><b>谱号</b><div class="chips" id="sClef"><button class="chip" data-v="treble">高音谱号</button><button class="chip" data-v="bass">低音谱号</button><button class="chip" data-v="mix">混合</button></div></div>
@@ -287,12 +38,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="hud">
     <div style="display:flex;gap:10px;align-items:center"><div class="badge f" id="bScore"><svg><use href="#coin"/></svg><span>0</span></div><div class="badge f" id="combo" hidden></div></div>
     <div class="ring" id="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="rgba(32,20,80,.55)" stroke="rgba(255,255,255,.35)" stroke-width="3"/><circle id="ringArc" cx="20" cy="20" r="17" fill="none" stroke="#ffd23a" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8"/></svg><b class="f" id="ringT"></b></div>
-    <div class="hudR"><button class="round" id="gSound" aria-label="声音开关"></button><button class="round" id="gBack" aria-label="结束"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hudR"><button class="round" id="gSound" aria-label="声音开关"></button><button class="round" id="gBack" aria-label="结束"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
   </div>
   <div id="stage">
-    <div id="scroll"><div class="paper"></div><div class="rod l"></div><div class="rod r"></div><svg id="staff" viewBox="0 0 1000 340"><g id="staffBase"></g><g id="mon"></g></svg><div id="say" class="f"></div></div>
-    <svg id="hero" viewBox="0 0 200 250"><use href="#heroS"/></svg>
-    <svg id="heroB" viewBox="0 0 200 250" style="--cape:#3d7cf0" hidden><use href="#heroS"/></svg>
+    <div id="scroll"><div class="paper"><svg class="filigree" viewBox="0 0 1100 407" preserveAspectRatio="none"><defs><g id="filigree" stroke="#BB6A2A" stroke-width="3" fill="none"><path d="M8 50V32Q7 10 35 10H443Q510 10 516 26Q516 38 500 33Q492 25 501 23M18 44Q39 42 43 21Q98 21 179 25M8 61Q23 35 57 40Q72 41 70 33Q65 27 59 37"/><path fill="#FFCE55" d="M22 18L26 29L37 33L26 37L22 48L18 37L7 33L18 29Z M541 20L550 7L559 20L550 33Z"/></g></defs><use href="#filigree"/><use href="#filigree" transform="translate(1100) scale(-1 1)"/><use href="#filigree" transform="translate(0 407) scale(1 -1)"/><use href="#filigree" transform="translate(1100 407) scale(-1)"/></svg></div><div class="rod l"></div><div class="rod r"></div><svg id="staff" viewBox="0 0 1000 340"><g id="staffBase"></g><g id="mon"></g></svg><div id="say" class="f"></div></div>
+    <!--__HEROES__-->
   </div>
   <div id="deck"></div>
 </div>
@@ -304,7 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div id="rTop"></div>
     <div class="rstats f" id="rStats"></div>
     <div class="weak"><h4>最容易错的音</h4><div id="weakList"></div></div>
-    <div class="rbtns"><button class="cta" id="rAgain" style="font-size:clamp(18px,2.6vmin,26px)">再来一局</button><button class="soft" id="rWeak">只练错的音</button><button class="soft" id="rHome">返回设置</button></div>
+    <div class="rbtns"><button class="cta" id="rAgain" >再来一局</button><button class="soft" id="rWeak">只练错的音</button><button class="soft" id="rHome">返回设置</button></div>
   </div>
 </div>
 <div id="count" hidden><b class="f"></b></div>
@@ -318,7 +68,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rand = (a, b) => a + Math.random() * (b - a);
 const LET = 'CDEFGAB', SOL = ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'], SEMI = [0, 2, 4, 5, 7, 9, 11];
 const COL = ['var(--cC)', 'var(--cD)', 'var(--cE)', 'var(--cF)', 'var(--cG)', 'var(--cA)', 'var(--cB)'];
-const HEX = ['#ff4d5e', '#ff9a2e', '#ffd23a', '#4ccf63', '#26c6d4', '#3f7bff', '#a35bff'];
+const HEX = /*__RAINBOW__*/;
 // 音用自然音序号 d 表示：C0 = 0，中央 C（C4）= 28
 const dName = d => LET[d % 7] + Math.floor(d / 7);
 const label = (d, m) => m === 'sol' ? SOL[d % 7] : m === 'num' ? String(d % 7 + 1) : LET[d % 7];
@@ -328,7 +78,7 @@ const RANGES = {
   treble: [['入门 C4–G4', 28, 32], ['C4–C5', 28, 35], ['五线内 E4–F5', 30, 38], ['含加线 A3–C6', 26, 42]],
   bass: [['入门 C3–G3', 21, 25], ['C3–C4', 21, 28], ['五线内 G2–A3', 18, 26], ['含加线 E2–E4', 16, 30]]
 };
-// 卷轴坐标：线距 26，第一线 y=202，半格 13
+// 卷轴坐标：线距 30，第一线 y=232，半格 15
 const LY = 232, H = 15, X0 = 930, XEND = 200;
 const yOf = (c, d) => LY - (d - BASE[c]) * H;
 
@@ -362,7 +112,7 @@ const sHurt = () => { noise(0, .3, 400, .3); tone(160, 0, .35, .18, 'sawtooth', 
 const sTick = () => tone(880, 0, .08, .12, 'square');
 const sGo = () => [523, 784, 1047].forEach((f, i) => tone(f, i * .08, .3, .12, 'triangle'));
 const sWin = () => [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => setTimeout(() => piano(m, .3, 1), i * 110));
-const speaker = on => on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const speaker = on => on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10Q3 8 5 8H7L12 4Q13 3 13 6V18Q13 21 12 20L7 16H5Q3 16 3 14Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10Q3 8 5 8H7L12 4Q13 3 13 6V18Q13 21 12 20L7 16H5Q3 16 3 14Z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function soundIcons() { $('#hSound').innerHTML = $('#gSound').innerHTML = speaker(S.sound); }
 $('#hSound').onclick = $('#gSound').onclick = () => { S.sound = !S.sound; persist(); soundIcons(); };
 $('#hFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
@@ -370,25 +120,25 @@ $('#hFull').onclick = () => { if (document.fullscreenElement) document.exitFulls
 /* ---------------- 五线谱 ---------------- */
 function staffBase(c) {
   let h = '';
-  for (let i = 0; i < 5; i++) h += `<line x1="10" x2="990" y1="${LY - i * 30}" y2="${LY - i * 30}" stroke="#3b2b6e" stroke-width="2.6" stroke-linecap="round"/>`;
-  h += `<line x1="10" x2="10" y1="${LY - 120}" y2="${LY}" stroke="#3b2b6e" stroke-width="3"/>`;
-  h += `<g transform="translate(${c === 'treble' ? 26 : 38} ${LY - 120 - 40 * 3}) scale(3)" style="color:#2a1f5c"><use href="#${c === 'treble' ? 'gclef' : 'fclef'}"/></g>`;
+  for (let i = 0; i < 5; i++) h += `<line x1="10" x2="990" y1="${LY - i * 30}" y2="${LY - i * 30}" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`;
+  h += `<line x1="10" x2="10" y1="${LY - 120}" y2="${LY}" stroke="var(--ink)" stroke-width="3"/>`;
+  h += `<g transform="translate(${c === 'treble' ? 26 : 38} ${LY - 120 - 40 * 3}) scale(3)" style="color:var(--ink)"><use href="#${c === 'treble' ? 'gclef' : 'fclef'}"/></g>`;
   return h;
 }
 function ledgers(c, d, ox = 0) { let h = ''; const b = BASE[c], y0 = yOf(c, d);
-  for (let ld = b - 2; ld >= d; ld -= 2) h += `<line x1="${ox - 34}" x2="${ox + 34}" y1="${yOf(c, ld) - y0}" y2="${yOf(c, ld) - y0}" stroke="#3b2b6e" stroke-width="3.2" stroke-linecap="round"/>`;
-  for (let ld = b + 10; ld <= d; ld += 2) h += `<line x1="${ox - 34}" x2="${ox + 34}" y1="${yOf(c, ld) - y0}" y2="${yOf(c, ld) - y0}" stroke="#3b2b6e" stroke-width="3" stroke-linecap="round"/>`;
+  for (let ld = b - 2; ld >= d; ld -= 2) h += `<line x1="${ox - 48}" x2="${ox + 48}" y1="${yOf(c, ld) - y0}" y2="${yOf(c, ld) - y0}" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round"/>`;
+  for (let ld = b + 10; ld <= d; ld += 2) h += `<line x1="${ox - 48}" x2="${ox + 48}" y1="${yOf(c, ld) - y0}" y2="${yOf(c, ld) - y0}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
   return h; }
 // 音符精灵：符头的中心严格对准音高位置，眼睛画在符头里面
-function spriteSVG(c, d) {
-  return `${ledgers(c, d)}<g class="body"><ellipse cx="0" cy="0" rx="26" ry="20" fill="#b9a6ff" opacity=".35" class="aura"/><ellipse cx="0" cy="0" rx="21" ry="15.4" transform="rotate(-18)" fill="url(#mg)" stroke="#2a1a7a" stroke-width="1.2"/><ellipse cx="-8" cy="-2" rx="4.6" ry="5.8" fill="#fff"/><ellipse cx="7" cy="-5.5" rx="4.6" ry="5.8" fill="#fff"/><circle class="pu" cx="-9.4" cy="-1.4" r="2.6" fill="#1b1035"/><circle class="pu" cx="5.6" cy="-4.9" r="2.6" fill="#1b1035"/><path class="mouth" d="M-5 6.5 Q1 10 7 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="-9" cy="-9" rx="5" ry="2.4" fill="#fff" opacity=".35" transform="rotate(-20 -9 -9)"/></g>`;
+function spriteSVG(c,d) {
+  return `${ledgers(c,d)}<g class="body"><!--__SPIRIT__--></g>`;
 }
 function miniStaff(c, d, color) { // 结果页小谱
-  let h = ''; for (let i = 0; i < 5; i++) h += `<line x1="6" x2="194" y1="${150 - i * 20}" y2="${150 - i * 20}" stroke="#3b2b6e" stroke-width="2.4"/>`;
-  h += `<g transform="translate(${c === 'treble' ? 10 : 20} ${150 - 80 - 40 * 2}) scale(2)" style="color:#2a1f5c"><use href="#${c === 'treble' ? 'gclef' : 'fclef'}"/></g>`;
+  let h = ''; for (let i = 0; i < 5; i++) h += `<line x1="6" x2="194" y1="${150 - i * 20}" y2="${150 - i * 20}" stroke="var(--ink)" stroke-width="2.4"/>`;
+  h += `<g transform="translate(${c === 'treble' ? 10 : 20} ${150 - 80 - 40 * 2}) scale(2)" style="color:var(--ink)"><use href="#${c === 'treble' ? 'gclef' : 'fclef'}"/></g>`;
   const y = 150 - (d - BASE[c]) * 10, X = 140; const b = BASE[c];
-  for (let ld = b - 2; ld >= d; ld -= 2) h += `<line x1="${X - 22}" x2="${X + 22}" y1="${150 - (ld - b) * 10}" y2="${150 - (ld - b) * 10}" stroke="#3b2b6e" stroke-width="2.6"/>`;
-  for (let ld = b + 10; ld <= d; ld += 2) h += `<line x1="${X - 22}" x2="${X + 22}" y1="${150 - (ld - b) * 10}" y2="${150 - (ld - b) * 10}" stroke="#3b2b6e" stroke-width="2.6"/>`;
+  for (let ld = b - 2; ld >= d; ld -= 2) h += `<line x1="${X - 22}" x2="${X + 22}" y1="${150 - (ld - b) * 10}" y2="${150 - (ld - b) * 10}" stroke="var(--ink)" stroke-width="2.6"/>`;
+  for (let ld = b + 10; ld <= d; ld += 2) h += `<line x1="${X - 22}" x2="${X + 22}" y1="${150 - (ld - b) * 10}" y2="${150 - (ld - b) * 10}" stroke="var(--ink)" stroke-width="2.6"/>`;
   return `<svg viewBox="0 6 200 214">${h}<ellipse cx="${X}" cy="${y}" rx="14" ry="10" transform="rotate(-18 ${X} ${y})" fill="${color}"/></svg>`;
 }
 
@@ -418,17 +168,22 @@ async function start() {
   au(); const P = pool(); if (P.length < 2) return;
   G = { P, pk: S.mode === 'pk', score: 0, n: 0, right: 0, combo: 0, maxCombo: 0, errs: {}, rt: [], red: 0, blue: 0, lock: { r: 0, b: 0 }, busy: true, speed: +S.speed,
     left: S.time.startsWith('q') ? 0 : +S.time, qN: S.time.startsWith('q') ? +S.time.slice(1) : 0 };
-  show('game'); $('#heroB').toggleAttribute('hidden', !G.pk); $('#bScore').hidden = G.pk; buildDeck(); $('#staffBase').innerHTML = staffBase(P[0].c); $('#mon').innerHTML = ''; $('#say').textContent = ''; hud();
+  show('game'); $('#heroB').toggleAttribute('hidden', !G.pk); $('#bScore').hidden = G.pk; buildDeck(); $('#staffBase').innerHTML = staffBase(P[0].c); $('#staffBase').dataset.c=P[0].c; $('#mon').innerHTML = ''; $('#say').textContent = ''; hud();
+  $('#game').classList.toggle('duel',G.pk); const active=G;
   const c = $('#count'), b = c.querySelector('b'); c.hidden = false;
-  for (const k of ['3', '2', '1', 'GO!']) { b.textContent = k; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; k === 'GO!' ? sGo() : sTick(); await sleep(k === 'GO!' ? 500 : 650); }
-  c.hidden = true; if (!G) return; G.end = G.left ? performance.now() + G.left * 1000 : 0; next(); loop();
+  for (const k of ['3', '2', '1', 'GO!']) { if (G!==active) return; b.textContent = k; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; k === 'GO!' ? sGo() : sTick(); await sleep(k === 'GO!' ? 500 : 650); }
+  if (G!==active) return; c.hidden = true; G.end = G.left ? performance.now() + G.left * 1000 : 0; next(); loop();
 }
 function hud() {
+  const value=G.n+'-'+G.red+'-'+G.blue+'-'+G.score;
+  if(G.drawn!==value){
+  G.drawn=value;
   $('#bScore span').textContent = G.score;
   const cb = $('#combo'); cb.hidden = G.pk || G.combo < 3; cb.textContent = `连击 ×${G.combo}`;
-  if (G.end) { const r = Math.max(0, G.end - performance.now()); $('#ringT').textContent = Math.ceil(r / 1000); $('#ringArc').style.strokeDashoffset = 106.8 * (1 - r / (G.left * 1000)); }
-  else if (G.qN) { $('#ringT').textContent = `${Math.min(G.n + 1, G.qN)}/${G.qN}`; $('#ringT').style.fontSize = 'clamp(14px,2vmin,20px)'; $('#ringArc').style.strokeDashoffset = 106.8 * (G.n / G.qN); }
   if (G.pk) { $('#rSc').textContent = G.red; $('#bSc').textContent = G.blue; }
+  }
+  if (G.end) { const r = Math.max(0, G.end - performance.now()); if(G.lastSecond!==Math.ceil(r/1000)){ G.lastSecond=Math.ceil(r/1000);$('#ringT').style.fontSize='';$('#ringT').textContent=G.lastSecond; } $('#ringArc').style.strokeDashoffset = 106.8 * (1 - r / (G.left * 1000)); }
+  else if (G.qN && G.lastQ!==G.n) { G.lastQ=G.n; $('#ringT').textContent = `${Math.min(G.n + 1, G.qN)}/${G.qN}`; $('#ringT').style.fontSize = 'clamp(14px,2vmin,20px)'; $('#ringArc').style.strokeDashoffset = 106.8 * (G.n / G.qN); }
 }
 function pick() { const P = G.P; const w = P.map(n => (G.prev === n.c + n.d) ? 0 : 1 + 2 * (G.errs[n.c + n.d]?.n || 0)); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < P.length; i++) { r -= w[i]; if (r < 0) return P[i]; } return P[0]; }
 function next() {
@@ -441,19 +196,19 @@ function next() {
 }
 // 精灵移动：静止模式走到右侧后停下，其余模式匀速走向勇士
 function loop() {
-  if (!G || $('#game').hidden) return; const now = performance.now();
+  if (!G || $('#game').hidden) return; const now = performance.now(); pace(now);
   if (G.end && now >= G.end && !G.busy) return finish();
   if (G.cur && !G.busy) {
     const el = (now - G.t0) / 1000, enter = Math.min(1, el / .35), sc = enter < 1 ? 1.25 * Math.sin(enter * Math.PI / 2) - .25 * enter : 1;
     G.x = (!G.speed || el < .5) ? X0 : X0 - (X0 - XEND) * Math.min(1, (el - .5) / G.speed);
-    const hopY = Math.abs(Math.sin(el * 7)) * -3.5;
-    $('#mon').setAttribute('transform', `translate(${G.x} ${G.y})`); const body = $('#mon .body'); if (body) body.setAttribute('transform', `translate(0 ${hopY.toFixed(2)}) scale(${sc.toFixed(3)})`);
+    // Animate only the feet. The pitch anchor never bobs.
+    $('#mon').setAttribute('transform', `translate(${G.x} ${G.y})`); const body = $('#mon .body'); if (body && (enter<1 || body.getAttribute('transform')!=='scale(1.000)')) body.setAttribute('transform', `scale(${sc.toFixed(3)})`);
     if (G.speed && el - .5 >= G.speed) timeout();
   }
   hud(); requestAnimationFrame(loop);
 }
 function timeout() { // 精灵走到勇士面前
-  G.busy = true; sHurt(); $('#hero').classList.remove('hurt'); void $('#hero').offsetWidth; $('#hero').classList.add('hurt');
+  G.busy = true; shake(); sHurt(); $('#hero').classList.remove('hurt','atk'); void $('#hero').offsetWidth; $('#hero').classList.add('hurt');
   record(G.cur, null); G.n++; G.combo = 0; reveal(); }
 function record(cur, ans) { const k = cur.c + cur.d, e = G.errs[k] || (G.errs[k] = { n: 0, as: {} }); e.n++; if (ans != null) { const ak = (S.ans === 'key' && !G.pk) ? dName(ans) : label(ans, am()); e.as[ak] = (e.as[ak] || 0) + 1; } }
 const isRight = a => (S.ans === 'key' && !G.pk) ? a === G.cur.d : (a % 7) === (G.cur.d % 7);
@@ -465,9 +220,9 @@ function answer(a, side, el) {
     if (G.pk) G[side === 'r' ? 'red' : 'blue']++; else { G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.score += 10 + Math.min(G.combo, 10) * 2; const cb = $('#combo'); cb.classList.remove('pop'); void cb.offsetWidth; cb.classList.add('pop'); }
     shoot(side === 'b' ? '#heroB' : '#hero', () => { burst(); sayIt(true); });
   } else {
-    sBad(); el && el.classList.add('wrong'); setTimeout(() => el && el.classList.remove('wrong'), 450); record(G.cur, a);
-    const body = $('#mon .body'); body && body.animate([{ transform: body.getAttribute('transform') }, { transform: 'translate(0,-6px) rotate(10deg)' }, { transform: 'translate(0,0) rotate(-10deg)' }, { transform: body.getAttribute('transform') }], { duration: 400 });
-    if (G.pk) { G.lock[side] = performance.now() + 1200; const b = $(side === 'r' ? '.board.tR' : '.board.tB'); b.classList.add('lock'); setTimeout(() => b.classList.remove('lock'), 1200); }
+    shake(); sBad(); el && el.classList.add('wrong'); setTimeout(() => el && el.classList.remove('wrong'), 450); record(G.cur, a);
+    const body = $('#mon .body'); body.innerHTML='<!--__TAUNT__-->'; body && body.animate([{ transform: body.getAttribute('transform') || 'scale(1)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(-10deg)' }, { transform: body.getAttribute('transform') || 'scale(1)' }], { duration: 400 });
+    if (G.pk) { G.lock[side] = performance.now() + 1200; const b = $(side === 'r' ? '.board.tR' : '.board.tB'); b.classList.add('lock'); const t=G.lock[side];later(() => {if(t===G.lock[side]) b.classList.remove('lock')},1200); }
     else { G.busy = true; G.n++; G.combo = 0; reveal(); }
   }
   hud();
@@ -475,30 +230,30 @@ function answer(a, side, el) {
 function reveal() { const d = G.cur.d; piano(midi(d), .4); sayIt(false);
   document.querySelectorAll('[data-a]').forEach(b => { if (isRight(+b.dataset.a)) b.classList.add('hintOn'); });
   const body = $('#mon .body'); if (body) body.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 500, iterations: 2 });
-  setTimeout(() => { if (!G) return; $('#mon').innerHTML = ''; setTimeout(() => G && next(), 250); }, 1700); }
-function sayIt(ok) { const d = G.cur.d, s = $('#say'); s.innerHTML = `${ok ? '' : '<span style="font-size:.6em">正确答案 </span>'}<span style="color:${HEX[d % 7]};-webkit-text-stroke:1.5px #2a1f5c;font-size:1.2em">${LET[d % 7]}</span> <span style="font-size:.62em;color:#6b6396">${dName(d)} · ${SOL[d % 7]} · ${d % 7 + 1}</span>`; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+  later(() => { if (!G) return; $('#mon').innerHTML = ''; later(() => G && next(), 250); }, 1700); }
+function sayIt(ok) { const d = G.cur.d, s = $('#say'); s.innerHTML = `${ok ? '' : '<span style="font-size:.6em">正确答案 </span>'}<span style="color:${HEX[d % 7]};-webkit-text-stroke:1.5px var(--ink);font-size:1.2em">${LET[d % 7]}</span> <span style="font-size:.62em;color:#6b6396">${dName(d)} · ${SOL[d % 7]} · ${d % 7 + 1}</span>`; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
 function center(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
 function monScreen() { const svg = $('#staff'), pt = svg.createSVGPoint(); pt.x = G.x; pt.y = G.y; const p = pt.matrixTransform(svg.getScreenCTM()); return { x: p.x, y: p.y }; }
 function shoot(heroSel, done) {
-  const h = $(heroSel); h.classList.remove('atk'); void h.offsetWidth; h.classList.add('atk'); sZap();
+  const owner=G; const h = $(heroSel); h.classList.remove('atk'); void h.offsetWidth; h.classList.add('atk'); sZap();
   const hr = h.getBoundingClientRect(), from = { x: hr.left + hr.width * (heroSel === '#heroB' ? .2 : .8), y: hr.top + hr.height * .18 }, to = monScreen();
-  const n = document.createElement('div'); n.className = 'flyNote'; n.innerHTML = '<svg viewBox="0 0 60 60"><use href="#noteI" style="color:#fff"/></svg>'; n.querySelector('svg').style.fill = '#ffd23a'; document.body.appendChild(n);
+  const n = document.createElement('div'); n.className = 'flyNote'; n.style.setProperty('--glow', G.pk?(heroSel==='#heroB'?'#62E5FF':'#FF7764'):'#FFE074'); n.innerHTML = '<svg viewBox="0 0 60 60"><use href="#noteI" style="color:#fff"/></svg>'; n.querySelector('svg').style.fill = '#ffd23a'; document.body.appendChild(n);
   const kf = []; for (let i = 0; i <= 10; i++) { const t = i / 10, x = from.x + (to.x - from.x) * t, y = from.y + (to.y - from.y) * t - Math.sin(t * Math.PI) * 120; kf.push({ transform: `translate(${x - 24}px,${y - 24}px) rotate(${t * 540}deg) scale(${.7 + t * .5})` }); }
   const an = n.animate(kf, { duration: 380, easing: 'ease-in' }); for (let i = 0; i < 6; i++) setTimeout(() => trail(from, to, i / 6), i * 55);
-  an.onfinish = () => { n.remove(); done(); };
+  an.onfinish = () => { n.remove(); if(owner===G)done(); };
 }
 function burst() {
-  const p = monScreen(); sPop(); boom(p.x, p.y);
-  const body = $('#mon .body'); if (body) body.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.8,.4)', opacity: 1, offset: .3 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 380, fill: 'forwards' });
-  setTimeout(() => { if (!G) return; coins(p, G.pk ? null : $('#bScore')); }, 120);
-  setTimeout(() => { if (!G) return; $('#mon').innerHTML = ''; setTimeout(() => G && next(), 200); }, 900);
+  const p = monScreen(); starburst(p.x,p.y); impact(p.x,p.y,G.pk?'+1':'+'+(10+Math.min(10,G.combo)*2)); sPop(); boom(p.x, p.y);
+  const body = $('#mon .body'); if(body)body.innerHTML='<!--__HITSPIRIT__-->'; if (body) body.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.8,.4)', opacity: 1, offset: .3 }, { transform: 'scale(2.4)', opacity: 0 }], { duration: 380, fill: 'forwards' });
+  later(() => { if (!G) return; coins(p, G.pk ? null : $('#bScore')); }, 120);
+  later(() => { if (!G) return; $('#mon').innerHTML = ''; later(() => G && next(), 200); }, 900);
 }
 
 /* ---------------- 答题台 ---------------- */
 function buildDeck() {
   const m = am(), d = $('#deck');
   const gem = (i, side, key) => `<button class="gem" style="--c:${HEX[i]}" data-a="${i}" ${side ? `data-s="${side}"` : ''}><b class="f">${label(i, m)}</b><small>${m === 'abc' ? SOL[i] : m === 'sol' ? LET[i] : LET[i] + ' · ' + SOL[i]}</small>${key && key !== LET[i] ? `<i class="f">${key}</i>` : ''}</button>`;
-  if (G.pk) d.innerHTML = `<div class="pk">${['r', 'b'].map(s => `<div style="--tc:${s === 'r' ? '#d63a44' : '#2a64d6'}"><div class="team"><span>${s === 'r' ? '红队' : '蓝队'}</span><span class="sc f" id="${s}Sc">0</span></div><div class="board t${s.toUpperCase()}"><div class="gems">${[0, 1, 2, 3, 4, 5, 6].map(i => gem(i, s, s === 'r' ? i + 1 : 'ZXCVBNM'[i])).join('')}</div></div></div>`).join('')}</div>`;
+  if (G.pk) d.innerHTML = `<div class="pk">${['r', 'b'].map(s => `<div style="--tc:${s === 'r' ? 'var(--red)' : 'var(--blue)'}"><div class="team"><span>${s === 'r' ? '红队' : '蓝队'}</span><span class="sc f" id="${s}Sc">0</span></div><div class="board t${s.toUpperCase()}"><div class="gems">${[0, 1, 2, 3, 4, 5, 6].map(i => gem(i, s, s === 'r' ? i + 1 : 'ZXCVBNM'[i])).join('')}</div></div></div>`).join('')}</div>`;
   else if (m === 'key') {
     let lo = Math.min(...G.P.map(n => n.d)) - 1, hi = Math.max(...G.P.map(n => n.d)) + 1; while (hi - lo + 1 < 10) { lo--; hi++; }
     const N = hi - lo + 1; let w = '', b = '';
@@ -516,12 +271,12 @@ addEventListener('keydown', e => {
   if (!G || $('#game').hidden || e.repeat || e.key.length !== 1) return; const k = e.key.toUpperCase();
   if (G.pk) { const ri = '1234567'.indexOf(k), bi = 'ZXCVBNM'.indexOf(k); if (ri >= 0) answer(ri, 'r', $(`.board.tR [data-a="${ri}"]`)); else if (bi >= 0) answer(bi, 'b', $(`.board.tB [data-a="${bi}"]`)); return; }
   const i = am() === 'num' ? '1234567'.indexOf(k) : LET.indexOf(k); if (i < 0) return;
-  if (am() === 'key') { const x = G.cur.d - G.cur.d % 7 + i; answer(x, null, $(`.wk[data-a="${x}"]`)); } else answer(i, null, $(`.gem[data-a="${i}"]`));
+  if (am() === 'key') { if (!G.cur)return; const x = G.cur.d - G.cur.d % 7 + i; answer(x, null, $(`.wk[data-a="${x}"]`)); } else answer(i, null, $(`.gem[data-a="${i}"]`));
 });
 
 /* ---------------- 结果 ---------------- */
 function finish() {
-  if (!G || $('#game').hidden) return; const g = G; G = null; show('result');
+  if (!G || $('#game').hidden) return; const g = G; G = null; $('#count').hidden=true; show('result');
   const acc = g.n ? Math.round(g.right / g.n * 100) : 0, avg = g.rt.length ? (g.rt.reduce((a, b) => a + b, 0) / g.rt.length / 1000).toFixed(1) : '—';
   const star = n => `<svg viewBox="0 0 100 100" class="${n}"><use href="#starI"/></svg>`;
   if (g.pk) {
@@ -541,16 +296,17 @@ function finish() {
     return `<div class="wi">${miniStaff(c, d, '#ff4d5e')}<div><b class="f">${dName(d)}</b><span>${c === 'treble' ? '高音谱号' : '低音谱号'} · 错 ${e.n} 次${as ? `<br>常答成 ${as[0]}` : ''}</span></div></div>`; }).join('') : '<div style="color:#8a7a5a">这一局没有错的音，全部答对！</div>';
   $('#rWeak').hidden = !ws.length;
   $('#rWeak').onclick = () => { S.custom = ws.map(([k]) => ({ c: k.startsWith('treble') ? 'treble' : 'bass', d: +k.replace(/\D+/, '') })); if (S.custom.length < 2) { const more = pool().filter(n => !S.custom.some(m => m.c === n.c && m.d === n.d)); S.custom.push(more[0] || { c: 'treble', d: 30 }); } renderHome(); start(); };
-  sWin(); confetti(g.pk || acc >= 60 ? 200 : 60);
+  celebrate(); sWin(); confetti(g.pk || acc >= 60 ? 96 : 44);
 }
+/*__MOTION__*/
 $('#gBack').onclick = () => finish(); $('#rAgain').onclick = start; $('#homeGo').onclick = start; $('#rHome').onclick = () => { show('home'); renderHome(); };
 
 /* ---------------- 粒子 ---------------- */
 const fx = $('#fx'), fg = fx.getContext('2d'); let P = [], run = false, last = 0;
-function sizeFx() { const d = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
-function go() { if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); } }
+function sizeFx() { const d = Math.min(devicePixelRatio || 1, document.body.classList.contains('lite') ? .78 : 1.25); fx.width = innerWidth * d; fx.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+function go() { if (P.length > 96) P.splice(0,P.length-96); if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); } }
 function boom(x, y) { for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, v = rand(160, 420); P.push({ k: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: HEX[i % 7], t: 0, life: rand(.5, .9), s: rand(6, 12) }); } P.push({ k: 'r', x, y, t: 0, life: .45 }); go(); }
-function trail(f, t, u) { const x = f.x + (t.x - f.x) * u, y = f.y + (t.y - f.y) * u - Math.sin(u * Math.PI) * 120; for (let i = 0; i < 4; i++) P.push({ k: 's', x, y, vx: rand(-60, 60), vy: rand(-60, 60), c: '#ffe17a', t: 0, life: .4, s: rand(4, 8) }); go(); }
+function trail(f, t, u) { const x = f.x + (t.x - f.x) * u, y = f.y + (t.y - f.y) * u - Math.sin(u * Math.PI) * 120; for (let i = 0; i < 4; i++) P.push({ k: 's', x, y, vx: rand(-60, 60), vy: rand(-60, 60), c: G?.pk ? (f.x>innerWidth/2?'#61DCFF':'#FF7859') : '#ffe17a', t: 0, life: .4, s: rand(4, 8) }); go(); }
 function coins(p, target) { if (!target) return; const tr = target.getBoundingClientRect(); for (let i = 0; i < 6; i++) setTimeout(() => { P.push({ k: 'c', x: p.x, y: p.y, tx: tr.left + 30, ty: tr.top + tr.height / 2, t: 0, life: .6, ox: rand(-60, 60), oy: rand(-80, -20) }); go(); if (i === 5) setTimeout(sCoin, 600); }, i * 50); }
 function confetti(n) { for (let i = 0; i < n; i++) P.push({ k: 'f', x: rand(0, innerWidth), y: rand(-200, -10), vx: rand(-30, 30), vy: rand(150, 280), r: rand(0, 6), vr: rand(-6, 6), c: HEX[i % 7], t: 0, life: rand(2.6, 4) }); go(); }
 function starPath(g, s) { g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * .45 : s, a = i * Math.PI / 5 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); }
