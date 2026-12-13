@@ -1,0 +1,7 @@
+{
+  "name": "music-classroom-replay",
+  "private": true,
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

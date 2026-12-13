@@ -1,0 +1,39 @@
+《云端音乐厅》双人触屏对战 · 近景版
+配音时间表与制作记录
+
+全片 18.400 秒，1728 × 1080，30 帧/秒，共 552 帧，无音轨。
+下列时间从片头零点起算，单位为分、秒和毫秒。帧号从 0 起算。
+
+00:00.000    000    两名同学准备，课件倒计时
+00:02.100    063    第 1 题  E4
+00:03.833    115    左侧红队点 E，正确
+00:04.833    145    第 2 题  G4
+00:06.233    187    左侧红队点 F，错误
+00:06.833    205    右侧蓝队点 G，正确
+00:07.833    235    第 3 题  D4
+00:09.633    289    左侧红队点 D，正确
+00:10.633    319    第 4 题  A4
+00:12.133    364    右侧蓝队点 A，正确
+00:13.133    394    第 5 题  F4
+00:14.600    438    右侧蓝队点 G，错误
+00:15.233    457    左侧红队点 F，正确
+00:16.233    487    结算，红队 31 分，蓝队 21 分
+00:18.400           片尾
+
+素材与方法
+课件源自 a18502656182-arch/html-interactive-lessons 仓库，提交 08e625faba144abbf34fbac3bd163946a95b7a34。
+本地运行该版本的《云端音乐厅》，以 Playwright 模拟两侧触屏，录制双人同屏“识音打怪”的完整一局。答题顺序预先安排，画面反馈、分数、正确率和结算均由原课件计算显示。
+人物与教室为原创合成画面。参考视频只用于观察构图和抢答节奏。使用 OpenAI image_gen 生成三幅场景素材，在本地用 Python、OpenGL 和逆向运动学制作点按动作，再用 FFmpeg 导出。人物手指弯曲程度及衣物变化仍有限。
+
+图像提示词记录
+
+1. 两名学生抬手待答
+Generate ONE original extremely photorealistic documentary photograph taken on a phone by a seated teacher of two Chinese elementary school students at a HIGH mounted large touchscreen TV. Horizontal 3:2 landscape. View from directly BEHIND both children, with lens aimed very slightly upwards. The most important composition requirement: the kids are SHORT, standing BELOW the screen, their heads are just below the bottom edge of the display, their hands must reach UP ABOVE their heads to touch its very lowest part. The whole wide display is unobstructed above them, except their reaching fingers near the very bottom.
+The screen is a very large wall mounted interactive black flat panel classroom TV between two sliding chalk-dusted dark green chalkboards in an ordinary Chinese school, narrow charcoal bezel, metal rail under it, little stylus ledge, cream wall above, daylight from left. Frontal aspect straight on, only a hint of handheld perspective. The inner display is an entirely blank, uniform dark cool charcoal grey, no reflections or markings, no text or graphics. Entire 16:9 TV fills about 86% of the photograph WIDTH, left edge at 7% and top edge at 5%, bottom of display at 73% of frame height.
+Two different schoolchildren shown entirely from the back, photographed close-up from lower back up. Both kids in white and navy blue Chinese school tracksuit jackets with deep navy long sleeves and white on back. Boy on LEFT has short natural black hair. His head centered at x=24% across, crown at the height of bottom bezel of screen. He lifts his RIGHT arm high, elbow bent out a little, stretching up, fingers poised just in front of the bottom strip of the blank TV at x=34% y=65% of photo. Natural right hand with raised index finger pointing straight up, remaining fingers naturally slightly curled. His other arm is down. A short girl on the RIGHT has a long black ponytail, small light pink hair tie. Center of her head at x=78% across, crown just below the screen. She reaches UP above her head with her LEFT arm, elbow bent out, left hand at x=69% y=65% of photo, visible back of left hand, her index finger raised, other fingers loosely parted and relaxed with a natural bend. Her other arm hangs at her side. Correct anatomy, clear back of each hand against the dark display, one raised hand per child, gaps between heads and raised arms. Relaxed natural candid asymmetrical poses, attentive, looking upward at panel, no faces visible. Foreground students standing directly against the TV. They are NEAR THE BOTTOM OF THE PICTURE and their torsos are cut by the bottom edge. No other people, no heads in foreground, no hats, no written characters, no logos. Real photographic skin tones, bright diffused daylight, subtle grain, natural lived-in textures and informal phone photo quality.
+
+2. 无人物背景
+Retouch this exact photo as a background plate. Remove the two students entirely including their hands and arms. Fill in the missing parts of the black screen, bezel, classroom wall and chalk tray behind them continuously. Keep the same TV the exact same size at the exact same pixel position and the exact same wall and chalkboards. Do not change viewpoint, framing, color, sharpness or lighting. 1536x1024. Empty schoolroom. No text.
+
+3. 放下手臂
+Make a new photographic background plate which matches this source image EXACTLY, maintaining precise pixel placement. Edit only the two children's raised arms. Both are now standing there with both arms lowered, both hands down out of frame, looking up at blank screen with the exact same hair, ponytail and same jackets. Remove both reaching hands. The screen, surroundings, chalk tray, blank surface MUST stay in the same position. No writing, no text, no graphics. Do not reframe or crop. The back of the children's heads must match the exact location in the source, please preserve all surrounding detail.
