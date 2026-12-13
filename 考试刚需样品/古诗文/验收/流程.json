@@ -1,0 +1,56 @@
+{
+  "browser": "159.0.4402.55",
+  "runs": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "voice": "Microsoft Huihui - Chinese (Simplified, PRC)",
+      "playwrightInputs": "all five + review + resume + next level",
+      "scan": {
+        "count": 144,
+        "levels": 32,
+        "issues": []
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "voice": "Microsoft Huihui - Chinese (Simplified, PRC)",
+      "playwrightInputs": "all five + review + resume + next level",
+      "scan": {
+        "count": 144,
+        "levels": 32,
+        "issues": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "voice": "Microsoft Huihui - Chinese (Simplified, PRC)",
+      "playwrightInputs": "all five + review + resume + next level",
+      "scan": {
+        "count": 144,
+        "levels": 32,
+        "issues": []
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "voice": "Microsoft Huihui - Chinese (Simplified, PRC)",
+      "playwrightInputs": "all five + review + resume + next level",
+      "scan": {
+        "count": 144,
+        "levels": 32,
+        "issues": []
+      }
+    }
+  ],
+  "errs": [],
+  "network": [],
+  "mockNoVoiceNoStorage": "pass"
+}

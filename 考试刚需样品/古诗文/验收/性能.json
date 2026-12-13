@@ -1,0 +1,75 @@
+{
+  "cpuOnly": false,
+  "browser": "159.0.4402.55",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600KF",
+  "os": "10.0.19045",
+  "width": 390,
+  "height": 844,
+  "rate": 4,
+  "first": {
+    "paint": [
+      [
+        "first-paint",
+        360
+      ],
+      [
+        "first-contentful-paint",
+        360
+      ]
+    ],
+    "ready": 504.5
+  },
+  "results": [
+    {
+      "mode": "fill",
+      "count": 5,
+      "frames": 414,
+      "sampleMs": 6068.8,
+      "fps": 68.22,
+      "p95ms": 13.4,
+      "maxMs": 426.9,
+      "over50": 2
+    },
+    {
+      "mode": "order",
+      "count": 5,
+      "frames": 729,
+      "sampleMs": 9803.5,
+      "fps": 74.36,
+      "p95ms": 13.4,
+      "maxMs": 66.7,
+      "over50": 1
+    },
+    {
+      "mode": "pair",
+      "count": 5,
+      "frames": 454,
+      "sampleMs": 6055.5,
+      "fps": 74.97,
+      "p95ms": 13.4,
+      "maxMs": 13.5,
+      "over50": 0
+    },
+    {
+      "mode": "flower",
+      "count": 5,
+      "frames": 456,
+      "sampleMs": 6082.1,
+      "fps": 74.97,
+      "p95ms": 13.4,
+      "maxMs": 13.5,
+      "over50": 0
+    },
+    {
+      "mode": "sense",
+      "count": 4,
+      "frames": 373,
+      "sampleMs": 5001.8,
+      "fps": 74.57,
+      "p95ms": 13.4,
+      "maxMs": 26.7,
+      "over50": 0
+    }
+  ],
+  "errs": []
+}
