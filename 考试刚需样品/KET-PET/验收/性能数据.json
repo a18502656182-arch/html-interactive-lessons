@@ -1,0 +1,52 @@
+{
+  "chromium": "160.0.8195.19",
+  "cpu": 4,
+  "viewport": [
+    390,
+    844
+  ],
+  "scale": 1,
+  "loads": [
+    390,
+    488,
+    338
+  ],
+  "rows": [
+    {
+      "mode": 0,
+      "score": "20/20",
+      "frames": 1202,
+      "durationMs": 20066,
+      "avgFPS": 59.9,
+      "first100": 60,
+      "last100": 58.8,
+      "over50ms": 0,
+      "maxMs": 50,
+      "p95Ms": 16.7
+    },
+    {
+      "mode": 1,
+      "score": "20/20",
+      "frames": 1816,
+      "durationMs": 30265,
+      "avgFPS": 60,
+      "first100": 60,
+      "last100": 60,
+      "over50ms": 0,
+      "maxMs": 17,
+      "p95Ms": 16.7
+    },
+    {
+      "mode": 2,
+      "score": "20/20",
+      "frames": 1205,
+      "durationMs": 20083,
+      "avgFPS": 60,
+      "first100": 60,
+      "last100": 60,
+      "over50ms": 0,
+      "maxMs": 17,
+      "p95Ms": 16.8
+    }
+  ]
+}

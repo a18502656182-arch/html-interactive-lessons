@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "KET",
+    "level": "A2",
+    "exam": "A2 Key",
+    "edition": "August 2025",
+    "url": "https://www.cambridgeenglish.org/Images/506886-a2-key-2020-vocabulary-list.pdf",
+    "sha256": "2abe174d067cd17ffa061cfc4bbbc0e5a55185ac696a5ef8ba49372c753a3ad6",
+    "regions": [
+      {
+        "id": "air",
+        "region": "风帆空港",
+        "topic": "旅行交通",
+        "name": "Travel",
+        "words": [
+          {
+            "word": "airport",
+            "zh": "机场",
+            "pos": "n",
+            "example": "Our plane leaves at six, so we must get to the _ early.",
+            "source": {
+              "list": "KET",
+              "page": 4,
+              "entry": "airport",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passport",
+              "map",
+              "boat"
+            ]
+          },
+          {
+            "word": "passport",
+            "zh": "护照",
+            "pos": "n",
+            "example": "The officer looked at the photo in my _ before I entered the country.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "passport",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "station",
+              "bicycle",
+              "plane"
+            ]
+          },
+          {
+            "word": "suitcase",
+            "zh": "手提箱",
+            "pos": "n",
+            "example": "My red _ has two wheels and a handle.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "suitcase",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "hotel",
+              "bridge",
+              "flight"
+            ]
+          },
+          {
+            "word": "ticket",
+            "zh": "车票",
+            "pos": "n",
+            "example": "I showed my bus _ to the driver and sat down.",
+            "source": {
+              "list": "KET",
+              "page": 21,
+              "entry": "ticket",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pilot",
+              "boat",
+              "journey"
+            ]
+          },
+          {
+            "word": "passenger",
+            "zh": "乘客",
+            "pos": "n",
+            "example": "There was only one _ on the bus, so I could sit anywhere.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "passenger",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "bicycle",
+              "station",
+              "ticket"
+            ]
+          },
+          {
+            "word": "flight",
+            "zh": "航班",
+            "pos": "n",
+            "example": "Our _ to Rome leaves from Gate 12.",
+            "source": {
+              "list": "KET",
+              "page": 10,
+              "entry": "flight",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "luggage",
+              "taxi",
+              "bicycle"
+            ]
+          },
+          {
+            "word": "journey",
+            "zh": "旅程",
+            "pos": "n",
+            "example": "Our train _ from here to the sea takes three hours.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "journey",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passenger",
+              "platform",
+              "map"
+            ]
+          },
+          {
+            "word": "pilot",
+            "zh": "飞行员",
+            "pos": "n",
+            "example": "The _ flew the plane over the mountains.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "pilot",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "bridge",
+              "airport",
+              "hotel"
+            ]
+          },
+          {
+            "word": "station",
+            "zh": "车站",
+            "pos": "n",
+            "example": "Let's meet at the train _ before we buy our tickets.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "station",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passport",
+              "boat",
+              "luggage"
+            ]
+          },
+          {
+            "word": "platform",
+            "zh": "站台",
+            "pos": "n",
+            "example": "Our train leaves from _ three, next to the ticket office.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "platform",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "taxi",
+              "plane",
+              "hotel"
+            ]
+          },
+          {
+            "word": "bicycle",
+            "zh": "自行车",
+            "pos": "n",
+            "example": "I ride my _ to school and always wear a helmet.",
+            "source": {
+              "list": "KET",
+              "page": 5,
+              "entry": "bicycle",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "flight",
+              "pilot",
+              "journey"
+            ]
+          },
+          {
+            "word": "luggage",
+            "zh": "行李",
+            "pos": "n",
+            "example": "We had so much _ that we needed two cars to carry all our bags.",
+            "source": {
+              "list": "KET",
+              "page": 14,
+              "entry": "luggage",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "platform",
+              "bicycle",
+              "pilot"
+            ]
+          },
+          {
+            "word": "bridge",
+            "zh": "桥",
+            "pos": "n",
+            "example": "This long _ takes us across the river without getting wet.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "bridge",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passport",
+              "hotel",
+              "airport"
+            ]
+          },
+          {
+            "word": "boat",
+            "zh": "小船",
+            "pos": "n",
+            "example": "We took a little _ across the lake and caught two fish.",
+            "source": {
+              "list": "KET",
+              "page": 5,
+              "entry": "boat",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "taxi",
+              "train",
+              "bus"
+            ]
+          },
+          {
+            "word": "train",
+            "zh": "火车",
+            "pos": "n",
+            "example": "The _ has ten carriages and runs on rails.",
+            "source": {
+              "list": "KET",
+              "page": 21,
+              "entry": "train",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "plane",
+              "passport",
+              "suitcase"
+            ]
+          },
+          {
+            "word": "taxi",
+            "zh": "出租车",
+            "pos": "n",
+            "example": "We called a _ and paid the driver to take us home.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "taxi",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "boat",
+              "plane",
+              "map"
+            ]
+          },
+          {
+            "word": "bus",
+            "zh": "公共汽车",
+            "pos": "n",
+            "example": "The number 12 _ stops outside my house every ten minutes.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "bus",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "hotel",
+              "airport",
+              "passport"
+            ]
+          },
+          {
+            "word": "map",
+            "zh": "地图",
+            "pos": "n",
+            "example": "Can you find our town on this _ of the country?",
+            "source": {
+              "list": "KET",
+              "page": 14,
+              "entry": "map",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passenger",
+              "bicycle",
+              "pilot"
+            ]
+          },
+          {
+            "word": "plane",
+            "zh": "飞机",
+            "pos": "n",
+            "example": "From my window on the _, I could see clouds below the wings.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "plane",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "boat",
+              "bus",
+              "train"
+            ]
+          },
+          {
+            "word": "hotel",
+            "zh": "旅馆",
+            "pos": "n",
+            "example": "We booked a room in a _ for two nights.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "hotel",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "passport",
+              "flight",
+              "map"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "school",
+        "region": "钟楼学园",
+        "topic": "校园学习",
+        "name": "School",
+        "words": [
+          {
+            "word": "classroom",
+            "zh": "教室",
+            "pos": "n",
+            "example": "There are thirty desks and a big board in our _.",
+            "source": {
+              "list": "KET",
+              "page": 7,
+              "entry": "classroom",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "notebook",
+              "pencil",
+              "lesson"
+            ]
+          },
+          {
+            "word": "homework",
+            "zh": "家庭作业",
+            "pos": "n",
+            "example": "I finished my maths _ at home and gave it to my teacher this morning.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "homework",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "desk",
+              "teacher",
+              "history"
+            ]
+          },
+          {
+            "word": "lesson",
+            "zh": "一节课",
+            "pos": "n",
+            "example": "Our first _ starts at nine and lasts forty minutes.",
+            "source": {
+              "list": "KET",
+              "page": 13,
+              "entry": "lesson",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "ruler",
+              "library",
+              "desk"
+            ]
+          },
+          {
+            "word": "dictionary",
+            "zh": "词典",
+            "pos": "n",
+            "example": "Look up the new word in a _ to find out what it means.",
+            "source": {
+              "list": "KET",
+              "page": 8,
+              "entry": "dictionary",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pencil",
+              "exam",
+              "subject"
+            ]
+          },
+          {
+            "word": "notebook",
+            "zh": "笔记本",
+            "pos": "n",
+            "example": "I wrote the new words on a clean page in my _.",
+            "source": {
+              "list": "KET",
+              "page": 15,
+              "entry": "notebook",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "lesson",
+              "desk",
+              "language"
+            ]
+          },
+          {
+            "word": "pencil",
+            "zh": "铅笔",
+            "pos": "n",
+            "example": "My _ is too short to use now, but I can still rub out what I write.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "pencil",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "notebook",
+              "subject",
+              "desk"
+            ]
+          },
+          {
+            "word": "ruler",
+            "zh": "直尺",
+            "pos": "n",
+            "example": "Use a _ to draw a straight line ten centimetres long.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "ruler",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "question",
+              "page",
+              "teacher"
+            ]
+          },
+          {
+            "word": "teacher",
+            "zh": "老师",
+            "pos": "n",
+            "example": "Our English _ shows us how to use new words.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "teacher",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "page",
+              "question",
+              "ruler"
+            ]
+          },
+          {
+            "word": "student",
+            "zh": "学生",
+            "pos": "n",
+            "example": "The new _ in our class sits next to me.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "student",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "exam",
+              "pencil",
+              "lesson"
+            ]
+          },
+          {
+            "word": "exam",
+            "zh": "考试",
+            "pos": "n",
+            "example": "I studied hard and got 95 per cent in my final _.",
+            "source": {
+              "list": "KET",
+              "page": 9,
+              "entry": "examination/exam",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "ruler",
+              "subject",
+              "notebook"
+            ]
+          },
+          {
+            "word": "question",
+            "zh": "问题",
+            "pos": "n",
+            "example": "I put my hand up to ask a _ about the story.",
+            "source": {
+              "list": "KET",
+              "page": 17,
+              "entry": "question",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "student",
+              "pencil",
+              "desk"
+            ]
+          },
+          {
+            "word": "answer",
+            "zh": "答案",
+            "pos": "n",
+            "example": "The _ to two plus three is five.",
+            "source": {
+              "list": "KET",
+              "page": 4,
+              "entry": "answer",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "ruler",
+              "page",
+              "language"
+            ]
+          },
+          {
+            "word": "desk",
+            "zh": "书桌",
+            "pos": "n",
+            "example": "I put my books on my _ and sat down to write.",
+            "source": {
+              "list": "KET",
+              "page": 8,
+              "entry": "desk",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "exam",
+              "teacher",
+              "notebook"
+            ]
+          },
+          {
+            "word": "library",
+            "zh": "图书馆",
+            "pos": "n",
+            "example": "You can borrow three books from the school _ and keep them for a week.",
+            "source": {
+              "list": "KET",
+              "page": 13,
+              "entry": "library",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pencil",
+              "lesson",
+              "dictionary"
+            ]
+          },
+          {
+            "word": "page",
+            "zh": "页",
+            "pos": "n",
+            "example": "Open your book at _ ten and read the first line.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "page",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "answer",
+              "language",
+              "teacher"
+            ]
+          },
+          {
+            "word": "language",
+            "zh": "语言",
+            "pos": "n",
+            "example": "Which _ do you speak at home, English or Spanish?",
+            "source": {
+              "list": "KET",
+              "page": 13,
+              "entry": "language",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "ruler",
+              "notebook",
+              "library"
+            ]
+          },
+          {
+            "word": "science",
+            "zh": "科学",
+            "pos": "n",
+            "example": "In _ we do tests to learn how plants grow.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "science",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "history",
+              "maths",
+              "homework"
+            ]
+          },
+          {
+            "word": "history",
+            "zh": "历史",
+            "pos": "n",
+            "example": "In _ we learn about people who lived hundreds of years ago.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "history",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "science",
+              "maths",
+              "library"
+            ]
+          },
+          {
+            "word": "maths",
+            "zh": "数学",
+            "pos": "n",
+            "example": "We work with numbers and learn to add in _.",
+            "source": {
+              "list": "KET",
+              "page": 14,
+              "entry": "maths/mathematics",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "history",
+              "language",
+              "dictionary"
+            ]
+          },
+          {
+            "word": "subject",
+            "zh": "学科",
+            "pos": "n",
+            "example": "Music is my favourite school _ because I love singing.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "subject",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "desk",
+              "homework",
+              "lesson"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "market",
+        "region": "橘子市集",
+        "topic": "食物市集",
+        "name": "Food",
+        "words": [
+          {
+            "word": "bread",
+            "zh": "面包",
+            "pos": "n",
+            "example": "We need two slices of _ to make a sandwich.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "bread",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "rice",
+              "egg",
+              "soup"
+            ]
+          },
+          {
+            "word": "butter",
+            "zh": "黄油",
+            "pos": "n",
+            "example": "I put some yellow _ on the hot bread and watched it melt.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "butter",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "milk",
+              "sugar",
+              "lemon"
+            ]
+          },
+          {
+            "word": "cheese",
+            "zh": "奶酪",
+            "pos": "n",
+            "example": "This _ is made from milk, has holes in it and tastes great on pizza.",
+            "source": {
+              "list": "KET",
+              "page": 7,
+              "entry": "cheese",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "apple",
+              "bread",
+              "potato"
+            ]
+          },
+          {
+            "word": "chicken",
+            "zh": "鸡肉",
+            "pos": "n",
+            "example": "I cooked the meat from a farm bird to make _ soup.",
+            "source": {
+              "list": "KET",
+              "page": 7,
+              "entry": "chicken",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "tomato",
+              "milk",
+              "potato"
+            ]
+          },
+          {
+            "word": "fish",
+            "zh": "鱼",
+            "pos": "n",
+            "example": "Dad caught a big _ in the lake for dinner.",
+            "source": {
+              "list": "KET",
+              "page": 10,
+              "entry": "fish",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "chicken",
+              "banana",
+              "potato"
+            ]
+          },
+          {
+            "word": "egg",
+            "zh": "鸡蛋",
+            "pos": "n",
+            "example": "The hen gave us a brown _ this morning.",
+            "source": {
+              "list": "KET",
+              "page": 9,
+              "entry": "egg",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "orange",
+              "apple",
+              "potato"
+            ]
+          },
+          {
+            "word": "rice",
+            "zh": "大米，米饭",
+            "pos": "n",
+            "example": "We ate a bowl of white _ with chopsticks.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "rice",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "juice",
+              "milk",
+              "sandwich"
+            ]
+          },
+          {
+            "word": "potato",
+            "zh": "土豆",
+            "pos": "n",
+            "example": "We dug up a big _ and cut it into chips.",
+            "source": {
+              "list": "KET",
+              "page": 17,
+              "entry": "potato",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "cheese",
+              "apple",
+              "banana"
+            ]
+          },
+          {
+            "word": "tomato",
+            "zh": "西红柿",
+            "pos": "n",
+            "example": "I made a red sauce for the pasta with just one large _.",
+            "source": {
+              "list": "KET",
+              "page": 21,
+              "entry": "tomato",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "egg",
+              "banana",
+              "potato"
+            ]
+          },
+          {
+            "word": "banana",
+            "zh": "香蕉",
+            "pos": "n",
+            "example": "The monkey took the yellow skin off the long _.",
+            "source": {
+              "list": "KET",
+              "page": 5,
+              "entry": "banana",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "apple",
+              "tomato",
+              "potato"
+            ]
+          },
+          {
+            "word": "orange",
+            "zh": "橙子",
+            "pos": "n",
+            "example": "I cut the round fruit in half to make _ juice for breakfast.",
+            "source": {
+              "list": "KET",
+              "page": 15,
+              "entry": "orange",
+              "listedPOS": "adj & n"
+            },
+            "distractors": [
+              "chicken",
+              "fish",
+              "cheese"
+            ]
+          },
+          {
+            "word": "apple",
+            "zh": "苹果",
+            "pos": "n",
+            "example": "This red _ grows on a tree and has a small hard part in the middle.",
+            "source": {
+              "list": "KET",
+              "page": 4,
+              "entry": "apple",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "lemon",
+              "tomato",
+              "sandwich"
+            ]
+          },
+          {
+            "word": "lemon",
+            "zh": "柠檬",
+            "pos": "n",
+            "example": "I put a slice of this sour yellow _ in my tea.",
+            "source": {
+              "list": "KET",
+              "page": 13,
+              "entry": "lemon",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "banana",
+              "tomato",
+              "cheese"
+            ]
+          },
+          {
+            "word": "sugar",
+            "zh": "糖",
+            "pos": "n",
+            "example": "Add a spoon of _ to make the tea sweeter.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "sugar",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "salt",
+              "rice",
+              "butter"
+            ]
+          },
+          {
+            "word": "salt",
+            "zh": "盐",
+            "pos": "n",
+            "example": "The water in the sea tastes of _.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "salt",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "sugar",
+              "bread",
+              "juice"
+            ]
+          },
+          {
+            "word": "milk",
+            "zh": "牛奶",
+            "pos": "n",
+            "example": "The farmer gets fresh white _ from his cows.",
+            "source": {
+              "list": "KET",
+              "page": 14,
+              "entry": "milk",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "soup",
+              "sugar",
+              "rice"
+            ]
+          },
+          {
+            "word": "soup",
+            "zh": "汤",
+            "pos": "n",
+            "example": "It was cold, so I had a bowl of hot vegetable _ with a spoon.",
+            "source": {
+              "list": "KET",
+              "page": 19,
+              "entry": "soup",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "cheese",
+              "sandwich",
+              "apple"
+            ]
+          },
+          {
+            "word": "cake",
+            "zh": "蛋糕",
+            "pos": "n",
+            "example": "There were twelve little candles on my birthday _.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "cake",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "lemon",
+              "potato",
+              "fish"
+            ]
+          },
+          {
+            "word": "juice",
+            "zh": "果汁",
+            "pos": "n",
+            "example": "I put four oranges in the machine to make a glass of _.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "juice",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "bread",
+              "cheese",
+              "soup"
+            ]
+          },
+          {
+            "word": "sandwich",
+            "zh": "三明治",
+            "pos": "n",
+            "example": "I put some meat between two slices of bread to make a _.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "sandwich",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "chicken",
+              "lemon",
+              "egg"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "city",
+        "region": "彩湾新城",
+        "topic": "城市地点",
+        "name": "Town",
+        "words": [
+          {
+            "word": "museum",
+            "zh": "博物馆",
+            "pos": "n",
+            "example": "We went to the _ to see very old things from Egypt.",
+            "source": {
+              "list": "KET",
+              "page": 15,
+              "entry": "museum",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "bank",
+              "office",
+              "pharmacy"
+            ]
+          },
+          {
+            "word": "cinema",
+            "zh": "电影院",
+            "pos": "n",
+            "example": "Let's go to the _ to see the new film on a big screen.",
+            "source": {
+              "list": "KET",
+              "page": 7,
+              "entry": "cinema",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "market",
+              "lift",
+              "pharmacy"
+            ]
+          },
+          {
+            "word": "theatre",
+            "zh": "剧院",
+            "pos": "n",
+            "example": "We saw a play with six actors on stage at the _.",
+            "source": {
+              "list": "KET",
+              "page": 21,
+              "entry": "theatre",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pool",
+              "supermarket",
+              "hospital"
+            ]
+          },
+          {
+            "word": "bank",
+            "zh": "银行",
+            "pos": "n",
+            "example": "I went to the _ to put some money into my account.",
+            "source": {
+              "list": "KET",
+              "page": 5,
+              "entry": "bank",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "tourist",
+              "castle",
+              "lift"
+            ]
+          },
+          {
+            "word": "hospital",
+            "zh": "医院",
+            "pos": "n",
+            "example": "An ambulance took my sister to the _ after she broke her leg.",
+            "source": {
+              "list": "KET",
+              "page": 12,
+              "entry": "hospital",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "theatre",
+              "bank",
+              "pool"
+            ]
+          },
+          {
+            "word": "supermarket",
+            "zh": "超市",
+            "pos": "n",
+            "example": "We pushed a big trolley around the _ and bought food for the week.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "supermarket",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "museum",
+              "university",
+              "lift"
+            ]
+          },
+          {
+            "word": "restaurant",
+            "zh": "餐馆",
+            "pos": "n",
+            "example": "At the _ the waiter brought us the dinner menu.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "restaurant",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "hospital",
+              "office",
+              "lift"
+            ]
+          },
+          {
+            "word": "castle",
+            "zh": "城堡",
+            "pos": "n",
+            "example": "The king lived in a stone _ with high walls and four towers.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "castle",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pool",
+              "pharmacy",
+              "road"
+            ]
+          },
+          {
+            "word": "park",
+            "zh": "公园",
+            "pos": "n",
+            "example": "We played on the grass in the city _ under the trees.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "park",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "theatre",
+              "restaurant",
+              "hospital"
+            ]
+          },
+          {
+            "word": "market",
+            "zh": "集市",
+            "pos": "n",
+            "example": "Every Sunday people sell fruit at tables in the open-air _.",
+            "source": {
+              "list": "KET",
+              "page": 14,
+              "entry": "market",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "office",
+              "lift",
+              "tourist"
+            ]
+          },
+          {
+            "word": "road",
+            "zh": "道路",
+            "pos": "n",
+            "example": "Look both ways before you cross the _.",
+            "source": {
+              "list": "KET",
+              "page": 18,
+              "entry": "road",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "museum",
+              "castle",
+              "pharmacy"
+            ]
+          },
+          {
+            "word": "office",
+            "zh": "办公室",
+            "pos": "n",
+            "example": "My dad shares an _ with two people at work.",
+            "source": {
+              "list": "KET",
+              "page": 15,
+              "entry": "office",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "tourist",
+              "supermarket",
+              "road"
+            ]
+          },
+          {
+            "word": "shop",
+            "zh": "商店",
+            "pos": "n",
+            "example": "I bought a new football at the sports _ near my house.",
+            "source": {
+              "list": "KET",
+              "page": 19,
+              "entry": "shop",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "hospital",
+              "square",
+              "university"
+            ]
+          },
+          {
+            "word": "cafe",
+            "zh": "咖啡馆",
+            "pos": "n",
+            "example": "We sat in a little _ and had coffee and cake.",
+            "source": {
+              "list": "KET",
+              "page": 6,
+              "entry": "cafe/café",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "bank",
+              "lift",
+              "museum"
+            ]
+          },
+          {
+            "word": "pharmacy",
+            "zh": "药店",
+            "pos": "n",
+            "example": "I took the doctor's note to the _ to buy my medicine.",
+            "source": {
+              "list": "KET",
+              "page": 16,
+              "entry": "pharmacy",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "university",
+              "theatre",
+              "bank"
+            ]
+          },
+          {
+            "word": "tourist",
+            "zh": "游客",
+            "pos": "n",
+            "example": "As a _ visiting this city for the first time, I took lots of photos.",
+            "source": {
+              "list": "KET",
+              "page": 21,
+              "entry": "tourist",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "road",
+              "square",
+              "pool"
+            ]
+          },
+          {
+            "word": "pool",
+            "zh": "游泳池",
+            "pos": "n",
+            "example": "You must wear a swimming hat in this indoor _.",
+            "source": {
+              "list": "KET",
+              "page": 17,
+              "entry": "pool",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "restaurant",
+              "bank",
+              "museum"
+            ]
+          },
+          {
+            "word": "university",
+            "zh": "大学",
+            "pos": "n",
+            "example": "After she left school, my sister went to _ to study medicine.",
+            "source": {
+              "list": "KET",
+              "page": 22,
+              "entry": "university",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "cafe",
+              "market",
+              "hospital"
+            ]
+          },
+          {
+            "word": "square",
+            "zh": "广场",
+            "pos": "n",
+            "example": "Four streets meet in the town _, an open space with a fountain.",
+            "source": {
+              "list": "KET",
+              "page": 20,
+              "entry": "square",
+              "listedPOS": "n & adj"
+            },
+            "distractors": [
+              "office",
+              "bank",
+              "museum"
+            ]
+          },
+          {
+            "word": "lift",
+            "zh": "电梯",
+            "pos": "n",
+            "example": "I took the _ to the tenth floor because I didn't want to use the stairs.",
+            "source": {
+              "list": "KET",
+              "page": 13,
+              "entry": "lift",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "road",
+              "museum",
+              "park"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PET",
+    "level": "B1",
+    "exam": "B1 Preliminary",
+    "edition": "August 2025",
+    "url": "https://www.cambridgeenglish.org/Images/506887-b1-preliminary-vocabulary-list.pdf",
+    "sha256": "df5e3c31bb26205c2cfc2e7a94a0171d4f4769d5c1e42a3615fe6aa1b5fdab29",
+    "regions": [
+      {
+        "id": "wild",
+        "region": "雾松山谷",
+        "topic": "自然环境",
+        "name": "Nature",
+        "words": [
+          {
+            "word": "climate",
+            "zh": "气候",
+            "pos": "n",
+            "example": "This island has a warm, wet _, with rain in every season.",
+            "source": {
+              "list": "PET",
+              "page": 9,
+              "entry": "climate",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "stream",
+              "population",
+              "leaf"
+            ]
+          },
+          {
+            "word": "pollution",
+            "zh": "污染",
+            "pos": "n",
+            "example": "Smoke from the factories has caused serious air _ in the valley.",
+            "source": {
+              "list": "PET",
+              "page": 26,
+              "entry": "pollution",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "climate",
+              "lightning",
+              "population"
+            ]
+          },
+          {
+            "word": "energy",
+            "zh": "能源，能量",
+            "pos": "n",
+            "example": "These panels use _ from the sun to produce electricity.",
+            "source": {
+              "list": "PET",
+              "page": 13,
+              "entry": "energy",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "thunder",
+              "stream",
+              "leaf"
+            ]
+          },
+          {
+            "word": "species",
+            "zh": "物种",
+            "pos": "n",
+            "example": "Scientists found a new _ of frog that no one had seen before.",
+            "source": {
+              "list": "PET",
+              "page": 33,
+              "entry": "species",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "flood",
+              "population",
+              "climate"
+            ]
+          },
+          {
+            "word": "flood",
+            "zh": "洪水",
+            "pos": "n",
+            "example": "After the river rose above its banks, a _ covered the village with water.",
+            "source": {
+              "list": "PET",
+              "page": 14,
+              "entry": "flood",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "planet",
+              "species",
+              "leaf"
+            ]
+          },
+          {
+            "word": "planet",
+            "zh": "行星",
+            "pos": "n",
+            "example": "Earth is the only _ in our solar system where we know life exists.",
+            "source": {
+              "list": "PET",
+              "page": 26,
+              "entry": "planet",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "stream",
+              "leaf",
+              "flood"
+            ]
+          },
+          {
+            "word": "damage",
+            "zh": "损害",
+            "pos": "n",
+            "example": "The storm did so much _ to the roof that we had to replace it.",
+            "source": {
+              "list": "PET",
+              "page": 11,
+              "entry": "damage",
+              "listedPOS": "n & v"
+            },
+            "distractors": [
+              "population",
+              "energy",
+              "thunder"
+            ]
+          },
+          {
+            "word": "population",
+            "zh": "人口数量",
+            "pos": "n",
+            "example": "The town has a _ of just over ten thousand people.",
+            "source": {
+              "list": "PET",
+              "page": 26,
+              "entry": "population",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "pollution",
+              "stream",
+              "climate"
+            ]
+          },
+          {
+            "word": "lightning",
+            "zh": "闪电",
+            "pos": "n",
+            "example": "A bright flash of _ lit up the sky before we heard the thunder.",
+            "source": {
+              "list": "PET",
+              "page": 20,
+              "entry": "lightning",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "energy",
+              "species",
+              "climate"
+            ]
+          },
+          {
+            "word": "thunder",
+            "zh": "雷声",
+            "pos": "n",
+            "example": "We heard a deep roll of _ a few seconds after the flash.",
+            "source": {
+              "list": "PET",
+              "page": 35,
+              "entry": "thunder",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "lightning",
+              "population",
+              "pollution"
+            ]
+          },
+          {
+            "word": "heat",
+            "zh": "高温，热",
+            "pos": "n",
+            "example": "We stayed in the shade to escape the midday _.",
+            "source": {
+              "list": "PET",
+              "page": 17,
+              "entry": "heat",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "leaf",
+              "stream",
+              "population"
+            ]
+          },
+          {
+            "word": "stream",
+            "zh": "小溪",
+            "pos": "n",
+            "example": "A narrow _ runs down the hill and joins a larger river.",
+            "source": {
+              "list": "PET",
+              "page": 33,
+              "entry": "stream",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "planet",
+              "species",
+              "climate"
+            ]
+          },
+          {
+            "word": "leaf",
+            "zh": "树叶",
+            "pos": "n",
+            "example": "A single yellow _ fell from the tree and landed on my book.",
+            "source": {
+              "list": "PET",
+              "page": 20,
+              "entry": "leaf",
+              "listedPOS": "n"
+            },
+            "distractors": [
+              "climate",
+              "planet",
+              "flood"
+            ]
+          },
+          {
+            "word": "recycle",
+            "zh": "回收再利用",
+            "pos": "v",
+            "example": "We can _ these old bottles by turning the glass into new jars.",
+            "source": {
+              "list": "PET",
+              "page": 28,
+              "entry": "recycle",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "disappear",
+              "breathe",
+              "protect"
+            ]
+          },
+          {
+            "word": "protect",
+            "zh": "保护",
+            "pos": "v",
+            "example": "The fence will _ the young trees from hungry deer.",
+            "source": {
+              "list": "PET",
+              "page": 27,
+              "entry": "protect",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "recycle",
+              "disappear",
+              "breathe"
+            ]
+          },
+          {
+            "word": "reduce",
+            "zh": "减少",
+            "pos": "v",
+            "example": "We want to _ our water use by a quarter this year.",
+            "source": {
+              "list": "PET",
+              "page": 28,
+              "entry": "reduce",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "destroy",
+              "disappear",
+              "breathe"
+            ]
+          },
+          {
+            "word": "waste",
+            "zh": "浪费",
+            "pos": "v",
+            "example": "Please don't _ water by leaving the tap on while you brush your teeth.",
+            "source": {
+              "list": "PET",
+              "page": 38,
+              "entry": "waste",
+              "listedPOS": "adj & v & n"
+            },
+            "distractors": [
+              "disappear",
+              "breathe",
+              "recycle"
+            ]
+          },
+          {
+            "word": "disappear",
+            "zh": "消失",
+            "pos": "v",
+            "example": "If the weather gets warmer, the snow on this mountain may _ completely.",
+            "source": {
+              "list": "PET",
+              "page": 11,
+              "entry": "disappear",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "protect",
+              "reduce",
+              "recycle"
+            ]
+          },
+          {
+            "word": "destroy",
+            "zh": "毁掉",
+            "pos": "v",
+            "example": "A fire can _ a whole forest and leave nothing but ash.",
+            "source": {
+              "list": "PET",
+              "page": 11,
+              "entry": "destroy",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "breathe",
+              "disappear",
+              "recycle"
+            ]
+          },
+          {
+            "word": "breathe",
+            "zh": "呼吸",
+            "pos": "v",
+            "example": "Fish need the oxygen in water to _.",
+            "source": {
+              "list": "PET",
+              "page": 7,
+              "entry": "breathe",
+              "listedPOS": "v"
+            },
+            "distractors": [
+              "destroy",
+              "protect",
+              "recycle"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
