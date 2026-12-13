@@ -1,0 +1,100 @@
+{
+  "browser": "160.0.8195.19",
+  "device": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "cpu": 4
+  },
+  "startup": [
+    442,
+    249,
+    217
+  ],
+  "runs": [
+    {
+      "pack": "geo",
+      "mode": "快速配对",
+      "actions": 34,
+      "correct": "100%",
+      "ms": 25516,
+      "frames": 1531,
+      "fps": 60,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.7,
+      "max": 17,
+      "over50": 0
+    },
+    {
+      "pack": "geo",
+      "mode": "分类投放",
+      "actions": 34,
+      "correct": "100%",
+      "ms": 25516,
+      "frames": 1531,
+      "fps": 60,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.7,
+      "max": 17,
+      "over50": 0
+    },
+    {
+      "pack": "geo",
+      "mode": "判断冲刺",
+      "actions": 34,
+      "correct": "100%",
+      "ms": 25516,
+      "frames": 1531,
+      "fps": 60,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.7,
+      "max": 17,
+      "over50": 0
+    },
+    {
+      "pack": "bio",
+      "mode": "快速配对",
+      "actions": 18,
+      "correct": "100%",
+      "ms": 13516,
+      "frames": 810,
+      "fps": 59.9,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.8,
+      "max": 33,
+      "over50": 0
+    },
+    {
+      "pack": "bio",
+      "mode": "分类投放",
+      "actions": 18,
+      "correct": "100%",
+      "ms": 13516,
+      "frames": 811,
+      "fps": 60,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.7,
+      "max": 17,
+      "over50": 0
+    },
+    {
+      "pack": "bio",
+      "mode": "判断冲刺",
+      "actions": 18,
+      "correct": "100%",
+      "ms": 13516,
+      "frames": 811,
+      "fps": 60,
+      "first100": 60,
+      "last100": 60,
+      "p95": 16.8,
+      "max": 17,
+      "over50": 0
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "id": "geo",
+  "title": "地理",
+  "topic": "中国省级行政区",
+  "unit": "个省级行政区",
+  "icon": "peak",
+  "entity": "省级行政区",
+  "sort": "行政区类型",
+  "clue": 0,
+  "fields": [
+    "简称",
+    "行政中心"
+  ],
+  "categories": [
+    "省",
+    "自治区",
+    "直辖市",
+    "特别行政区"
+  ],
+  "refs": {
+    "G": "义务教育地理课程标准（2022年版）·认识中国·疆域与人口（PDF 第 23 页），https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582354066450.pdf#page=23",
+    "T": "《地理》第一章 疆域和人口——从世界看中国，教材第 7 页省级行政区域单位表，https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/1a27180c-f282-4d45-b3ce-138c72905df4.pkg/pdf.pdf#page=10",
+    "T2": "《地理》七年级上册 第 36 页表 2-2，https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/7b63faa4-c6d8-4c9d-b18b-21394da1c56e.pkg/pdf.pdf#page=44",
+    "A": "国务院行政区划类别对照，中央人民政府驻香港特别行政区联络办公室《中华人民共和国行政区划》，https://www.locpg.gov.cn/zggq/2014-01/04/c_125956269.htm",
+    "R": "人教版《地理》八年级上册 第一章第一节 疆域，第8—9页，表1.2，https://keben.app/book/0178"
+  },
+  "items": [
+    {
+      "id": "g1",
+      "name": "北京市",
+      "group": 2,
+      "values": [
+        "京",
+        "北京"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "河北省",
+      "group": 0,
+      "values": [
+        "冀",
+        "石家庄"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "山西省",
+      "group": 0,
+      "values": [
+        "晋",
+        "太原"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "陕西省",
+      "group": 0,
+      "values": [
+        "陕或秦",
+        "西安"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "内蒙古自治区",
+      "group": 1,
+      "values": [
+        "内蒙古",
+        "呼和浩特"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "山东省",
+      "group": 0,
+      "values": [
+        "鲁",
+        "济南"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "黑龙江省",
+      "group": 0,
+      "values": [
+        "黑",
+        "哈尔滨"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "吉林省",
+      "group": 0,
+      "values": [
+        "吉",
+        "长春"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "辽宁省",
+      "group": 0,
+      "values": [
+        "辽",
+        "沈阳"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "天津市",
+      "group": 2,
+      "values": [
+        "津",
+        "天津"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g11",
+      "name": "宁夏回族自治区",
+      "group": 1,
+      "values": [
+        "宁",
+        "银川"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "甘肃省",
+      "group": 0,
+      "values": [
+        "甘或陇",
+        "兰州"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g13",
+      "name": "上海市",
+      "group": 2,
+      "values": [
+        "沪",
+        "上海"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g14",
+      "name": "江苏省",
+      "group": 0,
+      "values": [
+        "苏",
+        "南京"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g15",
+      "name": "浙江省",
+      "group": 0,
+      "values": [
+        "浙",
+        "杭州"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g16",
+      "name": "安徽省",
+      "group": 0,
+      "values": [
+        "皖",
+        "合肥"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g17",
+      "name": "江西省",
+      "group": 0,
+      "values": [
+        "赣",
+        "南昌"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g18",
+      "name": "新疆维吾尔自治区",
+      "group": 1,
+      "values": [
+        "新",
+        "乌鲁木齐"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g19",
+      "name": "香港特别行政区",
+      "group": 3,
+      "values": [
+        "港",
+        "香港"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g20",
+      "name": "广东省",
+      "group": 0,
+      "values": [
+        "粤",
+        "广州"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g21",
+      "name": "广西壮族自治区",
+      "group": 1,
+      "values": [
+        "桂",
+        "南宁"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g22",
+      "name": "海南省",
+      "group": 0,
+      "values": [
+        "琼",
+        "海口"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g23",
+      "name": "福建省",
+      "group": 0,
+      "values": [
+        "闽",
+        "福州"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g24",
+      "name": "台湾省",
+      "group": 0,
+      "values": [
+        "台",
+        "台北"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g25",
+      "name": "重庆市",
+      "group": 2,
+      "values": [
+        "渝",
+        "重庆"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g26",
+      "name": "四川省",
+      "group": 0,
+      "values": [
+        "川或蜀",
+        "成都"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g27",
+      "name": "贵州省",
+      "group": 0,
+      "values": [
+        "贵或黔",
+        "贵阳"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g28",
+      "name": "云南省",
+      "group": 0,
+      "values": [
+        "云或滇",
+        "昆明"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g29",
+      "name": "西藏自治区",
+      "group": 1,
+      "values": [
+        "藏",
+        "拉萨"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g30",
+      "name": "青海省",
+      "group": 0,
+      "values": [
+        "青",
+        "西宁"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g31",
+      "name": "湖北省",
+      "group": 0,
+      "values": [
+        "鄂",
+        "武汉"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g32",
+      "name": "湖南省",
+      "group": 0,
+      "values": [
+        "湘",
+        "长沙"
+      ],
+      "image": "radio",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g33",
+      "name": "河南省",
+      "group": 0,
+      "values": [
+        "豫",
+        "郑州"
+      ],
+      "image": "case",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "g34",
+      "name": "澳门特别行政区",
+      "group": 3,
+      "values": [
+        "澳",
+        "澳门"
+      ],
+      "image": "compass",
+      "basis": [
+        "G",
+        "R",
+        "T",
+        "T2",
+        "A"
+      ]
+    }
+  ]
+}
