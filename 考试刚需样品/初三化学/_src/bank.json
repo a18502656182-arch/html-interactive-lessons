@@ -1,0 +1,1260 @@
+{
+  "sources": {
+    "standard": "教育部《义务教育化学课程标准（2022年版）》主题 3 物质的组成与结构、主题 2 物质的性质与应用。要求理解符号与组成、常见化合价等，未据此声称全部表项必须背诵。https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020230605524875861384.pdf",
+    "text": "人民教育出版社、课程教材研究所编著《义务教育教科书 化学 九年级》按2022课标修订。上、下均指印刷页码。核对本链接 https://github.com/NBrangerF/China-Textbook-New/tree/main/初中/化学/人教版",
+    "E": "上74 表3-3 符号与名称",
+    "V": "上98–100 表4-3 常见元素和根的化合价、化合价代数和及化学式推求；上67、70 离子；上96 离子化合物的化学式表示最简比",
+    "M": "上96–98 物质组成的表示。键角为拓展观察，不作中考考点要求。",
+    "G": "https://openstax.org/books/chemistry-atoms-first/pages/4-6-molecular-structure-and-polarity",
+    "A": "https://chem.libretexts.org/Courses/Bennington_College/Chemistry_-_An_Integrated_Approach_%28Bullock%29/04%3A_Elements_and_Compounds_%28or_Twenty_Million_Dishes_%28and_Counting%29_from_Only_Ninety_Ingredients_%29/4.6%3A_Interpreting_Electron_Dot_Structures",
+    "notes": "化合物中按常见价核算。CH4 中 H 取 +1，按代数和为零得碳为 −4，此处仅做数据校验。单质中各元素为 0 价。原子团的内部代数和为该团的带符号电荷数，不能要求单个离子为零。"
+  },
+  "elements": {
+    "H": {
+      "name": "氢",
+      "ref": "E"
+    },
+    "O": {
+      "name": "氧",
+      "ref": "E"
+    },
+    "C": {
+      "name": "碳",
+      "ref": "E"
+    },
+    "N": {
+      "name": "氮",
+      "ref": "E"
+    },
+    "Na": {
+      "name": "钠",
+      "ref": "E"
+    },
+    "Mg": {
+      "name": "镁",
+      "ref": "E"
+    },
+    "Al": {
+      "name": "铝",
+      "ref": "E"
+    },
+    "Ca": {
+      "name": "钙",
+      "ref": "E"
+    },
+    "K": {
+      "name": "钾",
+      "ref": "E"
+    },
+    "Cl": {
+      "name": "氯",
+      "ref": "E"
+    },
+    "S": {
+      "name": "硫",
+      "ref": "E"
+    },
+    "Fe": {
+      "name": "铁",
+      "ref": "E"
+    },
+    "Cu": {
+      "name": "铜",
+      "ref": "E"
+    },
+    "Ag": {
+      "name": "银",
+      "ref": "E"
+    },
+    "Zn": {
+      "name": "锌",
+      "ref": "E"
+    },
+    "Ba": {
+      "name": "钡",
+      "ref": "E"
+    },
+    "P": {
+      "name": "磷",
+      "ref": "E"
+    },
+    "Si": {
+      "name": "硅",
+      "ref": "E"
+    },
+    "Mn": {
+      "name": "锰",
+      "ref": "E"
+    },
+    "Hg": {
+      "name": "汞",
+      "ref": "E"
+    },
+    "F": {
+      "name": "氟",
+      "ref": "E"
+    },
+    "I": {
+      "name": "碘",
+      "ref": "E"
+    },
+    "He": {
+      "name": "氦",
+      "ref": "E"
+    },
+    "Ne": {
+      "name": "氖",
+      "ref": "E"
+    },
+    "Ar": {
+      "name": "氩",
+      "ref": "E"
+    },
+    "Li": {
+      "name": "锂",
+      "ref": "E"
+    },
+    "Be": {
+      "name": "铍",
+      "ref": "E"
+    },
+    "B": {
+      "name": "硼",
+      "ref": "E"
+    },
+    "Ni": {
+      "name": "镍",
+      "ref": "E"
+    },
+    "Sn": {
+      "name": "锡",
+      "ref": "E"
+    },
+    "Pt": {
+      "name": "铂",
+      "ref": "E"
+    },
+    "Au": {
+      "name": "金",
+      "ref": "E"
+    },
+    "Pb": {
+      "name": "铅",
+      "ref": "E"
+    }
+  },
+  "ions": {
+    "Na": {
+      "name": "钠",
+      "body": "Na",
+      "value": 1,
+      "group": false,
+      "ref": "V"
+    },
+    "K": {
+      "name": "钾",
+      "body": "K",
+      "value": 1,
+      "group": false,
+      "ref": "V"
+    },
+    "Mg": {
+      "name": "镁",
+      "body": "Mg",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "Ca": {
+      "name": "钙",
+      "body": "Ca",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "Zn": {
+      "name": "锌",
+      "body": "Zn",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "Cu": {
+      "name": "铜",
+      "body": "Cu",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "Ba": {
+      "name": "钡",
+      "body": "Ba",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "Al": {
+      "name": "铝",
+      "body": "Al",
+      "value": 3,
+      "group": false,
+      "ref": "V"
+    },
+    "Fe": {
+      "name": "铁",
+      "body": "Fe",
+      "value": 3,
+      "group": false,
+      "ref": "V"
+    },
+    "FeII": {
+      "name": "亚铁",
+      "body": "Fe",
+      "value": 2,
+      "group": false,
+      "ref": "V"
+    },
+    "O": {
+      "name": "氧",
+      "body": "O",
+      "value": -2,
+      "group": false,
+      "ref": "V"
+    },
+    "Cl": {
+      "name": "氯",
+      "body": "Cl",
+      "value": -1,
+      "group": false,
+      "ref": "V"
+    },
+    "OH": {
+      "name": "氢氧根",
+      "body": "OH",
+      "value": -1,
+      "group": true,
+      "ref": "V"
+    },
+    "NO3": {
+      "name": "硝酸根",
+      "body": "NO3",
+      "value": -1,
+      "group": true,
+      "ref": "V"
+    },
+    "SO4": {
+      "name": "硫酸根",
+      "body": "SO4",
+      "value": -2,
+      "group": true,
+      "ref": "V"
+    },
+    "CO3": {
+      "name": "碳酸根",
+      "body": "CO3",
+      "value": -2,
+      "group": true,
+      "ref": "V"
+    },
+    "NH4": {
+      "name": "铵根",
+      "body": "NH4",
+      "value": 1,
+      "group": true,
+      "ref": "V"
+    }
+  },
+  "substances": {
+    "Ca(OH)2": {
+      "name": "氢氧化钙",
+      "pair": [
+        "Ca",
+        "OH"
+      ],
+      "ref": [
+        "下72、75",
+        "V"
+      ],
+      "aliases": [
+        "熟石灰",
+        "消石灰"
+      ]
+    },
+    "NaCl": {
+      "name": "氯化钠",
+      "pair": [
+        "Na",
+        "Cl"
+      ],
+      "ref": [
+        "上97",
+        "V"
+      ],
+      "aliases": []
+    },
+    "MgCl2": {
+      "name": "氯化镁",
+      "pair": [
+        "Mg",
+        "Cl"
+      ],
+      "ref": [
+        "下12",
+        "V"
+      ],
+      "aliases": []
+    },
+    "CaO": {
+      "name": "氧化钙",
+      "pair": [
+        "Ca",
+        "O"
+      ],
+      "ref": [
+        "上121",
+        "V"
+      ],
+      "aliases": [
+        "生石灰"
+      ]
+    },
+    "NaOH": {
+      "name": "氢氧化钠",
+      "pair": [
+        "Na",
+        "OH"
+      ],
+      "ref": [
+        "下71、73",
+        "V"
+      ],
+      "aliases": [
+        "烧碱",
+        "火碱",
+        "苛性钠"
+      ]
+    },
+    "CaCl2": {
+      "name": "氯化钙",
+      "pair": [
+        "Ca",
+        "Cl"
+      ],
+      "ref": [
+        "下75",
+        "V"
+      ],
+      "aliases": []
+    },
+    "Na2CO3": {
+      "name": "碳酸钠",
+      "pair": [
+        "Na",
+        "CO3"
+      ],
+      "ref": [
+        "下78–79",
+        "V"
+      ],
+      "aliases": [
+        "纯碱",
+        "苏打"
+      ]
+    },
+    "KNO3": {
+      "name": "硝酸钾",
+      "pair": [
+        "K",
+        "NO3"
+      ],
+      "ref": [
+        "下40",
+        "V"
+      ],
+      "aliases": []
+    },
+    "Na2SO4": {
+      "name": "硫酸钠",
+      "pair": [
+        "Na",
+        "SO4"
+      ],
+      "ref": [
+        "下75",
+        "V"
+      ],
+      "aliases": []
+    },
+    "CaCO3": {
+      "name": "碳酸钙",
+      "pair": [
+        "Ca",
+        "CO3"
+      ],
+      "ref": [
+        "下78",
+        "V"
+      ],
+      "aliases": []
+    },
+    "Mg(OH)2": {
+      "name": "氢氧化镁",
+      "pair": [
+        "Mg",
+        "OH"
+      ],
+      "ref": [
+        "下77",
+        "V"
+      ],
+      "aliases": []
+    },
+    "NH4Cl": {
+      "name": "氯化铵",
+      "pair": [
+        "NH4",
+        "Cl"
+      ],
+      "ref": [
+        "下78",
+        "V"
+      ],
+      "aliases": []
+    },
+    "(NH4)2SO4": {
+      "name": "硫酸铵",
+      "pair": [
+        "NH4",
+        "SO4"
+      ],
+      "ref": [
+        "上102",
+        "V"
+      ],
+      "aliases": []
+    },
+    "Al2O3": {
+      "name": "氧化铝",
+      "pair": [
+        "Al",
+        "O"
+      ],
+      "ref": [
+        "下10",
+        "V"
+      ],
+      "aliases": []
+    },
+    "FeCl3": {
+      "name": "氯化铁",
+      "pair": [
+        "Fe",
+        "Cl"
+      ],
+      "ref": [
+        "下69",
+        "V"
+      ],
+      "aliases": []
+    },
+    "FeCl2": {
+      "name": "氯化亚铁",
+      "pair": [
+        "FeII",
+        "Cl"
+      ],
+      "ref": [
+        "下12",
+        "V"
+      ],
+      "aliases": []
+    },
+    "BaSO4": {
+      "name": "硫酸钡",
+      "pair": [
+        "Ba",
+        "SO4"
+      ],
+      "ref": [
+        "下81",
+        "V"
+      ],
+      "aliases": []
+    },
+    "CuSO4": {
+      "name": "硫酸铜",
+      "pair": [
+        "Cu",
+        "SO4"
+      ],
+      "ref": [
+        "上119",
+        "V"
+      ],
+      "aliases": []
+    },
+    "NaHCO3": {
+      "name": "碳酸氢钠",
+      "states": [
+        1,
+        1,
+        4,
+        -2
+      ],
+      "ref": [
+        "下78–80",
+        "V"
+      ],
+      "aliases": [
+        "小苏打"
+      ]
+    },
+    "H2O": {
+      "name": "水",
+      "states": [
+        1,
+        -2
+      ],
+      "ref": [
+        "上96",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [],
+      "model": {
+        "shape": "V 形",
+        "sites": [
+          [
+            0,
+            0.23,
+            0
+          ],
+          [
+            -0.7906895737438433,
+            -0.3822172800344493,
+            0
+          ],
+          [
+            0.7906895737438433,
+            -0.3822172800344493,
+            0
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "angle": 104.5,
+        "atoms": "OHH"
+      }
+    },
+    "CO2": {
+      "name": "二氧化碳",
+      "states": [
+        4,
+        -2
+      ],
+      "ref": [
+        "上138",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [
+        "干冰"
+      ],
+      "model": {
+        "shape": "直线形",
+        "sites": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            -1.19,
+            0,
+            0
+          ],
+          [
+            1.19,
+            0,
+            0
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "angle": 180,
+        "atoms": "COO"
+      },
+      "aliasName": "固态二氧化碳"
+    },
+    "CH4": {
+      "name": "甲烷",
+      "states": [
+        -4,
+        1
+      ],
+      "ref": [
+        "上139、171",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [],
+      "model": {
+        "shape": "正四面体形",
+        "sites": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.69,
+            0.69,
+            0.69
+          ],
+          [
+            -0.69,
+            -0.69,
+            0.69
+          ],
+          [
+            0.69,
+            -0.69,
+            -0.69
+          ],
+          [
+            -0.69,
+            0.69,
+            -0.69
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            4,
+            1
+          ]
+        ],
+        "angle": 109.47,
+        "atoms": "CHHHH"
+      }
+    },
+    "NH3": {
+      "name": "氨气",
+      "states": [
+        -3,
+        1
+      ],
+      "ref": [
+        "上58、124",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [],
+      "model": {
+        "shape": "三角锥形",
+        "sites": [
+          [
+            0,
+            0.19,
+            0
+          ],
+          [
+            0.0,
+            -0.16991174384552887,
+            0.9329863539420448
+          ],
+          [
+            0.8079898838980306,
+            -0.16991174384552887,
+            -0.46649317697102216
+          ],
+          [
+            -0.8079898838980304,
+            -0.16991174384552887,
+            -0.46649317697102277
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ]
+        ],
+        "angle": 107.8,
+        "atoms": "NHHH"
+      }
+    },
+    "H2": {
+      "name": "氢气",
+      "states": [
+        0
+      ],
+      "ref": [
+        "上59–60",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [],
+      "model": {
+        "shape": "双原子分子",
+        "sites": [
+          [
+            -0.45,
+            0,
+            0
+          ],
+          [
+            0.45,
+            0,
+            0
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "angle": null,
+        "atoms": "HH"
+      }
+    },
+    "O2": {
+      "name": "氧气",
+      "states": [
+        0
+      ],
+      "ref": [
+        "上59–60",
+        "M",
+        "G",
+        "A"
+      ],
+      "aliases": [],
+      "model": {
+        "shape": "双原子分子",
+        "sites": [
+          [
+            -0.61,
+            0,
+            0
+          ],
+          [
+            0.61,
+            0,
+            0
+          ]
+        ],
+        "bonds": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "angle": null,
+        "atoms": "OO"
+      }
+    }
+  },
+  "packs": [
+    {
+      "title": "常见元素",
+      "modes": [
+        {
+          "id": "pair",
+          "title": "元素配对",
+          "desc": "连接元素符号与名称",
+          "img": "pair",
+          "seconds": 0,
+          "levels": [
+            [
+              "H",
+              "O",
+              "C",
+              "N"
+            ],
+            [
+              "Na",
+              "Mg",
+              "Al",
+              "Ca"
+            ],
+            [
+              "K",
+              "Cl",
+              "S",
+              "Fe"
+            ],
+            [
+              "Cu",
+              "Ag",
+              "Zn",
+              "Ba"
+            ],
+            [
+              "P",
+              "Si",
+              "Mn",
+              "Hg"
+            ],
+            [
+              "F",
+              "I",
+              "He",
+              "Ne"
+            ],
+            [
+              "Ar",
+              "Li",
+              "Be",
+              "B"
+            ],
+            [
+              "Ni",
+              "Sn",
+              "Pt",
+              "Au"
+            ],
+            [
+              "Pb",
+              "Pt",
+              "Sn",
+              "Ni"
+            ]
+          ]
+        },
+        {
+          "id": "symbol",
+          "title": "符号闪测",
+          "desc": "识别正确的元素符号",
+          "img": "vial",
+          "seconds": 10,
+          "levels": [
+            [
+              "H",
+              "O",
+              "C",
+              "N",
+              "Na",
+              "Mg",
+              "Al",
+              "Ca",
+              "K",
+              "Cl",
+              "S"
+            ],
+            [
+              "Fe",
+              "Cu",
+              "Ag",
+              "Zn",
+              "Ba",
+              "P",
+              "Si",
+              "Mn",
+              "Hg",
+              "F",
+              "I"
+            ],
+            [
+              "He",
+              "Ne",
+              "Ar",
+              "Li",
+              "Be",
+              "B",
+              "Ni",
+              "Sn",
+              "Pt",
+              "Au",
+              "Pb"
+            ]
+          ]
+        },
+        {
+          "id": "model",
+          "title": "分子观测",
+          "desc": "旋转球棍，辨认化学式",
+          "img": "atom",
+          "seconds": 0,
+          "levels": [
+            [
+              "H2O",
+              "CO2",
+              "O2",
+              "H2",
+              "CH4",
+              "NH3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "化合价与化学式",
+      "modes": [
+        {
+          "id": "build",
+          "title": "离子拼装",
+          "desc": "调节下标，合成化学式",
+          "img": "cubes",
+          "seconds": 0,
+          "levels": [
+            [
+              "Ca(OH)2",
+              "NaCl",
+              "MgCl2",
+              "CaO",
+              "NaOH",
+              "CaCl2"
+            ],
+            [
+              "Na2CO3",
+              "KNO3",
+              "Na2SO4",
+              "CaCO3",
+              "Mg(OH)2",
+              "NH4Cl"
+            ],
+            [
+              "(NH4)2SO4",
+              "Al2O3",
+              "FeCl3",
+              "FeCl2",
+              "BaSO4",
+              "CuSO4"
+            ]
+          ]
+        },
+        {
+          "id": "value",
+          "title": "化合价扫描",
+          "desc": "判断元素和原子团的价",
+          "img": "vial",
+          "seconds": 0,
+          "levels": [
+            [
+              "Na",
+              "Mg",
+              "Al",
+              "Ca",
+              "K",
+              "Ba"
+            ],
+            [
+              "OH",
+              "NO3",
+              "SO4",
+              "CO3",
+              "NH4",
+              "Zn"
+            ],
+            [
+              "FeII",
+              "Fe",
+              "Cu",
+              "Cl",
+              "O",
+              "C"
+            ]
+          ]
+        },
+        {
+          "id": "alias",
+          "title": "俗名速判",
+          "desc": "限时匹配物质与化学式",
+          "img": "clock",
+          "seconds": 8,
+          "levels": [
+            [
+              "熟石灰",
+              "消石灰",
+              "生石灰",
+              "烧碱",
+              "火碱"
+            ],
+            [
+              "苛性钠",
+              "纯碱",
+              "苏打",
+              "小苏打",
+              "干冰"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "valences": [
+    {
+      "id": "Na",
+      "prompt": "钠",
+      "symbol": "Na",
+      "value": 1,
+      "ref": "V"
+    },
+    {
+      "id": "Mg",
+      "prompt": "镁",
+      "symbol": "Mg",
+      "value": 2,
+      "ref": "V"
+    },
+    {
+      "id": "Al",
+      "prompt": "铝",
+      "symbol": "Al",
+      "value": 3,
+      "ref": "V"
+    },
+    {
+      "id": "Ca",
+      "prompt": "钙",
+      "symbol": "Ca",
+      "value": 2,
+      "ref": "V"
+    },
+    {
+      "id": "K",
+      "prompt": "钾",
+      "symbol": "K",
+      "value": 1,
+      "ref": "V"
+    },
+    {
+      "id": "Ba",
+      "prompt": "钡",
+      "symbol": "Ba",
+      "value": 2,
+      "ref": "V"
+    },
+    {
+      "id": "OH",
+      "prompt": "氢氧根",
+      "symbol": "OH",
+      "value": -1,
+      "ref": "V"
+    },
+    {
+      "id": "NO3",
+      "prompt": "硝酸根",
+      "symbol": "NO3",
+      "value": -1,
+      "ref": "V"
+    },
+    {
+      "id": "SO4",
+      "prompt": "硫酸根",
+      "symbol": "SO4",
+      "value": -2,
+      "ref": "V"
+    },
+    {
+      "id": "CO3",
+      "prompt": "碳酸根",
+      "symbol": "CO3",
+      "value": -2,
+      "ref": "V"
+    },
+    {
+      "id": "NH4",
+      "prompt": "铵根",
+      "symbol": "NH4",
+      "value": 1,
+      "ref": "V"
+    },
+    {
+      "id": "Zn",
+      "prompt": "锌",
+      "symbol": "Zn",
+      "value": 2,
+      "ref": "V"
+    },
+    {
+      "id": "FeII",
+      "prompt": "氯化亚铁中的铁",
+      "symbol": "Fe",
+      "value": 2,
+      "ref": "V；下12"
+    },
+    {
+      "id": "Fe",
+      "prompt": "氯化铁中的铁",
+      "symbol": "Fe",
+      "value": 3,
+      "ref": "V；下69"
+    },
+    {
+      "id": "Cu",
+      "prompt": "硫酸铜中的铜",
+      "symbol": "Cu",
+      "value": 2,
+      "ref": "V；上119"
+    },
+    {
+      "id": "Cl",
+      "prompt": "氯化钠中的氯",
+      "symbol": "Cl",
+      "value": -1,
+      "ref": "V；上97"
+    },
+    {
+      "id": "O",
+      "prompt": "氧化钙中的氧",
+      "symbol": "O",
+      "value": -2,
+      "ref": "V；上121"
+    },
+    {
+      "id": "C",
+      "prompt": "二氧化碳中的碳",
+      "symbol": "C",
+      "value": 4,
+      "ref": "上99、152"
+    }
+  ],
+  "aliases": [
+    {
+      "id": "熟石灰",
+      "f": "Ca(OH)2",
+      "ref": [
+        "下72、75",
+        "V"
+      ]
+    },
+    {
+      "id": "消石灰",
+      "f": "Ca(OH)2",
+      "ref": [
+        "下72、75",
+        "V"
+      ]
+    },
+    {
+      "id": "生石灰",
+      "f": "CaO",
+      "ref": [
+        "上121",
+        "V"
+      ]
+    },
+    {
+      "id": "烧碱",
+      "f": "NaOH",
+      "ref": [
+        "下71、73",
+        "V"
+      ]
+    },
+    {
+      "id": "火碱",
+      "f": "NaOH",
+      "ref": [
+        "下71、73",
+        "V"
+      ]
+    },
+    {
+      "id": "苛性钠",
+      "f": "NaOH",
+      "ref": [
+        "下71、73",
+        "V"
+      ]
+    },
+    {
+      "id": "纯碱",
+      "f": "Na2CO3",
+      "ref": [
+        "下78–79",
+        "V"
+      ]
+    },
+    {
+      "id": "苏打",
+      "f": "Na2CO3",
+      "ref": [
+        "下78–79",
+        "V"
+      ]
+    },
+    {
+      "id": "小苏打",
+      "f": "NaHCO3",
+      "ref": [
+        "下78–80",
+        "V"
+      ]
+    },
+    {
+      "id": "干冰",
+      "f": "CO2",
+      "ref": [
+        "上138",
+        "M",
+        "G",
+        "A"
+      ]
+    }
+  ],
+  "brand": {
+    "title": "离子工坊",
+    "tagline": "初三化学",
+    "theme": "未来实验室",
+    "latin": "I O N　 F O R G E",
+    "store": "ion-lab.chem.v1"
+  }
+}

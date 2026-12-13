@@ -1,0 +1,26 @@
+Ca(OH)2       sum=0
+NaCl          sum=0
+MgCl2         sum=0
+CaO           sum=0
+NaOH          sum=0
+CaCl2         sum=0
+Na2CO3        sum=0
+KNO3          sum=0
+Na2SO4        sum=0
+CaCO3         sum=0
+Mg(OH)2       sum=0
+NH4Cl         sum=0
+(NH4)2SO4     sum=0
+Al2O3         sum=0
+FeCl3         sum=0
+FeCl2         sum=0
+BaSO4         sum=0
+CuSO4         sum=0
+NaHCO3        sum=0
+H2O           sum=0 V 形 [104.5]
+CO2           sum=0 直线形 [180.0]
+CH4           sum=0 正四面体形 [109.471, 109.471, 109.471, 109.471, 109.471, 109.471]
+NH3           sum=0 三角锥形 [107.8, 107.8, 107.8]
+H2            sum=0 双原子分子 []
+O2            sum=0 双原子分子 []
+OK 25 neutral formulas, 33 element symbols, 17 ions, 10 aliases, 21 levels
