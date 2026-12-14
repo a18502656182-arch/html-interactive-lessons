@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小学古诗 · 女声试听</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#1d3c38;font:16px/1.7 "Microsoft YaHei",sans-serif}
+main{width:min(720px,92%);margin:clamp(16px,5vh,56px) auto}header,nav,.bar,.players,summary{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between}h1,h2,.poem{font-family:"Songti SC",SimSun,serif}h1{font-size:clamp(23px,5vw,32px);margin:0}h2{margin:0;font-size:26px}small{color:#69695b}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #cbc9b9;background:transparent;border-radius:4px;min-height:42px;padding:5px 14px}
+button:hover,button.active{background:#204940;color:#fff;border-color:#204940}
+#compare{background:#973c2c;color:white;border:none}#compare.active{box-shadow:0 0 0 2px #f6f3ea,0 0 0 4px #973c2c}
+nav{flex-wrap:wrap;margin:20px 0 14px}nav button{flex:auto;font-size:15px;padding:4px 9px}
+article{border-block:1px solid #c3bca9;background:#fffdf6;padding:20px;text-align:center}
+.poem{font-size:clamp(18px,4vw,23px);letter-spacing:.025em;line-height:1.9;margin:12px 0;min-height:3.8em}
+.players button{flex:1}#now{text-align:left;font-size:14px;margin-top:18px}
+.bar{font-variant-numeric:tabular-nums;font-size:13px}.bar button{padding:0;width:50px;flex:none}
+input{flex:1;width:30%;height:24px;accent-color:#973c2c;cursor:pointer}
+details{margin-block:18px;font-size:15px}summary{cursor:pointer;color:#873322;font-weight:bold}summary:before{content:'＋'}details[open] summary:before{content:'－'}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}td,th{padding:8px 0;border-bottom:1px solid #ccc9bb}
+a{color:#873322}p{margin:10px 0}footer{font-size:14px;color:#6c6454}
+@media(max-width:480px){h1{white-space:nowrap;font-size:clamp(19px,6vw,23px)}article{padding:14px 10px}button{padding:4px 8px}header button{font-size:14px;white-space:nowrap}nav{gap:5px;margin-top:12px}nav button{min-width:29%}.players button{font-size:15px}.poem{font-size:clamp(15px,4.7vw,20px)}}
+</style>
+<main>
+<header><h1>古诗女声试听</h1><button id="compare">三声对比</button></header>
+<nav aria-label="选择篇目"></nav>
+<article>
+<h2></h2><small id="by"></small><div class="poem"></div>
+<div class="players"></div>
+<audio preload="metadata"></audio><div id="now" aria-live="polite"></div>
+<div class="bar"><button id="toggle">播放</button><span id="elapsed">0:00</span><input type="range" min="0" max="100" step=".05" value="0" aria-label="播放进度"><span id="total">0:00</span></div>
+</article>
+<p>先听同一首，记下最容易跟读的声音。再听《绝句》的“一行”和“门泊”，留意咬字与收尾。</p>
+<details><summary>揭晓编号与自动评分</summary>
+<table><thead><tr><th>试听</th><th>SID</th><th>综合分</th><th>字准率</th><th>净字/秒</th></tr></thead><tbody></tbody></table>
+<p>回识可能借助上下文猜对汉字。评分仅用于初筛，最终由你试听决定。<a href="README.md">筛选报告</a> · <a href="55人评分.csv">全部评分</a></p></details>
+<footer>仅使用本地音频。1、2、3 键切换声音，空格播放或暂停。</footer>
+</main>
+<script>
+const data=/*BEGIN*/{"poems": [["静夜思", "李白", "床前明月光，疑是地上霜。举头望明月，低头思故乡。"], ["春晓", "孟浩然", "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。"], ["咏鹅", "骆宾王", "鹅，鹅，鹅，曲项向天歌。白毛浮绿水，红掌拨清波。"], ["登鹳雀楼", "王之涣", "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。"], ["绝句", "杜甫", "两个黄鹂鸣翠柳，一行白鹭上青天。窗含西岭千秋雪，门泊东吴万里船。"]], "winners": [[20, "100.00", "100.00", "2.96"], [25, "99.48", "100.00", "2.67"], [36, "99.48", "100.00", "3.24"]]}/*END*/;
+const $=s=>document.querySelector(s), audio=$('audio'), slider=$('input'), nums=['一','二','三'];
+const poems=data.poems.concat([['五首合集','',data.poems.map(p=>p[0]).join(' · ')]]);
+let poem=0, singer=-1;
+function button(host,label,fn){
+ const b=document.createElement('button'); b.textContent=label; b.onclick=fn; $(host).append(b);
+}
+poems.forEach(([t],i)=>button('nav',t,()=>load(i,singer<0?0:singer,true)));
+data.winners.forEach(([sid,score,acc,rate],n)=>{
+ button('.players',nums[n]+'号',()=>load(poem,n,true));
+ const row=$('tbody').insertRow();
+ for(const v of [nums[n]+'号',sid,score,acc+'%',rate])row.insertCell().textContent=v;
+});
+function format(s){return isFinite(s)? Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00'}
+function progress(){
+ $('#elapsed').textContent=format(audio.currentTime);$('#total').textContent=format(audio.duration);
+ slider.value=audio.duration?100*audio.currentTime/audio.duration:0;
+}
+function play(){audio.play().catch(e=>{if(e.name!=='AbortError')$('#now').textContent='无法播放，请保留原文件夹结构并在本地打开。'})}
+function load(i,n,start){
+ poem=i;singer=n;
+ const [title,author,body]=poems[i],tag=n<0?'':(n+1)+'号_SID'+String(data.winners[n][0]).padStart(2,'0');
+ $('h2').textContent=title;$('#by').textContent=author?'唐 · '+author:'唐诗五首';
+ $('.poem').innerText=body.replaceAll('。','。\n').trim();
+ $('#now').textContent=n<0?'《静夜思》 · 一号 → 二号 → 三号':nums[n]+'号 · '+title;
+ audio.src=n<0?'静夜思_三声对比.mp3':i===5?'合集/'+tag+'_五首.mp3':'单首/'+tag+'_'+title+'.mp3';
+ $('#compare').classList.toggle('active',n<0);
+ for(const [s,num] of [['nav',i],['.players',n]])document.querySelectorAll(s+' button').forEach((b,j)=>b.classList.toggle('active',j===num));
+ progress();if(start)play()
+}
+$('#toggle').onclick=()=>audio.paused?play():audio.pause();
+$('#compare').onclick=()=>load(0,-1,true);
+audio.onplaying=()=>$('#toggle').textContent='暂停';audio.onpause=()=>$('#toggle').textContent='播放';
+audio.ontimeupdate=audio.onloadedmetadata=progress;
+slider.oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*slider.value/100};
+document.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(/^[123]$/.test(e.key))load(poem,+e.key-1,true);
+ if(e.code==='Space'&&e.target.tagName!=='SUMMARY'){e.preventDefault();$('#toggle').click()}
+};
+load(0,-1,false)
+</script></html>
