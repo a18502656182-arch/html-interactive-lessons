@@ -1,0 +1,1075 @@
+{
+ "product": "A 影子会说谎吗",
+ "date": "2026-12-20T08:33:40.614Z",
+ "seconds": 146,
+ "pass": 205,
+ "fail": 0,
+ "fails": [],
+ "results": [
+  {
+   "run": "phone 390×844",
+   "checks": [
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏触摸拖动后影子变成 8 格",
+     "ok": true,
+     "detail": "两倍啦！影子\n8\n格 · 小兔没换，只是挪近了灯"
+    },
+    {
+     "name": "A1 往幕布挪时出现观察提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 未达标验证给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 两次失败后出现示范一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 示范只挪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 达标后弹出完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 存档记为已发现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 灯往左时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 未达标",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 直接验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 两影分离被识别",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说错消失的一边给提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说对消失的一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才切换",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "切到两盏灯出现两道影子或层次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销回到一盏灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 没改条件再记下会提醒",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 甲台复原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 两台复原后解锁第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交第一张照片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 灯移错量",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交一个复原台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 证据对但选错说法",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 选错说法不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案与复验证据隔离",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 选甲提示中央灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 主案结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 复验结案（甲）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "答题阶段没有残留出题人的解释",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：没还原时判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：按结果判对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页列出 3 个挑战和结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页给出实际对照和追问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "减少动态生效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档第一次取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认后清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet 768×1024",
+   "checks": [
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏触摸拖动后影子变成 8 格",
+     "ok": true,
+     "detail": "两倍啦！影子\n8\n格 · 小兔没换，只是挪近了灯"
+    },
+    {
+     "name": "A1 往幕布挪时出现观察提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 未达标验证给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 两次失败后出现示范一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 示范只挪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 达标后弹出完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 存档记为已发现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 灯往左时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 未达标",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 直接验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 两影分离被识别",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说错消失的一边给提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说对消失的一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才切换",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "切到两盏灯出现两道影子或层次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销回到一盏灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 没改条件再记下会提醒",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 甲台复原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 两台复原后解锁第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交第一张照片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 灯移错量",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交一个复原台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 证据对但选错说法",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 选错说法不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案与复验证据隔离",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 选甲提示中央灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 主案结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 复验结案（甲）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "答题阶段没有残留出题人的解释",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：没还原时判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：按结果判对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页列出 3 个挑战和结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页给出实际对照和追问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "减少动态生效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档第一次取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认后清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "laptop 1366×768",
+   "checks": [
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏鼠标拖动后影子变成 8 格",
+     "ok": true,
+     "detail": "两倍啦！影子\n8\n格 · 小兔没换，只是挪近了灯"
+    },
+    {
+     "name": "A1 往幕布挪时出现观察提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 未达标验证给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 两次失败后出现示范一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 示范只挪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 达标后弹出完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 存档记为已发现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 灯往左时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 未达标",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 直接验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 两影分离被识别",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说错消失的一边给提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说对消失的一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才切换",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "切到两盏灯出现两道影子或层次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销回到一盏灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 没改条件再记下会提醒",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 甲台复原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 两台复原后解锁第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交第一张照片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 灯移错量",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交一个复原台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 证据对但选错说法",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 选错说法不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案与复验证据隔离",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 选甲提示中央灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 主案结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 复验结案（甲）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "答题阶段没有残留出题人的解释",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：没还原时判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：按结果判对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页列出 3 个挑战和结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页给出实际对照和追问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "减少动态生效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档第一次取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认后清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "desktop 1920×1080",
+   "checks": [
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏鼠标拖动后影子变成 8 格",
+     "ok": true,
+     "detail": "两倍啦！影子\n8\n格 · 小兔没换，只是挪近了灯"
+    },
+    {
+     "name": "A1 往幕布挪时出现观察提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 未达标验证给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 两次失败后出现示范一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 示范只挪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 达标后弹出完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A1 存档记为已发现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 灯往左时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 未达标",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 直接验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 两影分离被识别",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说错消失的一边给提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 说对消失的一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才切换",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "切到两盏灯出现两道影子或层次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销回到一盏灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 没改条件再记下会提醒",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 甲台复原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 两台复原后解锁第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交第一张照片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 灯移错量",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 只交一个复原台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 证据对但选错说法",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 选错说法不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 复验结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A4 主案与复验证据隔离",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 选甲提示中央灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 主案结案（乙）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "A5 复验结案（甲）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "答题阶段没有残留出题人的解释",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：没还原时判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：按结果判对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页列出 3 个挑战和结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页给出实际对照和追问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "减少动态生效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档第一次取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认后清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "刷新续玩",
+   "checks": [
+    {
+     "name": "刷新后首页出现“继续上次”",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后回到取证页且复原台状态保留",
+     "ok": true,
+     "detail": "{\"id\":\"P\",\"x\":0,\"d\":3,\"w\":2}"
+    },
+    {
+     "name": "刷新后无错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "禁用存储",
+   "checks": [
+    {
+     "name": "存储不可用时提示本次不保存",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "存储不可用时仍能完成挑战",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "设置页说明不能存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "存储不可用时无未捕获错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "纯键盘",
+   "checks": [
+    {
+     "name": "Tab 能聚焦到光路图里的小兔",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "方向键把影子调到 8 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 能到“做实验”",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 能到挑战 1",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Esc 关掉猜一猜弹窗",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 能聚焦挑战里的小兔",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 能到验证按钮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "纯键盘完成挑战 1",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Esc 返回上一页",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "旋转与触摸拖动",
+   "checks": [
+    {
+     "name": "横过来后舞台仍在屏幕内",
+     "ok": true,
+     "detail": "{\"x\":69.21875,\"y\":53,\"width\":321.328125,\"height\":329}"
+    },
+    {
+     "name": "横屏后继续操作有效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "触摸拖动灯并吸附到半格",
+     "ok": true,
+     "detail": "2"
+    },
+    {
+     "name": "转回竖屏后舞台不超出",
+     "ok": true,
+     "detail": "{\"x\":10,\"y\":79.40625,\"width\":370,\"height\":378}"
+    },
+    {
+     "name": "旋转过程无错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

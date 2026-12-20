@@ -1,0 +1,147 @@
+[
+ {
+  "name": "c1 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c1 目标可达",
+  "ok": true,
+  "detail": "[{'P.d': 3}]"
+ },
+ {
+  "name": "c1 解唯一",
+  "ok": true,
+  "detail": "[{'P.d': 3}]"
+ },
+ {
+  "name": "c1 幕布目标框与解一致 {'width': 8, 'center': 0}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c2 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c2 目标可达",
+  "ok": true,
+  "detail": "[{'P.d': 8.0}]"
+ },
+ {
+  "name": "c2 解唯一",
+  "ok": true,
+  "detail": "[{'P.d': 8.0}]"
+ },
+ {
+  "name": "c2 幕布目标框与解一致 {'width': 3, 'center': 0}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c3 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c3 目标可达",
+  "ok": true,
+  "detail": "[{'C.x': 3.0}]"
+ },
+ {
+  "name": "c3 解唯一",
+  "ok": true,
+  "detail": "[{'C.x': 3.0}]"
+ },
+ {
+  "name": "c3 幕布目标框与解一致 {'width': 4, 'center': -3}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c4 灯走 1 格影子跑 3 格：只有小兔离灯 3 格可以",
+  "ok": true,
+  "detail": "[3]"
+ },
+ {
+  "name": "c4 起始（离灯 6）灯走 1 格影子只跑 1 格",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c5 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c5 目标可达",
+  "ok": true,
+  "detail": "[{'C.y': 1.5}]"
+ },
+ {
+  "name": "c5 解唯一",
+  "ok": true,
+  "detail": "[{'C.y': 1.5}]"
+ },
+ {
+  "name": "c5 幕布目标框与解一致 {'width': 4, 'center': 0, 'cy': -1.5}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c6 两道影子分到 −3/+3 的摆法",
+  "ok": true,
+  "detail": "[{'L.x': -3, 'R.x': 3.0}]"
+ },
+ {
+  "name": "c6 左灯照出的是右边那道影子（遮左灯→右边消失）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c7 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c7 目标可达",
+  "ok": true,
+  "detail": "[{'L.x': -2.0, 'R.x': 0}, {'L.x': -1.5, 'R.x': 0.5}, {'L.x': -1.0, 'R.x': 1.0}, {'L.x': -0.5, 'R.x': 1.5}, {'L.x': 0.0, 'R.x': 2.0}]"
+ },
+ {
+  "name": "c8 起始状态未达标",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c8 目标可达",
+  "ok": true,
+  "detail": "[{'Ps.d': 3, 'Pb.d': 6.0}]"
+ },
+ {
+  "name": "c8 解唯一",
+  "ok": true,
+  "detail": "[{'Ps.d': 3, 'Pb.d': 6.0}]"
+ },
+ {
+  "name": "c8 幕布目标框与解一致 {'width': 8, 'center': -6}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c8 幕布目标框与解一致 {'width': 8, 'center': 6}",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "c2 附加说明：离灯 9 格时影子 2.67 格",
+  "ok": true,
+  "detail": "2.6666666666666665"
+ },
+ {
+  "name": "model.js 与独立求交在 65 个摆法上一致",
+  "ok": true,
+  "detail": "不一致 0"
+ }
+]

@@ -1,0 +1,1891 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#21183f">
+<title>影子会说谎吗 · 光影实验室</title>
+<style>
+/* ==========================================================
+   儿童互动科学馆 · 共享界面层（布局与通用组件）
+   颜色、字体和装饰全部走 CSS 变量，由各款 theme.css 覆盖。
+   ========================================================== */
+:root{
+  --bg:#101830; --bg2:#1a2547; --panel:#ffffff; --panel2:#f5f3ee; --ink:#1d2236; --muted:#636a80;
+  --line:rgba(29,34,54,.12); --accent:#ff8a3d; --accent-ink:#ffffff; --accent2:#3ec7b4; --ok:#22a06b;
+  --warn:#e5484d; --info:#3a6df0; --gold:#ffc24b; --radius:18px; --radius-s:12px;
+  --shadow:0 10px 30px rgba(10,16,40,.18); --shadow-s:0 3px 10px rgba(10,16,40,.12);
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  --num:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Rounded MT Bold","Helvetica Neue",var(--font);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px;border-radius:10px}
+h1:focus,h1:focus-visible{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:var(--safe-t) var(--safe-r) 0 var(--safe-l);background:var(--app-bg,var(--bg))}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:60px;color:var(--top-ink,#fff);position:relative;z-index:5}
+.topbar .title{flex:1;min-width:0;font-weight:800;font-size:18px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .title small{display:block;font-size:12px;font-weight:500;opacity:.72;letter-spacing:1px}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:var(--icon-bg,rgba(255,255,255,.12));color:inherit;transition:transform .12s,background .2s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 按钮 ---------- */
+.btn{min-height:48px;padding:10px 18px;border-radius:16px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--panel2);color:var(--ink);box-shadow:var(--shadow-s);transition:transform .12s,filter .2s,opacity .2s;position:relative;user-select:none;-webkit-user-select:none}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 0 var(--accent-deep,#c85d17),0 10px 24px rgba(0,0,0,.18)}
+.btn.primary:active{box-shadow:0 2px 0 var(--accent-deep,#c85d17)}
+.btn.secondary{background:var(--accent2);color:#06302a;box-shadow:0 6px 0 var(--accent2-deep,#229483),0 10px 24px rgba(0,0,0,.15)}
+.btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px;border-radius:14px}
+.btn[disabled],.btn.is-disabled{opacity:.45;filter:saturate(.3);pointer-events:none}
+.btn .k{font-size:20px;line-height:1}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.grow{flex:1}
+
+/* ---------- 卡片与面板 ---------- */
+.card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.panel{background:var(--panel);border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);position:relative;z-index:3}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--panel2);color:var(--ink)}
+.chip.ok{background:#dff6ea;color:#0f6b43}.chip.warn{background:#ffe4e1;color:#a52125}.chip.info{background:#e3ebff;color:#2448b8}
+.chip.lock{background:#eef0f6;color:#4b5270}
+.muted{color:var(--muted)}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}
+
+/* ---------- 读数 ---------- */
+.readouts{display:flex;gap:8px;flex-wrap:wrap}
+.readout{display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:14px;background:var(--panel2);min-width:76px}
+.readout b{font-family:var(--num);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.readout span{font-size:12px;color:var(--muted);font-weight:600}
+.readout.hl{background:var(--readout-hl,#fff3d6);box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* ---------- 分段与开关 ---------- */
+.seg{display:inline-flex;background:var(--panel2);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:40px;padding:6px 12px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-s)}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 8px;border-radius:14px;background:var(--panel2);font-weight:700;font-size:14px}
+.toggle i{width:36px;height:22px;border-radius:11px;background:#c9cdda;position:relative;transition:background .2s;flex:none}
+.toggle i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle[aria-pressed=true] i{background:var(--accent2)}
+.toggle[aria-pressed=true] i::after{transform:translateX(14px)}
+
+/* ---------- 反馈条 ---------- */
+.say{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--say-bg,#f1f4fb);font-size:15.5px;line-height:1.55;min-height:48px}
+.say .face{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#fff;box-shadow:var(--shadow-s)}
+.say.ok{background:#e3f7ec}.say.warn{background:#fff0e6}.say.bad{background:#ffe9ea}.say.info{background:#eaf0ff}
+.say b{font-weight:800}
+
+/* ---------- 步骤条 ---------- */
+.stepper{display:flex;gap:4px;padding:0 10px 8px;overflow-x:auto;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stepper button{flex:1 0 auto;min-height:40px;padding:6px 10px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--top-ink,#fff);opacity:.55;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:6px;justify-content:center}
+.stepper button i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.18)}
+.stepper button.done{opacity:.85}.stepper button.done i{background:var(--ok);color:#fff}
+.stepper button[aria-current=step]{opacity:1;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+
+/* ---------- 弹窗与提示 ---------- */
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 70px);transform:translate(-50%,-8px);opacity:0;z-index:60;pointer-events:none;
+  background:#141a2e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:var(--shadow);transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(8,12,28,.55);display:grid;place-items:center;padding:16px;animation:fadeIn .2s}
+.modal{width:min(520px,100%);max-height:calc(100% - 32px);overflow:auto;background:var(--panel);border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:popIn .25s}
+.modal h2{font-size:21px}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{transform:translateY(12px) scale(.97);opacity:0}}
+
+/* ---------- 记录卡 ---------- */
+.cards{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.ecard{flex:none;width:208px;border-radius:16px;background:var(--panel);box-shadow:var(--shadow-s);border:2px solid transparent;padding:8px;position:relative;text-align:left}
+.ecard.sel{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,61,.18)}
+.ecard .tag{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.5px;display:flex;justify-content:space-between;gap:6px}
+.ecard .pic{display:flex;gap:4px;align-items:center;margin:6px 0}
+.ecard .pic canvas,.ecard .pic svg{width:86px;height:46px;border-radius:8px;background:#222;flex:none}
+.ecard .pic .arr{font-weight:900;color:var(--muted)}
+.ecard .txt{font-size:12.5px;line-height:1.45}
+.ecard .txt b{font-family:var(--num)}
+.ecard .flag{position:absolute;right:8px;top:-8px}
+.ecard .check{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:none;place-items:center;font-weight:900;font-size:14px}
+.ecard.sel .check{display:grid}
+
+/* ---------- 菜单卡 ---------- */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:4px 16px 24px}
+.mcard{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;border-radius:22px;background:var(--panel);box-shadow:var(--shadow);min-height:96px;position:relative;transition:transform .15s}
+.mcard:active{transform:scale(.98)}
+.mcard .art{width:76px;height:76px;border-radius:18px;flex:none;display:grid;place-items:center;overflow:hidden}
+.mcard h3{font-size:17px}
+.mcard p{font-size:13.5px;color:var(--muted);margin:0}
+.mcard .state{position:absolute;right:12px;top:10px}
+
+/* ---------- 布局：舞台 + 操作区 ---------- */
+.work{flex:1;display:flex;flex-direction:column;min-height:0}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:8px;padding:0 10px 8px}
+.dock{flex:none;max-height:56%;overflow-y:auto;padding:12px 14px calc(12px + var(--safe-b));display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .work{flex-direction:row}
+  .stage{padding:0 8px 14px 14px}
+  .dock{width:min(400px,36vw);max-height:none;border-radius:var(--radius);margin:0 14px 14px 0;box-shadow:var(--shadow)}
+}
+.ctl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nudge{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border-radius:16px;padding:4px}
+.nudge .label{font-size:13px;font-weight:700;padding:0 6px;color:var(--muted);white-space:nowrap}
+.nudge button{width:44px;height:44px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow-s);font-size:20px;font-weight:800}
+.sel-name{font-weight:800}
+.hint-dot{position:absolute;pointer-events:none}
+
+/* 降低动态效果 */
+.reduce *{animation-duration:.001s!important;transition-duration:.001s!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+.dock>*{flex-shrink:0}
+@media (max-width:600px){
+  .dock{max-height:50%;gap:8px;padding-top:10px}
+  .readout{min-width:64px;padding:4px 10px}
+  .readout b{font-size:19px}
+  .say{font-size:14.5px;padding:8px 10px}
+  .btn.small{min-height:44px;padding:6px 12px;font-size:14.5px}
+}
+/* 手机横屏：舞台和操作区左右分栏 */
+@media (orientation:landscape) and (max-height:600px){
+  .work{flex-direction:row}
+  .stage{padding:0 6px 8px 10px}
+  .dock{width:46vw;max-height:none;border-radius:var(--radius) 0 0 0;margin:0}
+  .topbar{min-height:52px;padding:4px 10px}
+  .stepper{padding-bottom:4px}
+  .home .entry .btn{min-height:56px;font-size:17px}
+}
+/* ---- 第一轮改进 ---- */
+.home .entry{width:100%;max-width:640px;margin:0 auto}
+@media (max-width:600px){
+  .dock{max-height:46%}
+  .stepper{gap:3px;padding:0 6px 6px}
+  .stepper button{flex:1 1 0;min-width:0;padding:4px 2px;font-size:12px;gap:3px;min-height:38px}
+  .stepper button i{width:17px;height:17px;font-size:10.5px}
+}
+.toast{font-size:14px;padding:8px 16px;max-width:min(420px,calc(100% - 32px))}
+
+/* ==========================================================
+   A 款主题：夜晚小剧场（可整体替换，不影响模型和关卡）
+   ========================================================== */
+:root{
+  --bg:#16122b; --app-bg:radial-gradient(120% 80% at 50% -10%,#3b2a6b 0%,#21183f 45%,#120e24 100%);
+  --panel:#fffaf2; --panel2:#f3ecdf; --ink:#2a2140; --muted:#776c8c; --line:rgba(42,33,64,.14);
+  --accent:#ff8a3d; --accent-deep:#c95c16; --accent2:#ffd166; --accent2-deep:#c99a2c;
+  --gold:#ffc24b; --say-bg:#f4eefc; --readout-hl:#fff1cf; --top-ink:#fff4e3; --icon-bg:rgba(255,255,255,.1);
+}
+.btn.secondary{color:#3d2a00}
+.stage{align-items:center;justify-content:center}
+.stagebox{display:flex;flex-direction:column;gap:8px;margin:0 auto;position:relative}
+.pane{position:relative;border-radius:18px;overflow:hidden;flex:none}
+.screen-pane{box-shadow:0 0 0 5px #6b4a2f,0 0 0 8px #3d2a1c,0 14px 30px rgba(0,0,0,.45);border-radius:14px;
+  background:#2b2540}
+.screen-pane::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;z-index:2;
+  background:repeating-linear-gradient(90deg,#8e2f44 0 14px,#7a2638 14px 28px);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.screen-cv{display:block}
+.path-pane{background:linear-gradient(180deg,#1b1838,#15122c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.path-svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.pane-tag{position:absolute;left:10px;bottom:8px;font-size:11.5px;font-weight:800;color:rgba(255,244,227,.75);letter-spacing:.5px;
+  background:rgba(20,14,40,.55);padding:2px 8px;border-radius:8px;pointer-events:none}
+.screen-pane .pane-tag{top:16px;bottom:auto}
+@media (max-width:600px){.path-pane .pane-tag{display:none}}
+.obj.drag{cursor:grab}
+.obj.drag:active{cursor:grabbing}
+.obj:focus{outline:none}
+.obj:focus-visible .lamp-art,.obj:focus-visible .prop-art{filter:drop-shadow(0 0 .25px #7ff0de) drop-shadow(0 0 .4px #7ff0de)}
+.selring{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stagebox.peek .screen-pane{box-shadow:0 0 0 5px #4b7fae,0 0 0 8px #24476b,0 14px 30px rgba(0,0,0,.45)}
+.stagebox.peek .screen-pane::after{content:"正在看：刚才";position:absolute;right:10px;top:16px;font-size:12px;font-weight:800;color:#06263f;background:#9fd8ff;padding:2px 8px;border-radius:8px}
+
+/* 首屏 */
+.home{position:relative}
+.home .hero{padding:0 16px;color:#fff4e3;text-align:center}
+.home .hero .q{font-size:clamp(20px,5.4vw,30px);font-weight:900;line-height:1.3;margin:4px 0 2px;text-shadow:0 3px 18px rgba(255,170,80,.35)}
+.home .hero .tip{font-size:14px;opacity:.8}
+.home .stage{flex:1;min-height:220px}
+.home .entry{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 0}
+.home .entry .btn{min-height:76px;flex-direction:column;gap:2px;font-size:20px;border-radius:22px}
+.home .entry .btn small{font-size:12.5px;font-weight:600;opacity:.85}
+.home .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 12px calc(12px + var(--safe-b))}
+.home .links .btn{background:rgba(255,255,255,.1);color:#fff4e3;box-shadow:none}
+.home .badge-live{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:rgba(255,255,255,.12);color:#ffe7b8;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.home .badge-live b{font-family:var(--num);font-size:18px;color:#fff}
+.home .badge-live.win{background:#ffd166;color:#3d2a00}
+.home .badge-live.win b{color:#3d2a00}
+
+/* 菜单 */
+.menu-head{padding:0 18px 10px;color:#fff4e3}
+.menu-head p{opacity:.8;margin:0;font-size:14.5px}
+.mcard .art{background:linear-gradient(160deg,#3b2a6b,#1d1638)}
+.mcard.case .art{background:linear-gradient(160deg,#5b2a46,#221430)}
+.mcard.locked{opacity:.62}
+
+/* 任务卡 */
+.goal{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff3d6,#ffe1c4);border-radius:16px;padding:10px 12px;font-weight:800}
+.goal .gi{font-size:22px}
+.locks{display:flex;gap:6px;flex-wrap:wrap}
+.steps-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.steps-list li{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700;color:var(--muted)}
+.steps-list li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-size:13px;flex:none}
+.steps-list li.done{color:var(--ink)}.steps-list li.done i{background:var(--ok);color:#fff}
+
+/* 案件 */
+.story{background:linear-gradient(160deg,#fffaf2,#f6ecff);border-radius:18px;padding:14px;box-shadow:var(--shadow-s)}
+.story .who{font-size:12px;font-weight:800;letter-spacing:1px;color:#8a5bd6}
+.recbox{border-radius:16px;background:#14203a;padding:10px;color:#dbe6ff;box-shadow:inset 0 0 0 1.5px rgba(159,180,216,.25)}
+.recbox h3{color:#fff;font-size:15px;display:flex;align-items:center;gap:8px}
+.recbox .frames{display:flex;gap:8px;flex-wrap:wrap}
+.recbox .frame{flex:1 1 140px;min-width:130px}
+.recbox .frame canvas{width:100%;height:auto;border-radius:10px;display:block}
+.recbox .frame .cap{font-size:12.5px;margin-top:4px;line-height:1.4}
+.recbox .frame .cap b{font-family:var(--num);color:#ffd166}
+.recbox .new{animation:glow 1.6s ease 3}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,209,102,.7)}}
+.hyps{display:flex;flex-direction:column;gap:8px}
+.hyp{display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:16px;background:var(--panel2);border:2px solid transparent;min-height:56px}
+.hyp[aria-pressed=true]{border-color:var(--accent);background:#fff1e4}
+.hyp .badge{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#fff;box-shadow:var(--shadow-s);flex:none}
+.bench-tabs{display:flex;gap:6px}
+.bench-tabs button{flex:1;min-height:44px;border-radius:14px;font-weight:800;font-size:14px;background:rgba(255,255,255,.1);color:#fff4e3}
+.bench-tabs button[aria-pressed=true]{background:#fff4e3;color:#2a2140}
+.bench-tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ec7b4;margin-left:6px;vertical-align:middle}
+.rec-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ecard .pic canvas{width:172px;height:77px}
+.ecard .pic{flex-direction:column;align-items:stretch}
+.ecard .pic .pair{display:flex;gap:4px;align-items:center}
+.ecard .pic .pair canvas{width:84px;height:38px}
+.closing .side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.closing .side>div{background:var(--panel2);border-radius:14px;padding:8px}
+.closing canvas{width:100%;height:auto;border-radius:10px;display:block}
+.parent-q{background:#eaf6ff;border-radius:14px;padding:10px 12px;font-weight:700}
+.prog-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--panel);box-shadow:var(--shadow-s)}
+.prog-item canvas{width:120px;height:54px;border-radius:10px;flex:none}
+
+</style>
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<noscript>请在浏览器里打开这个文件，并允许运行脚本。</noscript>
+<script>
+/* ---- ../shared/core.js ---- */
+/* ==========================================================
+   儿童互动科学馆 · 共享运行时
+   DOM 工具、存档、声音、路由、弹窗、记录（证据）引擎。
+   不含任何科学模型和关卡内容，两款构建时各自打包一份。
+   ========================================================== */
+"use strict";
+const K = {};
+
+/* ---------------- DOM ---------------- */
+K.el = function (tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  K._attrs(e, attrs); K._kids(e, kids); return e;
+};
+K.svg = function (tag, attrs, ...kids) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  K._attrs(e, attrs); K._kids(e, kids); return e;
+};
+K._attrs = function (e, a) {
+  if (!a) return;
+  for (const k in a) {
+    const v = a[k];
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') e.setAttribute('class', v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+};
+K._kids = function (e, kids) {
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+};
+K.clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
+K.$ = (s, r = document) => r.querySelector(s);
+K.clone = o => JSON.parse(JSON.stringify(o));
+K.round = (x, n = 2) => { const p = Math.pow(10, n); return Math.round(x * p) / p; };
+K.snap = (x, s = 0.5) => Math.round(x / s) * s;
+K.clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+K.fmt = function (x, n = 1) { // 读数：整数不带小数，其余保留 n 位
+  const r = K.round(x, n); const s = Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(n);
+  return s === '-0' ? '0' : s.replace('-', '−');
+};
+K.signed = function (x, n = 1) { const s = K.fmt(x, n); return x > 1e-9 ? '+' + s : s; };
+K.uid = () => Math.random().toString(36).slice(2, 9);
+K.now = () => Date.now();
+
+/* ---------------- 图标（线性，原创） ---------------- */
+K.ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  sound: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  mute: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>',
+  reset: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5"/>',
+  hint: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+};
+K.icon = function (name, extra) {
+  const s = K.svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: extra || '' });
+  s.innerHTML = K.ICONS[name] || ''; return s;
+};
+K.iconBtn = function (name, label, onclick, attrs) {
+  return K.el('button', Object.assign({ class: 'icon-btn', 'aria-label': label, title: label, onclick }, attrs || {}), K.icon(name));
+};
+
+/* ---------------- 存档：按产品与版本隔离 ---------------- */
+K.makeStore = function (key, defaults) {
+  const st = { key, available: true, data: null, warned: false };
+  let raw = null;
+  try {
+    const probe = key + '.probe';
+    window.localStorage.setItem(probe, '1'); window.localStorage.removeItem(probe);
+    raw = window.localStorage.getItem(key);
+  } catch (e) { st.available = false; }
+  let parsed = null;
+  if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+  st.data = (parsed && parsed.v === defaults.v) ? Object.assign(K.clone(defaults), parsed) : K.clone(defaults);
+  st.save = function () {
+    if (!st.available) return false;
+    try { window.localStorage.setItem(key, JSON.stringify(st.data)); return true; }
+    catch (e) { st.available = false; K.toast('存档空间不可用，本次进度不会保存'); return false; }
+  };
+  st.wipe = function () {
+    st.data = K.clone(defaults);
+    if (st.available) { try { window.localStorage.removeItem(key); } catch (e) { } }
+  };
+  return st;
+};
+
+/* ---------------- 声音：WebAudio 合成，无外部文件 ---------------- */
+K.Sound = (function () {
+  let ctx = null;
+  const S = { muted: false };
+  function ac() {
+    if (ctx) return ctx;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { ctx = new C(); } catch (e) { ctx = null; } return ctx;
+  }
+  function tone(f, t0, dur, type, vol) {
+    const c = ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, c.currentTime + t0);
+    g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, c.currentTime + t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.02);
+  }
+  S.play = function (name) {
+    if (S.muted) return;
+    const c = ac(); if (!c) return; if (c.state === 'suspended') c.resume();
+    switch (name) {
+      case 'tap': tone(660, 0, .06, 'triangle', .07); break;
+      case 'tick': tone(980, 0, .03, 'square', .025); break;
+      case 'snap': tone(520, 0, .05, 'triangle', .08); tone(780, .04, .07, 'triangle', .06); break;
+      case 'ok': tone(660, 0, .12, 'sine', .12); tone(880, .1, .16, 'sine', .12); break;
+      case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .09, .22, 'sine', .12)); break;
+      case 'err': tone(300, 0, .12, 'triangle', .1); tone(240, .1, .16, 'triangle', .08); break;
+      case 'shot': tone(1400, 0, .04, 'square', .04); tone(900, .05, .08, 'triangle', .06); break;
+      case 'on': tone(440, 0, .05, 'triangle', .06); tone(880, .03, .1, 'sine', .08); break;
+      case 'off': tone(500, 0, .06, 'triangle', .06); tone(260, .04, .1, 'sine', .06); break;
+    }
+  };
+  return S;
+})();
+
+/* ---------------- 无障碍播报 / 提示 / 弹窗 ---------------- */
+K.live = null;
+K.announce = function (msg) {
+  if (!K.live) { K.live = K.el('div', { class: 'sr-only', 'aria-live': 'polite', role: 'status' }); document.body.appendChild(K.live); }
+  K.live.textContent = ''; setTimeout(() => { K.live.textContent = msg; }, 30);
+};
+K.toast = function (msg) {
+  let t = K.$('.toast');
+  if (!t) { t = K.el('div', { class: 'toast', role: 'status' }); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 2400);
+};
+K.modalOpen = 0;
+K.modal = function ({ title, body, actions, dismiss = true, cls }) {
+  return new Promise(res => {
+    const prev = document.activeElement;
+    const box = K.el('div', { class: 'modal ' + (cls || ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title || '提示' });
+    const wrap = K.el('div', { class: 'modal-wrap' }, box);
+    if (title) box.appendChild(K.el('h2', { text: title }));
+    if (body) box.appendChild(typeof body === 'string' ? K.el('p', { html: body }) : body);
+    const acts = K.el('div', { class: 'actions' });
+    const close = v => { wrap.remove(); K.modalOpen--; document.removeEventListener('keydown', onKey, true); if (prev && prev.focus) prev.focus(); res(v); };
+    (actions || [{ label: '好的', value: true, primary: true }]).forEach(a => {
+      acts.appendChild(K.el('button', { class: 'btn ' + (a.primary ? 'primary' : a.danger ? 'ghost' : ''), 'data-value': String(a.value), onclick: () => close(a.value) }, a.label));
+    });
+    box.appendChild(acts);
+    const onKey = e => { if (e.key === 'Escape' && dismiss) { e.stopPropagation(); close(null); } };
+    document.addEventListener('keydown', onKey, true);
+    if (dismiss) wrap.addEventListener('click', e => { if (e.target === wrap) close(null); });
+    document.body.appendChild(wrap); K.modalOpen++;
+    setTimeout(() => { const f = box.querySelector('.btn.primary') || box.querySelector('button'); if (f) f.focus(); }, 30);
+  });
+};
+K.confirm = (title, text, yes = '确定', no = '取消') =>
+  K.modal({ title, body: text, actions: [{ label: no, value: false }, { label: yes, value: true, primary: true }] });
+
+/* 讲话框：face + 文本，可带状态色 */
+K.sayBox = function (text, kind, face) {
+  const s = K.el('div', { class: 'say ' + (kind || ''), role: 'status', 'aria-live': 'polite' },
+    K.el('span', { class: 'face', 'aria-hidden': 'true', text: face || ({ ok: '🎉', warn: '🔍', bad: '🤔', info: '💡' }[kind] || '🙂') }),
+    K.el('div', { class: 'grow', html: text }));
+  return s;
+};
+
+/* ---------------- 设置（静音 / 减少动态） ---------------- */
+K.applySettings = function (st) {
+  K.Sound.muted = !!st.muted;
+  document.documentElement.classList.toggle('reduce', !!st.reduceMotion);
+};
+K.reduced = function () {
+  return document.documentElement.classList.contains('reduce') ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+};
+
+/* ---------------- 路由 ---------------- */
+K.Router = function (root, onChange) {
+  const R = { stack: [], screens: {}, cur: null, cleanup: null };
+  R.add = (name, fn) => { R.screens[name] = fn; };
+  R.render = function (entry) {
+    if (R.cleanup) { try { R.cleanup(); } catch (e) { console.error(e); } }
+    R.cleanup = null; K.clear(root);
+    const out = R.screens[entry.name](entry.params || {}, R);
+    const node = out && out.node ? out.node : out;
+    R.cleanup = out && out.cleanup ? out.cleanup : null;
+    root.appendChild(node); R.cur = entry;
+    if (onChange) onChange(entry);
+    const h = root.querySelector('h1,[data-autofocus]'); if (h && h.focus) h.focus({ preventScroll: true });
+  };
+  R.go = function (name, params, opt) {
+    const entry = { name, params: params || {} };
+    if (opt && opt.replace) R.stack[R.stack.length - 1] = entry; else R.stack.push(entry);
+    R.render(entry);
+  };
+  R.back = function () {
+    if (R.stack.length > 1) { R.stack.pop(); R.render(R.stack[R.stack.length - 1]); }
+    else R.go('home', {}, { replace: true });
+  };
+  R.reset = function (name, params) { R.stack = []; R.go(name, params); };
+  return R;
+};
+
+/* ---------------- 顶栏 ---------------- */
+K.topbar = function ({ title, sub, onBack, extra, app }) {
+  const bar = K.el('header', { class: 'topbar' });
+  if (onBack) bar.appendChild(K.iconBtn('back', '返回', onBack, { 'data-k': 'back' }));
+  bar.appendChild(K.el('h1', { class: 'title', tabindex: '-1', style: { margin: 0 } }, title, sub ? K.el('small', { text: sub }) : null));
+  if (extra) extra.forEach(x => bar.appendChild(x));
+  if (app) {
+    const mb = K.iconBtn(app.store.data.settings.muted ? 'mute' : 'sound', app.store.data.settings.muted ? '打开声音' : '静音', () => {
+      const s = app.store.data.settings; s.muted = !s.muted; K.applySettings(s); app.store.save();
+      K.clear(mb).appendChild(K.icon(s.muted ? 'mute' : 'sound'));
+      mb.setAttribute('aria-label', s.muted ? '打开声音' : '静音'); mb.title = mb.getAttribute('aria-label');
+      K.toast(s.muted ? '已静音' : '声音已打开');
+    }, { 'data-k': 'mute' });
+    bar.appendChild(mb);
+    bar.appendChild(K.iconBtn('gear', '设置', () => app.router.go('settings'), { 'data-k': 'settings' }));
+  }
+  return bar;
+};
+
+/* 步骤条 */
+K.stepper = function (steps, cur, doneUpTo, onPick) {
+  const nav = K.el('nav', { class: 'stepper', 'aria-label': '查案步骤' });
+  steps.forEach((s, i) => {
+    const can = i <= doneUpTo + 1;
+    const b = K.el('button', {
+      class: i <= doneUpTo ? 'done' : '', 'aria-current': i === cur ? 'step' : null, disabled: can ? null : true,
+      'data-step': s.id, onclick: () => can && onPick(i)
+    }, K.el('i', { text: i <= doneUpTo ? '✓' : String(i + 1) }), s.label);
+    nav.appendChild(b);
+  });
+  return nav;
+};
+
+/* 分段按钮 */
+K.seg = function (opts, val, onPick, label) {
+  const g = K.el('div', { class: 'seg', role: 'group', 'aria-label': label || '' });
+  opts.forEach(([v, t]) => g.appendChild(K.el('button', { 'aria-pressed': String(v === val), 'data-v': String(v), onclick: () => onPick(v) }, t)));
+  return g;
+};
+K.toggle = function (label, on, onFlip, attrs) {
+  const b = K.el('button', Object.assign({ class: 'toggle', 'aria-pressed': String(!!on), onclick: () => { const n = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(n)); onFlip(n); } }, attrs || {}), K.el('i'), label);
+  return b;
+};
+
+/* ---------------- 撤销栈 ---------------- */
+K.History = function (limit = 60) {
+  const H = { stack: [] };
+  H.push = s => { H.stack.push(K.clone(s)); if (H.stack.length > limit) H.stack.shift(); };
+  H.pop = () => H.stack.pop();
+  H.clear = () => { H.stack = []; };
+  H.size = () => H.stack.length;
+  return H;
+};
+
+/* ---------------- 记录引擎 ----------------
+   孩子先“记下之前”，改一个条件，再“记下之后”，生成一张不可改的对比卡。
+   每张卡：案件、版本、装置、前后条件、观测、改变了什么。
+   product.diff(before, after) -> {changes:[{key,text,delta}], text}
+   ------------------------------------------- */
+K.makeCard = function ({ caseId, version, bench, before, after, diff, extra }) {
+  return Object.freeze({
+    id: 'c' + K.uid(), caseId, version, bench, at: K.now(),
+    before: Object.freeze(K.clone(before)), after: Object.freeze(K.clone(after)),
+    changes: Object.freeze(K.clone(diff.changes)), text: diff.text, extra: extra ? K.clone(extra) : null
+  });
+};
+
+/* 简易补间动画（用于回放），尊重减少动态 */
+K.animate = function (dur, step, done) {
+  if (K.reduced()) { step(1); if (done) done(); return () => { }; }
+  let stop = false; const t0 = performance.now();
+  function f(t) { if (stop) return; const k = Math.min(1, (t - t0) / dur); step(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) requestAnimationFrame(f); else if (done) done(); }
+  requestAnimationFrame(f); return () => { stop = true; };
+};
+
+/* 彩纸庆祝（减少动态时跳过） */
+K.confetti = function (host) {
+  if (K.reduced()) return;
+  const c = K.el('canvas', { 'aria-hidden': 'true', style: { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: 70 } });
+  document.body.appendChild(c); const g = c.getContext('2d'); const W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;
+  const cols = ['#ffc24b', '#ff8a3d', '#3ec7b4', '#7b8cff', '#ff6b9a', '#ffffff'];
+  const ps = Array.from({ length: 90 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .45, vx: (Math.random() - .5) * 18 * devicePixelRatio, vy: (-8 - Math.random() * 12) * devicePixelRatio, r: (4 + Math.random() * 5) * devicePixelRatio, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let n = 0;
+  (function f() { g.clearRect(0, 0, W, H); ps.forEach(p => { p.vy += .45 * devicePixelRatio; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else c.remove(); })();
+};
+
+/* ---- src/model.js ---- */
+/* ==========================================================
+   A 款科学模型：理想点光源 + 与幕布平行的不透明薄片
+   坐标：横坐标 x 向右为正；灯平面在深度 0，幕布在深度 D=12。
+   放大倍数 M = D/d；影宽 = M·w；影心 = M·x + (1−M)·L。
+   轮廓上每一点都遵守 x' = M·x + (1−M)·L（竖直方向以灯高为基准同理）。
+   本文件只做计算，不依赖页面。实验台、挑战、案件照片共用这一个计算器。
+   ========================================================== */
+"use strict";
+const Shadow = (function () {
+  const D = 12;
+  const EPS = 1e-9;
+
+  /* 当前真正在发光的灯：开着且出光口没被遮住 */
+  function activeLamps(scene) { return scene.lamps.filter(l => l.on && !l.covered); }
+
+  function shadowOf(lamp, prop) {
+    const M = D / prop.d, L = lamp.x;
+    const left = M * (prop.x - prop.w / 2) + (1 - M) * L;
+    const right = M * (prop.x + prop.w / 2) + (1 - M) * L;
+    return { lampId: lamp.id, propId: prop.id, M, left, right, center: M * prop.x + (1 - M) * L, width: right - left, scale: M * prop.w };
+  }
+
+  /* 主计算：返回每盏灯的影子、合并后的轮廓、亮度分段 */
+  function compute(scene) {
+    const act = activeLamps(scene);
+    const shadows = [];
+    act.forEach(l => scene.props.forEach(p => shadows.push(shadowOf(l, p))));
+    // 亮度分段：在灯高这一条水平线上，统计每段被几盏灯挡住
+    const xs = new Set([-1e6, 1e6]);
+    shadows.forEach(s => { xs.add(s.left); xs.add(s.right); });
+    const pts = [...xs].sort((a, b) => a - b);
+    const profile = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1]; if (b - a < EPS) continue;
+      const m = (a + b) / 2;
+      const blockedBy = act.filter(l => shadows.some(s => s.lampId === l.id && m > s.left + EPS && m < s.right - EPS)).map(l => l.id);
+      profile.push({ a, b, blocked: blockedBy.length, by: blockedBy, light: act.length - blockedBy.length });
+    }
+    // 轮廓：至少被一盏灯挡住的连续区域（设备只看得到这些轮廓）
+    const outlines = [];
+    profile.forEach(seg => {
+      if (seg.blocked === 0) return;
+      const last = outlines[outlines.length - 1];
+      if (last && Math.abs(last.right - seg.a) < EPS) { last.right = seg.b; last.maxBlocked = Math.max(last.maxBlocked, seg.blocked); }
+      else outlines.push({ left: seg.a, right: seg.b, maxBlocked: seg.blocked });
+    });
+    outlines.forEach(o => { o.width = o.right - o.left; o.center = (o.left + o.right) / 2; });
+    return { lit: act.length, lampsOn: scene.lamps.filter(l => l.on).length, shadows, outlines, profile };
+  }
+
+  /* 给读数用：四舍五入到 0.01，避免浮点噪声 */
+  const r2 = x => Math.round(x * 100) / 100;
+  function observe(scene) {
+    const c = compute(scene);
+    return {
+      lit: c.lit,
+      outlines: c.outlines.map(o => ({ left: r2(o.left), right: r2(o.right), width: r2(o.width), center: r2(o.center), dark: o.maxBlocked })),
+      shadows: c.shadows.map(s => ({ lampId: s.lampId, propId: s.propId, width: r2(s.width), center: r2(s.center), left: r2(s.left), right: r2(s.right) }))
+    };
+  }
+
+  /* 两个场景之间改变了什么（用于解释和对比卡） */
+  function diff(a, b, names) {
+    const changes = [];
+    const nm = names || {};
+    b.lamps.forEach(lb => {
+      const la = a.lamps.find(x => x.id === lb.id); const n = nm[lb.id] || '灯';
+      if (!la) { changes.push({ key: 'lamp+' + lb.id, kind: 'lamp-add', text: '加了' + n }); return; }
+      if (Math.abs(la.x - lb.x) > EPS) changes.push({ key: 'lampx:' + lb.id, kind: 'lamp-move', id: lb.id, delta: lb.x - la.x, from: la.x, to: lb.x, text: n + (lb.x > la.x ? '向右' : '向左') + '挪了 ' + fmtN(Math.abs(lb.x - la.x)) + ' 格' });
+      if (la.on !== lb.on) changes.push({ key: 'lampon:' + lb.id, kind: 'lamp-switch', id: lb.id, on: lb.on, text: (lb.on ? '打开了' : '关掉了') + n });
+      if (!!la.covered !== !!lb.covered) changes.push({ key: 'cover:' + lb.id, kind: 'cover', id: lb.id, covered: !!lb.covered, text: (lb.covered ? '用遮片挡住了' : '拿开了') + n + (lb.covered ? '的出光口' : '的遮片') });
+    });
+    b.props.forEach(pb => {
+      const pa = a.props.find(x => x.id === pb.id); const n = nm[pb.id] || '道具';
+      if (!pa) { changes.push({ key: 'prop+' + pb.id, kind: 'prop-add', text: '放上了' + n }); return; }
+      if (Math.abs(pa.d - pb.d) > EPS) changes.push({ key: 'propd:' + pb.id, kind: 'prop-depth', id: pb.id, delta: pb.d - pa.d, from: pa.d, to: pb.d, text: n + (pb.d < pa.d ? '挪近了灯' : '挪向了幕布') + '（离灯 ' + fmtN(pa.d) + '→' + fmtN(pb.d) + ' 格）' });
+      if (Math.abs(pa.x - pb.x) > EPS) changes.push({ key: 'propx:' + pb.id, kind: 'prop-x', id: pb.id, delta: pb.x - pa.x, from: pa.x, to: pb.x, text: n + (pb.x > pa.x ? '向右' : '向左') + '挪了 ' + fmtN(Math.abs(pb.x - pa.x)) + ' 格' });
+      if (Math.abs(pa.w - pb.w) > EPS) changes.push({ key: 'propw:' + pb.id, kind: 'prop-size', id: pb.id, from: pa.w, to: pb.w, text: (pb.w > pa.w ? '换成了大道具' : '换成了小道具') + '（宽 ' + fmtN(pa.w) + '→' + fmtN(pb.w) + ' 格）' });
+    });
+    return { changes, text: changes.map(c => c.text).join('，') };
+  }
+  function fmtN(x) { const r = Math.round(x * 100) / 100; return Number.isInteger(r) ? String(r) : String(r); }
+
+  return { D, compute, observe, diff, shadowOf, activeLamps };
+})();
+if (typeof module !== 'undefined') module.exports = Shadow;
+
+/* ---- src/art.js ---- */
+/* ==========================================================
+   A 款美术层（可整体替换）
+   只定义颜色、剪影形状和装置外观；不含任何科学计算或关卡规则。
+   剪影坐标：宽度归一为 1，灯高处（y=0）正好最宽，y 向下为正。
+   ========================================================== */
+"use strict";
+const ART = {
+  colors: {
+    cloth: '#2b2540', clothLit: '#ffe9bf', clothGrain: 'rgba(255,255,255,.035)',
+    lampWarm: '#ffd58a', shadowEdge: 'rgba(30,20,50,.55)', ruler: '#f7e6c4', rulerDim: 'rgba(247,230,196,.45)',
+    measure: '#ffc24b', center: '#3ec7b4', ghost: '#9fd8ff', record: '#9fb4d8', recordBg: '#1d2a44',
+    coneL: '255,206,120', coneR: '255,206,120', coneC: '255,206,120',
+    wedge: 'rgba(20,14,38,.55)', ray: '#ffcf6e', grid: 'rgba(255,255,255,.06)', grid5: 'rgba(255,255,255,.12)',
+    prop: '#ff8f6b', propBig: '#ff6f91', propEdge: '#7a2e3d', rail: 'rgba(255,255,255,.28)'
+  },
+  /* 剪影部件（每个部件单独填充，避免路径环绕方向问题） */
+  bunnyParts() {
+    return [
+      { t: 'circle', cx: 0, cy: 0, r: 0.5 },                                   // 头：灯高处最宽 = 1
+      { t: 'ellipse', cx: -0.2, cy: -0.53, rx: 0.1, ry: 0.24, rot: -14 },        // 左耳
+      { t: 'ellipse', cx: 0.2, cy: -0.53, rx: 0.1, ry: 0.24, rot: 14 },          // 右耳
+      { t: 'rect', x: -0.035, y: 0.42, w: 0.07, h: 0.43 },                        // 小木棍
+      { t: 'ellipse', cx: 0.0, cy: 0.12, rx: 0.36, ry: 0.32, rot: 0 }            // 腮帮（在头内，不改宽度）
+    ];
+  },
+  /* 把部件变换到幕布：x' = M·x + (1−M)L ⇒ 先缩放 s=M·w，再平移到影心 */
+  partPath2D(p, s, cx, cy) {
+    const P = new Path2D();
+    if (p.t === 'circle') P.arc(cx + p.cx * s, cy + p.cy * s, p.r * s, 0, Math.PI * 2);
+    else if (p.t === 'ellipse') P.ellipse(cx + p.cx * s, cy + p.cy * s, p.rx * s, p.ry * s, p.rot * Math.PI / 180, 0, Math.PI * 2);
+    else if (p.t === 'rect') P.rect(cx + p.x * s, cy + p.y * s, p.w * s, p.h * s);
+    return P;
+  },
+  partSVG(p, s, cx, cy, attrs) {
+    if (p.t === 'circle') return K.svg('circle', Object.assign({ cx: cx + p.cx * s, cy: cy + p.cy * s, r: p.r * s }, attrs));
+    if (p.t === 'ellipse') return K.svg('ellipse', Object.assign({ cx: cx + p.cx * s, cy: cy + p.cy * s, rx: p.rx * s, ry: p.ry * s, transform: `rotate(${p.rot} ${cx + p.cx * s} ${cy + p.cy * s})` }, attrs));
+    return K.svg('rect', Object.assign({ x: cx + p.x * s, y: cy + p.y * s, width: p.w * s, height: p.h * s, rx: p.w * s * .4 }, attrs));
+  },
+  /* 一只正面小兔纸偶（用于菜单、封面和道具标签），宽度 s */
+  bunnyIcon(s, fill, x = 0, y = 0) {
+    const g = K.svg('g', { transform: `translate(${x} ${y})` });
+    ART.bunnyParts().forEach(p => g.appendChild(ART.partSVG(p, s, 0, 0, { fill })));
+    g.appendChild(K.svg('circle', { cx: -0.16 * s, cy: -0.02 * s, r: 0.05 * s, fill: '#3b1f2b' }));
+    g.appendChild(K.svg('circle', { cx: 0.16 * s, cy: -0.02 * s, r: 0.05 * s, fill: '#3b1f2b' }));
+    g.appendChild(K.svg('ellipse', { cx: 0, cy: 0.13 * s, rx: 0.06 * s, ry: 0.045 * s, fill: '#ff5f7e' }));
+    g.appendChild(K.svg('ellipse', { cx: -0.3 * s, cy: 0.14 * s, rx: 0.08 * s, ry: 0.05 * s, fill: 'rgba(255,120,140,.45)' }));
+    g.appendChild(K.svg('ellipse', { cx: 0.3 * s, cy: 0.14 * s, rx: 0.08 * s, ry: 0.05 * s, fill: 'rgba(255,120,140,.45)' }));
+    return g;
+  },
+  /* 俯视的灯（聚光灯外形），r 为模型单位尺寸 */
+  lampTop(on, covered, label) {
+    const g = K.svg('g', { class: 'lamp-art' });
+    if (on && !covered) g.appendChild(K.svg('circle', { r: 1.25, fill: 'url(#lampGlow)' }));
+    g.appendChild(K.svg('rect', { x: -0.72, y: -0.25, width: 1.44, height: 1.05, rx: 0.32, fill: '#3a3f5c', stroke: '#1c2033', 'stroke-width': .06 }));
+    g.appendChild(K.svg('rect', { x: -0.55, y: -0.42, width: 1.1, height: 0.3, rx: 0.1, fill: on ? '#fff3c9' : '#6e7391', stroke: on ? '#ffd27a' : '#4a4f6b', 'stroke-width': .06 }));
+    g.appendChild(K.svg('rect', { x: -0.12, y: 0.78, width: 0.24, height: 0.5, rx: .08, fill: '#2a2e45' }));
+    if (covered) {
+      g.appendChild(K.svg('rect', { x: -0.85, y: -0.95, width: 1.7, height: 0.42, rx: 0.12, fill: '#5b6b8c', stroke: '#dfe7ff', 'stroke-width': .07 }));
+      g.appendChild(K.svg('text', { x: 0, y: -0.64, 'font-size': .3, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 800 }, '遮片'));
+    }
+    if (label) g.appendChild(K.svg('text', { x: 0, y: 1.85, 'font-size': .68, 'text-anchor': 'middle', fill: on ? '#ffe6a8' : '#9aa3c4', 'font-weight': 800 }, label));
+    return g;
+  },
+  /* 俯视的道具：一块立着的薄卡片 */
+  propTop(w, big, label) {
+    const g = K.svg('g', { class: 'prop-art' });
+    g.appendChild(K.svg('rect', { x: -w / 2, y: -0.16, width: w, height: 0.32, rx: 0.12, fill: big ? ART.colors.propBig : ART.colors.prop, stroke: ART.colors.propEdge, 'stroke-width': .06 }));
+    g.appendChild(K.svg('rect', { x: -0.18, y: 0.12, width: 0.36, height: 0.26, rx: 0.08, fill: '#8a5a3c' }));
+    const icon = ART.bunnyIcon(1.2, big ? '#ffd1dc' : '#ffe3c7', 0, -1.15);
+    g.appendChild(icon);
+    if (label) g.appendChild(K.svg('text', { x: w / 2 + 0.35, y: 0.18, 'font-size': .46, fill: '#ffe0d2', 'font-weight': 800 }, label));
+    return g;
+  }
+};
+
+/* ---- src/view.js ---- */
+/* ==========================================================
+   A 款视图层：幕布（观察面）+ 光路俯视图（侧面光路）
+   所有数值来自 Shadow 模型；本文件只负责画和交互。
+   两个视图使用同一坐标：观察者站在灯这一侧看幕布，向右为正。
+   ========================================================== */
+"use strict";
+const VIEW = (function () {
+  const SX = 14.5, SY = 6.5;           // 幕布可见范围：横 ±14.5，竖 ±6.5
+  const PX0 = -14.8, PW = 29.6, PY0 = -13.7, PH = 16.3;  // 光路图 viewBox
+
+  /* ---------------- 幕布绘制 ----------------
+     mode: 'live' 真实明暗；'record' 只画轮廓（设备记录） */
+  function drawScreen(cv, scene, opt) {
+    opt = opt || {};
+    const dpr = opt.dpr || Math.min(window.devicePixelRatio || 1, 2.5);
+    const W = opt.w || cv.clientWidth || 300, H = opt.h || Math.round(W * (2 * SY) / (2 * SX));
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const g = cv.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    const s = cv.width / (2 * SX);                 // 每格像素
+    const X = x => (x + SX) * s, Y = y => (y + SY) * s;
+    const C = ART.colors;
+    const res = Shadow.compute(scene);
+    const small = W < 160;
+
+    if (opt.mode === 'record') {
+      g.fillStyle = C.recordBg; g.fillRect(0, 0, cv.width, cv.height);
+      g.strokeStyle = 'rgba(159,180,216,.12)'; g.lineWidth = 1;
+      for (let x = -14; x <= 14; x++) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), cv.height); g.stroke(); }
+      for (let y = -6; y <= 6; y++) { g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(cv.width, Y(y)); g.stroke(); }
+      // 只画轮廓，不透露明暗
+      g.save(); g.setLineDash([s * .35, s * .22]); g.lineWidth = Math.max(1.5, s * .12); g.strokeStyle = C.record;
+      res.shadows.forEach(sh => {
+        const prop = scene.props.find(p => p.id === sh.propId);
+        ART.bunnyParts().forEach(p => { if (p.t !== 'ellipse' || p.cx !== 0) g.stroke(ART.partPath2D(p, sh.scale * s, X(sh.center), Y(0))); });
+      });
+      g.restore();
+    } else {
+      // 布面底色（无照明时是暗的）
+      g.fillStyle = C.cloth; g.fillRect(0, 0, cv.width, cv.height);
+      const act = Shadow.activeLamps(scene);
+      const lay = drawScreen._lay || (drawScreen._lay = document.createElement('canvas'));
+      lay.width = cv.width; lay.height = cv.height; const lg = lay.getContext('2d');
+      act.forEach(l => {
+        lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, lay.width, lay.height);
+        const gr = lg.createRadialGradient(X(l.x), Y(0), s * 2, X(l.x), Y(0), s * 26);
+        gr.addColorStop(0, C.clothLit); gr.addColorStop(1, 'rgba(255,214,150,.78)');
+        lg.fillStyle = gr; lg.fillRect(0, 0, lay.width, lay.height);
+        lg.globalCompositeOperation = 'destination-out'; lg.fillStyle = '#000';
+        res.shadows.filter(sh => sh.lampId === l.id).forEach(sh => {
+          ART.bunnyParts().forEach(p => lg.fill(ART.partPath2D(p, sh.scale * s, X(sh.center), Y(0))));
+        });
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = act.length > 1 ? 0.56 : 0.72;
+        g.drawImage(lay, 0, 0);
+        g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      });
+      // 布纹与暗角
+      g.fillStyle = C.clothGrain; for (let x = 0; x < cv.width; x += Math.max(3, s * .25)) g.fillRect(x, 0, 1, cv.height);
+      const vg = g.createRadialGradient(cv.width / 2, cv.height / 2, cv.height * .3, cv.width / 2, cv.height / 2, cv.width * .62);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,6,24,.42)');
+      g.fillStyle = vg; g.fillRect(0, 0, cv.width, cv.height);
+      if (act.length === 0) {
+        g.fillStyle = 'rgba(255,255,255,.75)'; g.font = `700 ${Math.max(12, s * .9)}px ${getComputedStyle(document.body).fontFamily}`;
+        g.textAlign = 'center'; g.fillText('灯都没亮，幕布上什么也照不出来', cv.width / 2, cv.height / 2);
+      }
+    }
+
+    // 目标虚线（挑战用）
+    if (opt.target) {
+      g.save(); g.setLineDash([s * .4, s * .25]); g.lineWidth = Math.max(2, s * .14); g.strokeStyle = 'rgba(62,199,180,.95)';
+      opt.target.forEach(t => { g.strokeRect(X(t.center - t.width / 2), Y(-4.1), t.width * s, 9.0 * s); });
+      g.restore();
+      g.fillStyle = 'rgba(62,199,180,.95)'; g.font = `800 ${Math.max(11, s * .62)}px ${fontFam()}`; g.textAlign = 'center';
+      opt.target.forEach(t => g.fillText('目标', X(t.center), Y(4.5)));
+    }
+    // “刚才”定格的轮廓
+    if (opt.frozen) {
+      const fr = Shadow.compute(opt.frozen);
+      g.save(); g.setLineDash([s * .3, s * .2]); g.lineWidth = Math.max(1.5, s * .1); g.strokeStyle = C.ghost;
+      fr.outlines.forEach(o => { g.strokeRect(X(o.left), Y(-3.9), o.width * s, 8.6 * s); });
+      g.restore();
+      g.fillStyle = C.ghost; g.font = `800 ${Math.max(11, s * .6)}px ${fontFam()}`; g.textAlign = 'left';
+      fr.outlines.forEach(o => g.fillText('刚才', X(o.left) + 3, Y(-3.2)));
+    }
+    // 标尺
+    if (!small) {
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, Y(5.3), cv.width, cv.height - Y(5.3));
+      g.strokeStyle = C.ruler; g.fillStyle = C.ruler; g.lineWidth = Math.max(1, s * .05);
+      g.font = `700 ${Math.max(9, s * .5)}px ${fontFam('num')}`; g.textAlign = 'center';
+      for (let x = -14; x <= 14; x++) {
+        const big = x % 2 === 0; g.beginPath(); g.moveTo(X(x), Y(5.3)); g.lineTo(X(x), Y(5.3) + s * (big ? .45 : .25)); g.stroke();
+        if (big && (s > 14 || x % 4 === 0)) g.fillText(x === 0 ? '0' : (x < 0 ? '−' + (-x) : String(x)), X(x), Y(6.35));
+      }
+    }
+    // 测量：每个轮廓的宽度和中心
+    if (opt.measure !== false && !small) {
+      res.outlines.forEach(o => {
+        const y = Y(-4.75), x1 = X(o.left), x2 = X(o.right);
+        g.strokeStyle = C.measure; g.fillStyle = C.measure; g.lineWidth = Math.max(2, s * .1);
+        g.beginPath(); g.moveTo(x1, y - s * .3); g.lineTo(x1, y + s * .3); g.moveTo(x2, y - s * .3); g.lineTo(x2, y + s * .3); g.moveTo(x1, y); g.lineTo(x2, y); g.stroke();
+        const label = K.fmt(o.width) + ' 格';
+        g.font = `800 ${Math.max(12, s * .72)}px ${fontFam('num')}`; g.textAlign = 'center';
+        const tw = g.measureText(label).width + s * .6;
+        g.fillStyle = 'rgba(20,14,40,.85)'; roundRect(g, (x1 + x2) / 2 - tw / 2, y - s * .5, tw, s * 1.0, s * .3); g.fill();
+        g.fillStyle = C.measure; g.fillText(label, (x1 + x2) / 2, y + s * .27);
+        // 影心
+        const cx = X(o.center); g.fillStyle = C.center;
+        g.beginPath(); g.moveTo(cx, Y(5.3)); g.lineTo(cx - s * .38, Y(5.3) - s * .55); g.lineTo(cx + s * .38, Y(5.3) - s * .55); g.closePath(); g.fill();
+      });
+    }
+    // 看原因时：标出每道影子是哪盏灯造成的
+    if (opt.explain && opt.mode !== 'record' && !small) {
+      const lampsAct = Shadow.activeLamps(scene);
+      if (lampsAct.length > 1) {
+        g.font = `800 ${Math.max(11, s * .55)}px ${fontFam()}`; g.textAlign = 'center';
+        res.shadows.forEach(sh => {
+          const n = (opt.names && opt.names[sh.lampId]) || '灯';
+          const t = n + '的影'; const tw = g.measureText(t).width + s * .5;
+          g.fillStyle = 'rgba(255,255,255,.88)'; roundRect(g, X(sh.center) - tw / 2, Y(3.6), tw, s * .9, s * .3); g.fill();
+          g.fillStyle = '#3a2a55'; g.fillText(t, X(sh.center), Y(3.6) + s * .65);
+        });
+      }
+    }
+    return res;
+  }
+  function fontFam(kind) { return kind === 'num' ? '"DIN Alternate","Bahnschrift","Arial Rounded MT Bold",sans-serif' : '"PingFang SC","Microsoft YaHei",sans-serif'; }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+  /* ---------------- 光路俯视图 ---------------- */
+  function buildPath(svg) {
+    K.clear(svg);
+    svg.setAttribute('viewBox', `${PX0} ${PY0} ${PW} ${PH}`);
+    const defs = K.svg('defs');
+    defs.innerHTML = `
+      <radialGradient id="lampGlow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+      <linearGradient id="clothBar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b4a7d"/><stop offset="1" stop-color="#3a2f55"/></linearGradient>
+      <pattern id="gridP" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="${ART.colors.grid}" stroke-width=".04"/></pattern>`;
+    svg.appendChild(defs);
+    const bg = K.svg('g', { class: 'bg' });
+    bg.appendChild(K.svg('rect', { x: -14.5, y: -12, width: 29, height: 12.6, fill: 'url(#gridP)' }));
+    for (let x = -14; x <= 14; x += 2) bg.appendChild(K.svg('line', { x1: x, y1: -12, x2: x, y2: 0.6, stroke: ART.colors.grid5, 'stroke-width': .04 }));
+    // 深度刻度（离灯几格）
+    for (let d = 1; d <= 11; d++) {
+      bg.appendChild(K.svg('line', { x1: -14.5, y1: -d, x2: -14.05, y2: -d, stroke: ART.colors.rulerDim, 'stroke-width': .06 }));
+      if (d % 3 === 0) bg.appendChild(K.svg('text', { x: -13.9, y: -d + .25, 'font-size': .7, fill: ART.colors.rulerDim, 'font-weight': 700 }, d + ''));
+    }
+    bg.appendChild(K.svg('text', { x: -13.9, y: -12.55, 'font-size': .5, fill: ART.colors.rulerDim, 'font-weight': 700 }, '离灯（格）'));
+    svg.appendChild(bg);
+    ['cones', 'wedges', 'rays', 'screenbar', 'rails', 'ghosts', 'objs', 'labels'].forEach(n => svg.appendChild(K.svg('g', { class: n })));
+  }
+
+  function renderPath(svg, scene, opt) {
+    opt = opt || {};
+    const G = n => svg.querySelector('g.' + n);
+    ['cones', 'wedges', 'rays', 'screenbar', 'rails', 'ghosts', 'labels'].forEach(n => K.clear(G(n)));
+    const res = Shadow.compute(scene);
+    const act = Shadow.activeLamps(scene);
+    const C = ART.colors;
+    // 照亮的扇形
+    act.forEach(l => {
+      G('cones').appendChild(K.svg('polygon', { points: `${l.x},0 -14.5,-12 14.5,-12`, fill: `rgba(${C.coneC},${act.length > 1 ? .1 : .14})` }));
+    });
+    // 每件道具挡出的影子区（楔形）
+    res.shadows.forEach(sh => {
+      const p = scene.props.find(q => q.id === sh.propId);
+      G('wedges').appendChild(K.svg('polygon', { points: `${p.x - p.w / 2},${-p.d} ${p.x + p.w / 2},${-p.d} ${sh.right},-12 ${sh.left},-12`, fill: C.wedge }));
+    });
+    // 解释层：光线
+    if (opt.explain) {
+      res.shadows.forEach(sh => {
+        const l = scene.lamps.find(q => q.id === sh.lampId), p = scene.props.find(q => q.id === sh.propId);
+        [[p.x - p.w / 2, sh.left], [p.x + p.w / 2, sh.right]].forEach(([ex, sx]) => {
+          G('rays').appendChild(K.svg('line', { x1: l.x, y1: 0, x2: ex, y2: -p.d, stroke: C.ray, 'stroke-width': .09, 'stroke-linecap': 'round' }));
+          G('rays').appendChild(K.svg('line', { x1: ex, y1: -p.d, x2: sx, y2: -12, stroke: C.ray, 'stroke-width': .07, 'stroke-dasharray': '.35 .25', opacity: .85 }));
+          G('rays').appendChild(K.svg('circle', { cx: ex, cy: -p.d, r: .14, fill: C.ray }));
+        });
+      });
+    }
+    // 幕布条（同步显示影子）
+    const sb = G('screenbar');
+    sb.appendChild(K.svg('rect', { x: -14.5, y: -12.55, width: 29, height: .55, rx: .12, fill: 'url(#clothBar)' }));
+    res.profile.forEach(seg => {
+      if (seg.b < -14.5 || seg.a > 14.5) return;
+      const a = Math.max(seg.a, -14.5), b = Math.min(seg.b, 14.5);
+      const lit = act.length === 0 ? 0 : seg.light / Math.max(1, act.length);
+      const col = act.length === 0 ? '#2b2540' : (seg.light === 0 ? '#211a33' : `rgba(255,${200 + 30 * lit | 0},${130 + 60 * lit | 0},${.35 + .5 * lit})`);
+      sb.appendChild(K.svg('rect', { x: a, y: -12.55, width: b - a, height: .55, fill: col }));
+    });
+    sb.appendChild(K.svg('text', { x: 14.3, y: -12.85, 'font-size': .7, fill: '#e8dcff', 'text-anchor': 'end', 'font-weight': 800 }, '幕布'));
+    // 轨道
+    const lr = opt.lampRail || [-3, 3];
+    G('rails').appendChild(K.svg('line', { x1: lr[0] - .6, y1: 0, x2: lr[1] + .6, y2: 0, stroke: C.rail, 'stroke-width': .12, 'stroke-linecap': 'round' }));
+    for (let x = lr[0]; x <= lr[1] + 1e-9; x += 1) G('rails').appendChild(K.svg('line', { x1: x, y1: -.22, x2: x, y2: .22, stroke: C.rail, 'stroke-width': .07 }));
+    scene.props.forEach(p => {
+      const r = (opt.propRail && opt.propRail[p.id]) || null;
+      if (r) G('rails').appendChild(K.svg('line', { x1: p.x, y1: -r[0] + .2, x2: p.x, y2: -r[1] - .2, stroke: C.rail, 'stroke-width': .08, 'stroke-dasharray': '.2 .2' }));
+    });
+    // “刚才”的位置
+    if (opt.frozen) {
+      opt.frozen.props.forEach(p => G('ghosts').appendChild(K.svg('rect', { x: p.x - p.w / 2, y: -p.d - .16, width: p.w, height: .32, rx: .12, fill: 'none', stroke: C.ghost, 'stroke-width': .07, 'stroke-dasharray': '.2 .15' })));
+      opt.frozen.lamps.forEach(l => G('ghosts').appendChild(K.svg('circle', { cx: l.x, cy: 0, r: .55, fill: 'none', stroke: C.ghost, 'stroke-width': .07, 'stroke-dasharray': '.2 .15' })));
+    }
+    // 物体
+    const objs = G('objs');
+    const keep = new Set();
+    scene.lamps.forEach(l => {
+      const id = 'lamp-' + l.id; keep.add(id);
+      let n = objs.querySelector(`[data-obj="${id}"]`);
+      const editable = !!(opt.edit && opt.edit[l.id]);
+      if (!n) { n = K.svg('g', { 'data-obj': id, 'data-id': l.id, class: 'obj' + (editable ? ' drag' : '') }); objs.appendChild(n); }
+      n.setAttribute('class', 'obj' + (editable ? ' drag' : '') + (opt.selected === l.id ? ' sel' : ''));
+      K.clear(n);
+      if (editable) n.appendChild(K.svg('circle', { r: 1.9, fill: 'transparent', class: 'hit' }));
+      n.appendChild(ART.lampTop(l.on, l.covered, (opt.names && opt.names[l.id]) || ''));
+      if (opt.selected === l.id) n.appendChild(K.svg('circle', { r: 1.3, fill: 'none', stroke: '#7ff0de', 'stroke-width': .1, 'stroke-dasharray': '.3 .2', class: 'selring' }));
+      n.setAttribute('transform', `translate(${l.x} 0)`);
+      a11y(n, l.id, editable, `${(opt.names && opt.names[l.id]) || '灯'}，横向位置 ${K.fmt(l.x)} 格${l.on ? '' : '，没开'}${l.covered ? '，出光口被遮住' : ''}${editable ? '。用左右方向键移动' : ''}`);
+    });
+    scene.props.forEach(p => {
+      const id = 'prop-' + p.id; keep.add(id);
+      let n = objs.querySelector(`[data-obj="${id}"]`);
+      const editable = !!(opt.edit && opt.edit[p.id]);
+      if (!n) { n = K.svg('g', { 'data-obj': id, 'data-id': p.id, class: 'obj' }); objs.appendChild(n); }
+      n.setAttribute('class', 'obj' + (editable ? ' drag' : '') + (opt.selected === p.id ? ' sel' : ''));
+      K.clear(n);
+      if (editable) n.appendChild(K.svg('rect', { x: -Math.max(p.w / 2, 1.4) - .4, y: -2.3, width: Math.max(p.w, 2.8) + .8, height: 3.6, fill: 'transparent', class: 'hit' }));
+      n.appendChild(ART.propTop(p.w, p.w > 2.5, ''));
+      if (opt.selected === p.id) n.appendChild(K.svg('rect', { x: -p.w / 2 - .35, y: -.5, width: p.w + .7, height: 1, rx: .3, fill: 'none', stroke: '#7ff0de', 'stroke-width': .1, 'stroke-dasharray': '.3 .2', class: 'selring' }));
+      n.setAttribute('transform', `translate(${p.x} ${-p.d})`);
+      const e = opt.edit && opt.edit[p.id] || {};
+      a11y(n, p.id, editable, `${(opt.names && opt.names[p.id]) || '道具'}，宽 ${K.fmt(p.w)} 格，离灯 ${K.fmt(p.d)} 格${e.d ? '。上下方向键改变离灯远近' : ''}${e.x ? '。左右方向键横向移动' : ''}`);
+      // 离灯距离标签
+      G('labels').appendChild(K.svg('text', { x: p.x + Math.max(p.w / 2, 1) + .45, y: -p.d + .28, 'font-size': .78, fill: '#ffe3d6', 'font-weight': 800, stroke: '#15122c', 'stroke-width': .18, 'paint-order': 'stroke' }, `离灯 ${K.fmt(p.d)}`));
+    });
+    [...objs.children].forEach(n => { if (!keep.has(n.getAttribute('data-obj'))) n.remove(); });
+    return res;
+  }
+  function a11y(n, id, editable, label) {
+    n.setAttribute('aria-label', label);
+    if (editable) { n.setAttribute('tabindex', '0'); n.setAttribute('role', 'button'); n.setAttribute('focusable', 'true'); }
+    else { n.removeAttribute('tabindex'); n.setAttribute('role', 'img'); }
+  }
+
+  /* ---------------- 舞台组件 ----------------
+     cfg.scene  场景（会被拷贝）
+     cfg.edit   {id:{x:[min,max]} | {d:[min,max]}}
+     cfg.names  显示名
+     cfg.view   'both' | 'screen' | 'path'
+     cfg.onChange(scene, final, info) */
+  function Stage(cfg) {
+    const S = { scene: K.clone(cfg.scene), edit: cfg.edit || {}, names: cfg.names || {}, view: cfg.view || 'both', explain: !!cfg.explain, frozen: null, target: cfg.target || null, selected: cfg.selected || null, showFrozen: true, mode: cfg.mode || 'live' };
+    const root = K.el('div', { class: 'stagebox', 'data-view': S.view });
+    const scr = K.el('div', { class: 'pane screen-pane' });
+    const cv = K.el('canvas', { class: 'screen-cv', role: 'img', 'aria-label': '幕布' });
+    scr.appendChild(cv); scr.appendChild(K.el('div', { class: 'pane-tag', text: cfg.screenTag || '幕布（从灯这边看）' }));
+    const pth = K.el('div', { class: 'pane path-pane' });
+    const svg = K.svg('svg', { class: 'path-svg', role: 'group', 'aria-label': '光路图：从上往下看灯、道具和幕布' });
+    pth.appendChild(svg); pth.appendChild(K.el('div', { class: 'pane-tag', text: '光路图（从上往下看）' }));
+    root.append(scr, pth);
+    buildPath(svg);
+    let lastRes = null;
+
+    function opts() { return { edit: S.edit, names: S.names, explain: S.explain, selected: S.selected, frozen: S.showFrozen ? S.frozen : null, lampRail: cfg.lampRail, propRail: cfg.propRail }; }
+    function draw() {
+      const shownScene = S.peek && S.frozen ? S.frozen : S.scene;
+      lastRes = drawScreen(cv, shownScene, { mode: S.mode, explain: S.explain, names: S.names, target: S.target, frozen: (!S.peek && S.showFrozen) ? S.frozen : null, w: cv.clientWidth });
+      renderPath(svg, shownScene, opts());
+      root.classList.toggle('peek', !!S.peek);
+    }
+    function fit() {
+      const host = root.parentElement; if (!host) return;
+      const cs = getComputedStyle(host);
+      let aw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      let ah = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      [...host.children].forEach(ch => { if (ch !== root && getComputedStyle(ch).position !== 'absolute') ah -= ch.offsetHeight + (parseFloat(cs.rowGap) || 0); });
+      if (!aw || ah <= 0) return;
+      const rS = (2 * SY) / (2 * SX), rP = PH / PW, gap = 8;
+      const ratio = S.view === 'both' ? rS + rP : S.view === 'screen' ? rS : rP;
+      const w = Math.max(120, Math.min(aw, (ah - (S.view === "both" ? gap : 0)) / ratio));
+      root.style.width = w + 'px';
+      scr.style.height = Math.round(w * rS) + 'px'; pth.style.height = Math.round(w * rP) + 'px';
+      scr.style.display = S.view === 'path' ? 'none' : ''; pth.style.display = S.view === 'screen' ? 'none' : '';
+      cv.style.width = w + 'px'; cv.style.height = Math.round(w * rS) + 'px';
+      draw();
+    }
+    const ro = new ResizeObserver(() => fit());
+    setTimeout(() => { if (root.parentElement) ro.observe(root.parentElement); fit(); }, 0);
+
+    /* ---- 交互：拖动 ---- */
+    let drag = null;
+    function toModel(ev) {
+      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+      const m = svg.getScreenCTM(); if (!m) return { x: 0, y: 0 };
+      const p = pt.matrixTransform(m.inverse()); return { x: p.x, y: p.y };
+    }
+    function findObj(id) { return S.scene.lamps.find(l => l.id === id) || S.scene.props.find(p => p.id === id); }
+    function isLamp(id) { return !!S.scene.lamps.find(l => l.id === id); }
+    svg.addEventListener('pointerdown', ev => {
+      const n = ev.target.closest('.obj.drag'); if (!n) return;
+      const id = n.getAttribute('data-id'); const o = findObj(id); const m = toModel(ev);
+      drag = { id, pid: ev.pointerId, ox: o.x - m.x, oy: (isLamp(id) ? 0 : -o.d) - m.y, before: K.clone(S.scene), moved: false };
+      svg.setPointerCapture(ev.pointerId); ev.preventDefault();
+      select(id);
+    });
+    svg.addEventListener('pointermove', ev => {
+      if (!drag || ev.pointerId !== drag.pid) return;
+      const m = toModel(ev); const o = findObj(drag.id); const e = S.edit[drag.id] || {};
+      if (e.x) { const nx = K.clamp(m.x + drag.ox, e.x[0], e.x[1]); if (Math.abs(nx - o.x) > 1e-6) { o.x = nx; drag.moved = true; } }
+      if (e.d && !isLamp(drag.id)) { const nd = K.clamp(-(m.y + drag.oy), e.d[0], e.d[1]); if (Math.abs(nd - o.d) > 1e-6) { o.d = nd; drag.moved = true; } }
+      if (drag.moved) { draw(); cfg.onChange && cfg.onChange(S.scene, false, { id: drag.id }); }
+    });
+    const end = ev => {
+      if (!drag || ev.pointerId !== drag.pid) return;
+      const o = findObj(drag.id); const e = S.edit[drag.id] || {};
+      if (e.x) o.x = K.clamp(K.snap(o.x, e.step || .5), e.x[0], e.x[1]);
+      if (e.d && !isLamp(drag.id)) o.d = K.clamp(K.snap(o.d, e.step || .5), e.d[0], e.d[1]);
+      const before = drag.before; const moved = drag.moved; drag = null;
+      draw();
+      if (moved) { K.Sound.play('snap'); cfg.onChange && cfg.onChange(S.scene, true, { id: o.id, before }); }
+    };
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    svg.addEventListener('click', ev => { const n = ev.target.closest('.obj.drag'); if (n) select(n.getAttribute('data-id')); });
+    /* ---- 交互：键盘 ---- */
+    svg.addEventListener('keydown', ev => {
+      const n = ev.target.closest && ev.target.closest('.obj.drag'); if (!n) return;
+      const id = n.getAttribute('data-id'); const map = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['d', 1], ArrowDown: ['d', -1] };
+      if (map[ev.key]) { ev.preventDefault(); select(id); nudge(id, map[ev.key][0], map[ev.key][1]); setTimeout(() => { const nn = svg.querySelector(`[data-id="${id}"]`); if (nn) nn.focus(); }, 0); }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id); }
+    });
+
+    function select(id) { if (S.selected === id) return; S.selected = id; draw(); cfg.onSelect && cfg.onSelect(id); }
+    /* 点按/键盘微调：一次 0.5 格 */
+    function nudge(id, axis, dir) {
+      const o = findObj(id); const e = S.edit[id] || {}; if (!o || !e[axis]) { K.Sound.play('err'); return false; }
+      const before = K.clone(S.scene); const st = e.step || .5;
+      if (axis === 'x') { const nx = K.clamp(K.snap(o.x + dir * st, st), e.x[0], e.x[1]); if (nx === o.x) { K.Sound.play('err'); return false; } o.x = nx; }
+      else { const nd = K.clamp(K.snap(o.d + dir * st, st), e.d[0], e.d[1]); if (nd === o.d) { K.Sound.play('err'); return false; } o.d = nd; }
+      K.Sound.play('tick'); draw(); cfg.onChange && cfg.onChange(S.scene, true, { id, before }); return true;
+    }
+    return {
+      el: root, svg, canvas: cv,
+      get scene() { return S.scene; },
+      setScene(sc, silent) { S.scene = K.clone(sc); draw(); if (!silent && cfg.onChange) cfg.onChange(S.scene, true, {}); },
+      setExplain(b) { S.explain = b; draw(); },
+      setFrozen(sc) { S.frozen = sc ? K.clone(sc) : null; draw(); },
+      setPeek(b) { S.peek = b; draw(); },
+      setView(v) { S.view = v; root.setAttribute('data-view', v); fit(); },
+      setTarget(t) { S.target = t; draw(); },
+      setEdit(e) { S.edit = e; draw(); },
+      setMode(m) { S.mode = m; draw(); },
+      get selected() { return S.selected; }, select, nudge, draw, fit,
+      result() { return Shadow.compute(S.scene); },
+      destroy() { ro.disconnect(); }
+    };
+  }
+
+  /* 缩略图（证据卡、进度页） */
+  function thumb(scene, opt) {
+    const cv = K.el('canvas', { 'aria-hidden': 'true' });
+    drawScreen(cv, scene, Object.assign({ w: opt && opt.w || 172, h: opt && opt.h || 77, dpr: 2, measure: false }, opt || {}));
+    return cv;
+  }
+  return { drawScreen, Stage, thumb, SX, SY };
+})();
+
+const DATA = {"product":{"id":"A","storeKey":"kidsci.A.shadow.v1","v":1,"title":"影子会说谎吗","sub":"光影实验室","version":"1.0.0"},"names":{"C":"灯","L":"左灯","R":"右灯","P":"小兔","P1":"左兔","P2":"右兔"},"home":{"question":"物体没换，能让影子长到原来的两倍吗？","tip":"拖动光路图里的小兔，往灯那边挪挪看","scene":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"P":{"d":[3,9]}},"win":"做到了！小兔没换，只是挪近了灯，影子就从 4 格变成了 8 格。"},"lab":{"one":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"two":{"lamps":[{"id":"L","x":-1,"on":true},{"id":"R","x":1,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"editOne":{"C":{"x":[-3,3]},"P":{"d":[3,9]}},"editTwo":{"L":{"x":[-3,3]},"R":{"x":[-3,3]},"P":{"d":[3,9]}}},"challenges":[{"id":"A1","title":"让影子长大","short":"影子 4 格 → 8 格","goal":"道具不换，让影子变成 8 格宽","locks":["灯固定在正中","幕布固定，离灯 12 格","道具还是那只宽 2 格的小兔"],"why":"这题只研究一件事：道具离灯多远。","scene":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"P":{"d":[3,9]}},"target":[{"width":8,"center":0}],"guess":{"q":"想让影子变大，小兔该往哪边挪？","opts":[["lamp","往灯这边挪"],["screen","往幕布那边挪"],["none","挪不挪都一样"]],"answer":"lamp"},"hintWrongWay":"再看一眼，你把它挪向哪一边了？","demo":"示范一步：我把小兔往灯这边挪 1 格，你看影子怎么变。接下来交给你。","done":"道具还是原来那一件。它靠近灯以后，挡住的光在屏上占得更宽了。","parentQ":"想让它再变小一点，可以怎样做？"},{"id":"A2","title":"影子走反了","short":"灯一挪，影子往反方向跑","goal":"道具不动，让影子中心跑到左边 3 格（−3），宽度还是 4 格","locks":["小兔固定在正中，离灯 6 格","幕布固定","灯只能沿横轨左右挪"],"why":"前后距离不变，只看灯左右挪会发生什么。","scene":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"C":{"x":[-3,3]}},"target":[{"width":4,"center":-3}],"guess":{"q":"想让影子往左跑，灯该往哪边挪？","opts":[["left","灯往左"],["right","灯往右"],["none","灯怎么挪影子都不动"]],"answer":"right"},"hintWrongWay":"先看影子向哪边跑，再决定灯往哪边挪。","demo":"示范一步：我把灯往右挪 1 格，你看影子中心去了哪边。接下来交给你。","done":"物体没动，灯向右挪，影子往左走。灯沿横轨移动，前后距离没变，影子也一样宽。","parentQ":"如果灯往左挪 2 格，影子中心会跑到哪里？先猜，再试。"},{"id":"A3","title":"一件物体，两个影子","short":"两盏灯，一只小兔","goal":"让一只小兔投出分开的两道影子，中心分别在 −3 和 +3","locks":["小兔固定在正中，离灯 6 格","两盏灯在同一条横轨上","幕布固定"],"why":"这题只研究灯的数量和位置。","scene":{"lamps":[{"id":"L","x":-1,"on":true},{"id":"R","x":1,"on":false}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"L":{"x":[-3,0]},"R":{"x":[0,3]}},"target":[{"width":4,"center":-3},{"width":4,"center":3}],"guess":{"q":"一只小兔，最多能有几个影子？","opts":[["one","只能有 1 个"],["two","两盏灯就能有 2 个"],["many","想要几个就有几个"]],"answer":"two"},"steps":["点亮右灯，把两盏灯往外挪，让两道影子分开","暂时遮住一盏灯，说出消失的是哪一边","拿开遮片，让两道影子回来"],"done":"每盏灯都能被挡出一个影子。挡住右边的灯，左边那道影子就不见了。","parentQ":"两道影子重叠的地方为什么更黑？"}],"cases":[{"id":"A4","title":"变大的秘密","tag":"探案一","story":"彩排时，小兔的影子只有 4 格宽。正式演出时突然变成了 8 格。阿灯说：“一定是换了大道具！”小影说：“没换，只是把原来的道具挪近了灯。”谁说的和记录对得上？","retestStory":"第二场演出又出事了：影子又从 4 格变成 8 格。这次谁说的和记录对得上？同样的两种说法，再查一次。","hyps":[["near","甲","道具没换，只是挪近了灯"],["big","乙","换了一个更大的道具"]],"benches":{"near":{"label":"复原台甲：原道具挪近灯","short":"甲","scene":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"C":{"x":[-3,3]},"P":{"d":[3,9]}},"lock":"道具大小不能换（宽 2 格）"},"big":{"label":"复原台乙：换上大道具","short":"乙","scene":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"C":{"x":[-3,3]}},"sizes":[2,4],"lock":"道具离灯不能动（6 格）"}},"rehearsal":{"lamps":[{"id":"C","x":0,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"versions":{"main":{"truth":{"w":2,"d":3},"move":1,"answer":"near"},"retest":{"truth":{"w":4,"d":6},"move":-1,"answer":"big"}},"done":{"near":"甲符合记录。乙也能投出同样宽的影子，但灯右移 1 格时，乙的影子只左移 1 格；记录里是 3 格。","big":"乙符合记录。甲也能投出同样宽的影子，但灯左移 1 格时，甲的影子会右移 3 格；记录里只有 1 格。"},"closing":"只看第一张照片，两种说法都对得上。让灯走一格，破绽就出来了。","parentQ":"为什么只看“影子 8 格”这张照片分不出谁对？"},{"id":"A5","title":"第二个影子","tag":"探案二","story":"幕布上出现了两个一样宽的影子。记录仪只存下了影子的轮廓位置，没有记亮暗。阿灯说：“现场一定有两件道具。”小影说：“说不定只有一件道具，但有两盏灯。”","retestStory":"另一晚，幕布上又是两个一样宽的影子。记录仪还是只存了轮廓。这次的现场是哪一种？","hyps":[["props","甲","一盏中央灯，两件道具"],["lamps","乙","左右两盏灯，一件道具"]],"benches":{"props":{"label":"复原台甲：一盏灯 + 两件道具","short":"甲","scene":{"lamps":[{"id":"C","x":0,"on":true},{"id":"R","x":3,"on":false}],"props":[{"id":"P1","x":-0.5,"d":6,"w":2},{"id":"P2","x":0.5,"d":6,"w":2}]},"edit":{"P1":{"x":[-3,0]},"P2":{"x":[0,3]}},"lock":"中央灯固定；右灯位上的灯没开"},"lamps":{"label":"复原台乙：两盏灯 + 一件道具","short":"乙","scene":{"lamps":[{"id":"L","x":-1,"on":true},{"id":"R","x":1,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]},"edit":{"L":{"x":[-3,0]},"R":{"x":[0,3]}},"lock":"道具固定在正中"}},"truthScenes":{"props":{"lamps":[{"id":"C","x":0,"on":true},{"id":"R","x":3,"on":false}],"props":[{"id":"P1","x":-1.5,"d":6,"w":2},{"id":"P2","x":1.5,"d":6,"w":2}]},"lamps":{"lamps":[{"id":"L","x":-3,"on":true},{"id":"R","x":3,"on":true}],"props":[{"id":"P","x":0,"d":6,"w":2}]}},"versions":{"main":{"answer":"lamps"},"retest":{"answer":"props"}},"done":{"lamps":"乙符合记录：遮住右灯，右灯挡出的那道影子（在左边）消失，只剩右边那道。甲的中央灯不受遮片影响，两道影子都还在。","props":"甲符合记录：遮住右灯位，中央灯照样亮，两件道具的影子都还在。乙遮住右灯后，会少掉左边那道影子。"},"closing":"第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。","parentQ":"只看影子的轮廓，为什么分不出是一件道具还是两件？"}],"parent":{"levels":[["光与影","观察光被挡住怎样形成影子，改变位置比较结果。小学 3～4 年级科学涉及影子的形成，5～6 年级涉及光在空气中沿直线传播。"],["本作的边界","投影公式只用于让模拟准确，不要求孩子背公式。案件、刻度和难度是本产品的设计，不代表教材内容或考试要求。"]]}};
+/* ---- src/game.js ---- */
+/* ==========================================================
+   A 款：光影实验室《影子会说谎吗》——玩法与页面
+   科学计算全部调用 Shadow；画面调用 VIEW / ART；内容来自 DATA。
+   ========================================================== */
+"use strict";
+(function () {
+  const D = DATA, N = D.names;
+  const DEF = { v: D.product.v, settings: { muted: false, reduceMotion: false }, lab: null, ch: {}, cases: {}, puzzle: null, last: null };
+  const store = K.makeStore(D.product.storeKey, DEF);
+  K.applySettings(store.data.settings);
+  const root = document.getElementById('app');
+  const router = K.Router(root, e => {
+    if (['lab', 'challenge', 'case', 'puzzle'].includes(e.name)) { store.data.last = e; store.save(); }
+  });
+  const APP = { store, router };
+  window.__APP = APP; // 供自动化测试读取状态（只读用途）
+
+  /* ---------------- 小工具 ---------------- */
+  const obsOf = sc => Shadow.observe(sc);
+  const near = (a, b) => Math.abs(a - b) < 0.011;
+  const fmt = K.fmt;
+  function one(sc) { const o = obsOf(sc).outlines; return o.length === 1 ? o[0] : null; }
+  function describeObs(sc) {
+    const ob = obsOf(sc);
+    if (ob.lit === 0) return '灯都没亮';
+    if (!ob.outlines.length) return '幕布上没有影子';
+    if (ob.outlines.length === 1) return `影子 ${fmt(ob.outlines[0].width)} 格宽，中心在 ${fmt(ob.outlines[0].center)}`;
+    return `${ob.outlines.length} 道影子：` + ob.outlines.map(o => `中心 ${fmt(o.center)}、宽 ${fmt(o.width)}`).join('；');
+  }
+  /* 把“刚才→现在”说成一句话，引用孩子刚做的动作 */
+  function explainChange(before, after, explain) {
+    const df = Shadow.diff(before, after, N); if (!df.changes.length) return null;
+    const a = obsOf(before), b = obsOf(after);
+    let out;
+    if (a.outlines.length === 1 && b.outlines.length === 1) {
+      const wa = a.outlines[0].width, wb = b.outlines[0].width, ca = a.outlines[0].center, cb = b.outlines[0].center;
+      const parts = [];
+      if (!near(wa, wb)) parts.push(`影子从 <b>${fmt(wa)} 格</b>变到 <b>${fmt(wb)} 格</b>`);
+      if (!near(ca, cb)) parts.push(`影子中心从 <b>${fmt(ca)}</b> 跑到 <b>${fmt(cb)}</b>`);
+      out = parts.length ? parts.join('，') : '影子的宽度和位置都没变';
+    } else if (a.outlines.length !== b.outlines.length) out = `幕布上的影子从 <b>${a.outlines.length} 道</b>变成 <b>${b.outlines.length} 道</b>`;
+    else out = '现在' + describeObs(after);
+    let s = `你${df.text}，${out}。`;
+    if (explain) {
+      const k = df.changes[0].kind;
+      const why = {
+        'prop-depth': '道具离灯越近，从灯出发擦过它两边的光线张得越开，落到幕布上就越宽。',
+        'lamp-move': '灯、道具边缘和影子边缘总在一条直线上。灯往一边挪，影子就往另一边跑。',
+        'lamp-switch': '每一盏亮着的灯都会被道具挡出一个影子。',
+        'cover': '遮住一盏灯，就少了这盏灯挡出的那道影子。',
+        'prop-size': '道具变宽，挡住的光也跟着变宽。',
+        'prop-x': '道具横着挪，影子也跟着挪，而且挪得更远。'
+      }[k];
+      if (why) s += `<br><span class="muted">看原因：${why}</span>`;
+    }
+    return s;
+  }
+  function readouts(sc, hl, edit) {
+    const ob = obsOf(sc); const box = K.el('div', { class: 'readouts' });
+    if (ob.outlines.length === 1) {
+      box.appendChild(K.el('div', { class: 'readout' + (hl === 'w' ? ' hl' : ''), 'data-r': 'width' }, K.el('b', { text: fmt(ob.outlines[0].width) }), K.el('span', { text: '影子宽（格）' })));
+      box.appendChild(K.el('div', { class: 'readout' + (hl === 'c' ? ' hl' : ''), 'data-r': 'center' }, K.el('b', { text: fmt(ob.outlines[0].center) }), K.el('span', { text: '影子中心' })));
+    } else if (ob.outlines.length > 1) {
+      ob.outlines.forEach((o, i) => box.appendChild(K.el('div', { class: 'readout', 'data-r': 'o' + i }, K.el('b', { text: fmt(o.center) }), K.el('span', { text: `第 ${i + 1} 道 · 宽 ${fmt(o.width)}` }))));
+    } else box.appendChild(K.el('div', { class: 'readout' }, K.el('b', { text: '—' }), K.el('span', { text: ob.lit ? '没有影子' : '灯没亮' })));
+    sc.props.filter(p => !edit || (edit[p.id] && edit[p.id].d)).forEach(p => box.appendChild(K.el('div', { class: 'readout', 'data-r': 'd-' + p.id }, K.el('b', { text: fmt(p.d) }), K.el('span', { text: (N[p.id] || '道具') + '离灯' }))));
+    sc.props.filter(p => edit && edit[p.id] && edit[p.id].x).forEach(p => box.appendChild(K.el('div', { class: 'readout', 'data-r': 'x-' + p.id }, K.el('b', { text: fmt(p.x) }), K.el('span', { text: (N[p.id] || '道具') + '横向位置' }))));
+    sc.lamps.filter(l => l.on && (!edit || edit[l.id])).forEach(l => box.appendChild(K.el('div', { class: 'readout', 'data-r': 'x-' + l.id }, K.el('b', { text: fmt(l.x) }), K.el('span', { text: (N[l.id] || '灯') + '位置' }))));
+    return box;
+  }
+  /* 选中物体的点按微调 */
+  function nudgeBar(stage, edit) {
+    const id = stage.selected && edit[stage.selected] ? stage.selected : Object.keys(edit)[0];
+    if (!id) return null;
+    if (stage.selected !== id) stage.select(id);
+    const e = edit[id]; const wrap = K.el('div', { class: 'ctl-row' });
+    if (Object.keys(edit).length > 1) {
+      wrap.appendChild(K.seg(Object.keys(edit).map(k => [k, N[k] || k]), id, v => { stage.select(v); }, '选择要移动的物体'));
+    }
+    if (e.x) wrap.appendChild(K.el('div', { class: 'nudge' },
+      K.el('button', { 'aria-label': (N[id] || '') + '向左挪', 'data-k': 'left', onclick: () => stage.nudge(id, 'x', -1) }, '◀'),
+      K.el('span', { class: 'label', text: '左右' }),
+      K.el('button', { 'aria-label': (N[id] || '') + '向右挪', 'data-k': 'right', onclick: () => stage.nudge(id, 'x', 1) }, '▶')));
+    if (e.d) wrap.appendChild(K.el('div', { class: 'nudge' },
+      K.el('button', { 'aria-label': (N[id] || '') + '靠近灯', 'data-k': 'closer', onclick: () => stage.nudge(id, 'd', -1) }, '▼'),
+      K.el('span', { class: 'label', text: '近灯 · 近幕布' }),
+      K.el('button', { 'aria-label': (N[id] || '') + '靠近幕布', 'data-k': 'farther', onclick: () => stage.nudge(id, 'd', 1) }, '▲')));
+    return wrap;
+  }
+  function screen(cls, ...kids) { return K.el('section', { class: 'screen ' + (cls || '') }, ...kids); }
+  function lockChips(list) { return K.el('div', { class: 'locks' }, list.map(t => K.el('span', { class: 'chip lock' }, '🔒 ' + t))); }
+
+  /* ======================= 首屏 ======================= */
+  router.add('home', () => {
+    const H = D.home; let won = false;
+    const badge = K.el('div', { class: 'badge-live', 'data-k': 'home-badge' });
+    const setBadge = sc => { const o = one(sc); const w = o ? o.width : 0; badge.innerHTML = `影子宽 <b>${fmt(w)}</b> 格`; badge.classList.toggle('win', near(w, 8)); if (near(w, 8)) badge.innerHTML = `两倍啦！影子 <b>8</b> 格 · 小兔没换，只是挪近了灯`; if (near(w, 8) && !won) { won = true; K.Sound.play('win'); K.announce(H.win); } };
+    const stage = VIEW.Stage({ scene: H.scene, edit: H.edit, names: N, selected: 'P', onChange: (sc, fin) => setBadge(sc) });
+    setBadge(H.scene);
+    const last = store.data.last;
+    const lastLabel = last ? ({ lab: '自由实验台', challenge: '实验挑战', case: '案件', puzzle: '我来出一题' }[last.name] || '') : '';
+    const node = screen('home',
+      K.topbar({ title: D.product.title, sub: D.product.sub, app: APP }),
+      K.el('div', { class: 'hero' }, K.el('div', { class: 'q', text: H.question }), K.el('div', { class: 'tip', text: H.tip }), badge),
+      K.el('div', { class: 'stage' }, stage.el),
+      K.el('div', { class: 'entry' },
+        K.el('button', { class: 'btn primary', 'data-k': 'go-play', onclick: () => router.go('play') }, '做实验', K.el('small', { text: '自由实验 · 3 个挑战' })),
+        K.el('button', { class: 'btn secondary', 'data-k': 'go-cases', onclick: () => router.go('cases') }, '查案子', K.el('small', { text: '2 个案件 · 各有复验' }))),
+      K.el('div', { class: 'links' },
+        last ? K.el('button', { class: 'btn small', 'data-k': 'continue', onclick: () => router.go(last.name, last.params) }, '▶ 继续上次：' + lastLabel) : null,
+        K.el('button', { class: 'btn small', 'data-k': 'go-puzzle', onclick: () => router.go('puzzle') }, '我来出一题'),
+        K.el('button', { class: 'btn small', 'data-k': 'go-progress', onclick: () => router.go('progress') }, '我的发现'),
+        K.el('button', { class: 'btn small', 'data-k': 'go-parent', onclick: () => router.go('parent') }, '家长看这里')));
+    return { node, cleanup: () => stage.destroy() };
+  });
+
+  /* ======================= 做实验：目录 ======================= */
+  function menuArt(kind) {
+    const s = K.svg('svg', { viewBox: '-1.6 -1.6 3.2 3.2', width: 76, height: 76, 'aria-hidden': 'true' });
+    s.appendChild(K.svg('circle', { cx: 0, cy: 0, r: 1.5, fill: 'rgba(255,213,138,.18)' }));
+    if (kind === 'case') { s.appendChild(K.svg('circle', { cx: -.2, cy: -.2, r: .75, fill: 'none', stroke: '#ffd58a', 'stroke-width': .16 })); s.appendChild(K.svg('line', { x1: .35, y1: .35, x2: 1.05, y2: 1.05, stroke: '#ffd58a', 'stroke-width': .22, 'stroke-linecap': 'round' })); s.appendChild(ART.bunnyIcon(.75, '#ffe3c7', -.2, -.15)); }
+    else if (kind === 'two') { s.appendChild(ART.bunnyIcon(1.1, '#1d1638', -.55, .15)); s.appendChild(ART.bunnyIcon(1.1, '#1d1638', .55, .15)); }
+    else s.appendChild(ART.bunnyIcon(kind === 'big' ? 1.7 : 1.3, kind === 'lab' ? '#ffe3c7' : '#1d1638', 0, .1));
+    return s;
+  }
+  router.add('play', () => {
+    const ch = store.data.ch;
+    const grid = K.el('div', { class: 'menu-grid' },
+      K.el('button', { class: 'mcard', 'data-k': 'open-lab', onclick: () => router.go('lab') }, K.el('div', { class: 'art' }, menuArt('lab')),
+        K.el('div', {}, K.el('h3', { text: '自由实验台' }), K.el('p', { text: '一盏或两盏灯，随便挪，随时定格“刚才”和“现在”来回比。' }))),
+      D.challenges.map((c, i) => K.el('button', { class: 'mcard', 'data-k': 'open-' + c.id, onclick: () => router.go('challenge', { id: c.id }) },
+        K.el('div', { class: 'art' }, menuArt(['big', 'one', 'two'][i])),
+        K.el('div', {}, K.el('h3', { text: `挑战 ${i + 1}　${c.title}` }), K.el('p', { text: c.short })),
+        ch[c.id] && ch[c.id].done ? K.el('span', { class: 'chip ok state' }, '✓ 已发现') : null)));
+    return screen('', K.topbar({ title: '做实验', sub: '光影实验室', onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'menu-head' }, K.el('p', { text: '先随便玩，再接挑战。每一题都只改一样东西。' })),
+      K.el('div', { class: 'scroll grow' }, grid));
+  });
+
+  /* ======================= 自由实验台 ======================= */
+  router.add('lab', () => {
+    const L = store.data.lab || (store.data.lab = { mode: 'one', scene: K.clone(D.lab.one), explain: true, view: 'both', frozen: null });
+    const hist = K.History();
+    let msg = '拖动灯或小兔，看幕布上的影子怎么变。', msgKind = 'info', peek = false;
+    const editOf = () => L.mode === 'one' ? D.lab.editOne : D.lab.editTwo;
+    const stage = VIEW.Stage({
+      scene: L.scene, edit: editOf(), names: N, explain: L.explain, view: L.view, selected: 'P',
+      onChange: (sc, fin, info) => {
+        if (!fin) { msg = '正在移动……松手后再读数。'; msgKind = 'info'; renderDock(true); return; }
+        if (info.before) hist.push(info.before);
+        msg = explainChange(info.before || L.scene, sc, L.explain) || msg; msgKind = 'info';
+        L.scene = K.clone(sc); store.save(); renderDock();
+      },
+      onSelect: () => renderDock()
+    });
+    stage.setFrozen(L.frozen);
+    const dock = K.el('div', { class: 'dock panel' });
+    function apply(newScene, why) {
+      hist.push(L.scene); const before = L.scene; L.scene = K.clone(newScene); stage.setScene(L.scene, true);
+      msg = why || explainChange(before, L.scene, L.explain) || msg; store.save(); renderDock();
+    }
+    function renderDock(light) {
+      K.clear(dock);
+      dock.appendChild(K.sayBox(msg, msgKind));
+      dock.appendChild(readouts(L.scene));
+      if (light) return;
+      if (L.frozen) {
+        const a = one(L.frozen), b = one(L.scene);
+        dock.appendChild(K.el('div', { class: 'row' },
+          K.el('span', { class: 'chip info', 'data-k': 'compare' }, a && b ? `刚才 ${fmt(a.width)} 格 → 现在 ${fmt(b.width)} 格` : `刚才：${describeObs(L.frozen)}`),
+          K.el('button', { class: 'btn small', 'data-k': 'peek', 'aria-pressed': String(peek), onclick: () => { peek = !peek; stage.setPeek(peek); renderDock(); } }, peek ? '看现在' : '看刚才'),
+          K.el('button', { class: 'btn small ghost', 'data-k': 'unfreeze', onclick: () => { L.frozen = null; peek = false; stage.setPeek(false); stage.setFrozen(null); store.save(); renderDock(); } }, '清除定格')));
+      }
+      const nb = nudgeBar(stage, editOf()); if (nb) dock.appendChild(nb);
+      const lampRow = K.el('div', { class: 'ctl-row' });
+      L.scene.lamps.forEach(l => {
+        lampRow.appendChild(K.toggle((N[l.id] || '灯') + (l.on ? '开着' : '关着'), l.on, on => { const s = K.clone(L.scene); s.lamps.find(q => q.id === l.id).on = on; apply(s); }, { 'data-k': 'on-' + l.id }));
+        lampRow.appendChild(K.toggle('遮' + (N[l.id] || '灯'), !!l.covered, c => { const s = K.clone(L.scene); s.lamps.find(q => q.id === l.id).covered = c; apply(s); }, { 'data-k': 'cover-' + l.id }));
+      });
+      dock.appendChild(lampRow);
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        K.seg([['one', '一盏灯'], ['two', '两盏灯']], L.mode, v => { if (v === L.mode) return; hist.push(L.scene); L.mode = v; L.scene = K.clone(v === 'one' ? D.lab.one : D.lab.two); stage.setEdit(editOf()); stage.setScene(L.scene, true); msg = v === 'one' ? '换成一盏灯。' : '换成两盏灯：每盏灯都会挡出一个影子，重叠的地方更暗。'; store.save(); renderDock(); }, '灯的数量'),
+        K.toggle('看原因', L.explain, b => { L.explain = b; stage.setExplain(b); store.save(); renderDock(); }, { 'data-k': 'explain' }),
+        K.seg([['both', '两个都看'], ['screen', '看幕布'], ['path', '看光路']], L.view, v => { L.view = v; stage.setView(v); store.save(); renderDock(); }, '视角')));
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        K.el('button', { class: 'btn small', 'data-k': 'freeze', onclick: () => { L.frozen = K.clone(L.scene); stage.setFrozen(L.frozen); K.Sound.play('shot'); msg = '定格好了。现在随便改，虚线框会一直留着“刚才”。'; store.save(); renderDock(); } }, '📌 定格“刚才”'),
+        K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const p = hist.pop(); if (!p) return; const before = L.scene; L.scene = p; stage.setScene(p, true); msg = '撤销了一步。' + (explainChange(before, p, false) || ''); store.save(); renderDock(); } }, '↩ 撤销'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'reset', onclick: () => { hist.push(L.scene); L.scene = K.clone(L.mode === 'one' ? D.lab.one : D.lab.two); stage.setScene(L.scene, true); msg = '复位了：回到开始的位置。'; store.save(); renderDock(); } }, '复位')));
+    }
+    renderDock();
+    const node = screen('', K.topbar({ title: '自由实验台', sub: '没有标准答案，随便试', onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'work' }, K.el('div', { class: 'stage' }, stage.el), dock));
+    return { node, cleanup: () => stage.destroy() };
+  });
+
+  /* ======================= 挑战 A1–A3 ======================= */
+  router.add('challenge', p => {
+    const C = D.challenges.find(c => c.id === p.id);
+    const st = store.data.ch[C.id] || (store.data.ch[C.id] = { done: false, guess: null, tries: 0 });
+    const run = { scene: K.clone(C.scene), steps: [false, false, false], awaitAns: null, wrongWay: false, solved: false, frozen: null };
+    const hist = K.History();
+    let msg = C.goal, kind = 'info';
+    const isA3 = C.id === 'A3';
+    const stage = VIEW.Stage({
+      scene: run.scene, edit: C.edit, names: N, target: C.target, selected: Object.keys(C.edit)[0],
+      lampRail: [-3, 3], propRail: C.edit.P && C.edit.P.d ? { P: C.edit.P.d } : null,
+      onChange: (sc, fin, info) => {
+        if (!fin) { msg = '正在移动……'; kind = 'info'; renderDock(true); return; }
+        if (info.before) hist.push(info.before);
+        afterChange(info.before || run.scene, sc);
+      },
+      onSelect: () => renderDock()
+    });
+    function afterChange(before, sc) {
+      run.scene = K.clone(sc);
+      msg = explainChange(before, sc, true) || msg; kind = 'info';
+      // 方向提示（首次错误给观察提示）
+      const df = Shadow.diff(before, sc, N).changes[0];
+      if (df && C.id === 'A1' && df.kind === 'prop-depth' && df.delta > 0) { msg += '<br>' + C.hintWrongWay; kind = 'warn'; }
+      if (df && C.id === 'A2' && df.kind === 'lamp-move' && df.delta < 0 && sc.lamps[0].x < 0) { msg += '<br>' + C.hintWrongWay; kind = 'warn'; }
+      if (isA3) a3Track(before, sc);
+      renderDock();
+    }
+    function sepOK(sc) {
+      const ob = obsOf(sc); if (sc.lamps.some(l => !l.on || l.covered)) return false;
+      return ob.outlines.length === 2 && near(ob.outlines[0].center, -3) && near(ob.outlines[1].center, 3) && ob.outlines.every(o => near(o.width, 4));
+    }
+    function a3Track(before, sc) {
+      if (!run.steps[0] && sepOK(sc)) { run.steps[0] = true; msg = '两道影子分开了！左边那道在 −3，右边那道在 +3。<br>下一步：暂时遮住一盏灯，看看哪一道不见了。'; kind = 'ok'; K.Sound.play('ok'); }
+      else if (run.steps[0] && !run.steps[1]) {
+        const cov = sc.lamps.filter(l => l.covered);
+        if (cov.length === 1 && sc.lamps.every(l => l.on)) { run.awaitAns = cov[0].id; askVanish(); }
+      } else if (run.steps[1] && !run.steps[2] && sepOK(sc)) { run.steps[2] = true; msg = '两道影子都回来了。三步都做到了，点“验证”吧。'; kind = 'ok'; K.Sound.play('ok'); }
+    }
+    async function askVanish() {
+      const v = await K.modal({ title: '哪一道影子不见了？', body: '看看幕布：刚才两道影子都在，现在哪一边空了？', actions: [{ label: '左边那道', value: 'left' }, { label: '右边那道', value: 'right' }] });
+      if (!v) { msg = '想好了再点“回答：哪道不见了”。'; renderDock(); return; }
+      const gone = run.awaitAns === 'R' ? 'left' : 'right';
+      if (v === gone) { run.steps[1] = true; msg = `对！遮住${N[run.awaitAns]}，${gone === 'left' ? '左' : '右'}边那道影子就不见了——它是${N[run.awaitAns]}挡出来的。<br>最后：拿开遮片，让两道影子回来。`; kind = 'ok'; K.Sound.play('ok'); }
+      else { msg = '再看看幕布：现在还剩下的那道在哪边？没了的就是另一边。'; kind = 'warn'; K.Sound.play('err'); }
+      renderDock();
+    }
+    function verify() {
+      st.tries++;
+      const o = one(run.scene); let ok = false;
+      if (C.id === 'A1') ok = !!o && near(o.width, 8);
+      if (C.id === 'A2') ok = !!o && near(o.width, 4) && near(o.center, -3);
+      if (isA3) ok = run.steps.every(Boolean) && sepOK(run.scene);
+      if (ok) return win();
+      K.Sound.play('err'); kind = 'bad';
+      if (C.id === 'A1') msg = o ? `现在影子 <b>${fmt(o.width)} 格</b>，目标 8 格。${o.width < 8 ? '还要再宽一些。' : '宽过头了。'}` : '现在没有单独一道影子。';
+      if (C.id === 'A2') msg = o ? `现在中心在 <b>${fmt(o.center)}</b>，宽 ${fmt(o.width)} 格。目标是中心 −3、宽 4 格。` : '现在没有单独一道影子。';
+      if (isA3) msg = !run.steps[0] ? '还没让两道影子分开到 −3 和 +3。' : !run.steps[1] ? '还差一步：遮住一盏灯，说出消失的是哪边。' : !run.steps[2] ? '还差最后一步：拿开遮片，让两道影子回来。' : '两道影子要分开在 −3 和 +3。';
+      if (st.tries >= 2 && !isA3) msg += '<br>需要的话，可以点“示范一步”。';
+      store.save(); renderDock();
+    }
+    function demo() {
+      const s = K.clone(run.scene);
+      if (C.id === 'A1') { const p = s.props[0]; if (p.d > 3) p.d = Math.max(3, p.d - 1); }
+      if (C.id === 'A2') { const l = s.lamps[0]; if (l.x < 3) l.x = Math.min(3, l.x + 1); }
+      hist.push(run.scene); const before = run.scene; stage.setScene(s, true); run.scene = s;
+      msg = C.demo + '<br>' + (explainChange(before, s, true) || ''); kind = 'info'; renderDock();
+    }
+    function win() {
+      run.solved = true; st.done = true; st.at = K.now();
+      st.discovery = { before: K.clone(C.scene), after: K.clone(run.scene), text: C.done };
+      store.save(); K.Sound.play('win'); K.confetti();
+      const g = st.guess ? C.guess.opts.find(x => x[0] === st.guess) : null;
+      const body = K.el('div', {},
+        K.el('p', { html: '<b>' + C.done + '</b>' }),
+        g ? K.el('p', { class: 'muted', text: `你一开始猜的是“${g[1]}”。${st.guess === C.guess.answer ? '猜对了，而且你亲手试出来了。' : '结果和猜的不一样——这正是动手试的意义。'}` }) : null,
+        K.el('div', { class: 'parent-q', text: '家长可以追问：' + C.parentQ }));
+      K.modal({ title: '🎉 挑战完成：' + C.title, body, actions: [{ label: '再玩一次', value: 'again' }, { label: '回到目录', value: 'menu', primary: true }] }).then(v => {
+        if (v === 'again') router.go('challenge', { id: C.id }, { replace: true }); else if (v === 'menu') router.back();
+      });
+      renderDock();
+    }
+    const dock = K.el('div', { class: 'dock panel' });
+    function renderDock(light) {
+      K.clear(dock);
+      if (!light) {
+        dock.appendChild(K.el('div', { class: 'goal' }, K.el('span', { class: 'gi', text: '🎯' }), K.el('span', { text: C.goal })));
+        dock.appendChild(lockChips(C.locks));
+        dock.appendChild(K.el('div', { class: 'muted', style: { fontSize: '13.5px' }, text: C.why }));
+      }
+      dock.appendChild(K.sayBox(msg, kind));
+      dock.appendChild(readouts(run.scene, C.id === 'A1' ? 'w' : C.id === 'A2' ? 'c' : null, C.edit));
+      if (light) return;
+      if (isA3) {
+        dock.appendChild(K.el('ol', { class: 'steps-list' }, C.steps.map((t, i) => K.el('li', { class: run.steps[i] ? 'done' : '' }, K.el('i', { text: run.steps[i] ? '✓' : String(i + 1) }), t))));
+        const row = K.el('div', { class: 'ctl-row' });
+        run.scene.lamps.forEach(l => {
+          if (l.id === 'R') row.appendChild(K.toggle('右灯' + (l.on ? '开着' : '关着'), l.on, on => { const s = K.clone(run.scene); s.lamps[1].on = on; hist.push(run.scene); const b = run.scene; stage.setScene(s, true); afterChange(b, s); }, { 'data-k': 'on-R' }));
+          row.appendChild(K.toggle('遮' + N[l.id], !!l.covered, c => { const s = K.clone(run.scene); s.lamps.find(q => q.id === l.id).covered = c; hist.push(run.scene); const b = run.scene; stage.setScene(s, true); afterChange(b, s); }, { 'data-k': 'cover-' + l.id }));
+        });
+        dock.appendChild(row);
+        if (run.awaitAns && !run.steps[1]) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'answer', onclick: askVanish }, '回答：哪道不见了'));
+      }
+      const nb = nudgeBar(stage, C.edit); if (nb) dock.appendChild(nb);
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        C.id === 'A1' ? K.el('button', { class: 'btn small', 'data-k': 'freeze', onclick: () => { run.frozen = K.clone(run.scene); stage.setFrozen(run.frozen); K.Sound.play('shot'); msg = '原来的影子定格好了，虚线框是“刚才”。'; renderDock(); } }, '📌 定格原影') : null,
+        K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { stage.setScene(pr, true); run.scene = pr; msg = '撤销了一步。'; renderDock(); } } }, '↩ 撤销'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'reset', onclick: () => { hist.push(run.scene); run.scene = K.clone(C.scene); run.steps = [false, false, false]; run.awaitAns = null; stage.setScene(run.scene, true); msg = '回到开始。' + C.goal; kind = 'info'; renderDock(); } }, '任务复位'),
+        st.tries >= 2 && !isA3 ? K.el('button', { class: 'btn small', 'data-k': 'demo', onclick: demo }, '💡 示范一步') : null));
+      dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'verify', onclick: verify }, '✓ 验证'));
+    }
+    renderDock();
+    const node = screen('', K.topbar({ title: C.title, sub: '实验挑战 · ' + C.id, onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'work' }, K.el('div', { class: 'stage' }, stage.el), dock));
+    // 先猜一次（可跳过）
+    if (!st.guess && !st.skipGuess) setTimeout(() => {
+      K.modal({ title: '先猜一猜', body: C.guess.q + '<br><span class="muted">猜错不扣分，也可以直接试。</span>', actions: C.guess.opts.map(o => ({ label: o[1], value: o[0] })).concat([{ label: '先不猜，直接试', value: 'skip', primary: true }]) })
+        .then(v => { if (v === 'skip' || !v) st.skipGuess = true; else { st.guess = v; msg = `你猜“${C.guess.opts.find(o => o[0] === v)[1]}”。动手试试看！`; renderDock(); } store.save(); });
+    }, 60);
+    return { node, cleanup: () => stage.destroy() };
+  });
+
+  /* ======================= 查案子：目录 ======================= */
+  function caseState(id, ver) {
+    const c = store.data.cases[id] || (store.data.cases[id] = {});
+    return c[ver] || (c[ver] = { step: 0, maxStep: 0, hyp: null, choice: null, bench: null, benches: {}, photos: [], reproduced: {}, reveal: false, sel: [], closed: false, helps: 0, fb: null });
+  }
+  router.add('cases', () => {
+    const grid = K.el('div', { class: 'menu-grid' });
+    D.cases.forEach(c => {
+      const m = caseState(c.id, 'main');
+      grid.appendChild(K.el('button', { class: 'mcard case', 'data-k': 'open-' + c.id, onclick: () => router.go('case', { id: c.id, ver: 'main' }) },
+        K.el('div', { class: 'art' }, menuArt('case')),
+        K.el('div', {}, K.el('h3', { text: `${c.tag}　${c.title}` }), K.el('p', { text: c.story.slice(0, 38) + '……' })),
+        m.closed ? K.el('span', { class: 'chip ok state' }, '✓ 已结案') : m.step > 0 ? K.el('span', { class: 'chip info state' }, '调查中') : null));
+      const r = caseState(c.id, 'retest');
+      grid.appendChild(K.el('button', { class: 'mcard case' + (m.closed ? '' : ' locked'), 'data-k': 'open-' + c.id + '-retest', onclick: () => m.closed ? router.go('case', { id: c.id, ver: 'retest' }) : K.toast('先把主案结案，复验才会出现') },
+        K.el('div', { class: 'art' }, menuArt('case')),
+        K.el('div', {}, K.el('h3', { text: `${c.title} · 复验` }), K.el('p', { text: m.closed ? '换了一个关键条件，照抄上次的答案就不灵了。' : '主案结案后开放' })),
+        r.closed ? K.el('span', { class: 'chip ok state' }, '✓ 已结案') : null));
+    });
+    return screen('', K.topbar({ title: '查案子', sub: '自己动手取证', onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'menu-head' }, K.el('p', { text: '每个案子都有两种说法。先复原，再改一个条件，用记录说话。' })),
+      K.el('div', { class: 'scroll grow' }, grid));
+  });
+
+  /* ======================= 案件 A4 / A5 ======================= */
+  const STEPS = [{ id: 'scene', label: '现场' }, { id: 'guess', label: '猜想' }, { id: 'probe', label: '取证' }, { id: 'check', label: '核对' }, { id: 'close', label: '结案' }];
+  /* 每个案件的“现场记录”和判定，都由同一个 Shadow 计算器从隐藏的真实条件算出 */
+  const CASES = {
+    A4: {
+      frames(c, v) {
+        const V = c.versions[v]; const perf = { lamps: [{ id: 'C', x: 0, on: true }], props: [{ id: 'P', x: 0, d: V.truth.d, w: V.truth.w }] };
+        const moved = K.clone(perf); moved.lamps[0].x = V.move;
+        const o2 = one(perf), o3 = one(moved);
+        return [
+          { scene: c.rehearsal, cap: `彩排：影子 <b>${fmt(one(c.rehearsal).width)}</b> 格宽，中心 <b>${fmt(one(c.rehearsal).center)}</b>` },
+          { scene: perf, cap: `演出：影子 <b>${fmt(o2.width)}</b> 格宽，中心 <b>${fmt(o2.center)}</b>` },
+          { scene: moved, gated: true, cap: `演出中灯${V.move > 0 ? '向右' : '向左'}挪了 <b>1</b> 格，影子中心${o3.center < 0 ? '向左' : '向右'}移了 <b>${fmt(Math.abs(o3.center))}</b> 格` }
+        ];
+      },
+      reproduced(sc) { const o = one(sc); return !!o && near(o.width, 8) && near(o.center, 0) && sc.lamps.every(l => near(l.x, 0)); },
+      reproHint: '把影子复原成演出时的样子：8 格宽、在正中。',
+      validCard(card, c, v) {
+        const V = c.versions[v];
+        if (!card.before) return { ok: false, photo: true, msg: '这张照片，两个说法都做得到。' };
+        const ob = one(card.before);
+        if (!ob || !near(ob.width, 8) || !near(ob.center, 0) || !card.before.lamps.every(l => near(l.x, 0)))
+          return { ok: false, msg: `这张对比卡开始时${describeObs(card.before)}，和演出时（8 格、在正中、灯在中间）没对齐。` };
+        if (card.changes.length !== 1) return { ok: false, msg: '这张对比卡改了不止一样东西，分不清是谁造成的。' };
+        const ch = card.changes[0];
+        if (ch.kind !== 'lamp-move') return { ok: false, msg: `这张对比卡改的是“${ch.text}”。记录里动的是灯。` };
+        if (!near(Math.abs(ch.delta), 1)) return { ok: false, msg: '记录里灯只走了一格。' };
+        if (Math.sign(ch.delta) !== Math.sign(V.move)) return { ok: false, msg: `记录里灯是${V.move > 0 ? '向右' : '向左'}挪的。` };
+        return { ok: true };
+      },
+      wrongHyp(cards, c, v) {
+        const V = c.versions[v]; const rec = one({ lamps: [{ id: 'C', x: V.move, on: true }], props: [{ id: 'P', x: 0, d: V.truth.d, w: V.truth.w }] });
+        const by = {}; cards.forEach(cd => { by[cd.bench] = one(cd.after).center; });
+        return `对照一下：记录里灯挪 1 格后，影子中心到了 <b>${fmt(rec.center)}</b>。你的复原台甲到了 <b>${fmt(by.near)}</b>，乙到了 <b>${fmt(by.big)}</b>。哪一个和记录一样？`;
+      }
+    },
+    A5: {
+      frames(c, v) {
+        const ans = c.versions[v].answer; const truth = c.truthScenes[ans];
+        const cov = K.clone(truth); cov.lamps.find(l => l.id === 'R').covered = true;
+        const n1 = obsOf(truth).outlines.length, n2 = obsOf(cov).outlines.length;
+        return [
+          { scene: truth, cap: `现场：<b>${n1}</b> 个影子轮廓，中心 −3 和 +3，各宽 4 格` },
+          { scene: cov, gated: true, cap: `记录员遮住右灯位后：剩下 <b>${n2}</b> 个轮廓${n2 === 1 ? '（中心 +3，右边那道）' : '（两道都还在）'}` }
+        ];
+      },
+      reproduced(sc) { const ob = obsOf(sc); return !sc.lamps.some(l => l.covered) && ob.outlines.length === 2 && near(ob.outlines[0].center, -3) && near(ob.outlines[1].center, 3) && ob.outlines.every(o => near(o.width, 4)); },
+      reproHint: '先把两道影子摆成现场的样子：中心 −3 和 +3，各宽 4 格。',
+      validCard(card) {
+        if (!card.before) return { ok: false, photo: true, msg: '这张照片，两个说法都做得到——两种复原台都能摆出一模一样的两道影子。' };
+        if (!CASES.A5.reproduced(card.before)) return { ok: false, msg: `这张对比卡开始时${describeObs(card.before)}，还没摆成现场那两道影子。` };
+        if (card.changes.length !== 1) return { ok: false, msg: '这张对比卡改了不止一样东西，分不清是谁造成的。' };
+        const ch = card.changes[0];
+        if (ch.kind !== 'cover') return { ok: false, msg: `这张对比卡改的是“${ch.text}”。记录员做的是：遮住右灯位。` };
+        if (ch.id !== 'R' || !ch.covered) return { ok: false, msg: '记录员遮的是右灯位的出光口。' };
+        return { ok: true };
+      },
+      wrongHyp(cards, c, v) {
+        return c.versions[v].answer === 'lamps' ? '你复原的中央灯受这块遮片影响了吗？对照两张卡片里遮住以后还剩几道影子。' : '你复原的两盏灯里，遮住右灯后少了哪道影子？记录里两道都还在。';
+      }
+    }
+  };
+
+  router.add('case', p => {
+    const c = D.cases.find(x => x.id === p.id), v = p.ver || 'main', R = CASES[c.id];
+    const cs = caseState(c.id, v);
+    const benchIds = Object.keys(c.benches);
+    benchIds.forEach(b => { if (!cs.benches[b]) cs.benches[b] = K.clone(c.benches[b].scene); });
+    if (!cs.bench) cs.bench = benchIds[0];
+    const hist = {}; benchIds.forEach(b => hist[b] = K.History());
+    let msg = '', kind = 'info', stage = null;
+    const node = screen('case-screen');
+    const body = K.el('div', { class: 'work' });
+    const top = K.topbar({ title: `${c.title}${v === 'retest' ? ' · 复验' : ''}`, sub: c.tag + (v === 'retest' ? ' · 换了一个条件' : ''), onBack: () => router.back(), app: APP });
+    let stepNav = null;
+    node.append(top);
+    function setStep(i) { cs.step = i; cs.maxStep = Math.max(cs.maxStep, i); store.save(); render(); }
+    function frames() { return R.frames(c, v); }
+    function recBox(compact) {
+      const fs = frames();
+      const box = K.el('div', { class: 'recbox', 'data-k': 'record' }, K.el('h3', {}, '📼 现场记录', K.el('span', { class: 'muted', style: { color: '#9fb4d8', fontWeight: 600, fontSize: '12px' }, text: '只记录了幕布上的轮廓和读数' })));
+      const row = K.el('div', { class: 'frames' });
+      fs.forEach((f, i) => {
+        if (f.gated && !cs.reveal) { row.appendChild(K.el('div', { class: 'frame' }, K.el('div', { style: { height: '64px', borderRadius: '10px', border: '2px dashed rgba(159,180,216,.4)', display: 'grid', placeItems: 'center', fontSize: '12.5px', textAlign: 'center', padding: '4px' }, text: '🔒 还有一段记录：先在两个复原台上都复原出现场' }))); return; }
+        const cv = VIEW.thumb(f.scene, { mode: 'record', w: compact ? 150 : 210, h: compact ? 67 : 94 });
+        row.appendChild(K.el('div', { class: 'frame' + (f.gated && cs.justRevealed ? ' new' : '') }, cv, K.el('div', { class: 'cap', html: f.cap })));
+      });
+      box.appendChild(row);
+      box.appendChild(K.el('div', { class: 'row', style: { marginTop: '6px' } }, K.el('button', { class: 'btn small', 'data-k': 'replay', onclick: () => replayRecord() }, '▶ 重看现场')));
+      return box;
+    }
+    function replayRecord() {
+      const fs = frames().filter(f => !f.gated || cs.reveal);
+      const cv = K.el('canvas', { style: { width: '100%', borderRadius: '12px', display: 'block' } });
+      const cap = K.el('p', { class: 'muted', style: { marginTop: '8px' } });
+      const wrap = K.el('div', {}, cv, cap);
+      K.modal({ title: '现场回放', body: wrap, actions: [{ label: '关闭', value: true, primary: true }] });
+      let i = 0;
+      const play = () => {
+        if (i >= fs.length - 1 || !document.body.contains(cv)) return;
+        const a = fs[i].scene, b = fs[i + 1].scene; cap.innerHTML = fs[i + 1].cap;
+        K.animate(1300, k => { VIEW.drawScreen(cv, lerpScene(a, b, k), { mode: 'record', w: Math.min(440, innerWidth - 80) }); }, () => { i++; setTimeout(play, 700); });
+      };
+      setTimeout(() => { VIEW.drawScreen(cv, fs[0].scene, { mode: 'record', w: Math.min(440, innerWidth - 80) }); cap.innerHTML = fs[0].cap; setTimeout(play, 600); }, 50);
+    }
+    function lerpScene(a, b, k) {
+      const s = K.clone(b);
+      s.lamps.forEach(l => { const la = a.lamps.find(q => q.id === l.id); if (la) { l.x = la.x + (l.x - la.x) * k; if (la.covered !== l.covered) l.covered = k < .5 ? la.covered : l.covered; } });
+      s.props.forEach(q => { const pa = a.props.find(z => z.id === q.id); if (pa) { q.d = pa.d + (q.d - pa.d) * k; q.w = pa.w + (q.w - pa.w) * k; q.x = pa.x + (q.x - pa.x) * k; } });
+      return s;
+    }
+    function hypButtons(key, onPick) {
+      return K.el('div', { class: 'hyps', role: 'group', 'aria-label': '选择说法' }, c.hyps.map(([id, b, t]) =>
+        K.el('button', { class: 'hyp', 'aria-pressed': String(cs[key] === id), 'data-k': key + '-' + id, onclick: ev => { cs[key] = cs[key] === id ? null : id; store.save(); K.Sound.play('tap'); ev.currentTarget.parentElement.querySelectorAll('.hyp').forEach(h => h.setAttribute('aria-pressed', String(h.getAttribute('data-k') === key + '-' + cs[key]))); onPick && onPick(); } },
+          K.el('span', { class: 'badge', text: b }), K.el('span', { text: t }))));
+    }
+    /* ---- 取证：复原台 ---- */
+    function benchScene() { return cs.benches[cs.bench]; }
+    function onBenchChange(before, sc) {
+      cs.benches[cs.bench] = K.clone(sc);
+      msg = explainChange(before, sc, true) || ''; kind = 'info';
+      if (!cs.reproduced[cs.bench] && R.reproduced(sc)) {
+        cs.reproduced[cs.bench] = true; msg += `<br><b>复原台${c.benches[cs.bench].short}复原出现场了。</b>`; kind = 'ok'; K.Sound.play('ok');
+        if (benchIds.every(b => cs.reproduced[b]) && !cs.reveal) { cs.reveal = true; cs.justRevealed = true; msg += '<br>📼 现场记录多了一段！点“看现场记录”。'; K.toast('新的现场记录出现了'); }
+        else if (!benchIds.every(b => cs.reproduced[b])) msg += ' 再去另一个复原台试试。';
+      }
+      store.save(); renderDock();
+    }
+    function takePhoto() {
+      const sc = benchScene();
+      const prev = [...cs.photos].reverse().find(ph => ph.bench === cs.bench);
+      const before = prev ? prev.after : null;
+      const df = before ? Shadow.diff(before, sc, N) : { changes: [], text: '' };
+      if (before && !df.changes.length) { msg = '和上一张一模一样。先改一个条件，再记下。'; kind = 'warn'; K.Sound.play('err'); renderDock(); return; }
+      const card = K.makeCard({ caseId: c.id, version: v, bench: cs.bench, before, after: sc, diff: df });
+      cs.photos.push(card); K.Sound.play('shot');
+      msg = before ? `记下了一张对比卡：${df.text}。${describeObs(before)} → ${describeObs(sc)}。` : `拍下了第一张：${describeObs(sc)}。改一个条件后再记一次，就能得到一张对比卡。`;
+      kind = 'ok'; store.save(); renderDock();
+    }
+    function cardEl(cd, selectable) {
+      const sel = cs.sel.includes(cd.id);
+      const pic = K.el('div', { class: 'pic' });
+      if (cd.before) pic.appendChild(K.el('div', { class: 'pair' }, VIEW.thumb(cd.before, { w: 84, h: 38 }), K.el('span', { class: 'arr', text: '→' }), VIEW.thumb(cd.after, { w: 84, h: 38 })));
+      else pic.appendChild(VIEW.thumb(cd.after, { w: 172, h: 77 }));
+      const idx = cs.photos.filter(x => x.bench === cd.bench).indexOf(cd) + 1;
+      const b = K.el(selectable ? 'button' : 'div', {
+        class: 'ecard' + (sel ? ' sel' : ''), 'data-card': cd.id, 'aria-pressed': selectable ? String(sel) : null,
+        onclick: selectable ? ev => { const on = !cs.sel.includes(cd.id); cs.sel = on ? cs.sel.concat(cd.id) : cs.sel.filter(x => x !== cd.id); const t = ev.currentTarget; t.classList.toggle('sel', on); t.setAttribute('aria-pressed', String(on)); K.Sound.play('tap'); store.save(); } : null
+      },
+        K.el('span', { class: 'check', text: '✓' }),
+        K.el('div', { class: 'tag' }, K.el('span', { text: `复原台${c.benches[cd.bench].short} · 第 ${idx} 张` }), K.el('span', { text: cd.before ? '对比卡' : '照片' })),
+        pic,
+        K.el('div', { class: 'txt', html: cd.before ? `${cd.text}<br>${describeObs(cd.before)} → <b>${describeObs(cd.after)}</b>` : describeObs(cd.after) }),
+        cd.changes.length > 1 ? K.el('span', { class: 'chip warn flag', text: `改了 ${cd.changes.length} 样` }) : null);
+      return b;
+    }
+    /* ---- 核对 ---- */
+    function submit() {
+      const cards = cs.photos.filter(x => cs.sel.includes(x.id));
+      const say = (m, k) => { msg = m; kind = k || 'bad'; cs.fb = m; K.Sound.play(k === 'ok' ? 'ok' : 'err'); store.save(); render(); };
+      if (!cs.choice) return say('先选一个你认为和记录对得上的说法。', 'warn');
+      if (!cards.length) return say('从你的记录里挑出能说明问题的卡片，再提交。', 'warn');
+      const checks = cards.map(cd => ({ cd, r: R.validCard(cd, c, v) }));
+      if (checks.every(x => x.r.photo)) return say(checks[0].r.msg);
+      const bad = checks.find(x => !x.r.ok && !x.r.photo);
+      if (bad) return say(`复原台${c.benches[bad.cd.bench].short}的这张：${bad.r.msg}`);
+      const good = checks.filter(x => x.r.ok);
+      const missing = benchIds.filter(b => !good.some(x => x.cd.bench === b));
+      if (missing.length) return say(`还缺复原台${c.benches[missing[0]].short}上的同样测试。两个说法都试过，才能比出谁对。`, 'warn');
+      if (!cs.reveal) return say('先把两个复原台都复原出现场，拿到第二段记录再核对。', 'warn');
+      const goodCards = benchIds.map(b => good.find(x => x.cd.bench === b).cd);
+      if (cs.choice !== c.versions[v].answer) return say(R.wrongHyp(goodCards, c, v));
+      cs.closed = true; cs.closedAt = K.now(); cs.keyCards = goodCards.map(x => x.id); cs.fb = null;
+      K.Sound.play('win'); K.confetti(); store.save(); setStep(4);
+    }
+    function helpMe() {
+      cs.helps++;
+      const sc = benchScene();
+      let m;
+      if (!benchIds.every(b => cs.reproduced[b])) m = cs.helps > 1 && !cs.reproduced[cs.bench] ? demoRepro() : R.reproHint + (c.id === 'A4' ? (cs.bench === 'near' ? ' 在甲台上，只能挪小兔离灯的远近。' : ' 在乙台上，先换上大道具。') : (cs.bench === 'props' ? ' 在甲台上，把两只小兔分别往两边挪。' : ' 在乙台上，把两盏灯分别往外挪。'));
+      else if (!cs.photos.some(x => x.before)) m = '先按“📷 记下”拍一张，再只改一个条件，再按一次，就得到一张对比卡。' + (c.id === 'A4' ? '记录里改的是灯的位置。' : '记录员做的是遮住右灯位。');
+      else if (benchIds.some(b => !cs.photos.some(x => x.bench === b && x.before))) m = '两个复原台都要做同样的测试，才能比较。';
+      else m = '去“核对”，选一个说法，再挑出两个复原台上各一张对比卡。';
+      msg = m; kind = 'info'; renderDock();
+    }
+    function demoRepro() {
+      const s = K.clone(benchScene()); const before = benchScene();
+      if (c.id === 'A4') { if (cs.bench === 'near') s.props[0].d = 3; else s.props[0].w = 4; s.lamps[0].x = 0; }
+      else { if (cs.bench === 'props') { s.props[0].x = -1.5; s.props[1].x = 1.5; } else { s.lamps[0].x = -3; s.lamps[1].x = 3; } s.lamps.forEach(l => l.covered = false); }
+      hist[cs.bench].push(before); stage.setScene(s, true); onBenchChange(before, s);
+      return '示范：我帮你把这个复原台摆回现场的样子了。接下来的拍照和对比，要你自己来。';
+    }
+    /* ---- 渲染 ---- */
+    let dock = null;
+    function renderDock() {
+      if (!dock) return; K.clear(dock);
+      const B = c.benches[cs.bench];
+      dock.appendChild(K.el('div', { class: 'row' }, K.el('b', { text: B.label }), K.el('span', { class: 'chip lock', text: '🔒 ' + B.lock })));
+      dock.appendChild(K.sayBox(msg || (cs.reproduced[cs.bench] ? '复原好了。现在拍一张，再只改一个条件，再拍一张。' : R.reproHint), kind));
+      dock.appendChild(readouts(benchScene(), null, B.edit));
+      const nb = nudgeBar(stage, B.edit); if (nb) dock.appendChild(nb);
+      const extra = K.el('div', { class: 'ctl-row' });
+      if (B.sizes) extra.appendChild(K.seg(B.sizes.map(w => [w, w === 2 ? '原道具（宽 2）' : '大道具（宽 4）']), benchScene().props[0].w, w => { const s = K.clone(benchScene()); s.props[0].w = w; hist[cs.bench].push(benchScene()); const b = benchScene(); stage.setScene(s, true); onBenchChange(b, s); }, '道具大小'));
+      if (c.id === 'A5') extra.appendChild(K.toggle('遮住右灯位', !!benchScene().lamps.find(l => l.id === 'R').covered, cv => { const s = K.clone(benchScene()); s.lamps.find(l => l.id === 'R').covered = cv; hist[cs.bench].push(benchScene()); const b = benchScene(); stage.setScene(s, true); onBenchChange(b, s); }, { 'data-k': 'cover-R' }));
+      if (extra.children.length) dock.appendChild(extra);
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        K.el('button', { class: 'btn primary small', 'data-k': 'photo', onclick: takePhoto }, '📷 记下'),
+        K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist[cs.bench].size() ? null : true, onclick: () => { const pr = hist[cs.bench].pop(); if (pr) { const b = benchScene(); stage.setScene(pr, true); cs.benches[cs.bench] = pr; msg = '撤销了一步（已记下的卡片不会变）。'; store.save(); renderDock(); } } }, '↩ 撤销'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'bench-reset', onclick: () => { hist[cs.bench].push(benchScene()); cs.benches[cs.bench] = K.clone(B.scene); stage.setScene(cs.benches[cs.bench], true); msg = '这个复原台回到了开始的样子。'; store.save(); renderDock(); } }, '复原台复位'),
+        K.el('button', { class: 'btn small', 'data-k': 'see-record', onclick: () => { cs.justRevealed = false; K.modal({ title: '现场记录', body: recBox(false), actions: [{ label: '回去取证', value: 1, primary: true }] }); } }, '📼 看现场记录'),
+        K.el('button', { class: 'btn small', 'data-k': 'help', onclick: helpMe }, '💡 求助')));
+      const mine = cs.photos.slice().reverse();
+      dock.appendChild(K.el('div', { class: 'muted', style: { fontSize: '13px', fontWeight: 700 }, text: `我的记录（${cs.photos.length} 张，记下后不会被改动）` }));
+      dock.appendChild(K.el('div', { class: 'cards', 'data-k': 'cards' }, mine.length ? mine.map(cd => cardEl(cd, false)) : K.el('div', { class: 'muted', style: { fontSize: '13px' }, text: '还没有记录。' })));
+      dock.appendChild(K.el('button', { class: 'btn secondary block', 'data-k': 'to-check', onclick: () => setStep(3) }, '去核对 →'));
+    }
+    function render() {
+      if (stage) { stage.destroy(); stage = null; } dock = null;
+      K.clear(body); if (stepNav) stepNav.remove();
+      const done = cs.closed ? 4 : Math.min(cs.maxStep, 3) - 1;
+      stepNav = K.stepper(STEPS, cs.step, cs.closed ? 4 : done, i => { if (i === 4 && !cs.closed) return; setStep(i); });
+      top.after(stepNav);
+      const pane = K.el('div', { class: 'scroll grow', style: { padding: '0 14px 20px' } });
+      const col = K.el('div', { style: { maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' } });
+      pane.appendChild(col);
+      if (cs.step === 0) {
+        col.append(K.el('div', { class: 'story' }, K.el('div', { class: 'who', text: c.tag + (v === 'retest' ? ' · 复验' : '') }), K.el('p', { style: { fontSize: '16.5px', margin: 0 }, text: v === 'retest' ? c.retestStory : c.story })), recBox(false),
+          K.el('button', { class: 'btn primary block', 'data-k': 'start', onclick: () => setStep(cs.maxStep > 0 && !cs.closed ? cs.maxStep : 1) }, cs.maxStep > 0 && !cs.closed ? '继续调查 →' : '开始调查 →'),
+          cs.maxStep > 0 ? K.el('button', { class: 'btn ghost block', style: { color: '#fff4e3' }, 'data-k': 'restart-case', onclick: async () => { if (!await K.confirm('重开这个案子？', '这个版本的记录卡、选择和进度都会清空，另一个版本不受影响。', '重开')) return; store.data.cases[c.id][v] = undefined; delete store.data.cases[c.id][v]; store.save(); router.go('case', { id: c.id, ver: v }, { replace: true }); } }, '重开这个案子') : null);
+        body.appendChild(pane);
+      } else if (cs.step === 1) {
+        col.append(K.el('h2', { style: { color: '#fff4e3' }, text: '你觉得哪个说法对？' }), K.el('p', { style: { color: '#e8dcff' }, text: '先选一个也可以，之后随时能改。选对了也不会直接过关——要靠你自己取证。' }), hypButtons('hyp'),
+          K.el('button', { class: 'btn primary block', 'data-k': 'to-probe', onclick: () => setStep(2) }, '去复原台取证 →'));
+        body.appendChild(pane);
+      } else if (cs.step === 2) {
+        const tabs = K.el('div', { class: 'bench-tabs', style: { padding: '0 10px 8px' } }, benchIds.map(b => K.el('button', { 'aria-pressed': String(cs.bench === b), 'data-k': 'bench-' + b, onclick: () => { cs.bench = b; msg = ''; store.save(); render(); } }, c.benches[b].label.split('：')[0], cs.reproduced[b] ? K.el('span', { class: 'dot', title: '已复原' }) : null)));
+        const B = c.benches[cs.bench];
+        stage = VIEW.Stage({
+          scene: benchScene(), edit: B.edit, names: N, explain: true, selected: Object.keys(B.edit).find(k => k.startsWith('P')) || Object.keys(B.edit)[0], lampRail: [-3, 3],
+          propRail: B.edit.P && B.edit.P.d ? { P: B.edit.P.d } : null,
+          onChange: (sc, fin, info) => { if (!fin) { msg = '正在移动……'; return; } if (info.before) hist[cs.bench].push(info.before); onBenchChange(info.before || benchScene(), sc); },
+          onSelect: () => renderDock()
+        });
+        dock = K.el('div', { class: 'dock panel' });
+        const wrap = K.el('div', { class: 'work' }, K.el('div', { class: 'stage', style: { flexDirection: 'column' } }, tabs, stage.el), dock);
+        body.appendChild(wrap); renderDock();
+      } else if (cs.step === 3) {
+        col.append(K.el('h2', { style: { color: '#fff4e3' }, text: '核对证据' }), recBox(true),
+          K.el('div', { class: 'card' }, K.el('h3', { text: '1. 哪个说法和记录对得上？' }), hypButtons('choice'),
+            K.el('h3', { style: { marginTop: '12px' }, text: '2. 挑出能说明问题的卡片（可多选）' }),
+            K.el('div', { class: 'cards', 'data-k': 'pick-cards' }, cs.photos.length ? cs.photos.map(cd => cardEl(cd, true)) : K.el('div', { class: 'muted', text: '还没有记录，先去取证。' })),
+            cs.fb ? K.sayBox(cs.fb, kind === 'ok' ? 'ok' : 'bad') : null,
+            K.el('div', { class: 'row', style: { marginTop: '10px' } },
+              K.el('button', { class: 'btn', 'data-k': 'back-probe', onclick: () => setStep(2) }, '← 回去取证'),
+              K.el('button', { class: 'btn primary grow', 'data-k': 'submit', onclick: submit }, '提交核对'))));
+        body.appendChild(pane);
+      } else if (cs.step === 4) {
+        body.appendChild(pane); col.appendChild(closing());
+      }
+      node.appendChild(body);
+    }
+    function closing() {
+      const ans = c.versions[v].answer;
+      const fs = frames(); const last = fs[fs.length - 1];
+      const keys = (cs.keyCards || []).map(id => cs.photos.find(x => x.id === id)).filter(Boolean);
+      const box = K.el('div', { class: 'card closing', 'data-k': 'closing' });
+      box.appendChild(K.el('h2', { text: '🎉 结案！' }));
+      box.appendChild(K.el('p', { html: '<b>' + c.done[ans] + '</b>' }));
+      box.appendChild(K.el('h3', { text: '对照回放：现场 vs 你的两张对比卡' }));
+      const recCv = VIEW.thumb(last.scene, { mode: 'record', w: 300, h: 134 });
+      box.appendChild(K.el('div', {}, recCv, K.el('div', { class: 'muted', style: { fontSize: '13px' }, html: '现场：' + last.cap })));
+      const side = K.el('div', { class: 'side' });
+      const cvs = keys.map(cd => { const cv = K.el('canvas'); side.appendChild(K.el('div', {}, K.el('b', { text: `复原台${c.benches[cd.bench].short}` + (cd.bench === ans ? ' ✓ 对得上' : ' ✗ 对不上') }), cv, K.el('div', { class: 'muted', style: { fontSize: '12.5px' }, html: `${cd.text}<br>${describeObs(cd.before)} → <b>${describeObs(cd.after)}</b>` }))); return { cv, cd }; });
+      box.appendChild(side);
+      let stopAnim = null, k = 0;
+      const loop = () => { if (!document.body.contains(box)) return; stopAnim = K.animate(1100, t => cvs.forEach(({ cv, cd }) => VIEW.drawScreen(cv, lerpScene(cd.before, cd.after, k % 2 ? 1 - t : t), { w: Math.max(140, Math.min(300, (innerWidth - 90) / 2)), measure: true })), () => { k++; setTimeout(loop, 700); }); };
+      setTimeout(loop, 200);
+      box.appendChild(K.sayBox(c.closing, 'ok', '🔎'));
+      box.appendChild(K.el('div', { class: 'parent-q', text: '家长可以追问：' + c.parentQ }));
+      box.appendChild(K.el('div', { class: 'row', style: { marginTop: '10px' } },
+        v === 'main' ? K.el('button', { class: 'btn primary grow', 'data-k': 'to-retest', onclick: () => router.go('case', { id: c.id, ver: 'retest' }, { replace: true }) }, '开始复验 →') : null,
+        K.el('button', { class: 'btn', 'data-k': 'to-cases', onclick: () => router.back() }, '回到案卷')));
+      return box;
+    }
+    render();
+    return { node, cleanup: () => { if (stage) stage.destroy(); } };
+  });
+
+  /* ======================= 我来出一题 ======================= */
+  router.add('puzzle', () => {
+    const P = store.data.puzzle || (store.data.puzzle = { phase: 'make', scene: K.clone(D.lab.one), target: null, solution: null, solve: null });
+    const edit = { C: { x: [-3, 3] }, P: { d: [3, 9] } };
+    const hist = K.History(); let msg = '', kind = 'info';
+    const node = screen(''); let stage = null; const work = K.el('div', { class: 'work' }); const dock = K.el('div', { class: 'dock panel' });
+    node.append(K.topbar({ title: '我来出一题', sub: '定格一个目标，交给家人还原', onBack: () => router.back(), app: APP }), work);
+    function cur() { return P.phase === 'make' ? P.scene : P.solve; }
+    function build() {
+      if (stage) stage.destroy(); K.clear(work);
+      if (P.phase === 'handoff') {
+        work.appendChild(K.el('div', { class: 'scroll grow', style: { padding: '20px', display: 'grid', placeItems: 'center' } },
+          K.el('div', { class: 'card', style: { maxWidth: '460px', textAlign: 'center' } },
+            K.el('div', { style: { fontSize: '54px' }, text: '🤝' }), K.el('h2', { text: '题目出好了！' }),
+            K.el('p', { text: '把设备交给家人。答题的人只看得到目标影子，看不到你是怎么摆的。' }),
+            K.el('button', { class: 'btn primary block', 'data-k': 'start-solve', onclick: () => { P.phase = 'solve'; P.solve = K.clone(D.lab.one); msg = ''; kind = 'info'; hist.clear(); store.save(); build(); } }, '我是答题的人，开始'))));
+        return;
+      }
+      stage = VIEW.Stage({
+        scene: cur(), edit, names: N, selected: 'P', target: P.phase === 'solve' ? [P.target] : null, lampRail: [-3, 3], propRail: { P: [3, 9] },
+        onChange: (sc, fin, info) => { if (!fin) return; if (info.before) hist.push(info.before); if (P.phase === 'make') P.scene = K.clone(sc); else P.solve = K.clone(sc); msg = explainChange(info.before || sc, sc, false) || ''; kind = 'info'; store.save(); renderDock(); },
+        onSelect: () => renderDock()
+      });
+      work.append(K.el('div', { class: 'stage' }, stage.el), dock); renderDock();
+    }
+    function renderDock() {
+      K.clear(dock);
+      if (P.phase === 'make') {
+        dock.appendChild(K.sayBox(msg || '出题人：挪灯和小兔，摆出一个你想让家人猜的影子，然后点“定格成题目”。', kind));
+        dock.appendChild(readouts(P.scene));
+        const nb = nudgeBar(stage, edit); if (nb) dock.appendChild(nb);
+        dock.appendChild(K.el('div', { class: 'ctl-row' },
+          K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { P.scene = pr; stage.setScene(pr, true); store.save(); renderDock(); } } }, '↩ 撤销'),
+          K.el('button', { class: 'btn primary grow', 'data-k': 'freeze-target', onclick: () => { const o = one(P.scene); if (!o) { msg = '现在没有一道清楚的影子，换个位置再定格。'; kind = 'warn'; renderDock(); return; } P.target = { width: o.width, center: o.center }; P.solution = K.clone(P.scene); P.phase = 'handoff'; msg = ''; hist.clear(); K.Sound.play('shot'); store.save(); build(); } }, '📌 定格成题目')));
+      } else {
+        const o = one(P.solve);
+        dock.appendChild(K.el('div', { class: 'goal' }, K.el('span', { class: 'gi', text: '🎯' }), K.el('span', { text: `还原目标影子：宽 ${fmt(P.target.width)} 格，中心 ${fmt(P.target.center)}` })));
+        dock.appendChild(K.sayBox(msg || '答题的人：挪灯和小兔，让幕布上的影子和绿色虚线框完全重合。', kind));
+        dock.appendChild(readouts(P.solve));
+        const nb = nudgeBar(stage, edit); if (nb) dock.appendChild(nb);
+        dock.appendChild(K.el('div', { class: 'ctl-row' },
+          K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { P.solve = pr; stage.setScene(pr, true); store.save(); renderDock(); } } }, '↩ 撤销'),
+          K.el('button', { class: 'btn small', 'data-k': 'show-solution', onclick: async () => { if (await K.confirm('看原解？', '看了就知道出题人是怎么摆的。确定要看吗？', '看原解')) { msg = `出题人的摆法：灯在 ${fmt(P.solution.lamps[0].x)}，小兔离灯 ${fmt(P.solution.props[0].d)} 格。（只要影子一样，别的摆法也算对。）`; kind = 'info'; renderDock(); } } }, '看原解'),
+          K.el('button', { class: 'btn small ghost', 'data-k': 'new-round', onclick: () => { Object.assign(P, { phase: 'make', scene: K.clone(D.lab.one), target: null, solution: null, solve: null }); hist.clear(); msg = ''; store.save(); build(); } }, '再来一局')));
+        dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'check-puzzle', onclick: () => {
+          if (o && near(o.width, P.target.width) && near(o.center, P.target.center)) { msg = '完全重合！影子一样就算对，不一定要和出题人摆得一模一样。'; kind = 'ok'; K.Sound.play('win'); K.confetti(); }
+          else { msg = o ? `现在宽 ${fmt(o.width)}、中心 ${fmt(o.center)}；目标宽 ${fmt(P.target.width)}、中心 ${fmt(P.target.center)}。${!near(o.width, P.target.width) ? '先把宽度对上：宽度只和小兔离灯多远有关。' : '宽度对了，再挪灯对准中心。'}` : '现在没有一道清楚的影子。'; kind = 'bad'; K.Sound.play('err'); }
+          renderDock();
+        } }, '✓ 核对'));
+      }
+    }
+    build();
+    return { node, cleanup: () => stage && stage.destroy() };
+  });
+
+  /* ======================= 我的发现（进度） ======================= */
+  router.add('progress', () => {
+    const list = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px', padding: '0 16px 24px', maxWidth: '760px', margin: '0 auto', width: '100%' } });
+    list.appendChild(K.el('h2', { style: { color: '#fff4e3' }, text: '3 次挑战发现' }));
+    D.challenges.forEach(c => {
+      const s = store.data.ch[c.id];
+      list.appendChild(K.el('div', { class: 'prog-item', 'data-k': 'prog-' + c.id },
+        s && s.done ? VIEW.thumb(s.discovery.after, { w: 120, h: 54 }) : K.el('div', { style: { width: '120px', height: '54px', borderRadius: '10px', background: '#eee8f8', display: 'grid', placeItems: 'center', flex: 'none' }, text: '？' }),
+        K.el('div', { class: 'grow' }, K.el('h3', { text: c.title }), K.el('p', { class: 'muted', style: { fontSize: '13.5px', margin: 0 }, text: s && s.done ? c.done : '还没完成' })),
+        K.el('button', { class: 'btn small', 'data-k': 'redo-' + c.id, onclick: () => router.go('challenge', { id: c.id }) }, s && s.done ? '重做' : '去试试')));
+    });
+    list.appendChild(K.el('h2', { style: { color: '#fff4e3', marginTop: '8px' }, text: '2 份结案记录' }));
+    D.cases.forEach(c => {
+      ['main', 'retest'].forEach(v => {
+        const s = (store.data.cases[c.id] || {})[v]; const closed = s && s.closed;
+        const key = closed && s.keyCards ? s.photos.find(x => x.id === s.keyCards[0]) : null;
+        list.appendChild(K.el('div', { class: 'prog-item', 'data-k': `prog-${c.id}-${v}` },
+          key ? VIEW.thumb(key.after, { w: 120, h: 54 }) : K.el('div', { style: { width: '120px', height: '54px', borderRadius: '10px', background: '#eee8f8', display: 'grid', placeItems: 'center', flex: 'none' }, text: '🔍' }),
+          K.el('div', { class: 'grow' }, K.el('h3', { text: c.title + (v === 'retest' ? ' · 复验' : '') }), K.el('p', { class: 'muted', style: { fontSize: '13.5px', margin: 0 }, text: closed ? '已结案：' + c.done[c.versions[v].answer].split('。')[0] + '。' : (s && s.step ? '调查中' : '还没开始') })),
+          K.el('button', { class: 'btn small', 'data-k': `open-${c.id}-${v}`, onclick: () => { if (v === 'retest' && !((store.data.cases[c.id] || {}).main || {}).closed) { K.toast('先把主案结案'); return; } router.go('case', { id: c.id, ver: v }); } }, closed ? '看记录' : '去调查')));
+      });
+    });
+    return screen('', K.topbar({ title: '我的发现', sub: '点任意一项重做或看自己的实验', onBack: () => router.back(), app: APP }), K.el('div', { class: 'scroll grow' }, list));
+  });
+
+  /* ======================= 家长页 ======================= */
+  router.add('parent', () => {
+    const col = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '0 16px 24px', maxWidth: '760px', margin: '0 auto', width: '100%' } });
+    col.appendChild(K.el('div', { class: 'card' }, K.el('h2', { text: '这个作品在练什么' }),
+      K.el('p', { text: '孩子先用手改出一个现象（挪灯、挪道具、遮住一盏灯），再用同一套装置找出哪个说法经得起验证。重点不是记住结论，而是学会“一次只改一样东西，再对比”。' })));
+    let any = false;
+    D.challenges.forEach(c => {
+      const s = store.data.ch[c.id]; if (!s || !s.done) return; any = true;
+      const a = one(s.discovery.before), b = one(s.discovery.after); const df = Shadow.diff(s.discovery.before, s.discovery.after, N);
+      col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '挑战：' + c.title }),
+        K.el('p', { class: 'muted', text: `孩子实际做的对照：${df.text}。${a ? describeObs(s.discovery.before) : ''} → ${describeObs(s.discovery.after)}。` }),
+        K.el('div', { class: 'parent-q', text: '可以问：' + c.parentQ })));
+    });
+    D.cases.forEach(c => ['main', 'retest'].forEach(v => {
+      const s = (store.data.cases[c.id] || {})[v]; if (!s || !s.closed) return; any = true;
+      const cards = (s.keyCards || []).map(id => s.photos.find(x => x.id === id)).filter(Boolean);
+      col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '案件：' + c.title + (v === 'retest' ? '（复验）' : '') }),
+        cards.map(cd => K.el('p', { class: 'muted', text: `复原台${c.benches[cd.bench].short}：${cd.text}，${describeObs(cd.before)} → ${describeObs(cd.after)}。` })),
+        K.el('div', { class: 'parent-q', text: '可以问：' + c.parentQ })));
+    }));
+    if (!any) col.appendChild(K.el('div', { class: 'card' }, K.el('p', { text: '孩子完成挑战或结案后，这里会出现他实际做过的对照和一句可以追问的问题。这里不给孩子打分，也不贴能力标签。' })));
+    const det = K.el('details', { class: 'card' }, K.el('summary', { style: { fontWeight: 800, cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center' }, text: '展开：对应学段和内容边界' }),
+      D.parent.levels.map(([h, t]) => K.el('p', {}, K.el('b', { text: h + '：' }), t)));
+    col.appendChild(det);
+    return screen('', K.topbar({ title: '家长看这里', sub: '一分钟看懂孩子做了什么', onBack: () => router.back(), app: APP }), K.el('div', { class: 'scroll grow' }, col));
+  });
+
+  /* ======================= 设置 ======================= */
+  router.add('settings', () => {
+    const s = store.data.settings;
+    const col = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '0 16px 24px', maxWidth: '560px', margin: '0 auto', width: '100%' } });
+    col.appendChild(K.el('div', { class: 'card' },
+      K.el('div', { class: 'ctl-row' },
+        K.toggle('静音', s.muted, b => { s.muted = b; K.applySettings(s); store.save(); }, { 'data-k': 'set-mute' }),
+        K.toggle('减少动态效果', s.reduceMotion, b => { s.reduceMotion = b; K.applySettings(s); store.save(); }, { 'data-k': 'set-motion' }))));
+    col.appendChild(K.el('div', { class: 'card' },
+      K.el('h3', { text: '存档' }),
+      K.el('p', { class: 'muted', 'data-k': 'storage-state', text: store.available ? '进度自动保存在这台设备的这个浏览器里，不会上传，也不能跨设备同步。' : '这个浏览器现在不能存档：可以正常玩，但关掉后进度不会保留。' }),
+      K.el('button', { class: 'btn ghost', 'data-k': 'wipe', onclick: async () => {
+        if (!await K.confirm('清除全部存档？', '挑战、案件、出题和设置都会清空。', '继续')) return;
+        if (!await K.confirm('真的要清除吗？', '清除后不能恢复。', '确定清除')) return;
+        store.wipe(); K.applySettings(store.data.settings); K.toast('存档已清除'); router.reset('home');
+      } }, '清除存档')));
+    col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '关于' }),
+      K.el('p', { class: 'muted', text: `${D.product.sub}《${D.product.title}》v${D.product.version}。单文件离线运行，无登录、无广告、无数据上传。图形和文字均为原创。` })));
+    return screen('', K.topbar({ title: '设置', onBack: () => router.back() }), K.el('div', { class: 'scroll grow' }, col));
+  });
+
+  /* 全局键盘：Esc 返回 */
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !K.modalOpen && router.cur && router.cur.name !== 'home') router.back(); });
+  router.reset('home');
+  if (!store.available) setTimeout(() => K.toast('这个浏览器不能存档：可以玩，但本次进度不会保存'), 800);
+})();
+
+</script>
+</body>
+</html>

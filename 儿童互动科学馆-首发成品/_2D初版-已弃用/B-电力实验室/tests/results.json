@@ -1,0 +1,1250 @@
+{
+ "product": "B 谁关了另一盏灯",
+ "date": "2026-12-20T08:30:00.479Z",
+ "seconds": 157,
+ "pass": 239,
+ "fail": 0,
+ "fails": [],
+ "results": [
+  {
+   "run": "phone 390×844",
+   "checks": [
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏关左开关后两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "拨回左开关再关右开关也两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 未亮时验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 查一查找到缺口",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 触摸拖线接通后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 拔线熄灯不算数",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 先要用金属片确认",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 没测过的不能分组",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 copper 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 foil 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 plastic 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 猜错时说明要动手试",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 rubber 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 放错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 分对后要换回金属片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法关左两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 改接后只亮右灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 只成功一边时提示换另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "短路接法被拒绝并退回",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "同一器件两端相连被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "绕过灯泡被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换塑料片灯灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "换铝箔灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 必须先重做只换灯泡",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 换下一件前自动还原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 只换灯泡就认定电池时提示连接片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 证据成立后进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 没修好不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验结案（电池）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 main 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 只凭一起灭选甲时提示关另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 两条记录后选甲给出对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 选丙未选总控边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 retest 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验提示换边（只关左边）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验结案（右总控）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：同一开关状态不能记两次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：另一种接法（共路）也满足两条记录就算对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet 768×1024",
+   "checks": [
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏关左开关后两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "拨回左开关再关右开关也两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 未亮时验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 查一查找到缺口",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 触摸拖线接通后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 拔线熄灯不算数",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 先要用金属片确认",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 没测过的不能分组",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 copper 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 foil 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 plastic 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 猜错时说明要动手试",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 rubber 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 放错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 分对后要换回金属片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法关左两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 改接后只亮右灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 只成功一边时提示换另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "短路接法被拒绝并退回",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "同一器件两端相连被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "绕过灯泡被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换塑料片灯灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "换铝箔灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 必须先重做只换灯泡",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 换下一件前自动还原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 只换灯泡就认定电池时提示连接片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 证据成立后进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 没修好不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验结案（电池）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 main 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 只凭一起灭选甲时提示关另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 两条记录后选甲给出对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 选丙未选总控边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 retest 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验提示换边（只关左边）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验结案（右总控）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：同一开关状态不能记两次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：另一种接法（共路）也满足两条记录就算对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "laptop 1366×768",
+   "checks": [
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏关左开关后两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "拨回左开关再关右开关也两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 未亮时验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 查一查找到缺口",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 鼠标拖线接通后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 拔线熄灯不算数",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 先要用金属片确认",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 没测过的不能分组",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 copper 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 foil 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 plastic 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 猜错时说明要动手试",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 rubber 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 放错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 分对后要换回金属片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法关左两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 改接后只亮右灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 只成功一边时提示换另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "短路接法被拒绝并退回",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "同一器件两端相连被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "绕过灯泡被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换塑料片灯灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "换铝箔灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 必须先重做只换灯泡",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 换下一件前自动还原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 只换灯泡就认定电池时提示连接片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 证据成立后进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 没修好不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验结案（电池）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 main 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 只凭一起灭选甲时提示关另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 两条记录后选甲给出对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 选丙未选总控边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 retest 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验提示换边（只关左边）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验结案（右总控）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：同一开关状态不能记两次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：另一种接法（共路）也满足两条记录就算对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "desktop 1920×1080",
+   "checks": [
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏关左开关后两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "拨回左开关再关右开关也两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 未亮时验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 查一查找到缺口",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 鼠标拖线接通后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 拔线熄灯不算数",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B1 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 先要用金属片确认",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 没测过的不能分组",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 copper 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 foil 实测亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 plastic 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 猜错时说明要动手试",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 rubber 实测不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 放错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 分对后要换回金属片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B2 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法关左两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 原接法验证不通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 改接后只亮右灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 只成功一边时提示换另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B3 完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "短路接法被拒绝并退回",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "同一器件两端相连被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "绕过灯泡被拒绝",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后显示刚才→现在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换塑料片灯灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "换铝箔灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 必须先重做只换灯泡",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 换下一件前自动还原",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 只换灯泡就认定电池时提示连接片",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 证据成立后进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 没修好不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验照抄主案答案失败",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B4 复验结案（电池）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 main 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 只凭一起灭选甲时提示关另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 两条记录后选甲给出对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 选丙未选总控边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 主案结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 retest 进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验提示换边（只关左边）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "B5 复验结案（右总控）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：同一开关状态不能记两次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板判错",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：另一种接法（共路）也满足两条记录就算对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "进度页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "静音写入存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "二次确认取消后不清除",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清除存档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "无控制台错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "刷新续玩",
+   "checks": [
+    {
+     "name": "刷新后回到暗盒取证，测试记录保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后无错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "禁用存储",
+   "checks": [
+    {
+     "name": "存储不可用时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "存储不可用仍能接线点亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "存储不可用无未捕获错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "纯键盘",
+   "checks": [
+    {
+     "name": "Tab 能聚焦首屏左开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "回车拨动开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到做实验",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到挑战 1",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到灯右端接线柱",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到电池负极",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "纯键盘接线点亮灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Tab 到验证",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "纯键盘完成挑战 1",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "旋转",
+   "checks": [
+    {
+     "name": "横屏接线板在屏幕内",
+     "ok": true,
+     "detail": "{\"x\":10,\"y\":72.296875,\"width\":440,\"height\":290.390625}"
+    },
+    {
+     "name": "横屏后拨开关有效",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "旋转无错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "防蒙",
+   "checks": [
+    {
+     "name": "B5 复验候选排列与主案不同",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

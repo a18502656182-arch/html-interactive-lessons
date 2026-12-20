@@ -1,0 +1,1800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b2232">
+<title>谁关了另一盏灯 · 电力实验室</title>
+<style>
+/* ==========================================================
+   儿童互动科学馆 · 共享界面层（布局与通用组件）
+   颜色、字体和装饰全部走 CSS 变量，由各款 theme.css 覆盖。
+   ========================================================== */
+:root{
+  --bg:#101830; --bg2:#1a2547; --panel:#ffffff; --panel2:#f5f3ee; --ink:#1d2236; --muted:#636a80;
+  --line:rgba(29,34,54,.12); --accent:#ff8a3d; --accent-ink:#ffffff; --accent2:#3ec7b4; --ok:#22a06b;
+  --warn:#e5484d; --info:#3a6df0; --gold:#ffc24b; --radius:18px; --radius-s:12px;
+  --shadow:0 10px 30px rgba(10,16,40,.18); --shadow-s:0 3px 10px rgba(10,16,40,.12);
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;
+  --num:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Rounded MT Bold","Helvetica Neue",var(--font);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px;border-radius:10px}
+h1:focus,h1:focus-visible{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;
+  padding:var(--safe-t) var(--safe-r) 0 var(--safe-l);background:var(--app-bg,var(--bg))}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+
+/* ---------- 顶栏 ---------- */
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:60px;color:var(--top-ink,#fff);position:relative;z-index:5}
+.topbar .title{flex:1;min-width:0;font-weight:800;font-size:18px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .title small{display:block;font-size:12px;font-weight:500;opacity:.72;letter-spacing:1px}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:var(--icon-bg,rgba(255,255,255,.12));color:inherit;transition:transform .12s,background .2s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 按钮 ---------- */
+.btn{min-height:48px;padding:10px 18px;border-radius:16px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--panel2);color:var(--ink);box-shadow:var(--shadow-s);transition:transform .12s,filter .2s,opacity .2s;position:relative;user-select:none;-webkit-user-select:none}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 0 var(--accent-deep,#c85d17),0 10px 24px rgba(0,0,0,.18)}
+.btn.primary:active{box-shadow:0 2px 0 var(--accent-deep,#c85d17)}
+.btn.secondary{background:var(--accent2);color:#06302a;box-shadow:0 6px 0 var(--accent2-deep,#229483),0 10px 24px rgba(0,0,0,.15)}
+.btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--line)}
+.btn.small{min-height:44px;padding:8px 14px;font-size:15px;border-radius:14px}
+.btn[disabled],.btn.is-disabled{opacity:.45;filter:saturate(.3);pointer-events:none}
+.btn .k{font-size:20px;line-height:1}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.grow{flex:1}
+
+/* ---------- 卡片与面板 ---------- */
+.card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.panel{background:var(--panel);border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);position:relative;z-index:3}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--panel2);color:var(--ink)}
+.chip.ok{background:#dff6ea;color:#0f6b43}.chip.warn{background:#ffe4e1;color:#a52125}.chip.info{background:#e3ebff;color:#2448b8}
+.chip.lock{background:#eef0f6;color:#4b5270}
+.muted{color:var(--muted)}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 8px}
+
+/* ---------- 读数 ---------- */
+.readouts{display:flex;gap:8px;flex-wrap:wrap}
+.readout{display:flex;flex-direction:column;align-items:flex-start;padding:6px 12px;border-radius:14px;background:var(--panel2);min-width:76px}
+.readout b{font-family:var(--num);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.readout span{font-size:12px;color:var(--muted);font-weight:600}
+.readout.hl{background:var(--readout-hl,#fff3d6);box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* ---------- 分段与开关 ---------- */
+.seg{display:inline-flex;background:var(--panel2);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:40px;padding:6px 12px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-s)}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 8px;border-radius:14px;background:var(--panel2);font-weight:700;font-size:14px}
+.toggle i{width:36px;height:22px;border-radius:11px;background:#c9cdda;position:relative;transition:background .2s;flex:none}
+.toggle i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle[aria-pressed=true] i{background:var(--accent2)}
+.toggle[aria-pressed=true] i::after{transform:translateX(14px)}
+
+/* ---------- 反馈条 ---------- */
+.say{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--say-bg,#f1f4fb);font-size:15.5px;line-height:1.55;min-height:48px}
+.say .face{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:#fff;box-shadow:var(--shadow-s)}
+.say.ok{background:#e3f7ec}.say.warn{background:#fff0e6}.say.bad{background:#ffe9ea}.say.info{background:#eaf0ff}
+.say b{font-weight:800}
+
+/* ---------- 步骤条 ---------- */
+.stepper{display:flex;gap:4px;padding:0 10px 8px;overflow-x:auto;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stepper button{flex:1 0 auto;min-height:40px;padding:6px 10px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--top-ink,#fff);opacity:.55;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:6px;justify-content:center}
+.stepper button i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.18)}
+.stepper button.done{opacity:.85}.stepper button.done i{background:var(--ok);color:#fff}
+.stepper button[aria-current=step]{opacity:1;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+
+/* ---------- 弹窗与提示 ---------- */
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 70px);transform:translate(-50%,-8px);opacity:0;z-index:60;pointer-events:none;
+  background:#141a2e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:var(--shadow);transition:.25s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(8,12,28,.55);display:grid;place-items:center;padding:16px;animation:fadeIn .2s}
+.modal{width:min(520px,100%);max-height:calc(100% - 32px);overflow:auto;background:var(--panel);border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:popIn .25s}
+.modal h2{font-size:21px}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{transform:translateY(12px) scale(.97);opacity:0}}
+
+/* ---------- 记录卡 ---------- */
+.cards{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.ecard{flex:none;width:208px;border-radius:16px;background:var(--panel);box-shadow:var(--shadow-s);border:2px solid transparent;padding:8px;position:relative;text-align:left}
+.ecard.sel{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,61,.18)}
+.ecard .tag{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.5px;display:flex;justify-content:space-between;gap:6px}
+.ecard .pic{display:flex;gap:4px;align-items:center;margin:6px 0}
+.ecard .pic canvas,.ecard .pic svg{width:86px;height:46px;border-radius:8px;background:#222;flex:none}
+.ecard .pic .arr{font-weight:900;color:var(--muted)}
+.ecard .txt{font-size:12.5px;line-height:1.45}
+.ecard .txt b{font-family:var(--num)}
+.ecard .flag{position:absolute;right:8px;top:-8px}
+.ecard .check{position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:none;place-items:center;font-weight:900;font-size:14px}
+.ecard.sel .check{display:grid}
+
+/* ---------- 菜单卡 ---------- */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:4px 16px 24px}
+.mcard{display:flex;gap:14px;align-items:center;text-align:left;padding:14px;border-radius:22px;background:var(--panel);box-shadow:var(--shadow);min-height:96px;position:relative;transition:transform .15s}
+.mcard:active{transform:scale(.98)}
+.mcard .art{width:76px;height:76px;border-radius:18px;flex:none;display:grid;place-items:center;overflow:hidden}
+.mcard h3{font-size:17px}
+.mcard p{font-size:13.5px;color:var(--muted);margin:0}
+.mcard .state{position:absolute;right:12px;top:10px}
+
+/* ---------- 布局：舞台 + 操作区 ---------- */
+.work{flex:1;display:flex;flex-direction:column;min-height:0}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:8px;padding:0 10px 8px}
+.dock{flex:none;max-height:56%;overflow-y:auto;padding:12px 14px calc(12px + var(--safe-b));display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .work{flex-direction:row}
+  .stage{padding:0 8px 14px 14px}
+  .dock{width:min(400px,36vw);max-height:none;border-radius:var(--radius);margin:0 14px 14px 0;box-shadow:var(--shadow)}
+}
+.ctl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nudge{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border-radius:16px;padding:4px}
+.nudge .label{font-size:13px;font-weight:700;padding:0 6px;color:var(--muted);white-space:nowrap}
+.nudge button{width:44px;height:44px;border-radius:12px;background:var(--panel);box-shadow:var(--shadow-s);font-size:20px;font-weight:800}
+.sel-name{font-weight:800}
+.hint-dot{position:absolute;pointer-events:none}
+
+/* 降低动态效果 */
+.reduce *{animation-duration:.001s!important;transition-duration:.001s!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+.dock>*{flex-shrink:0}
+@media (max-width:600px){
+  .dock{max-height:50%;gap:8px;padding-top:10px}
+  .readout{min-width:64px;padding:4px 10px}
+  .readout b{font-size:19px}
+  .say{font-size:14.5px;padding:8px 10px}
+  .btn.small{min-height:44px;padding:6px 12px;font-size:14.5px}
+}
+/* 手机横屏：舞台和操作区左右分栏 */
+@media (orientation:landscape) and (max-height:600px){
+  .work{flex-direction:row}
+  .stage{padding:0 6px 8px 10px}
+  .dock{width:46vw;max-height:none;border-radius:var(--radius) 0 0 0;margin:0}
+  .topbar{min-height:52px;padding:4px 10px}
+  .stepper{padding-bottom:4px}
+  .home .entry .btn{min-height:56px;font-size:17px}
+}
+/* ---- 第一轮改进 ---- */
+.home .entry{width:100%;max-width:640px;margin:0 auto}
+@media (max-width:600px){
+  .dock{max-height:46%}
+  .stepper{gap:3px;padding:0 6px 6px}
+  .stepper button{flex:1 1 0;min-width:0;padding:4px 2px;font-size:12px;gap:3px;min-height:38px}
+  .stepper button i{width:17px;height:17px;font-size:10.5px}
+}
+.toast{font-size:14px;padding:8px 16px;max-width:min(420px,calc(100% - 32px))}
+
+/* ==========================================================
+   B 款主题：夜间电工作台（可整体替换，不影响模型和关卡）
+   ========================================================== */
+:root{
+  --bg:#08151f; --app-bg:radial-gradient(120% 80% at 50% -10%,#123a52 0%,#0b2232 45%,#061019 100%);
+  --panel:#f6fbfd; --panel2:#e6f0f4; --ink:#10283a; --muted:#5d7484; --line:rgba(16,40,58,.14);
+  --accent:#ffb02e; --accent-deep:#c47a0a; --accent-ink:#2a1a00; --accent2:#2ec4a6; --accent2-deep:#16856f;
+  --gold:#ffc233; --say-bg:#e8f4fa; --readout-hl:#fff4d1; --top-ink:#e8f7ff; --icon-bg:rgba(255,255,255,.1);
+}
+.btn.secondary{color:#04261f}
+.stage{align-items:center;justify-content:center}
+.boardbox{position:relative;margin:0 auto;border-radius:16px;box-shadow:0 0 0 4px #24485e,0 16px 34px rgba(0,0,0,.5);background:#173042;flex:none}
+.board-svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}
+.pane-tag{position:absolute;left:10px;bottom:8px;font-size:11.5px;font-weight:800;color:rgba(232,247,255,.8);background:rgba(6,16,25,.55);padding:2px 8px;border-radius:8px;pointer-events:none}
+.term{cursor:pointer}
+.term .knob{transition:r .15s}
+.term:hover .knob,.term.sel .knob{r:2.6}
+.term.sel .knob{filter:drop-shadow(0 0 1px #7ff0de)}
+.term.full .knob{fill:#9aa6b8}
+.term:focus{outline:none}.term:focus-visible .knob{stroke:#7ff0de;stroke-width:.9}
+.wire{cursor:pointer}
+.wire.sel path:nth-child(2){stroke-width:2.2;filter:drop-shadow(0 0 .8px #fff)}
+.tog{cursor:pointer}.tog:focus{outline:none}.tog:focus-visible rect:nth-child(2){stroke:#7ff0de;stroke-width:1}
+.lever{transition:transform .18s}
+.flow{animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-5.6}}
+.pulse{animation:pulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.4}}
+.lamp.lit .glow{animation:breathe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{50%{opacity:.82;transform:scale(.96)}}
+.dev-label{pointer-events:none}
+
+/* 首屏 */
+.home .hero{padding:0 16px;color:var(--top-ink);text-align:center}
+.home .hero .q{font-size:clamp(20px,5.4vw,30px);font-weight:900;line-height:1.3;margin:4px 0 2px;text-shadow:0 3px 18px rgba(255,200,80,.35)}
+.home .hero .tip{font-size:14px;opacity:.8}
+.home .stage{flex:1;min-height:200px}
+.home .entry{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 16px 0}
+.home .entry .btn{min-height:76px;flex-direction:column;gap:2px;font-size:20px;border-radius:22px}
+.home .entry .btn small{font-size:12.5px;font-weight:600;opacity:.85}
+.home .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 12px calc(12px + var(--safe-b))}
+.home .links .btn{background:rgba(255,255,255,.1);color:var(--top-ink);box-shadow:none}
+.home .badge-live{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:rgba(255,255,255,.1);color:#cdeefc;border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.menu-head{padding:0 18px 10px;color:var(--top-ink)}
+.menu-head p{opacity:.8;margin:0;font-size:14.5px}
+.mcard .art{background:linear-gradient(160deg,#123a52,#0b2232)}
+.mcard.case .art{background:linear-gradient(160deg,#4a2b12,#1d1208)}
+.mcard.locked{opacity:.62}
+.goal{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff4d1,#e3fbf4);border-radius:16px;padding:10px 12px;font-weight:800}
+.goal .gi{font-size:22px}
+.locks{display:flex;gap:6px;flex-wrap:wrap}
+.steps-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.steps-list li{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700;color:var(--muted)}
+.steps-list li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-size:13px;flex:none}
+.steps-list li.done{color:var(--ink)}.steps-list li.done i{background:var(--ok);color:#fff}
+.lampchip{display:inline-flex;gap:4px}
+.lampchip i{font-style:normal;font-size:12px;font-weight:800;padding:2px 7px;border-radius:8px;background:#2b3a46;color:#8ea3b3}
+.lampchip i.on{background:#ffd76a;color:#3a2500;box-shadow:0 0 8px rgba(255,200,60,.8)}
+.story{background:linear-gradient(160deg,#f6fbfd,#fff3dc);border-radius:18px;padding:14px;box-shadow:var(--shadow-s)}
+.story .who{font-size:12px;font-weight:800;letter-spacing:1px;color:#c47a0a}
+.recbox{border-radius:16px;background:#0e2230;padding:12px;color:#d6ecf7;box-shadow:inset 0 0 0 1.5px rgba(127,240,222,.18)}
+.recbox h3{color:#fff;font-size:15px}
+.rec-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin-top:6px;font-size:14px}
+.rec-row.new{animation:glowB 1.6s ease 3}
+@keyframes glowB{50%{box-shadow:0 0 0 3px rgba(255,194,51,.75)}}
+.hyps{display:flex;flex-direction:column;gap:8px}
+.hyp{display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:16px;background:var(--panel2);border:2px solid transparent;min-height:56px}
+.hyp[aria-pressed=true]{border-color:var(--accent);background:#fff5e0}
+.hyp .badge{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:#fff;box-shadow:var(--shadow-s);flex:none}
+.bench-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.bench-tabs button{flex:1;min-height:44px;border-radius:14px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.1);color:var(--top-ink);padding:4px 8px}
+.bench-tabs button[aria-pressed=true]{background:var(--top-ink);color:#10283a}
+.ecard.b{width:190px}
+.ecard .row2{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:6px 0;font-size:12.5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:4px;font-size:13.5px}
+.cmp th{font-size:12px;color:var(--muted);font-weight:800;text-align:center}
+.cmp td{background:var(--panel2);border-radius:10px;padding:6px;text-align:center}
+.cmp td.hit{background:#dff6ea}.cmp td.miss{background:#ffe4e1}
+.matrow{display:flex;gap:8px;flex-wrap:wrap}
+.mat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;min-height:64px;padding:8px;border-radius:14px;background:var(--panel2);font-size:12.5px;font-weight:800;border:2px solid transparent}
+.mat[aria-pressed=true]{border-color:var(--accent);background:#fff5e0}
+.mat .sw{width:36px;height:12px;border-radius:4px}
+.mat.tested::after{content:attr(data-res);font-size:11px;font-weight:800;color:var(--muted)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:8px;min-height:84px}
+.bin h4{margin:0 0 6px;font-size:13.5px}
+.bin .chips{display:flex;gap:6px;flex-wrap:wrap}
+.parent-q{background:#e7f6ff;border-radius:14px;padding:10px 12px;font-weight:700}
+.prog-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--panel);box-shadow:var(--shadow-s)}
+.wirelist{display:flex;gap:6px;flex-wrap:wrap}
+.wirelist button{font-size:12.5px;padding:6px 10px;border-radius:10px;background:var(--panel2);min-height:40px}
+.wirelist button i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.lampchip i{white-space:nowrap}
+.L-over,.L-flow,.L-bg{pointer-events:none}
+
+</style>
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<noscript>请在浏览器里打开这个文件，并允许运行脚本。</noscript>
+<script>
+/* ---- ../shared/core.js ---- */
+/* ==========================================================
+   儿童互动科学馆 · 共享运行时
+   DOM 工具、存档、声音、路由、弹窗、记录（证据）引擎。
+   不含任何科学模型和关卡内容，两款构建时各自打包一份。
+   ========================================================== */
+"use strict";
+const K = {};
+
+/* ---------------- DOM ---------------- */
+K.el = function (tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  K._attrs(e, attrs); K._kids(e, kids); return e;
+};
+K.svg = function (tag, attrs, ...kids) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  K._attrs(e, attrs); K._kids(e, kids); return e;
+};
+K._attrs = function (e, a) {
+  if (!a) return;
+  for (const k in a) {
+    const v = a[k];
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') e.setAttribute('class', v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+};
+K._kids = function (e, kids) {
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+};
+K.clear = e => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
+K.$ = (s, r = document) => r.querySelector(s);
+K.clone = o => JSON.parse(JSON.stringify(o));
+K.round = (x, n = 2) => { const p = Math.pow(10, n); return Math.round(x * p) / p; };
+K.snap = (x, s = 0.5) => Math.round(x / s) * s;
+K.clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+K.fmt = function (x, n = 1) { // 读数：整数不带小数，其余保留 n 位
+  const r = K.round(x, n); const s = Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(n);
+  return s === '-0' ? '0' : s.replace('-', '−');
+};
+K.signed = function (x, n = 1) { const s = K.fmt(x, n); return x > 1e-9 ? '+' + s : s; };
+K.uid = () => Math.random().toString(36).slice(2, 9);
+K.now = () => Date.now();
+
+/* ---------------- 图标（线性，原创） ---------------- */
+K.ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  sound: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  mute: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2" transform="translate(0 -6)"/>',
+  reset: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
+  check: '<path d="M4 12.5l5 5L20 6.5"/>',
+  hint: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+};
+K.icon = function (name, extra) {
+  const s = K.svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: extra || '' });
+  s.innerHTML = K.ICONS[name] || ''; return s;
+};
+K.iconBtn = function (name, label, onclick, attrs) {
+  return K.el('button', Object.assign({ class: 'icon-btn', 'aria-label': label, title: label, onclick }, attrs || {}), K.icon(name));
+};
+
+/* ---------------- 存档：按产品与版本隔离 ---------------- */
+K.makeStore = function (key, defaults) {
+  const st = { key, available: true, data: null, warned: false };
+  let raw = null;
+  try {
+    const probe = key + '.probe';
+    window.localStorage.setItem(probe, '1'); window.localStorage.removeItem(probe);
+    raw = window.localStorage.getItem(key);
+  } catch (e) { st.available = false; }
+  let parsed = null;
+  if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+  st.data = (parsed && parsed.v === defaults.v) ? Object.assign(K.clone(defaults), parsed) : K.clone(defaults);
+  st.save = function () {
+    if (!st.available) return false;
+    try { window.localStorage.setItem(key, JSON.stringify(st.data)); return true; }
+    catch (e) { st.available = false; K.toast('存档空间不可用，本次进度不会保存'); return false; }
+  };
+  st.wipe = function () {
+    st.data = K.clone(defaults);
+    if (st.available) { try { window.localStorage.removeItem(key); } catch (e) { } }
+  };
+  return st;
+};
+
+/* ---------------- 声音：WebAudio 合成，无外部文件 ---------------- */
+K.Sound = (function () {
+  let ctx = null;
+  const S = { muted: false };
+  function ac() {
+    if (ctx) return ctx;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { ctx = new C(); } catch (e) { ctx = null; } return ctx;
+  }
+  function tone(f, t0, dur, type, vol) {
+    const c = ac(); if (!c) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, c.currentTime + t0);
+    g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, c.currentTime + t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.02);
+  }
+  S.play = function (name) {
+    if (S.muted) return;
+    const c = ac(); if (!c) return; if (c.state === 'suspended') c.resume();
+    switch (name) {
+      case 'tap': tone(660, 0, .06, 'triangle', .07); break;
+      case 'tick': tone(980, 0, .03, 'square', .025); break;
+      case 'snap': tone(520, 0, .05, 'triangle', .08); tone(780, .04, .07, 'triangle', .06); break;
+      case 'ok': tone(660, 0, .12, 'sine', .12); tone(880, .1, .16, 'sine', .12); break;
+      case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .09, .22, 'sine', .12)); break;
+      case 'err': tone(300, 0, .12, 'triangle', .1); tone(240, .1, .16, 'triangle', .08); break;
+      case 'shot': tone(1400, 0, .04, 'square', .04); tone(900, .05, .08, 'triangle', .06); break;
+      case 'on': tone(440, 0, .05, 'triangle', .06); tone(880, .03, .1, 'sine', .08); break;
+      case 'off': tone(500, 0, .06, 'triangle', .06); tone(260, .04, .1, 'sine', .06); break;
+    }
+  };
+  return S;
+})();
+
+/* ---------------- 无障碍播报 / 提示 / 弹窗 ---------------- */
+K.live = null;
+K.announce = function (msg) {
+  if (!K.live) { K.live = K.el('div', { class: 'sr-only', 'aria-live': 'polite', role: 'status' }); document.body.appendChild(K.live); }
+  K.live.textContent = ''; setTimeout(() => { K.live.textContent = msg; }, 30);
+};
+K.toast = function (msg) {
+  let t = K.$('.toast');
+  if (!t) { t = K.el('div', { class: 'toast', role: 'status' }); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 2400);
+};
+K.modalOpen = 0;
+K.modal = function ({ title, body, actions, dismiss = true, cls }) {
+  return new Promise(res => {
+    const prev = document.activeElement;
+    const box = K.el('div', { class: 'modal ' + (cls || ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title || '提示' });
+    const wrap = K.el('div', { class: 'modal-wrap' }, box);
+    if (title) box.appendChild(K.el('h2', { text: title }));
+    if (body) box.appendChild(typeof body === 'string' ? K.el('p', { html: body }) : body);
+    const acts = K.el('div', { class: 'actions' });
+    const close = v => { wrap.remove(); K.modalOpen--; document.removeEventListener('keydown', onKey, true); if (prev && prev.focus) prev.focus(); res(v); };
+    (actions || [{ label: '好的', value: true, primary: true }]).forEach(a => {
+      acts.appendChild(K.el('button', { class: 'btn ' + (a.primary ? 'primary' : a.danger ? 'ghost' : ''), 'data-value': String(a.value), onclick: () => close(a.value) }, a.label));
+    });
+    box.appendChild(acts);
+    const onKey = e => { if (e.key === 'Escape' && dismiss) { e.stopPropagation(); close(null); } };
+    document.addEventListener('keydown', onKey, true);
+    if (dismiss) wrap.addEventListener('click', e => { if (e.target === wrap) close(null); });
+    document.body.appendChild(wrap); K.modalOpen++;
+    setTimeout(() => { const f = box.querySelector('.btn.primary') || box.querySelector('button'); if (f) f.focus(); }, 30);
+  });
+};
+K.confirm = (title, text, yes = '确定', no = '取消') =>
+  K.modal({ title, body: text, actions: [{ label: no, value: false }, { label: yes, value: true, primary: true }] });
+
+/* 讲话框：face + 文本，可带状态色 */
+K.sayBox = function (text, kind, face) {
+  const s = K.el('div', { class: 'say ' + (kind || ''), role: 'status', 'aria-live': 'polite' },
+    K.el('span', { class: 'face', 'aria-hidden': 'true', text: face || ({ ok: '🎉', warn: '🔍', bad: '🤔', info: '💡' }[kind] || '🙂') }),
+    K.el('div', { class: 'grow', html: text }));
+  return s;
+};
+
+/* ---------------- 设置（静音 / 减少动态） ---------------- */
+K.applySettings = function (st) {
+  K.Sound.muted = !!st.muted;
+  document.documentElement.classList.toggle('reduce', !!st.reduceMotion);
+};
+K.reduced = function () {
+  return document.documentElement.classList.contains('reduce') ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+};
+
+/* ---------------- 路由 ---------------- */
+K.Router = function (root, onChange) {
+  const R = { stack: [], screens: {}, cur: null, cleanup: null };
+  R.add = (name, fn) => { R.screens[name] = fn; };
+  R.render = function (entry) {
+    if (R.cleanup) { try { R.cleanup(); } catch (e) { console.error(e); } }
+    R.cleanup = null; K.clear(root);
+    const out = R.screens[entry.name](entry.params || {}, R);
+    const node = out && out.node ? out.node : out;
+    R.cleanup = out && out.cleanup ? out.cleanup : null;
+    root.appendChild(node); R.cur = entry;
+    if (onChange) onChange(entry);
+    const h = root.querySelector('h1,[data-autofocus]'); if (h && h.focus) h.focus({ preventScroll: true });
+  };
+  R.go = function (name, params, opt) {
+    const entry = { name, params: params || {} };
+    if (opt && opt.replace) R.stack[R.stack.length - 1] = entry; else R.stack.push(entry);
+    R.render(entry);
+  };
+  R.back = function () {
+    if (R.stack.length > 1) { R.stack.pop(); R.render(R.stack[R.stack.length - 1]); }
+    else R.go('home', {}, { replace: true });
+  };
+  R.reset = function (name, params) { R.stack = []; R.go(name, params); };
+  return R;
+};
+
+/* ---------------- 顶栏 ---------------- */
+K.topbar = function ({ title, sub, onBack, extra, app }) {
+  const bar = K.el('header', { class: 'topbar' });
+  if (onBack) bar.appendChild(K.iconBtn('back', '返回', onBack, { 'data-k': 'back' }));
+  bar.appendChild(K.el('h1', { class: 'title', tabindex: '-1', style: { margin: 0 } }, title, sub ? K.el('small', { text: sub }) : null));
+  if (extra) extra.forEach(x => bar.appendChild(x));
+  if (app) {
+    const mb = K.iconBtn(app.store.data.settings.muted ? 'mute' : 'sound', app.store.data.settings.muted ? '打开声音' : '静音', () => {
+      const s = app.store.data.settings; s.muted = !s.muted; K.applySettings(s); app.store.save();
+      K.clear(mb).appendChild(K.icon(s.muted ? 'mute' : 'sound'));
+      mb.setAttribute('aria-label', s.muted ? '打开声音' : '静音'); mb.title = mb.getAttribute('aria-label');
+      K.toast(s.muted ? '已静音' : '声音已打开');
+    }, { 'data-k': 'mute' });
+    bar.appendChild(mb);
+    bar.appendChild(K.iconBtn('gear', '设置', () => app.router.go('settings'), { 'data-k': 'settings' }));
+  }
+  return bar;
+};
+
+/* 步骤条 */
+K.stepper = function (steps, cur, doneUpTo, onPick) {
+  const nav = K.el('nav', { class: 'stepper', 'aria-label': '查案步骤' });
+  steps.forEach((s, i) => {
+    const can = i <= doneUpTo + 1;
+    const b = K.el('button', {
+      class: i <= doneUpTo ? 'done' : '', 'aria-current': i === cur ? 'step' : null, disabled: can ? null : true,
+      'data-step': s.id, onclick: () => can && onPick(i)
+    }, K.el('i', { text: i <= doneUpTo ? '✓' : String(i + 1) }), s.label);
+    nav.appendChild(b);
+  });
+  return nav;
+};
+
+/* 分段按钮 */
+K.seg = function (opts, val, onPick, label) {
+  const g = K.el('div', { class: 'seg', role: 'group', 'aria-label': label || '' });
+  opts.forEach(([v, t]) => g.appendChild(K.el('button', { 'aria-pressed': String(v === val), 'data-v': String(v), onclick: () => onPick(v) }, t)));
+  return g;
+};
+K.toggle = function (label, on, onFlip, attrs) {
+  const b = K.el('button', Object.assign({ class: 'toggle', 'aria-pressed': String(!!on), onclick: () => { const n = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(n)); onFlip(n); } }, attrs || {}), K.el('i'), label);
+  return b;
+};
+
+/* ---------------- 撤销栈 ---------------- */
+K.History = function (limit = 60) {
+  const H = { stack: [] };
+  H.push = s => { H.stack.push(K.clone(s)); if (H.stack.length > limit) H.stack.shift(); };
+  H.pop = () => H.stack.pop();
+  H.clear = () => { H.stack = []; };
+  H.size = () => H.stack.length;
+  return H;
+};
+
+/* ---------------- 记录引擎 ----------------
+   孩子先“记下之前”，改一个条件，再“记下之后”，生成一张不可改的对比卡。
+   每张卡：案件、版本、装置、前后条件、观测、改变了什么。
+   product.diff(before, after) -> {changes:[{key,text,delta}], text}
+   ------------------------------------------- */
+K.makeCard = function ({ caseId, version, bench, before, after, diff, extra }) {
+  return Object.freeze({
+    id: 'c' + K.uid(), caseId, version, bench, at: K.now(),
+    before: Object.freeze(K.clone(before)), after: Object.freeze(K.clone(after)),
+    changes: Object.freeze(K.clone(diff.changes)), text: diff.text, extra: extra ? K.clone(extra) : null
+  });
+};
+
+/* 简易补间动画（用于回放），尊重减少动态 */
+K.animate = function (dur, step, done) {
+  if (K.reduced()) { step(1); if (done) done(); return () => { }; }
+  let stop = false; const t0 = performance.now();
+  function f(t) { if (stop) return; const k = Math.min(1, (t - t0) / dur); step(k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k < 1) requestAnimationFrame(f); else if (done) done(); }
+  requestAnimationFrame(f); return () => { stop = true; };
+};
+
+/* 彩纸庆祝（减少动态时跳过） */
+K.confetti = function (host) {
+  if (K.reduced()) return;
+  const c = K.el('canvas', { 'aria-hidden': 'true', style: { position: 'fixed', inset: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: 70 } });
+  document.body.appendChild(c); const g = c.getContext('2d'); const W = c.width = innerWidth * devicePixelRatio, H = c.height = innerHeight * devicePixelRatio;
+  const cols = ['#ffc24b', '#ff8a3d', '#3ec7b4', '#7b8cff', '#ff6b9a', '#ffffff'];
+  const ps = Array.from({ length: 90 }, () => ({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .45, vx: (Math.random() - .5) * 18 * devicePixelRatio, vy: (-8 - Math.random() * 12) * devicePixelRatio, r: (4 + Math.random() * 5) * devicePixelRatio, a: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let n = 0;
+  (function f() { g.clearRect(0, 0, W, H); ps.forEach(p => { p.vy += .45 * devicePixelRatio; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else c.remove(); })();
+};
+
+/* ---- src/model.js ---- */
+/* ==========================================================
+   B 款科学模型：理想直流电源 + 完好导线 + 机械开关 + 简化灯泡
+   只比较亮灭。判定方法：
+   1) 导线、合上的开关、导电的连接片/材料把端点并成“节点”；
+   2) 灯是两个节点之间的负载，用节点电压法解出每盏灯两端有没有电压差；
+   3) “看原因”路径 = 与电池同处一个双连通分量的导通边（在某条正极→负极的简单回路上）。
+   电流沿整圈连续，不画成“走到灯泡就被用光”。
+   ========================================================== */
+"use strict";
+const Circuit = (function () {
+  const MATERIALS = {
+    metal: { name: '金属连接片', conducts: true },
+    copper: { name: '裸铜片', conducts: true },
+    foil: { name: '铝箔', conducts: true },
+    plastic: { name: '干燥塑料片', conducts: false },
+    rubber: { name: '干燥橡胶片', conducts: false }
+  };
+  const T = { battery: ['+', '-'], switch: ['a', 'b'], lamp: ['a', 'b'], link: ['a', 'b'], slot: ['a', 'b'], post: ['p'] };
+  const term = (d, t) => d + '.' + t;
+
+  /* 器件自身是否导通（作为导体边） */
+  function devConducts(d) {
+    if (d.type === 'switch') return !!d.closed;
+    if (d.type === 'link') return !d.faulty;
+    if (d.type === 'slot') return !!(d.material && MATERIALS[d.material] && MATERIALS[d.material].conducts);
+    return false;
+  }
+
+  function solve(c) {
+    const devs = c.devices, wires = (c.wires || []).concat(c.hidden || []);
+    const parent = {};
+    const find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    const uni = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[a] = b; };
+    devs.forEach(d => T[d.type].forEach(t => { parent[term(d.id, t)] = term(d.id, t); }));
+    wires.forEach(w => { if (parent[w.a] !== undefined && parent[w.b] !== undefined) uni(w.a, w.b); });
+    devs.forEach(d => { if (d.type !== 'lamp' && d.type !== 'battery' && d.type !== 'post' && devConducts(d)) uni(term(d.id, 'a'), term(d.id, 'b')); });
+    const bat = devs.find(d => d.type === 'battery');
+    const lamps = devs.filter(d => d.type === 'lamp');
+    const res = { lit: {}, short: false, bypass: [], source: false, nodeOf: x => find(x), active: new Set() };
+    lamps.forEach(l => { res.lit[l.id] = false; });
+    const P = bat ? find(term(bat.id, '+')) : null, Nn = bat ? find(term(bat.id, '-')) : null;
+    if (bat && P === Nn) res.short = true;
+    lamps.forEach(l => { if (find(term(l.id, 'a')) === find(term(l.id, 'b'))) res.bypass.push(l.id); });
+    if (!bat || bat.faulty || res.short) return res;
+    res.source = true;
+    // 节点电压：P=1，N=0，未知节点加极小漏电导防止奇异
+    const good = lamps.filter(l => !l.faulty);
+    const nodes = [...new Set(Object.keys(parent).map(find))].filter(n => n !== P && n !== Nn);
+    const idx = {}; nodes.forEach((n, i) => idx[n] = i);
+    const n = nodes.length, A = Array.from({ length: n }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i < n; i++) A[i][i] += 1e-9;
+    const V = k => k === P ? 1 : k === Nn ? 0 : null;
+    good.forEach(l => {
+      const a = find(term(l.id, 'a')), b = find(term(l.id, 'b')); if (a === b) return;
+      [[a, b], [b, a]].forEach(([x, y]) => {
+        if (idx[x] === undefined) return;
+        A[idx[x]][idx[x]] += 1;
+        if (idx[y] !== undefined) A[idx[x]][idx[y]] -= 1; else A[idx[x]][n] += V(y);
+      });
+    });
+    for (let i = 0; i < n; i++) {                     // 高斯消元
+      let pv = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[pv][i])) pv = r;
+      [A[i], A[pv]] = [A[pv], A[i]];
+      for (let r = 0; r < n; r++) { if (r === i || !A[r][i]) continue; const f = A[r][i] / A[i][i]; for (let k = i; k <= n; k++) A[r][k] -= f * A[i][k]; }
+    }
+    const volt = k => { const v = V(k); return v !== null ? v : A[idx[k]][n] / A[idx[k]][idx[k]]; };
+    good.forEach(l => { const a = find(term(l.id, 'a')), b = find(term(l.id, 'b')); if (a !== b && Math.abs(volt(a) - volt(b)) > 1e-6) res.lit[l.id] = true; });
+    res.active = activeEdges(c, res);
+    return res;
+  }
+
+  /* 找出在某条“正极→负极”简单回路上的边：加一条虚拟边 +↔−，取与它同属一个双连通分量的边 */
+  function activeEdges(c, res) {
+    const devs = c.devices, bat = devs.find(d => d.type === 'battery');
+    const edges = [];
+    (c.wires || []).forEach(w => edges.push({ id: 'w:' + w.id, u: w.a, v: w.b }));
+    (c.hidden || []).forEach(w => edges.push({ id: 'h:' + w.id, u: w.a, v: w.b }));
+    devs.forEach(d => {
+      if (d.type === 'lamp' && res.lit[d.id]) edges.push({ id: 'd:' + d.id, u: term(d.id, 'a'), v: term(d.id, 'b') });
+      else if (['switch', 'link', 'slot'].includes(d.type) && devConducts(d)) edges.push({ id: 'd:' + d.id, u: term(d.id, 'a'), v: term(d.id, 'b') });
+    });
+    edges.push({ id: 'virtual', u: term(bat.id, '-'), v: term(bat.id, '+') });
+    const adj = {}; edges.forEach((e, i) => { (adj[e.u] = adj[e.u] || []).push([e.v, i]); (adj[e.v] = adj[e.v] || []).push([e.u, i]); });
+    const disc = {}, low = {}; let time = 0; const stack = [], out = new Set(); const vi = edges.length - 1;
+    function dfs(u, pe) {
+      disc[u] = low[u] = ++time;
+      for (const [v, ei] of adj[u] || []) {
+        if (ei === pe) continue;
+        if (disc[v] === undefined) {
+          stack.push(ei); dfs(v, ei); low[u] = Math.min(low[u], low[v]);
+          if (low[v] >= disc[u]) { const comp = []; let x; do { x = stack.pop(); comp.push(x); } while (x !== ei); if (comp.includes(vi)) comp.forEach(k => out.add(edges[k].id)); }
+        } else if (disc[v] < disc[u]) { stack.push(ei); low[u] = Math.min(low[u], disc[v]); }
+      }
+    }
+    Object.keys(adj).forEach(u => { if (disc[u] === undefined) dfs(u, -1); });
+    out.delete('virtual');
+    return out;
+  }
+
+  /* 改动是否合法：不许让电池两极直接相连，也不许绕过灯泡（灯两端被导体连成一点） */
+  function check(c) {
+    const r = solve(c);
+    if (r.short) return { ok: false, why: 'short', msg: '这样会让电不经过灯，直接从电池一头回到另一头。这种接法很危险，已经帮你退回去了。' };
+    if (r.bypass.length) return { ok: false, why: 'bypass', msg: '这根线把灯的两头连在了一起，电会绕过灯走。已经帮你退回去了。' };
+    return { ok: true, res: r };
+  }
+
+  /* 从电池正极出发，顺着已经导通的部分走，找出断开的地方（“查一查”） */
+  function trace(c) {
+    const devs = c.devices, bat = devs.find(d => d.type === 'battery'); if (!bat) return null;
+    const wires = (c.wires || []).concat(c.hidden || []);
+    const adj = {}; const add = (a, b, via) => { (adj[a] = adj[a] || []).push([b, via]); (adj[b] = adj[b] || []).push([a, via]); };
+    wires.forEach(w => add(w.a, w.b, 'w:' + w.id));
+    devs.forEach(d => {
+      if (d.type === 'lamp' && !d.faulty) add(term(d.id, 'a'), term(d.id, 'b'), 'd:' + d.id);
+      else if (['switch', 'link', 'slot'].includes(d.type) && devConducts(d)) add(term(d.id, 'a'), term(d.id, 'b'), 'd:' + d.id);
+    });
+    const start = term(bat.id, '+'), goal = term(bat.id, '-');
+    const seen = new Set([start]), order = [start], via = new Set(); const q = [start];
+    while (q.length) { const u = q.shift(); for (const [v, e] of adj[u] || []) { if (u === goal) continue; via.add(e); if (!seen.has(v)) { seen.add(v); order.push(v); q.push(v); } } }
+    if (seen.has(goal)) return { complete: true, reached: [...seen], via: [...via] };
+    // 断点：走到的端点里，所在器件另一头没走到、或者本身没接线
+    let gap = null;
+    for (let i = order.length - 1; i >= 0 && !gap; i--) {
+      const t = order[i]; const [dId, tt] = t.split('.'); const d = devs.find(x => x.id === dId);
+      const deg = wires.filter(w => w.a === t || w.b === t).length;
+      if (d.type === 'switch' && !d.closed) gap = { term: t, kind: 'switch', dev: dId };
+      else if (d.type === 'slot' && !devConducts(d)) gap = { term: t, kind: 'slot', dev: dId };
+      else if (d.type === 'link' && d.faulty) gap = { term: t, kind: 'link', dev: dId };
+      else if (deg === 0 && t !== start) gap = { term: t, kind: 'loose', dev: dId };
+    }
+    return { complete: false, reached: [...seen], via: [...via], gap };
+  }
+
+  /* 两个电路状态之间改变了什么 */
+  function diff(a, b, names) {
+    const nm = names || {}; const ch = [];
+    b.devices.forEach(db => {
+      const da = a.devices.find(x => x.id === db.id); if (!da) return; const n = nm[db.id] || db.id;
+      if (db.type === 'switch' && !!da.closed !== !!db.closed) ch.push({ kind: 'switch', id: db.id, closed: !!db.closed, text: (db.closed ? '合上了' : '断开了') + n });
+      if (db.type === 'slot' && da.material !== db.material) ch.push({ kind: 'material', id: db.id, from: da.material, to: db.material, text: db.material ? '缺口里换成了' + MATERIALS[db.material].name : '取出了缺口里的' + (MATERIALS[da.material] || {}).name });
+      if ((da.part || '') !== (db.part || '')) ch.push({ kind: 'part', id: db.id, from: da.part || 'orig', to: db.part || 'orig', text: (db.part === 'spare' ? '换上了备用' : '装回了原来的') + n.replace(/^备用/, '') });
+    });
+    const sig = w => w.map(x => [x.a, x.b].sort().join('~')).sort().join('|');
+    if (sig(a.wires || []) !== sig(b.wires || [])) ch.push({ kind: 'wiring', text: '改了接线' });
+    return { changes: ch, text: ch.map(c => c.text).join('，') };
+  }
+  const wiringSig = c => (c.wires || []).map(x => [x.a, x.b].sort().join('~')).sort().join('|');
+  const litCode = (c, ids) => { const r = solve(c); return ids.map(i => r.lit[i] ? '1' : '0').join(''); };
+
+  return { MATERIALS, T, term, solve, check, trace, diff, wiringSig, litCode, devConducts };
+})();
+if (typeof module !== 'undefined') module.exports = Circuit;
+
+/* ---- src/art.js ---- */
+/* ==========================================================
+   B 款美术层（可整体替换）：工作台、器件外观、导线样式。
+   不含任何电路判定。器件坐标单位与接线板 viewBox（100×66）一致。
+   ========================================================== */
+"use strict";
+const ARTB = {
+  W: 100, H: 66,
+  wireColors: ['#ff5d5d', '#3d8bff', '#ffc233', '#2ec4a6', '#b072ff', '#ff8a3d', '#4dd0ff', '#ff6fae'],
+  matColor: { metal: '#c9d3df', copper: '#e08a4b', foil: '#e8edf3', plastic: '#7fc8ff', rubber: '#3b3f4a' },
+  /* 端点相对器件中心的位置 */
+  termPos(d, t) {
+    const o = { battery: { '+': [0, -13], '-': [0, 13] }, switch: { a: [-8, 0], b: [8, 0] }, lamp: { a: [-7, 6], b: [7, 6] }, link: { a: [-10, 0], b: [10, 0] }, slot: { a: [-10, 0], b: [10, 0] }, post: { p: [0, 0] } }[d.type][t];
+    return [d.x + o[0], d.y + o[1]];
+  },
+  defs() {
+    return `
+    <radialGradient id="bGlow"><stop offset="0" stop-color="#fff7d1" stop-opacity="1"/><stop offset=".35" stop-color="#ffd76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bBulbOn" cx=".45" cy=".4"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff1a8"/><stop offset="1" stop-color="#ffc94a"/></radialGradient>
+    <radialGradient id="bBulbOff" cx=".38" cy=".35"><stop offset="0" stop-color="#f4f7fb" stop-opacity=".9"/><stop offset=".6" stop-color="#bfc8d6" stop-opacity=".55"/><stop offset="1" stop-color="#8592a8" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="bBat" x1="0" x2="1"><stop offset="0" stop-color="#1b7f6d"/><stop offset=".45" stop-color="#2ec4a6"/><stop offset="1" stop-color="#157060"/></linearGradient>
+    <linearGradient id="bBatSpare" x1="0" x2="1"><stop offset="0" stop-color="#5a3fb0"/><stop offset=".45" stop-color="#8f74ff"/><stop offset="1" stop-color="#4b3596"/></linearGradient>
+    <linearGradient id="bMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset=".5" stop-color="#aab6c4"/><stop offset="1" stop-color="#7d8a9b"/></linearGradient>
+    <linearGradient id="bBrass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#c58a1c"/></linearGradient>
+    <pattern id="peg" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".38" fill="rgba(255,255,255,.07)"/></pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".35"/></filter>`;
+  },
+  board() {
+    const g = K.svg('g', { class: 'board-bg' });
+    g.appendChild(K.svg('rect', { x: .5, y: .5, width: 99, height: 65, rx: 4, fill: '#173042', stroke: '#0e1f2c', 'stroke-width': 1 }));
+    g.appendChild(K.svg('rect', { x: .5, y: .5, width: 99, height: 65, rx: 4, fill: 'url(#peg)' }));
+    return g;
+  },
+  label(x, y, text, color) { return K.svg('text', { x, y, 'font-size': 3.3, 'text-anchor': 'middle', fill: color || '#cfe6f2', 'font-weight': 800, class: 'dev-label' }, text); },
+  battery(d, o) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})` });
+    const spare = d.part === 'spare';
+    g.appendChild(K.svg('rect', { x: -6.5, y: -11, width: 13, height: 22, rx: 3, fill: spare ? 'url(#bBatSpare)' : 'url(#bBat)', stroke: '#0b3b33', 'stroke-width': .5 }));
+    g.appendChild(K.svg('rect', { x: -3, y: -13, width: 6, height: 2.4, rx: .8, fill: 'url(#bMetal)' }));
+    g.appendChild(K.svg('rect', { x: -6.5, y: 3, width: 13, height: 8, rx: 0, fill: 'rgba(0,0,0,.18)' }));
+    g.appendChild(K.svg('text', { x: 0, y: -4.2, 'font-size': 5.5, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 900 }, '+'));
+    g.appendChild(K.svg('text', { x: 0, y: 9.4, 'font-size': 5.5, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 900 }, '−'));
+    g.appendChild(K.svg('text', { x: 0, y: 2.1, 'font-size': 2.6, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.85)', 'font-weight': 800 }, spare ? '备用' : '电池'));
+    if (o && o.reveal && d.faulty) g.appendChild(ARTB.badX(0, 0));
+    return g;
+  },
+  switchDev(d, o) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})`, class: 'sw' + (d.closed ? ' on' : '') });
+    g.appendChild(K.svg('rect', { x: -10.5, y: -3.4, width: 21, height: 7.4, rx: 2.4, fill: '#24485e', stroke: '#0e2433', 'stroke-width': .5 }));
+    g.appendChild(K.svg('circle', { cx: -7.6, cy: 0, r: 1.6, fill: 'url(#bBrass)' }));
+    g.appendChild(K.svg('circle', { cx: 7.6, cy: 0, r: 1.6, fill: 'url(#bBrass)' }));
+    const ang = d.closed ? 0 : -32;
+    g.appendChild(K.svg('g', { transform: `translate(-7.6 0) rotate(${ang})`, class: 'lever' },
+      K.svg('rect', { x: 0, y: -1, width: 15.6, height: 2, rx: 1, fill: 'url(#bMetal)', stroke: '#5e6b7c', 'stroke-width': .3 }),
+      K.svg('rect', { x: 12.2, y: -2.3, width: 4.2, height: 4.6, rx: 1.4, fill: d.closed ? '#2ec4a6' : '#ff7a59' })));
+    g.appendChild(K.svg('text', { x: 0, y: 7.6, 'font-size': 2.7, 'text-anchor': 'middle', fill: d.closed ? '#9ff0dc' : '#ffc1ae', 'font-weight': 800 }, d.closed ? '合上' : '断开'));
+    return g;
+  },
+  lamp(d, lit, o) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})`, class: 'lamp' + (lit ? ' lit' : '') });
+    if (lit) g.appendChild(K.svg('circle', { cx: 0, cy: -3, r: 13, fill: 'url(#bGlow)', class: 'glow' }));
+    g.appendChild(K.svg('rect', { x: -8.5, y: 3.6, width: 17, height: 4.6, rx: 1.6, fill: '#24485e', stroke: '#0e2433', 'stroke-width': .5 }));
+    g.appendChild(K.svg('rect', { x: -3.4, y: .6, width: 6.8, height: 3.6, rx: .8, fill: 'url(#bMetal)' }));
+    g.appendChild(K.svg('circle', { cx: 0, cy: -4, r: 5.6, fill: lit ? 'url(#bBulbOn)' : 'url(#bBulbOff)', stroke: lit ? '#ffcf4d' : '#9aa6b8', 'stroke-width': .45 }));
+    g.appendChild(K.svg('path', { d: 'M-1.8 .6 L-1.2 -4 Q0 -6.2 1.2 -4 L1.8 .6', fill: 'none', stroke: lit ? '#ff9d1c' : '#6c7485', 'stroke-width': .5 }));
+    if (d.part === 'spare') g.appendChild(K.svg('text', { x: 0, y: -10.8, 'font-size': 2.4, 'text-anchor': 'middle', fill: '#c9b8ff', 'font-weight': 800 }, '备用'));
+    if (o && o.reveal && d.faulty) g.appendChild(ARTB.badX(0, -4));
+    return g;
+  },
+  linkDev(d, o) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})` });
+    g.appendChild(K.svg('rect', { x: -12, y: -3.6, width: 24, height: 7.2, rx: 2.4, fill: '#24485e', stroke: '#0e2433', 'stroke-width': .5 }));
+    g.appendChild(K.svg('rect', { x: -9.2, y: -1.3, width: 18.4, height: 2.6, rx: .9, fill: d.part === 'spare' ? '#c9b8ff' : 'url(#bMetal)', stroke: '#5e6b7c', 'stroke-width': .3 }));
+    if (o && o.reveal && d.faulty) { g.appendChild(K.svg('path', { d: 'M-.6 -1.6 L.8 -.2 L-.8 .4 L.6 1.7', fill: 'none', stroke: '#ff3b3b', 'stroke-width': .7 })); g.appendChild(ARTB.badX(0, -5.4)); }
+    return g;
+  },
+  slotDev(d, o) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})` });
+    g.appendChild(K.svg('rect', { x: -12, y: -4, width: 24, height: 8, rx: 2.4, fill: '#24485e', stroke: '#0e2433', 'stroke-width': .5 }));
+    g.appendChild(K.svg('rect', { x: -10, y: -2.4, width: 4, height: 4.8, rx: 1, fill: 'url(#bBrass)' }));
+    g.appendChild(K.svg('rect', { x: 6, y: -2.4, width: 4, height: 4.8, rx: 1, fill: 'url(#bBrass)' }));
+    if (d.material) {
+      const c = ARTB.matColor[d.material] || '#ccc';
+      g.appendChild(K.svg('rect', { x: -7.4, y: -1.6, width: 14.8, height: 3.2, rx: d.material === 'rubber' ? 1.4 : .6, fill: c, stroke: 'rgba(0,0,0,.35)', 'stroke-width': .3, opacity: d.material === 'plastic' ? .85 : 1 }));
+      if (d.material === 'foil') g.appendChild(K.svg('path', { d: 'M-6 0 l2 -1 l2 1.2 l2 -1 l2 1.1 l2 -1 l2 .9', fill: 'none', stroke: '#aab4c0', 'stroke-width': .3 }));
+    } else g.appendChild(K.svg('text', { x: 0, y: 1, 'font-size': 2.4, 'text-anchor': 'middle', fill: '#7fa3b8' }, '缺口'));
+    return g;
+  },
+  post(d) {
+    const g = K.svg('g', { transform: `translate(${d.x} ${d.y})` });
+    g.appendChild(K.svg('circle', { r: 3.2, fill: '#24485e', stroke: '#0e2433', 'stroke-width': .5 }));
+    return g;
+  },
+  badX(x, y) {
+    const g = K.svg('g', { transform: `translate(${x} ${y})` });
+    g.appendChild(K.svg('circle', { r: 2.6, fill: '#ff3b3b', stroke: '#fff', 'stroke-width': .5 }));
+    g.appendChild(K.svg('path', { d: 'M-1.1 -1.1 L1.1 1.1 M1.1 -1.1 L-1.1 1.1', stroke: '#fff', 'stroke-width': .6 }));
+    return g;
+  },
+  wirePath(a, b, i) {
+    const [x1, y1] = a, [x2, y2] = b; const dx = x2 - x1, dy = y2 - y1; const L = Math.hypot(dx, dy);
+    const sag = Math.min(9, 2 + L * .14) * (i % 2 ? 1 : -1) * .6;
+    const mx = (x1 + x2) / 2 - dy / L * sag, my = (y1 + y2) / 2 + dx / L * sag + Math.min(5, L * .08);
+    return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
+  }
+};
+
+/* ---- src/view.js ---- */
+/* ==========================================================
+   B 款视图层：接线板组件
+   接线：从一个接线柱拖到另一个；或者先点一个、再点另一个。
+   拆线：点一下导线，再点“拆下”。开关：点一下就拨动。
+   所有亮灭都来自 Circuit.solve；不合法的改动由 Circuit.check 拦下并退回。
+   ========================================================== */
+"use strict";
+const VIEWB = (function () {
+  const MAXW = 3;
+  function Board(cfg) {
+    const S = { c: K.clone(cfg.circuit), sel: null, selWire: null, explain: !!cfg.explain, trace: null, reveal: !!cfg.reveal };
+    const names = cfg.names || {};
+    const root = K.el('div', { class: 'boardbox' });
+    const svg = K.svg('svg', { class: 'board-svg', viewBox: `0 0 ${ARTB.W} ${ARTB.H}`, role: 'group', 'aria-label': cfg.label || '接线板' });
+    svg.innerHTML = `<defs>${ARTB.defs()}</defs>`;
+    const L = {}; ['bg', 'wires', 'flow', 'devs', 'box', 'terms', 'over'].forEach(n => { L[n] = K.svg('g', { class: 'L-' + n }); svg.appendChild(L[n]); });
+    L.bg.appendChild(ARTB.board());
+    root.appendChild(svg);
+    if (cfg.tag) root.appendChild(K.el('div', { class: 'pane-tag', text: cfg.tag }));
+    let res = Circuit.solve(S.c);
+    const dev = id => S.c.devices.find(d => d.id === id);
+    const tPos = t => { const [id, tt] = t.split('.'); return ARTB.termPos(dev(id), tt); };
+    const tName = t => { const [id, tt] = t.split('.'); const d = dev(id); const n = names[id] || id; return d.type === 'battery' ? n + (tt === '+' ? '正极' : '负极') : d.type === 'post' ? n : n + (tt === 'a' ? '左端' : '右端'); };
+    const degree = t => S.c.wires.filter(w => w.a === t || w.b === t).length;
+
+    function draw() {
+      res = Circuit.solve(S.c);
+      ['wires', 'flow', 'devs', 'box', 'terms', 'over'].forEach(n => K.clear(L[n]));
+      const hideWires = !!cfg.box && !S.reveal;
+      // 导线
+      if (!hideWires) S.c.wires.forEach((w, i) => {
+        const d = ARTB.wirePath(tPos(w.a), tPos(w.b), i), col = w.color || ARTB.wireColors[i % ARTB.wireColors.length];
+        const g = K.svg('g', { class: 'wire' + (S.selWire === w.id ? ' sel' : ''), 'data-wire': w.id });
+        g.appendChild(K.svg('path', { d, fill: 'none', stroke: 'rgba(0,0,0,.45)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+        g.appendChild(K.svg('path', { d, fill: 'none', stroke: col, 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
+        g.appendChild(K.svg('path', { d, fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .45, 'stroke-linecap': 'round', transform: 'translate(-.2 -.3)' }));
+        if (cfg.editWires) g.appendChild(K.svg('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 5, class: 'hit' }));
+        L.wires.appendChild(g);
+      });
+      if (!hideWires && cfg.box && S.reveal) (S.c.hidden || []).forEach((w, i) => {
+        const d = ARTB.wirePath(tPos(w.a), tPos(w.b), i);
+        L.wires.appendChild(K.svg('path', { d, fill: 'none', stroke: '#9fb4c8', 'stroke-width': 1.3, 'stroke-dasharray': '1.4 1', 'stroke-linecap': 'round' }));
+      });
+      // 看原因：通电的整圈一起亮（不画成走到灯就用光）
+      if (S.explain && !hideWires && res.source) {
+        S.c.wires.forEach((w, i) => { if (res.active.has('w:' + w.id)) L.flow.appendChild(K.svg('path', { d: ARTB.wirePath(tPos(w.a), tPos(w.b), i), fill: 'none', stroke: '#fff3a6', 'stroke-width': .8, 'stroke-dasharray': '1.2 1.6', class: 'flow', 'stroke-linecap': 'round' })); });
+        S.c.devices.forEach(d => { if (res.active.has('d:' + d.id)) { const [a, b] = [ARTB.termPos(d, Circuit.T[d.type][0]), ARTB.termPos(d, Circuit.T[d.type][1])]; L.flow.appendChild(K.svg('path', { d: `M${a[0]} ${a[1]} L${b[0]} ${b[1]}`, fill: 'none', stroke: '#fff3a6', 'stroke-width': .8, 'stroke-dasharray': '1.2 1.6', class: 'flow', opacity: .85 })); } });
+      }
+      // 器件
+      S.c.devices.forEach(d => {
+        let g;
+        if (d.type === 'battery') g = ARTB.battery(d, S); else if (d.type === 'switch') g = ARTB.switchDev(d, S);
+        else if (d.type === 'lamp') g = ARTB.lamp(d, res.lit[d.id], S); else if (d.type === 'link') g = ARTB.linkDev(d, S);
+        else if (d.type === 'slot') g = ARTB.slotDev(d, S); else g = ARTB.post(d);
+        const inBox = cfg.box && !S.reveal && !['switch', 'lamp'].includes(d.type);
+        if (inBox) return;
+        const wrap = K.svg('g', { class: 'dev dev-' + d.type, 'data-dev': d.id }); wrap.appendChild(g);
+        const lab = d.type === 'battery' ? null : d.type === 'post' ? null : ARTB.label(d.x, d.type === 'lamp' ? d.y + 12 : d.type === 'switch' ? d.y - 5.2 : d.y + 8, names[d.id] || d.id);
+        if (lab) wrap.appendChild(lab);
+        if (d.type === 'switch' && cfg.toggles && cfg.toggles.includes(d.id)) {
+          wrap.setAttribute('class', 'dev dev-switch tog'); wrap.setAttribute('tabindex', '0'); wrap.setAttribute('role', 'switch');
+          wrap.setAttribute('aria-checked', String(!!d.closed)); wrap.setAttribute('aria-label', (names[d.id] || '开关') + (d.closed ? '，合上' : '，断开') + '。按回车拨动');
+          wrap.insertBefore(K.svg('rect', { x: d.x - 12, y: d.y - 8, width: 24, height: 17, fill: 'transparent', class: 'hit' }), wrap.firstChild);
+        } else if (d.type === 'lamp') { wrap.setAttribute('role', 'img'); wrap.setAttribute('aria-label', (names[d.id] || '灯') + (res.lit[d.id] ? '亮着' : '灭着')); }
+        L.devs.appendChild(wrap);
+      });
+      // 暗盒
+      if (cfg.box && !S.reveal) {
+        const b = cfg.box;
+        L.box.appendChild(K.svg('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 4, fill: '#0d1a24', stroke: '#2b4a5e', 'stroke-width': .8 }));
+        L.box.appendChild(K.svg('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 4, fill: 'url(#peg)', opacity: .5 }));
+        L.box.appendChild(K.svg('text', { x: b.x + b.w / 2, y: b.y + b.h / 2 + 1, 'font-size': 3.4, 'text-anchor': 'middle', fill: '#5d7f93', 'font-weight': 800 }, '暗盒 · 里面怎么接看不见'));
+        // 把开关和灯画到盒盖上
+        [...L.devs.children].forEach(n => L.box.appendChild(n));
+      }
+      // 接线柱
+      if (cfg.editWires && !(cfg.box && !S.reveal)) S.c.devices.forEach(d => Circuit.T[d.type].forEach(t => {
+        const id = d.id + '.' + t, [x, y] = ARTB.termPos(d, t), full = degree(id) >= MAXW;
+        const g = K.svg('g', { class: 'term' + (S.sel === id ? ' sel' : '') + (full ? ' full' : ''), 'data-term': id, tabindex: '0', role: 'button', 'aria-label': tName(id) + `，已接 ${degree(id)} 根线` + (S.sel === id ? '，已选中，再选一个接线柱就能接上' : '') });
+        g.appendChild(K.svg('circle', { cx: x, cy: y, r: 6, fill: 'transparent', class: 'hit' }));
+        g.appendChild(K.svg('circle', { cx: x, cy: y, r: 1.9, fill: S.sel === id ? '#7ff0de' : '#ffd36b', stroke: '#5a3b00', 'stroke-width': .4, class: 'knob' }));
+        if (d.type === 'battery') g.appendChild(K.svg('text', { x: x + 4.3, y: y + 1, 'font-size': 2.6, fill: '#ffe7a8', 'font-weight': 900 }, t === '+' ? '正极' : '负极'));
+        L.terms.appendChild(g);
+      }));
+      // “查一查”高亮
+      if (S.trace) {
+        S.trace.reached.forEach(t => { const [x, y] = tPos(t); L.over.appendChild(K.svg('circle', { cx: x, cy: y, r: 2.6, fill: 'none', stroke: '#7ff0de', 'stroke-width': .6 })); });
+        if (S.trace.gap) { const [x, y] = tPos(S.trace.gap.term); L.over.appendChild(K.svg('circle', { cx: x, cy: y, r: 4.6, fill: 'none', stroke: '#ff5d5d', 'stroke-width': .9, class: 'pulse' })); }
+      }
+      if (drag && drag.to) { const [x, y] = tPos(drag.from); L.over.appendChild(K.svg('path', { d: `M${x} ${y} L${drag.to[0]} ${drag.to[1]}`, stroke: '#7ff0de', 'stroke-width': 1.2, 'stroke-dasharray': '1.5 1', fill: 'none', 'stroke-linecap': 'round' })); }
+    }
+
+    /* ---- 应用改动（统一校验） ---- */
+    function commit(next, info) {
+      const ck = Circuit.check(next);
+      if (!ck.ok) { K.Sound.play('err'); K.toast(ck.msg); cfg.onReject && cfg.onReject(ck); draw(); return false; }
+      const before = S.c; S.c = next; S.trace = null; draw();
+      cfg.onChange && cfg.onChange(S.c, Object.assign({ before }, info || {}));
+      return true;
+    }
+    function connect(a, b) {
+      if (a === b) return false;
+      const da = a.split('.')[0], db = b.split('.')[0];
+      if (da === db) { K.Sound.play('err'); K.toast('两头接在同一个零件上，没有用。'); return false; }
+      if (S.c.wires.some(w => (w.a === a && w.b === b) || (w.a === b && w.b === a))) { K.toast('这两个接线柱已经连着了。'); return false; }
+      if (degree(a) >= MAXW || degree(b) >= MAXW) { K.Sound.play('err'); K.toast('一个接线柱最多接 3 根线。'); return false; }
+      const next = K.clone(S.c); next.wires.push({ id: 'w' + K.uid(), a, b });
+      const ok = commit(next, { kind: 'connect', a, b });
+      if (ok) { K.Sound.play('snap'); K.announce(`接上了：${tName(a)} 到 ${tName(b)}`); }
+      return ok;
+    }
+    function removeWire(id) {
+      const next = K.clone(S.c); next.wires = next.wires.filter(w => w.id !== id); S.selWire = null;
+      if (commit(next, { kind: 'remove' })) { K.Sound.play('off'); K.announce('拆下了一根线'); cfg.onSelectWire && cfg.onSelectWire(null); }
+    }
+    function toggle(id) {
+      const next = K.clone(S.c); const d = next.devices.find(x => x.id === id); d.closed = !d.closed;
+      if (commit(next, { kind: 'switch', id, closed: d.closed })) K.Sound.play(d.closed ? 'on' : 'off');
+    }
+
+    /* ---- 指针交互 ---- */
+    let drag = null;
+    function svgPt(ev) { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const m = svg.getScreenCTM(); return m ? (q => [q.x, q.y])(p.matrixTransform(m.inverse())) : [0, 0]; }
+    function termAt(ev) { const el = document.elementFromPoint(ev.clientX, ev.clientY); const t = el && el.closest && el.closest('[data-term]'); return t ? t.getAttribute('data-term') : null; }
+    svg.addEventListener('pointerdown', ev => {
+      const t = ev.target.closest('[data-term]');
+      if (t && cfg.editWires) { drag = { from: t.getAttribute('data-term'), pid: ev.pointerId, x0: ev.clientX, y0: ev.clientY, to: null }; svg.setPointerCapture(ev.pointerId); ev.preventDefault(); return; }
+    });
+    svg.addEventListener('pointermove', ev => {
+      if (!drag || ev.pointerId !== drag.pid) return;
+      if (Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) > 6) { drag.to = svgPt(ev); draw(); }
+    });
+    svg.addEventListener('pointerup', ev => {
+      if (!drag || ev.pointerId !== drag.pid) return;
+      const d = drag; drag = null;
+      if (d.to) { const t = termAt(ev); draw(); if (t && t !== d.from) connect(d.from, t); else K.toast('松手的时候要落在另一个接线柱上。'); }
+      else pickTerm(d.from);
+    });
+    svg.addEventListener('pointercancel', () => { drag = null; draw(); });
+    svg.addEventListener('click', ev => {
+      const w = ev.target.closest('[data-wire]');
+      if (w && cfg.editWires) { S.selWire = S.selWire === w.getAttribute('data-wire') ? null : w.getAttribute('data-wire'); S.sel = null; draw(); cfg.onSelectWire && cfg.onSelectWire(S.selWire); return; }
+      const sw = ev.target.closest('.tog'); if (sw) { toggle(sw.getAttribute('data-dev')); return; }
+    });
+    function pickTerm(t) {
+      if (!S.sel) { S.sel = t; S.selWire = null; K.Sound.play('tap'); draw(); focusTerm(t); K.announce('选中了' + tName(t) + '，再选一个接线柱'); cfg.onSelectTerm && cfg.onSelectTerm(t); return; }
+      if (S.sel === t) { S.sel = null; draw(); focusTerm(t); cfg.onSelectTerm && cfg.onSelectTerm(null); return; }
+      const a = S.sel; S.sel = null; connect(a, t); focusTerm(t); cfg.onSelectTerm && cfg.onSelectTerm(null);
+    }
+    function focusTerm(t) { setTimeout(() => { const n = svg.querySelector(`[data-term="${t}"]`); if (n && document.activeElement && svg.contains(document.activeElement)) n.focus(); }, 0); }
+    svg.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') { if ((ev.key === 'Delete' || ev.key === 'Backspace') && S.selWire) removeWire(S.selWire); return; }
+      const t = ev.target.closest && ev.target.closest('[data-term]'); const sw = ev.target.closest && ev.target.closest('.tog');
+      if (t) { ev.preventDefault(); pickTerm(t.getAttribute('data-term')); }
+      else if (sw) { ev.preventDefault(); const id = sw.getAttribute('data-dev'); toggle(id); setTimeout(() => { const n = svg.querySelector(`[data-dev="${id}"]`); if (n) n.focus(); }, 0); }
+    });
+
+    function fit() {
+      const host = root.parentElement; if (!host) return;
+      const cs = getComputedStyle(host);
+      const aw = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      let ah = host.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      [...host.children].forEach(ch => { if (ch !== root && getComputedStyle(ch).position !== 'absolute') ah -= ch.offsetHeight + (parseFloat(cs.rowGap) || 0); });
+      if (!aw || ah <= 0) return;
+      const w = Math.max(140, Math.min(aw, ah * ARTB.W / ARTB.H));
+      root.style.width = w + 'px'; root.style.height = (w * ARTB.H / ARTB.W) + 'px';
+    }
+    const ro = new ResizeObserver(fit); setTimeout(() => { if (root.parentElement) ro.observe(root.parentElement); fit(); }, 0);
+    draw();
+    return {
+      el: root, svg,
+      get circuit() { return S.c; }, get result() { return res; }, get selWire() { return S.selWire; },
+      set(c, silent) { S.c = K.clone(c); S.trace = null; S.sel = null; S.selWire = null; draw(); if (!silent && cfg.onChange) cfg.onChange(S.c, {}); },
+      tryApply(next, info) { return commit(K.clone(next), info); },
+      connect, removeWire, toggle,
+      setExplain(b) { S.explain = b; draw(); }, setReveal(b) { S.reveal = b; draw(); },
+      showTrace(tr) { S.trace = tr; draw(); },
+      wireLabel(w) { return tName(w.a) + ' — ' + tName(w.b); },
+      destroy() { ro.disconnect(); }
+    };
+  }
+  /* 小缩略图：只画灯的亮灭（证据卡用） */
+  function lampsChip(code, labels) {
+    const s = K.el('span', { class: 'lampchip' });
+    code.split('').forEach((c, i) => s.appendChild(K.el('i', { class: c === '1' ? 'on' : '', title: labels[i] }, labels[i])));
+    return s;
+  }
+  return { Board, lampsChip };
+})();
+
+const DATA = {"product":{"id":"B","storeKey":"kidsci.B.circuit.v1","v":1,"title":"谁关了另一盏灯","sub":"电力实验室","version":"1.0.0"},"names":{"B":"电池","S":"开关","SL":"左开关","SR":"右开关","La":"灯","LL":"左灯","LR":"右灯","K":"连接片","J1":"分线柱","J2":"回线柱"},"boards":{"single":[{"id":"B","type":"battery","x":10,"y":33},{"id":"S","type":"switch","x":38,"y":14,"closed":true},{"id":"La","type":"lamp","x":74,"y":22},{"id":"K","type":"slot","x":46,"y":54,"material":"metal"}],"b1":[{"id":"B","type":"battery","x":10,"y":33},{"id":"S","type":"switch","x":38,"y":14,"closed":true},{"id":"La","type":"lamp","x":74,"y":22}],"b4":[{"id":"B","type":"battery","x":10,"y":33,"part":"orig"},{"id":"S","type":"switch","x":38,"y":14,"closed":true},{"id":"La","type":"lamp","x":74,"y":22,"part":"orig"},{"id":"K","type":"link","x":46,"y":54,"part":"orig"}],"double":[{"id":"B","type":"battery","x":10,"y":33},{"id":"J1","type":"post","x":25,"y":33},{"id":"SL","type":"switch","x":44,"y":16,"closed":true},{"id":"LL","type":"lamp","x":72,"y":13},{"id":"SR","type":"switch","x":44,"y":50,"closed":true},{"id":"LR","type":"lamp","x":72,"y":47},{"id":"J2","type":"post","x":92,"y":33}]},"wirings":{"singleLoop":[["B.+","S.a"],["S.b","La.a"],["La.b","K.b"],["K.a","B.-"]],"b1":[["B.+","S.a"],["S.b","La.a"]],"series":[["B.+","SL.a"],["SL.b","LL.a"],["LL.b","LR.b"],["LR.a","SR.b"],["SR.a","B.-"]],"parallel":[["B.+","J1.p"],["J1.p","SL.a"],["J1.p","SR.a"],["SL.b","LL.a"],["SR.b","LR.a"],["LL.b","J2.p"],["LR.b","J2.p"],["J2.p","B.-"]],"leftMaster":[["B.+","SL.a"],["SL.b","J1.p"],["J1.p","LL.a"],["J1.p","SR.a"],["SR.b","LR.a"],["LL.b","J2.p"],["LR.b","J2.p"],["J2.p","B.-"]],"rightMaster":[["B.+","SR.a"],["SR.b","J1.p"],["J1.p","LR.a"],["J1.p","SL.a"],["SL.b","LL.a"],["LL.b","J2.p"],["LR.b","J2.p"],["J2.p","B.-"]]},"home":{"question":"只关左灯，右灯能继续亮吗？","tip":"两盏灯都亮着。点一下左开关试试，还可以拨回去，再试另一个。"},"challenges":[{"id":"B1","title":"点亮第一盏灯","short":"连成一圈，再用开关控制","goal":"先让灯亮，再只拨开关，让灯灭一次、再亮一次","locks":["电池、开关、灯已经摆好","开关一开始是合上的"],"why":"这题研究两件事：灯要怎样才亮，开关在路上起什么作用。","guess":{"q":"灯已经接了一根线到开关，为什么还不亮？","opts":[["oneEnd","灯的另一头还没接回电池"],["switch","开关坏了"],["bulb","灯泡太小"]],"answer":"oneEnd"},"steps":["把灯的另一头接回电池，让灯亮","只拨开关，让灯灭","再拨开关，让灯重新亮"],"done":"连成一圈，灯就亮了。开关能让这条路断开，再接上。","parentQ":"为什么只接上灯的一头，灯不会亮？"},{"id":"B2","title":"谁能接通","short":"四种材料，一次换一件","goal":"把四件材料都测一遍，再按实际结果分成两组","locks":["开关合上","电池、灯和导线都是好的","每次只换缺口里的一件材料"],"why":"其他都不变，只换缺口里的材料，才知道是材料的原因。","samples":["copper","foil","plastic","rubber"],"done":"换回金属片，灯又亮了。刚才改变的是接在缺口里的材料。","parentQ":"家里还有哪些东西你觉得能接通？为什么不能直接拿家里的插座试？"},{"id":"B3","title":"两盏灯分开管","short":"想关哪盏就关哪盏","goal":"在同一种接法下，做到：只亮左灯、只亮右灯、两盏一起亮","locks":["电池、两盏灯、两个开关都是好的","可以拆线、重新接线"],"why":"器件不变，只研究线怎样接。","done":"现在各自有路可走。关掉左边，只断了左边那条路。","parentQ":"家里的灯为什么一盏坏了，别的灯还能亮？（只聊，不去碰家里的电线）","guess":{"q":"现在两盏灯共用一条路，关左开关两盏都灭。能不能改成“关左开关只灭左灯”？","opts":[["yes","能，改改接线就行"],["no","不能，两盏灯只要接在一起就会一起灭"],["bulb","要换成别的灯泡才行"]],"answer":"yes"}}],"cases":[{"id":"B4","title":"换了灯泡还不亮","tag":"探案一","story":"台灯不亮了。有人先换上了备用灯泡，还是一片黑。开关确认合上，触点也接牢了。已知电池、灯泡、回线连接片三样里恰好有一样内部坏了，外表看不出来。先别扔掉原来的灯——到底哪里坏了？","retestStory":"另一盏同样的台灯也不亮了。还是三样里恰好坏了一样，外表看不出来。这次是哪一样？","parts":[["B","电池"],["La","灯泡"],["K","回线连接片"]],"versions":{"main":{"faulty":"K"},"retest":{"faulty":"B"}},"inside":{"K":"连接片里面的金属断开了一道缝，外面看不出来。","B":"电池里面没电了，接线、外壳都正常。","La":"灯丝断了。"},"closing":"只换这一件就恢复了。把旧件放回去，刚才的问题又出现。","parentQ":"为什么一次只能换一件？如果两件一起换，会出什么问题？"},{"id":"B5","title":"谁关了另一盏灯","tag":"探案二","story":"值班记录写着：关了左灯，两盏全灭。有人说：“两盏灯一定接在同一条路上。”凭这一条记录就能确定吗？暗盒里的接法看不见，电池、灯泡和导线都是好的。","retestStory":"另一个暗盒的值班记录写着：关了右灯，两盏全灭。有人又说：“一定接在同一条路上。”这次你能查清吗？","cands":[["series","甲","两盏灯共用一条路"],["parallel","乙","两条独立的路"],["master","丙","一边的开关总控，另一边分控"]],"versions":{"main":{"wiring":"leftMaster","side":"L","given":"L","order":["series","parallel","master"]},"retest":{"wiring":"rightMaster","side":"R","given":"R","order":["master","series","parallel"]}},"closing":"两盏一起灭，不一定是同一条路。再关另一边试一次，就分清了。","parentQ":"只凭“两盏一起灭”这一条记录，还有哪种接法也说得通？"}],"parent":{"levels":[["简单电路","连接回路，用开关控制灯，测试几种材料能否接通。小学 3～4 年级科学涉及电路组成、形成条件、开关和材料导电性。"],["双灯与暗盒","家庭拓展推理：观察两次结果能多知道什么。正式连接和分析串联、并联是 7～9 年级内容，这里不考公式、术语和电路图画法。"],["安全边界","全部操作只在屏幕里完成，模型是低压电池电路。不引导孩子尝试家用电路、插座或拆电器。"]]}};
+/* ---- src/game.js ---- */
+/* ==========================================================
+   B 款：电力实验室《谁关了另一盏灯》——玩法与页面
+   亮灭全部来自 Circuit；画面来自 VIEWB / ARTB；内容来自 DATA。
+   ========================================================== */
+"use strict";
+(function () {
+  const D = DATA, N = D.names;
+  const DEF = { v: D.product.v, settings: { muted: false, reduceMotion: false }, lab: null, ch: {}, cases: {}, puzzle: null, last: null };
+  const store = K.makeStore(D.product.storeKey, DEF);
+  K.applySettings(store.data.settings);
+  const root = document.getElementById('app');
+  const router = K.Router(root, e => { if (['lab', 'challenge', 'case', 'puzzle'].includes(e.name)) { store.data.last = e; store.save(); } });
+  const APP = { store, router }; window.__APP = APP;
+
+  /* ---------------- 小工具 ---------------- */
+  function circ(board, wiring, over) {
+    const devices = K.clone(D.boards[board]);
+    if (over) devices.forEach(d => { if (over[d.id]) Object.assign(d, over[d.id]); });
+    const w = typeof wiring === 'string' ? D.wirings[wiring] : (wiring || []);
+    return { devices, wires: w.map((x, i) => ({ id: 'w' + i, a: x[0], b: x[1] })) };
+  }
+  const lampsOf = c => c.devices.filter(d => d.type === 'lamp').map(d => d.id);
+  const codeOf = c => Circuit.litCode(c, lampsOf(c));
+  const swOf = c => c.devices.filter(d => d.type === 'switch').map(d => d.closed ? '1' : '0').join('');
+  function lampText(c) {
+    const r = Circuit.solve(c); const ids = lampsOf(c);
+    if (ids.length === 1) return r.lit[ids[0]] ? '灯亮着' : '灯不亮';
+    const on = ids.filter(i => r.lit[i]);
+    return on.length === ids.length ? '两盏都亮' : on.length === 0 ? '两盏都灭' : `只有${N[on[0]]}亮`;
+  }
+  function explainChange(before, after, explain) {
+    const df = Circuit.diff(before, after, N); if (!df.changes.length) return null;
+    const rb = Circuit.solve(before), ra = Circuit.solve(after);
+    const ids = lampsOf(after); const changed = ids.filter(i => rb.lit[i] !== ra.lit[i]);
+    let out = changed.length ? (ids.length === 1 ? (ra.lit[ids[0]] ? '灯亮了' : '灯灭了') : (lampText(after) === '两盏都灭' ? '两盏灯都灭了' : lampText(after) === '两盏都亮' ? '两盏灯都亮了' : lampText(after))) : (ids.length === 1 ? '灯没有变化' : '两盏灯都没有变化');
+    let s = `你${df.text}，${out}。`;
+    if (explain) {
+      const k = df.changes[0].kind;
+      const why = k === 'switch' ? (changed.length > 1 ? '这个开关在两盏灯共同走的那段路上，一断开，两条路一起断。' : changed.length === 1 ? '这个开关只在这一盏灯的路上。' : '这个开关不在任何一盏灯必经的路上，或者路本来就是断的。')
+        : k === 'wiring' ? '接线变了，电能走的路也就变了。亮起来的灯，一定在一整圈连通的路上。'
+          : k === 'material' ? (Circuit.MATERIALS[df.changes[0].to] && Circuit.MATERIALS[df.changes[0].to].conducts ? '这件材料把缺口接通了，路连成了一圈。' : '这件材料没把缺口接通，路还是断的。')
+            : k === 'part' ? '换了一个零件，路上其他东西都没动。' : '';
+      if (why) s += `<br><span class="muted">看原因：${why}</span>`;
+    }
+    return s;
+  }
+  function lampReadouts(c) {
+    const r = Circuit.solve(c); const box = K.el('div', { class: 'readouts' });
+    lampsOf(c).forEach(i => box.appendChild(K.el('div', { class: 'readout' + (r.lit[i] ? ' hl' : ''), 'data-r': i }, K.el('b', { text: r.lit[i] ? '亮' : '灭' }), K.el('span', { text: N[i] }))));
+    c.devices.filter(d => d.type === 'switch').forEach(d => box.appendChild(K.el('div', { class: 'readout', 'data-r': d.id }, K.el('b', { text: d.closed ? '合' : '断' }), K.el('span', { text: N[d.id] }))));
+    return box;
+  }
+  function wireList(board, onRemove) {
+    const c = board.circuit; if (!c.wires.length) return null;
+    const box = K.el('div', { class: 'wirelist', role: 'group', 'aria-label': '已接的线（点一下拆下）' });
+    c.wires.forEach((w, i) => box.appendChild(K.el('button', { 'data-wireitem': w.id, 'aria-label': '拆下 ' + board.wireLabel(w), class: board.selWire === w.id ? 'sel' : '', onclick: () => { board.removeWire(w.id); onRemove && onRemove(); } },
+      K.el('i', { style: { background: ARTB.wireColors[i % ARTB.wireColors.length] } }), board.wireLabel(w), ' ✕')));
+    return box;
+  }
+  function screen(cls, ...kids) { return K.el('section', { class: 'screen ' + (cls || '') }, ...kids); }
+  function lockChips(list) { return K.el('div', { class: 'locks' }, list.map(t => K.el('span', { class: 'chip lock' }, '🔒 ' + t))); }
+  const BOX = { x: 2, y: 2, w: 96, h: 62 };
+
+  /* ======================= 首屏 ======================= */
+  router.add('home', () => {
+    const H = D.home; const badge = K.el('div', { class: 'badge-live', 'data-k': 'home-badge' });
+    let tries = 0;
+    const setBadge = c => { badge.textContent = '现在：' + lampText(c); };
+    const board = VIEWB.Board({ circuit: circ('double', 'series'), names: N, toggles: ['SL', 'SR'], tag: '点开关试试',
+      onChange: (c, info) => { setBadge(c); tries++; if (info.kind === 'switch' && !info.closed && codeOf(c) === '00' && tries < 3) K.toast('两盏都灭了！只关一边，为什么另一边也灭？'); } });
+    setBadge(board.circuit);
+    const last = store.data.last;
+    const lastLabel = last ? ({ lab: '自由实验台', challenge: '实验挑战', case: '案件', puzzle: '我来出一题' }[last.name] || '') : '';
+    const node = screen('home',
+      K.topbar({ title: D.product.title, sub: D.product.sub, app: APP }),
+      K.el('div', { class: 'hero' }, K.el('div', { class: 'q', text: H.question }), K.el('div', { class: 'tip', text: H.tip }), badge),
+      K.el('div', { class: 'stage' }, board.el),
+      K.el('div', { class: 'entry' },
+        K.el('button', { class: 'btn primary', 'data-k': 'go-play', onclick: () => router.go('play') }, '做实验', K.el('small', { text: '自由接线 · 3 个挑战' })),
+        K.el('button', { class: 'btn secondary', 'data-k': 'go-cases', onclick: () => router.go('cases') }, '查案子', K.el('small', { text: '2 个案件 · 各有复验' }))),
+      K.el('div', { class: 'links' },
+        last ? K.el('button', { class: 'btn small', 'data-k': 'continue', onclick: () => router.go(last.name, last.params) }, '▶ 继续上次：' + lastLabel) : null,
+        K.el('button', { class: 'btn small', 'data-k': 'go-puzzle', onclick: () => router.go('puzzle') }, '我来出一题'),
+        K.el('button', { class: 'btn small', 'data-k': 'go-progress', onclick: () => router.go('progress') }, '我的发现'),
+        K.el('button', { class: 'btn small', 'data-k': 'go-parent', onclick: () => router.go('parent') }, '家长看这里')));
+    return { node, cleanup: () => board.destroy() };
+  });
+
+  /* ======================= 做实验：目录 ======================= */
+  function menuArt(kind) {
+    const s = K.svg('svg', { viewBox: '-12 -12 24 24', width: 76, height: 76, 'aria-hidden': 'true' });
+    s.innerHTML = `<defs>${ARTB.defs()}</defs>`;
+    if (kind === 'case') { s.appendChild(K.svg('circle', { cx: -2, cy: -2, r: 6.5, fill: 'none', stroke: '#ffc233', 'stroke-width': 1.6 })); s.appendChild(K.svg('line', { x1: 3, y1: 3, x2: 9, y2: 9, stroke: '#ffc233', 'stroke-width': 2.2, 'stroke-linecap': 'round' })); }
+    else if (kind === 'mat') { ['metal', 'copper', 'plastic'].forEach((m, i) => s.appendChild(K.svg('rect', { x: -9, y: -8 + i * 6, width: 18, height: 4, rx: 1, fill: ARTB.matColor[m] }))); }
+    else if (kind === 'two') { s.appendChild(ARTB.lamp({ x: -5, y: 0 }, true)); s.appendChild(ARTB.lamp({ x: 5.5, y: 0 }, false)); }
+    else s.appendChild(ARTB.lamp({ x: 0, y: 1 }, kind !== 'off'));
+    return s;
+  }
+  router.add('play', () => {
+    const ch = store.data.ch;
+    const grid = K.el('div', { class: 'menu-grid' },
+      K.el('button', { class: 'mcard', 'data-k': 'open-lab', onclick: () => router.go('lab') }, K.el('div', { class: 'art' }, menuArt('two')),
+        K.el('div', {}, K.el('h3', { text: '自由实验台' }), K.el('p', { text: '单灯或双灯，随便接线、换材料、拨开关。' }))),
+      D.challenges.map((c, i) => K.el('button', { class: 'mcard', 'data-k': 'open-' + c.id, onclick: () => router.go('challenge', { id: c.id }) },
+        K.el('div', { class: 'art' }, menuArt(['one', 'mat', 'two'][i])),
+        K.el('div', {}, K.el('h3', { text: `挑战 ${i + 1}　${c.title}` }), K.el('p', { text: c.short })),
+        ch[c.id] && ch[c.id].done ? K.el('span', { class: 'chip ok state' }, '✓ 已发现') : null)));
+    return screen('', K.topbar({ title: '做实验', sub: '电力实验室', onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'menu-head' }, K.el('p', { text: '屏幕里的低压电池电路，随便接也不会有危险。真实的家用电不能这样试。' })),
+      K.el('div', { class: 'scroll grow' }, grid));
+  });
+
+  /* ======================= 自由实验台 ======================= */
+  const PRESETS = [['series', '一条路'], ['parallel', '两条独立的路'], ['leftMaster', '左总控'], ['rightMaster', '右总控'], ['empty', '空板']];
+  router.add('lab', () => {
+    const L = store.data.lab || (store.data.lab = { kind: 'double', c: circ('double', 'series'), explain: true, frozen: null });
+    const hist = K.History(); let msg = '接线、拨开关、换材料，看灯怎么变。拖动接线柱就能拉线，点导线可以拆下。', kind = 'info', peek = false;
+    let board = null; const stageEl = K.el('div', { class: 'stage' }); const dock = K.el('div', { class: 'dock panel' });
+    function mk() {
+      if (board) board.destroy(); K.clear(stageEl);
+      board = VIEWB.Board({ circuit: peek && L.frozen ? L.frozen : L.c, names: N, editWires: !peek, toggles: peek ? [] : L.c.devices.filter(d => d.type === 'switch').map(d => d.id), explain: L.explain, tag: peek ? '正在看：刚才' : '自由实验台',
+        onChange: (c, info) => { if (info.before) hist.push(info.before); msg = explainChange(info.before || c, c, L.explain) || msg; kind = 'info'; L.c = K.clone(c); store.save(); renderDock(); },
+        onSelectWire: () => renderDock(), onSelectTerm: t => { if (t) { msg = '选中了一个接线柱。再点另一个接线柱，就能接上一根线。'; kind = 'info'; renderDock(); } } });
+      stageEl.appendChild(board.el);
+    }
+    function apply(c, why) { hist.push(L.c); const b = L.c; L.c = K.clone(c); mk(); msg = why || explainChange(b, L.c, L.explain) || msg; store.save(); renderDock(); }
+    function renderDock() {
+      K.clear(dock);
+      dock.appendChild(K.sayBox(msg, kind));
+      dock.appendChild(lampReadouts(L.c));
+      if (L.frozen) dock.appendChild(K.el('div', { class: 'row' },
+        K.el('span', { class: 'chip info', 'data-k': 'compare' }, `刚才：${lampText(L.frozen)} → 现在：${lampText(L.c)}`),
+        K.el('button', { class: 'btn small', 'data-k': 'peek', onclick: () => { peek = !peek; mk(); renderDock(); } }, peek ? '看现在' : '看刚才'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'unfreeze', onclick: () => { L.frozen = null; peek = false; mk(); store.save(); renderDock(); } }, '清除定格')));
+      if (board.selWire) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'remove-wire', onclick: () => board.removeWire(board.selWire) }, '✂ 拆下选中的线'));
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        K.seg([['single', '单灯'], ['double', '双灯']], L.kind, v => { if (v === L.kind) return; L.kind = v; apply(v === 'single' ? circ('single', 'singleLoop') : circ('double', 'series'), v === 'single' ? '换成单灯装置：缺口里可以换不同的材料。' : '换成双灯装置：可以一键换成几种常见接法，也可以自己接。'); }, '装置'),
+        K.toggle('看原因', L.explain, b => { L.explain = b; board.setExplain(b); store.save(); renderDock(); }, { 'data-k': 'explain' })));
+      if (L.kind === 'double') dock.appendChild(K.el('div', { class: 'ctl-row' }, PRESETS.map(([w, t]) => K.el('button', { class: 'btn small', 'data-k': 'preset-' + w, onclick: () => apply(circ('double', w === 'empty' ? [] : w), w === 'empty' ? '拆掉了全部接线，自己从头接吧。' : `换成了“${t}”的接法。拨拨两个开关看看。`) }, t))));
+      else dock.appendChild(K.el('div', { class: 'matrow' }, [['metal'], ['copper'], ['foil'], ['plastic'], ['rubber'], [null]].map(([m]) => {
+        const cur = L.c.devices.find(d => d.id === 'K').material || null;
+        return K.el('button', { class: 'mat', 'aria-pressed': String(cur === m), 'data-k': 'mat-' + (m || 'none'), onclick: () => { const c = K.clone(L.c); c.devices.find(d => d.id === 'K').material = m; if (board.tryApply(c, { kind: 'material' })) { } } },
+          m ? K.el('span', { class: 'sw', style: { background: ARTB.matColor[m] } }) : K.el('span', { text: '—' }), m ? Circuit.MATERIALS[m].name : '空着');
+      })));
+      const wl = wireList(board); if (wl && !peek) dock.appendChild(K.el('details', {}, K.el('summary', { style: { fontWeight: 800, minHeight: '40px', cursor: 'pointer' }, text: `已接 ${L.c.wires.length} 根线（键盘也能拆）` }), wl));
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        K.el('button', { class: 'btn small', 'data-k': 'trace', onclick: () => { const tr = Circuit.trace(L.c); board.showTrace(tr); msg = tr.complete ? '从电池正极出发，能一路走回负极：这条路是通的。' : traceMsg(tr, L.c); kind = tr.complete ? 'ok' : 'warn'; renderDock(); } }, '🔍 查一查'),
+        K.el('button', { class: 'btn small', 'data-k': 'freeze', onclick: () => { L.frozen = K.clone(L.c); K.Sound.play('shot'); msg = '定格好了“刚才”。随便改，再点“看刚才”来回比。'; store.save(); renderDock(); } }, '📌 定格“刚才”'),
+        K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const p = hist.pop(); if (p) { L.c = p; mk(); msg = '撤销了一步。'; store.save(); renderDock(); } } }, '↩ 撤销'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'reset', onclick: () => apply(L.kind === 'single' ? circ('single', 'singleLoop') : circ('double', 'series'), '复位了。') }, '复位')));
+    }
+    mk(); renderDock();
+    const node = screen('', K.topbar({ title: '自由实验台', sub: '没有标准答案，随便试', onBack: () => router.back(), app: APP }), K.el('div', { class: 'work' }, stageEl, dock));
+    return { node, cleanup: () => board && board.destroy() };
+  });
+  function traceMsg(tr, c) {
+    if (!tr.gap) return '电从正极出发，走不回负极。看看哪里还没接上。';
+    const [id, t] = tr.gap.term.split('.'); const n = N[id] || id;
+    if (tr.gap.kind === 'switch') return `电从电池正极出发，走到${n}这里就没路了：${n}是断开的。`;
+    if (tr.gap.kind === 'slot') return '电从电池正极出发，走到缺口这里就没路了：缺口里的东西没接通。';
+    if (tr.gap.kind === 'link') return '电走到连接片这里就过不去了。';
+    return `电从电池正极出发，走到${n}${t === 'a' ? '左端' : t === 'b' ? '右端' : ''}就没路了：这一头还没接线。闪着红圈的地方就是缺口。`;
+  }
+
+  /* ======================= 挑战 B1–B3 ======================= */
+  router.add('challenge', p => {
+    const C = D.challenges.find(c => c.id === p.id);
+    const st = store.data.ch[C.id] || (store.data.ch[C.id] = { done: false, guess: null, tries: 0 });
+    const run = { steps: [false, false, false, false], tested: {}, groups: {}, achieved: {}, sig: null, sortedOK: false };
+    let start = C.id === 'B1' ? circ('b1', 'b1') : C.id === 'B2' ? circ('single', 'singleLoop', { K: { material: null } }) : circ('double', 'series');
+    let cur = K.clone(start); const hist = K.History();
+    let msg = C.goal, kind = 'info', explain = C.id === 'B3';
+    const stageEl = K.el('div', { class: 'stage' }); const dock = K.el('div', { class: 'dock panel' }); let board = null;
+    function mk() {
+      if (board) board.destroy(); K.clear(stageEl);
+      board = VIEWB.Board({ circuit: cur, names: N, editWires: C.id !== 'B2', toggles: C.id === 'B2' ? [] : cur.devices.filter(d => d.type === 'switch').map(d => d.id), explain,
+        onChange: (c, info) => { if (info.before) hist.push(info.before); const b = info.before || cur; cur = K.clone(c); afterChange(b, c, info); },
+        onSelectWire: () => renderDock(), onSelectTerm: t => { if (t && C.id === 'B1') { msg = '选中了。再点另一个接线柱，就能接上。'; renderDock(); } } });
+      stageEl.appendChild(board.el);
+    }
+    function afterChange(b, c, info) {
+      msg = explainChange(b, c, true) || msg; kind = 'info';
+      const lb = Circuit.solve(b).lit, la = Circuit.solve(c).lit;
+      if (C.id === 'B1') {
+        if (!run.steps[0] && la.La) { run.steps[0] = true; msg = '灯亮了！连成一圈，灯就亮。<br>下一步：只拨开关，让灯灭一次。'; kind = 'ok'; K.Sound.play('ok'); }
+        else if (run.steps[0] && !run.steps[1] && lb.La && !la.La) {
+          if (info.kind === 'switch') { run.steps[1] = true; msg = '开关一断，灯就灭了。最后：再拨开关，让灯重新亮。'; kind = 'ok'; K.Sound.play('ok'); }
+          else { msg = '拔线也能让灯灭，但这次要用开关来控制。把线接回去。'; kind = 'warn'; }
+        } else if (run.steps[1] && !run.steps[2] && !lb.La && la.La) {
+          if (info.kind === 'switch') { run.steps[2] = true; msg = '灯又亮了。三步都做到了，点“验证”吧。'; kind = 'ok'; K.Sound.play('ok'); }
+          else msg = '灯亮了，不过这次要用开关让它重新亮：先把开关断开，再合上。';
+        }
+      }
+      if (C.id === 'B3') {
+        const sig = Circuit.wiringSig(c);
+        if (sig !== run.sig) { if (run.sig !== null && Object.keys(run.achieved).length) { msg += '<br>接法改了，刚才做到的组合要在新接法下重新做一遍。'; } run.sig = sig; run.achieved = {}; }
+        const code = codeOf(c);
+        if (['10', '01', '11'].includes(code) && !run.achieved[code]) {
+          run.achieved[code] = true; K.Sound.play('ok');
+          const got = Object.keys(run.achieved);
+          const other = code === '10' ? '01' : code === '01' ? '10' : null;
+          if (other && !run.achieved[other]) { msg = '这次成功了，试试把任务换给另一边。'; kind = 'ok'; }
+          else if (got.length === 3) { msg = '同一种接法下，三种都做到了！点“验证”。'; kind = 'ok'; }
+          else { msg = `做到了“${{ '10': '只亮左灯', '01': '只亮右灯', '11': '两盏一起亮' }[code]}”。`; kind = 'ok'; }
+        }
+      }
+      if (C.id === 'B2') b2Track(b, c);
+      renderDock();
+    }
+    /* ---- B2 材料测试 ---- */
+    async function insert(m) {
+      if (m !== 'metal' && !run.tested.metal) { msg = '先用已知是好的金属连接片试一下，确认装置正常。'; kind = 'warn'; K.Sound.play('err'); renderDock(); return; }
+      if (m !== 'metal' && !run.tested[m]) {
+        const g = await K.modal({ title: '先猜一猜', body: `把<b>${Circuit.MATERIALS[m].name}</b>插进缺口，灯会亮吗？<br><span class="muted">猜错不扣分。</span>`, actions: [{ label: '会亮', value: 'on' }, { label: '不会亮', value: 'off' }, { label: '不猜，直接试', value: 'skip', primary: true }] });
+        if (g === null) return;
+        run.guess = run.guess || {}; run.guess[m] = g;
+      }
+      const c = K.clone(cur); c.devices.find(d => d.id === 'K').material = m; board.tryApply(c, { kind: 'material' });
+    }
+    function b2Track(b, c) {
+      const m = c.devices.find(d => d.id === 'K').material; if (!m) return;
+      const lit = !!Circuit.solve(c).lit.La;
+      const first = !run.tested[m]; run.tested[m] = { lit };
+      if (m === 'metal' && !run.steps[0]) { run.steps[0] = true; msg = '金属连接片插进去，灯亮了：装置是好的。现在一次换一件材料来测。'; kind = 'ok'; K.Sound.play('ok'); }
+      else if (m !== 'metal') {
+        const g = run.guess && run.guess[m];
+        msg = `${Circuit.MATERIALS[m].name}插进去，灯${lit ? '<b>亮了</b>' : '<b>没亮</b>'}。` + (g && g !== 'skip' && first ? ((g === 'on') === lit ? '和你猜的一样。' : '和你猜的不一样——所以要试。') : '');
+        kind = 'info';
+        if (C.samples.every(s => run.tested[s])) { run.steps[1] = true; msg += '<br>四件都测过了。把它们按实际结果分到两组里。'; }
+      } else if (run.sortedOK) { run.steps[3] = true; msg = C.done; kind = 'ok'; win(); }
+    }
+    function cycleGroup(m) {
+      if (!run.tested[m]) { msg = `${Circuit.MATERIALS[m].name}还没测过，先插进缺口试一试。`; kind = 'warn'; K.Sound.play('err'); renderDock(); return; }
+      const order = [undefined, 'on', 'off']; const i = order.indexOf(run.groups[m]); run.groups[m] = order[(i + 1) % 3]; K.Sound.play('tap'); renderDock();
+    }
+    function verify() {
+      st.tries++;
+      if (C.id === 'B1') {
+        if (run.steps.slice(0, 3).every(Boolean) && Circuit.solve(cur).lit.La) return win();
+        msg = !run.steps[0] ? '灯还没亮过。试试点“查一查”，找出路在哪里断开。' : !run.steps[1] ? '还差一步：只拨开关，让灯灭一次。' : !run.steps[2] ? '还差最后一步：再拨开关，让灯重新亮。' : '灯现在没亮，把开关合上再验证。';
+      } else if (C.id === 'B2') {
+        if (!C.samples.every(s => run.tested[s])) msg = '还有材料没测过：' + C.samples.filter(s => !run.tested[s]).map(s => Circuit.MATERIALS[s].name).join('、') + '。';
+        else {
+          const wrong = C.samples.find(s => run.groups[s] !== (run.tested[s].lit ? 'on' : 'off'));
+          if (wrong) msg = run.groups[wrong] ? `${Circuit.MATERIALS[wrong].name}放错了组：刚才它插进去时，灯${run.tested[wrong].lit ? '亮了' : '没亮'}。点它可以换组。` : `${Circuit.MATERIALS[wrong].name}还没分组。`;
+          else { run.sortedOK = true; run.steps[2] = true; msg = '分得对！最后一步：把金属连接片换回去。'; kind = 'ok'; K.Sound.play('ok'); renderDock(); return; }
+        }
+      } else if (C.id === 'B3') {
+        const got = Object.keys(run.achieved);
+        if (got.length === 3) return win();
+        const single = run.achieved['10'] || run.achieved['01'];
+        msg = (got.length ? `这种接法下已经做到：${got.map(c => ({ '10': '只亮左灯', '01': '只亮右灯', '11': '两盏一起亮' }[c])).join('、')}。还差：${['10', '01', '11'].filter(c => !run.achieved[c]).map(c => ({ '10': '只亮左灯', '01': '只亮右灯', '11': '两盏一起亮' }[c])).join('、')}。` : '同一种接法下，要做到只亮左灯、只亮右灯、两盏一起亮。')
+          + (single ? '' : '<br>现在的接法关一边就两盏都灭，试试改接线。');
+      }
+      kind = 'bad'; K.Sound.play('err'); store.save(); renderDock();
+    }
+    function win() {
+      st.done = true; st.at = K.now();
+      st.discovery = { text: C.done, c: K.clone(cur), tested: C.id === 'B2' ? K.clone(run.tested) : null, achieved: C.id === 'B3' ? Object.keys(run.achieved) : null };
+      store.save(); K.Sound.play('win'); K.confetti();
+      K.modal({ title: '🎉 挑战完成：' + C.title, body: K.el('div', {}, K.el('p', { html: '<b>' + C.done + '</b>' }), K.el('div', { class: 'parent-q', text: '家长可以追问：' + C.parentQ })), actions: [{ label: '再玩一次', value: 'again' }, { label: '回到目录', value: 'menu', primary: true }] })
+        .then(v => { if (v === 'again') router.go('challenge', { id: C.id }, { replace: true }); else if (v === 'menu') router.back(); });
+      renderDock();
+    }
+    function renderDock() {
+      K.clear(dock);
+      dock.appendChild(K.el('div', { class: 'goal' }, K.el('span', { class: 'gi', text: '🎯' }), K.el('span', { text: C.goal })));
+      dock.appendChild(lockChips(C.locks));
+      dock.appendChild(K.sayBox(msg, kind));
+      dock.appendChild(lampReadouts(cur));
+      if (C.id === 'B1') dock.appendChild(K.el('ol', { class: 'steps-list' }, C.steps.map((t, i) => K.el('li', { class: run.steps[i] ? 'done' : '' }, K.el('i', { text: run.steps[i] ? '✓' : String(i + 1) }), t))));
+      if (C.id === 'B3') dock.appendChild(K.el('ol', { class: 'steps-list' }, [['10', '只亮左灯'], ['01', '只亮右灯'], ['11', '两盏一起亮']].map(([c, t]) => K.el('li', { class: run.achieved[c] ? 'done' : '' }, K.el('i', { text: run.achieved[c] ? '✓' : '○' }), t + '（同一种接法下）'))));
+      if (C.id === 'B2') {
+        dock.appendChild(K.el('div', { class: 'muted', style: { fontSize: '13px', fontWeight: 700 }, text: '点一件材料，插进缺口：' }));
+        const m0 = cur.devices.find(d => d.id === 'K').material;
+        dock.appendChild(K.el('div', { class: 'matrow' }, ['metal'].concat(C.samples).map(m => K.el('button', { class: 'mat' + (run.tested[m] ? ' tested' : ''), 'data-res': run.tested[m] ? (run.tested[m].lit ? '测过：亮' : '测过：没亮') : '', 'aria-pressed': String(m0 === m), 'data-k': 'mat-' + m, onclick: () => insert(m) },
+          K.el('span', { class: 'sw', style: { background: ARTB.matColor[m] } }), Circuit.MATERIALS[m].name + (m === 'metal' ? '（已知是好的）' : '')))));
+        dock.appendChild(K.el('div', { class: 'bins' }, [['on', '这次灯亮了'], ['off', '这次灯没亮']].map(([g, t]) => K.el('div', { class: 'bin', 'data-k': 'bin-' + g }, K.el('h4', { text: (g === 'on' ? '💡 ' : '⚫ ') + t }),
+          K.el('div', { class: 'chips' }, C.samples.filter(s => run.groups[s] === g).map(s => K.el('button', { class: 'chip', 'data-k': 'grp-' + s, onclick: () => cycleGroup(s) }, Circuit.MATERIALS[s].name, ' ⇄')))))));
+        const un = C.samples.filter(s => !run.groups[s]);
+        if (un.length) dock.appendChild(K.el('div', { class: 'row' }, K.el('span', { class: 'muted', style: { fontSize: '13px' }, text: '点一下放进左组，再点放进右组：' }), un.map(s => K.el('button', { class: 'chip' + (run.tested[s] ? '' : ' lock'), 'data-k': 'grp-' + s, 'aria-disabled': run.tested[s] ? null : 'true', onclick: () => cycleGroup(s) }, Circuit.MATERIALS[s].name + (run.tested[s] ? '' : '（先测）')))));
+      }
+      if (board && board.selWire) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'remove-wire', onclick: () => board.removeWire(board.selWire) }, '✂ 拆下选中的线'));
+      if (C.id !== 'B2') { const wl = wireList(board); if (wl) dock.appendChild(K.el('details', {}, K.el('summary', { style: { fontWeight: 800, minHeight: '40px', cursor: 'pointer' }, text: `已接 ${cur.wires.length} 根线（点一根拆下）` }), wl)); }
+      dock.appendChild(K.el('div', { class: 'ctl-row' },
+        C.id === 'B1' ? K.el('button', { class: 'btn small', 'data-k': 'trace', onclick: () => { const tr = Circuit.trace(cur); board.showTrace(tr); msg = tr.complete ? '路是通的：从电池正极能一路走回负极。' : traceMsg(tr, cur); kind = tr.complete ? 'ok' : 'warn'; renderDock(); } }, '🔍 查一查') : null,
+        C.id === 'B3' ? K.toggle('看原因', explain, b => { explain = b; board.setExplain(b); }, { 'data-k': 'explain' }) : null,
+        C.id === 'B3' ? K.el('button', { class: 'btn small', 'data-k': 'empty-board', onclick: () => { hist.push(cur); const b = cur; cur = circ('double', []); mk(); afterChange(b, cur, { kind: 'wiring' }); } }, '换一块空接线板') : null,
+        K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { const b = cur; cur = pr; mk(); afterChange(b, cur, { kind: 'undo' }); } } }, '↩ 撤销'),
+        K.el('button', { class: 'btn small ghost', 'data-k': 'reset', onclick: () => { hist.push(cur); cur = K.clone(start); Object.assign(run, { steps: [false, false, false, false], tested: {}, groups: {}, achieved: {}, sig: null, sortedOK: false }); mk(); msg = '回到开始。' + C.goal; kind = 'info'; renderDock(); } }, '任务复位')));
+      dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'verify', onclick: verify }, '✓ 验证'));
+    }
+    mk(); run.sig = Circuit.wiringSig(cur); renderDock();
+    const node = screen('', K.topbar({ title: C.title, sub: '实验挑战 · ' + C.id, onBack: () => router.back(), app: APP }), K.el('div', { class: 'work' }, stageEl, dock));
+    if (C.guess && !st.guess && !st.skipGuess) setTimeout(() => {
+      K.modal({ title: '先猜一猜', body: C.guess.q + '<br><span class="muted">猜错不扣分，也可以直接试。</span>', actions: C.guess.opts.map(o => ({ label: o[1], value: o[0] })).concat([{ label: '先不猜，直接试', value: 'skip', primary: true }]) })
+        .then(v => { if (v === 'skip' || !v) st.skipGuess = true; else { st.guess = v; msg = `你猜“${C.guess.opts.find(o => o[0] === v)[1]}”。动手试试看！`; renderDock(); } store.save(); });
+    }, 60);
+    return { node, cleanup: () => board && board.destroy() };
+  });
+
+  /* ======================= 查案子：目录 ======================= */
+  function caseState(id, ver) {
+    const c = store.data.cases[id] || (store.data.cases[id] = {});
+    return c[ver] || (c[ver] = { step: 0, maxStep: 0, hyp: null, choice: null, side: null, cards: [], sel: [], closed: false, fb: null, helps: 0, repaired: false });
+  }
+  router.add('cases', () => {
+    const grid = K.el('div', { class: 'menu-grid' });
+    D.cases.forEach(c => {
+      const m = caseState(c.id, 'main'), r = caseState(c.id, 'retest');
+      grid.appendChild(K.el('button', { class: 'mcard case', 'data-k': 'open-' + c.id, onclick: () => router.go('case', { id: c.id, ver: 'main' }) },
+        K.el('div', { class: 'art' }, menuArt('case')), K.el('div', {}, K.el('h3', { text: `${c.tag}　${c.title}` }), K.el('p', { text: c.story.slice(0, 36) + '……' })),
+        m.closed ? K.el('span', { class: 'chip ok state' }, '✓ 已结案') : m.step > 0 ? K.el('span', { class: 'chip info state' }, '调查中') : null));
+      grid.appendChild(K.el('button', { class: 'mcard case' + (m.closed ? '' : ' locked'), 'data-k': 'open-' + c.id + '-retest', onclick: () => m.closed ? router.go('case', { id: c.id, ver: 'retest' }) : K.toast('先把主案结案，复验才会出现') },
+        K.el('div', { class: 'art' }, menuArt('case')), K.el('div', {}, K.el('h3', { text: `${c.title} · 复验` }), K.el('p', { text: m.closed ? '换了一个关键条件，照抄上次的答案就不灵了。' : '主案结案后开放' })),
+        r.closed ? K.el('span', { class: 'chip ok state' }, '✓ 已结案') : null));
+    });
+    return screen('', K.topbar({ title: '查案子', sub: '自己动手取证', onBack: () => router.back(), app: APP }),
+      K.el('div', { class: 'menu-head' }, K.el('p', { text: '每个案子都要你亲手测试、留下记录，再用记录说话。' })), K.el('div', { class: 'scroll grow' }, grid));
+  });
+
+  const STEPS = [{ id: 'scene', label: '现场' }, { id: 'guess', label: '猜想' }, { id: 'probe', label: '取证' }, { id: 'check', label: '核对' }, { id: 'fix', label: '修好' }, { id: 'close', label: '结案' }];
+
+  /* ======================= 案件通用外壳 ======================= */
+  router.add('case', p => {
+    const c = D.cases.find(x => x.id === p.id), v = p.ver || 'main', cs = caseState(c.id, v);
+    const node = screen('case-screen');
+    const top = K.topbar({ title: `${c.title}${v === 'retest' ? ' · 复验' : ''}`, sub: c.tag + (v === 'retest' ? ' · 换了一个条件' : ''), onBack: () => router.back(), app: APP });
+    node.append(top); let nav = null; const body = K.el('div', { class: 'work' }); node.append(body);
+    const ctx = { c, v, cs, body, setStep, render, say: null };
+    let cleanup = null;
+    function setStep(i) { cs.step = i; cs.maxStep = Math.max(cs.maxStep, i); store.save(); render(); }
+    function render() {
+      if (cleanup) { cleanup(); cleanup = null; }
+      K.clear(body); if (nav) nav.remove();
+      const done = cs.closed ? 5 : Math.min(cs.maxStep, 5) - 1;
+      nav = K.stepper(STEPS, cs.step, done, i => { if (i >= 4 && !cs.solved) return; if (i === 5 && !cs.closed) return; setStep(i); });
+      top.after(nav);
+      cleanup = (c.id === 'B4' ? B4 : B5)(ctx) || null;
+    }
+    render();
+    return { node, cleanup: () => cleanup && cleanup() };
+  });
+  function restartBtn(ctx) {
+    const { c, v, cs } = ctx; if (!(cs.maxStep > 0)) return null;
+    return K.el('button', { class: 'btn ghost block', style: { color: 'var(--top-ink)' }, 'data-k': 'restart-case', onclick: async () => { if (!await K.confirm('重开这个案子？', '这个版本的记录、选择和进度都会清空，另一个版本不受影响。', '重开')) return; delete store.data.cases[c.id][v]; store.save(); router.go('case', { id: c.id, ver: v }, { replace: true }); } }, '重开这个案子');
+  }
+  function pane() { const p = K.el('div', { class: 'scroll grow', style: { padding: '0 14px 20px' } }); const col = K.el('div', { style: { maxWidth: '760px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' } }); p.appendChild(col); return [p, col]; }
+  function hypButtons(cs, key, list) {
+    return K.el('div', { class: 'hyps', role: 'group' }, list.map(([id, b, t]) => K.el('button', { class: 'hyp', 'aria-pressed': String(cs[key] === id), 'data-k': key + '-' + id, onclick: ev => { cs[key] = cs[key] === id ? null : id; store.save(); K.Sound.play('tap'); ev.currentTarget.parentElement.querySelectorAll('.hyp').forEach(h => h.setAttribute('aria-pressed', String(h.getAttribute('data-k') === key + '-' + cs[key]))); } },
+      K.el('span', { class: 'badge', text: b }), K.el('span', { text: t }))));
+  }
+  function caseCard(cs, cd, selectable, label) {
+    const sel = cs.sel.includes(cd.id);
+    return K.el(selectable ? 'button' : 'div', { class: 'ecard b' + (sel ? ' sel' : ''), 'data-card': cd.id, 'aria-pressed': selectable ? String(sel) : null,
+      onclick: selectable ? ev => { const on = !cs.sel.includes(cd.id); cs.sel = on ? cs.sel.concat(cd.id) : cs.sel.filter(x => x !== cd.id); ev.currentTarget.classList.toggle('sel', on); ev.currentTarget.setAttribute('aria-pressed', String(on)); K.Sound.play('tap'); store.save(); } : null },
+      K.el('span', { class: 'check', text: '✓' }), K.el('div', { class: 'tag' }, K.el('span', { text: label }), K.el('span', { text: '记录' })),
+      K.el('div', { class: 'row2' }, K.el('span', { html: cd.text }), VIEWB.lampsChip(cd.code, cd.labels)));
+  }
+
+  /* ======================= B4 换了灯泡还不亮 ======================= */
+  function B4(ctx) {
+    const { c, v, cs, body, setStep } = ctx; const V = c.versions[v];
+    const partName = id => c.parts.find(x => x[0] === id)[1];
+    const original = () => circ('b4', 'singleLoop', { [V.faulty]: { faulty: true } });
+    const withSpare = id => { const cc = original(); const d = cc.devices.find(x => x.id === id); d.part = 'spare'; d.faulty = false; return cc; };
+    let msg = '', kind = 'info';
+    if (cs.step === 0) {
+      const [pn, col] = pane();
+      col.append(K.el('div', { class: 'story' }, K.el('div', { class: 'who', text: c.tag + (v === 'retest' ? ' · 复验' : '') }), K.el('p', { style: { fontSize: '16.5px', margin: 0 }, text: v === 'retest' ? c.retestStory : c.story })),
+        K.el('div', { class: 'recbox', 'data-k': 'record' }, K.el('h3', { text: '📋 已知情况' }),
+          K.el('div', { class: 'rec-row' }, K.el('span', { text: '原装置，开关合上' }), VIEWB.lampsChip(codeOf(original()), ['灯'])),
+          K.el('div', { class: 'rec-row' }, K.el('span', { text: '有人只换上了备用灯泡' }), VIEWB.lampsChip(codeOf(withSpare('La')), ['灯'])),
+          K.el('p', { class: 'muted', style: { color: '#9fc3d6', fontSize: '13px', margin: '6px 0 0' }, text: '备用的电池、灯泡、连接片都是好的。' })),
+        K.el('button', { class: 'btn primary block', 'data-k': 'start', onclick: () => setStep(cs.maxStep > 0 && !cs.closed ? Math.min(cs.maxStep, 3) : 1) }, cs.maxStep > 0 && !cs.closed ? '继续调查 →' : '开始调查 →'), restartBtn(ctx));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 1) {
+      const [pn, col] = pane();
+      col.append(K.el('h2', { style: { color: 'var(--top-ink)' }, text: '你觉得哪一样坏了？' }), K.el('p', { style: { color: '#bfe3f2' }, text: '先选一个也可以，之后能改。选对也不会直接过关——要靠测试记录。' }),
+        hypButtons(cs, 'hyp', c.parts.map(([id, n], i) => [id, '甲乙丙'[i], n])), K.el('button', { class: 'btn primary block', 'data-k': 'to-probe', onclick: () => setStep(2) }, '去测试台 →'));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 2 || cs.step === 4) {
+      const fixing = cs.step === 4;
+      let curC = fixing ? (cs.fixC || original()) : (cs.testC || original()); const installed = () => (curC.devices.find(d => d.part === 'spare') || {}).id || null;
+      const stageEl = K.el('div', { class: 'stage' }); const dock = K.el('div', { class: 'dock panel' });
+      let board = null; let sawOff = !!cs.fixSawOff;
+      function mk() { if (board) board.destroy(); K.clear(stageEl); board = VIEWB.Board({ circuit: curC, names: N, toggles: fixing && cs.fixPart ? ['S'] : [], tag: fixing ? '修理台' : '测试台（零件内部看不见）', onChange: (cc, info) => { curC = K.clone(cc); if (fixing) { cs.fixC = curC; onFixToggle(info); } } }); stageEl.appendChild(board.el); }
+      function swap(id) {
+        const prev = installed();
+        if (fixing) { curC = withSpare(id); cs.fixPart = id; cs.fixC = curC; cs.fixSawOff = false; sawOff = false; msg = `正式换上了备用${partName(id)}。现在拨一次开关复测：先断开，再合上。`; kind = 'info'; K.Sound.play('snap'); store.save(); mk(); renderDock(); return; }
+        if (prev === id) { curC = original(); msg = `装回了原来的${partName(id)}。`; }
+        else { curC = withSpare(id); msg = (prev ? `先把备用${partName(prev)}换回原来的，再` : '') + `只换上备用${partName(id)}：灯${Circuit.solve(curC).lit.La ? '<b>亮了</b>' : '<b>还是不亮</b>'}。要留下证据就点“📷 记下这次”。`; }
+        kind = 'info'; K.Sound.play('snap'); cs.testC = curC; store.save(); mk(); renderDock();
+      }
+      function onFixToggle(info) {
+        const lit = Circuit.solve(curC).lit.La;
+        if (info.kind === 'switch' && !info.closed) { sawOff = true; cs.fixSawOff = true; msg = '断开了，灯灭。再合上看看。'; }
+        else if (info.kind === 'switch' && info.closed && sawOff && lit) {
+          if (cs.fixPart === V.faulty) { cs.repaired = true; msg = '合上开关，灯亮了：修好了！'; kind = 'ok'; K.Sound.play('win'); }
+          else { msg = `合上开关，灯还是不亮。换上备用${partName(cs.fixPart)}没有修好，再想想记录。`; kind = 'bad'; }
+        } else if (info.kind === 'switch' && info.closed && !lit) { msg = `合上开关，灯还是不亮。换上备用${partName(cs.fixPart)}没有修好。`; kind = 'bad'; }
+        store.save(); renderDock();
+      }
+      function record() {
+        const ins = installed(); const lit = !!Circuit.solve(curC).lit.La;
+        const text = ins ? `只换备用${partName(ins)}` : '原装置，什么都没换';
+        if (cs.cards.some(x => x.part === ins && x.lit === lit)) { msg = '这条记录已经有了。'; kind = 'warn'; renderDock(); return; }
+        cs.cards.push(Object.freeze({ id: 'c' + K.uid(), caseId: c.id, version: v, part: ins, lit, text, code: lit ? '1' : '0', labels: ['灯'], at: K.now(), circuit: K.clone(curC) }));
+        K.Sound.play('shot'); msg = `记下了：${text} → 灯${lit ? '亮' : '不亮'}。`; kind = 'ok'; store.save(); renderDock();
+      }
+      function renderDock() {
+        K.clear(dock);
+        if (fixing) {
+          dock.appendChild(K.sayBox(msg || '把坏的零件换成备用的，然后拨一次开关复测：先断开、再合上，灯亮了才算修好。', kind));
+          dock.appendChild(lampReadouts(curC));
+          dock.appendChild(K.el('div', { class: 'ctl-row' }, c.parts.map(([id, n]) => K.el('button', { class: 'btn small' + (cs.fixPart === id ? ' primary' : ''), 'data-k': 'fix-' + id, onclick: () => swap(id) }, (cs.fixPart === id ? '✓ 已换上备用' : '正式换上备用') + n))));
+          dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'finish-fix', disabled: cs.repaired ? null : true, onclick: () => { cs.closed = true; cs.closedAt = K.now(); K.Sound.play('win'); K.confetti(); setStep(5); } }, cs.repaired ? '结案 →' : '修好并复测后才能结案'));
+          return;
+        }
+        const ins = installed(); const lampDone = cs.cards.some(x => x.part === 'La');
+        dock.appendChild(K.sayBox(msg || (lampDone ? '每次只换上一件备用零件，看灯亮不亮，再记下来。' : '先自己重做一遍：只换上备用灯泡，看看是不是还不亮。'), kind));
+        dock.appendChild(lampReadouts(curC));
+        dock.appendChild(K.el('div', { class: 'ctl-row' }, c.parts.map(([id, n]) => {
+          const locked = !lampDone && id !== 'La';
+          return K.el('button', { class: 'btn small' + (ins === id ? ' secondary' : ''), 'data-k': 'swap-' + id, 'aria-disabled': locked ? 'true' : null, onclick: () => locked ? (msg = '先自己重做“只换灯泡”的测试。', kind = 'warn', K.Sound.play('err'), renderDock()) : swap(id) }, ins === id ? `↩ 装回原来的${n}` : `换上备用${n}`);
+        })));
+        dock.appendChild(K.el('div', { class: 'muted', style: { fontSize: '12.5px' }, text: '一次只换一件：换下一件之前，会自动把上一件换回原来的。两件一起换就分不清是谁的问题了。' }));
+        dock.appendChild(K.el('div', { class: 'ctl-row' }, K.el('button', { class: 'btn primary small', 'data-k': 'photo', onclick: record }, '📷 记下这次'),
+          K.el('button', { class: 'btn small', 'data-k': 'help', onclick: () => { cs.helps++; msg = !lampDone ? '点“换上备用灯泡”，再点“记下这次”。' : !cs.cards.some(x => x.lit) ? '还没找到一次“换了以后亮了”。试试换另外两件。' : '去核对：选出坏掉的零件，再挑出一条“换了也不亮”和一条“换了以后亮了”的记录。'; kind = 'info'; renderDock(); } }, '💡 求助')));
+        dock.appendChild(K.el('div', { class: 'cards', 'data-k': 'cards' }, cs.cards.length ? cs.cards.slice().reverse().map(cd => caseCard(cs, cd, false, '测试')) : K.el('div', { class: 'muted', style: { fontSize: '13px' }, text: '还没有记录。' })));
+        dock.appendChild(K.el('button', { class: 'btn secondary block', 'data-k': 'to-check', onclick: () => setStep(3) }, '去核对 →'));
+      }
+      mk(); renderDock(); body.append(stageEl, dock);
+      return () => board && board.destroy();
+    }
+    if (cs.step === 3) {
+      const [pn, col] = pane();
+      const submit = () => {
+        const cards = cs.cards.filter(x => cs.sel.includes(x.id));
+        const say = (m, k) => { cs.fb = m; K.Sound.play(k === 'ok' ? 'ok' : 'err'); store.save(); ctx.render(); };
+        if (!cs.choice) return say('先选出你认为坏掉的那一件。');
+        if (!cards.length) return say('挑出能说明问题的测试记录。');
+        if (!cards.some(x => x.part && !x.lit)) return say('还缺一条“换了也不亮”的记录。');
+        if (!cards.some(x => x.part && x.lit)) return say(cs.choice === 'B' && !cs.cards.some(x => x.part === 'K') && V.faulty === 'K' ? '连接片还没试过。什么操作能把这两个说法分开？' : '还缺一条“换了以后亮了”的记录。');
+        const litCard = cards.find(x => x.part && x.lit);
+        if (cs.choice !== V.faulty) {
+          const untested = c.parts.map(x => x[0]).filter(id => !cs.cards.some(x => x.part === id));
+          return say(untested.length ? `${partName(untested[0])}还没试过。什么操作能把这两个说法分开？` : `看看你的记录：只换上备用${partName(litCard.part)}，灯就亮了。坏的是哪一件？`);
+        }
+        if (litCard.part !== cs.choice) return say(`这张“亮了”的记录换的是${partName(litCard.part)}，你选的是${partName(cs.choice)}。`);
+        cs.fb = null; cs.solved = true; cs.keyCards = cards.map(x => x.id); K.Sound.play('ok'); store.save(); setStep(4);
+      };
+      col.append(K.el('h2', { style: { color: 'var(--top-ink)' }, text: '核对证据' }),
+        K.el('div', { class: 'card' }, K.el('h3', { text: '1. 哪一件坏了？' }), hypButtons(cs, 'choice', c.parts.map(([id, n], i) => [id, '甲乙丙'[i], n])),
+          K.el('h3', { style: { marginTop: '12px' }, text: '2. 挑出能说明问题的记录（可多选）' }),
+          K.el('div', { class: 'cards', 'data-k': 'pick-cards' }, cs.cards.length ? cs.cards.map(cd => caseCard(cs, cd, true, '测试')) : K.el('div', { class: 'muted', text: '还没有记录，先去测试。' })),
+          cs.fb ? K.sayBox(cs.fb, 'bad') : null,
+          K.el('div', { class: 'row', style: { marginTop: '10px' } }, K.el('button', { class: 'btn', 'data-k': 'back-probe', onclick: () => setStep(2) }, '← 回去测试'), K.el('button', { class: 'btn primary grow', 'data-k': 'submit', onclick: submit }, '提交核对'))));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 5) {
+      const [pn, col] = pane();
+      const box = K.el('div', { class: 'card', 'data-k': 'closing' });
+      const stageEl = K.el('div', { style: { height: '260px', display: 'flex', justifyContent: 'center' } });
+      const oldC = original(), newC = withSpare(V.faulty);
+      const board = VIEWB.Board({ circuit: oldC, names: N, reveal: true, tag: '结案回放（零件内部已经打开）' }); stageEl.appendChild(board.el);
+      const cap = K.el('p', { class: 'muted', style: { fontWeight: 700 } });
+      box.append(K.el('h2', { text: '🎉 结案！坏的是' + partName(V.faulty) }), K.el('p', { text: c.inside[V.faulty] }), stageEl, cap,
+        K.sayBox(c.closing, 'ok', '🔎'), K.el('div', { class: 'parent-q', text: '家长可以追问：' + c.parentQ }),
+        K.el('div', { class: 'row', style: { marginTop: '10px' } }, v === 'main' ? K.el('button', { class: 'btn primary grow', 'data-k': 'to-retest', onclick: () => router.go('case', { id: c.id, ver: 'retest' }, { replace: true }) }, '开始复验 →') : null, K.el('button', { class: 'btn', 'data-k': 'to-cases', onclick: () => router.back() }, '回到案卷')));
+      col.append(box); body.appendChild(pn);
+      let k = 0, alive = true;
+      const loop = () => { if (!alive) return; const useNew = k % 2 === 1; board.set(useNew ? newC : oldC, true); cap.textContent = useNew ? `换上备用${partName(V.faulty)}：灯${Circuit.solve(newC).lit.La ? '亮了' : '不亮'}（实际计算）` : `把旧的${partName(V.faulty)}放回去：灯${Circuit.solve(oldC).lit.La ? '亮' : '又不亮了'}（实际计算）`; k++; setTimeout(loop, K.reduced() ? 2600 : 1600); };
+      loop();
+      return () => { alive = false; board.destroy(); };
+    }
+  }
+
+  /* ======================= B5 谁关了另一盏灯 ======================= */
+  function B5(ctx) {
+    const { c, v, cs, body, setStep } = ctx; const V = c.versions[v];
+    const LBL = ['左灯', '右灯'];
+    const sideName = s => s === 'L' ? '左' : '右';
+    const box0 = () => { const cc = circ('double', []); cc.hidden = D.wirings[V.wiring].map((x, i) => ({ id: 'h' + i, a: x[0], b: x[1] })); return cc; };
+    const benchW = { series: 'series', parallel: 'parallel', masterL: 'leftMaster', masterR: 'rightMaster' };
+    const candList = V.order.map(id => c.cands.find(x => x[0] === id));
+    cs.benches = cs.benches || {};
+    cs.bench = cs.bench || 'box';
+    const testText = t => `从双亮开始，只断开${sideName(t)}开关`;
+    function autoCard(bench, before, after, info) {
+      if (info.kind !== 'switch' || info.closed) return null;
+      if (swOf(before) !== '11') return { warn: '从双亮开始（两个开关都合上），每次只断开一个开关，才会记成一条测试。' };
+      const t = info.id === 'SL' ? 'L' : 'R';
+      const code = codeOf(after);
+      if (cs.cards.some(x => x.bench === bench && x.test === t)) return { dup: true, t, code };
+      const card = Object.freeze({ id: 'c' + K.uid(), caseId: c.id, version: v, bench, test: t, code, labels: LBL, text: testText(t), at: K.now(), beforeSw: swOf(before), beforeCode: codeOf(before), afterSw: swOf(after) });
+      cs.cards.push(card); store.save(); return { card };
+    }
+    const benchLabel = b => b === 'box' ? '暗盒' : b === 'series' ? '复原台甲' : b === 'parallel' ? '复原台乙' : `复原台丙（${b === 'masterL' ? '左' : '右'}总控）`;
+    if (cs.step === 0) {
+      const [pn, col] = pane();
+      const given = V.given; const gcode = Circuit.litCode(Object.assign(box0(), { devices: box0().devices.map(d => d.id === 'S' + given ? Object.assign(d, { closed: false }) : d) }), ['LL', 'LR']);
+      col.append(K.el('div', { class: 'story' }, K.el('div', { class: 'who', text: c.tag + (v === 'retest' ? ' · 复验' : '') }), K.el('p', { style: { fontSize: '16.5px', margin: 0 }, text: v === 'retest' ? c.retestStory : c.story })),
+        K.el('div', { class: 'recbox', 'data-k': 'record' }, K.el('h3', { text: '📋 值班记录（只有这一条）' }),
+          K.el('div', { class: 'rec-row' }, K.el('span', { text: '两个开关都合上' }), VIEWB.lampsChip('11', LBL)),
+          K.el('div', { class: 'rec-row' }, K.el('span', { text: `只断开${sideName(given)}开关` }), VIEWB.lampsChip(gcode, LBL)),
+          K.el('p', { class: 'muted', style: { color: '#9fc3d6', fontSize: '13px', margin: '6px 0 0' }, text: '另一条记录要靠你自己去暗盒上拨开关取得。' })),
+        K.el('button', { class: 'btn primary block', 'data-k': 'start', onclick: () => setStep(cs.maxStep > 0 && !cs.closed ? Math.min(cs.maxStep, 3) : 1) }, cs.maxStep > 0 && !cs.closed ? '继续调查 →' : '开始调查 →'), restartBtn(ctx));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 1) {
+      const [pn, col] = pane();
+      col.append(K.el('h2', { style: { color: 'var(--top-ink)' }, text: '暗盒里可能是怎么接的？' }), K.el('p', { style: { color: '#bfe3f2' }, text: '先选一个也可以，之后能改。' }), hypButtons(cs, 'hyp', candList),
+        K.el('button', { class: 'btn primary block', 'data-k': 'to-probe', onclick: () => setStep(2) }, '去暗盒和复原台 →'));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 2 || cs.step === 4) {
+      const fixing = cs.step === 4;
+      const stageEl = K.el('div', { class: 'stage', style: { flexDirection: 'column' } }); const dock = K.el('div', { class: 'dock panel' });
+      let board = null, msg = '', kind = 'info';
+      const benches = ['box', 'series', 'parallel', 'master'];
+      const curBench = () => fixing ? 'fix' : cs.bench;
+      function benchCircuit(b) {
+        if (fixing) return cs.fixC || (() => { const cc = box0(); cc.wires = cc.hidden.map(x => ({ id: 'w' + K.uid(), a: x.a, b: x.b })); delete cc.hidden; return cc; })();
+        if (b === 'box') return cs.benches.box || box0();
+        if (b === 'master') { if (!cs.masterSide) return null; const k = 'master' + cs.masterSide; return cs.benches[k] || circ('double', benchW[k]); }
+        return cs.benches[b] || circ('double', benchW[b]);
+      }
+      function mk() {
+        if (board) board.destroy(); K.clear(stageEl);
+        if (!fixing) stageEl.appendChild(K.el('div', { class: 'bench-tabs' }, benches.map(b => K.el('button', { 'aria-pressed': String(cs.bench === b), 'data-k': 'bench-' + b, onclick: () => { cs.bench = b; msg = ''; store.save(); mk(); renderDock(); } }, b === 'box' ? '🔒 暗盒' : b === 'master' ? '复原台丙' : b === 'series' ? '复原台甲' : '复原台乙'))));
+        const cc = benchCircuit(cs.bench);
+        if (!cc) { stageEl.appendChild(K.el('div', { class: 'card', style: { margin: 'auto', maxWidth: '420px' } }, K.el('h3', { text: '复原台丙：一边总控，一边分控' }), K.el('p', { text: '总控开关在哪一边？先选好，复原台才会按这种接法接线。' }), K.seg([['L', '左开关总控'], ['R', '右开关总控']], cs.masterSide, s => { cs.masterSide = s; store.save(); mk(); renderDock(); }, '总控在哪边'))); return; }
+        const isBox = cs.bench === 'box' && !fixing;
+        board = VIEWB.Board({ circuit: cc, names: N, toggles: ['SL', 'SR'], editWires: fixing, box: isBox ? BOX : null, reveal: fixing, explain: false, tag: fixing ? '打开暗盒，改成两盏灯各管各的' : isBox ? '暗盒：只能拨开关、看灯' : benchLabel(cs.bench === 'master' ? 'master' + cs.masterSide : cs.bench),
+          onChange: (nc, info) => {
+            const key = cs.bench === 'master' ? 'master' + cs.masterSide : cs.bench;
+            const before = info.before;
+            if (fixing) { cs.fixC = K.clone(nc); fixTrack(before, nc, info); return; }
+            cs.benches[key] = K.clone(nc);
+            const r = autoCard(key, before, nc, info);
+            msg = info.kind === 'reset-sw' ? `两个开关都合上了，${lampText(nc)}。` : `你${info.kind === 'switch' ? (info.closed ? '合上了' : '断开了') + N[info.id] : '改了接线'}，${lampText(nc)}。`; kind = 'info';
+            if (r && r.card) { msg += `<br>📋 记下一条测试：${benchLabel(key)} · ${r.card.text}。`; kind = 'ok'; K.Sound.play('shot'); }
+            else if (r && r.dup) msg += '（这条测试已经记过了）';
+            else if (r && r.warn) { msg += '<br>' + r.warn; kind = 'warn'; }
+            store.save(); renderDock();
+          } });
+        stageEl.appendChild(board.el);
+      }
+      function fixTrack(before, nc, info) {
+        const sig = Circuit.wiringSig(nc);
+        if (sig !== cs.fixSig) { cs.fixSig = sig; cs.fixGot = {}; }
+        const code = codeOf(nc); if (['10', '01', '11'].includes(code)) cs.fixGot[code] = true;
+        msg = explainChange(before, nc, false) || ''; kind = 'info';
+        if (Object.keys(cs.fixGot).length === 3) { cs.repaired = true; msg = '修好了：同一种接法下，左灯单亮、右灯单亮、两盏一起亮都做到了。'; kind = 'ok'; K.Sound.play('win'); }
+        store.save(); renderDock();
+      }
+      function renderDock() {
+        K.clear(dock);
+        if (fixing) {
+          cs.fixGot = cs.fixGot || {};
+          dock.appendChild(K.sayBox(msg || '委托：把两盏灯改成各管各的。暗盒打开了，原来的接线都露出来了。拆线、重接，再拨开关检查。', kind));
+          dock.appendChild(lampReadouts(board ? board.circuit : benchCircuit()));
+          dock.appendChild(K.el('ol', { class: 'steps-list' }, [['10', '只亮左灯'], ['01', '只亮右灯'], ['11', '两盏一起亮']].map(([cd, t]) => K.el('li', { class: cs.fixGot[cd] ? 'done' : '' }, K.el('i', { text: cs.fixGot[cd] ? '✓' : '○' }), t + '（同一种接法下）'))));
+          if (board && board.selWire) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'remove-wire', onclick: () => board.removeWire(board.selWire) }, '✂ 拆下选中的线'));
+          const wl = board && wireList(board); if (wl) dock.appendChild(K.el('details', {}, K.el('summary', { style: { fontWeight: 800, minHeight: '40px', cursor: 'pointer' }, text: '已接的线（点一根拆下）' }), wl));
+          dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'finish-fix', disabled: cs.repaired ? null : true, onclick: () => { cs.closed = true; cs.closedAt = K.now(); K.Sound.play('win'); K.confetti(); setStep(5); } }, cs.repaired ? '结案 →' : '三种都做到后才能结案'));
+          return;
+        }
+        const isBox = cs.bench === 'box';
+        dock.appendChild(K.sayBox(msg || (isBox ? '暗盒里看不见接线。两个开关都合上（两盏都亮）后，每次只断开一个开关，系统会记下一条测试。' : '复原台的接线看得见。同样从双亮开始，只断开一个开关，对照暗盒的结果。'), kind));
+        const cc = board ? board.circuit : null; if (cc) dock.appendChild(lampReadouts(cc));
+        if (cs.bench === 'master' && cs.masterSide) dock.appendChild(K.seg([['L', '左开关总控'], ['R', '右开关总控']], cs.masterSide, s => { cs.masterSide = s; store.save(); mk(); renderDock(); }, '总控在哪边'));
+        dock.appendChild(K.el('div', { class: 'ctl-row' },
+          K.el('button', { class: 'btn small', 'data-k': 'both-on', onclick: () => { if (!board) return; const n = K.clone(board.circuit); n.devices.forEach(d => { if (d.type === 'switch') d.closed = true; }); board.tryApply(n, { kind: 'reset-sw' }); } }, '两个开关都合上'),
+          K.el('button', { class: 'btn small', 'data-k': 'help', onclick: () => { cs.helps++; const boxT = ['L', 'R'].filter(t => cs.cards.some(x => x.bench === 'box' && x.test === t)); msg = boxT.length < 2 ? (boxT.length ? `还有哪种接法也会一起灭？把两个开关都合上，这次只关${sideName(boxT[0] === 'L' ? 'R' : 'L')}边。` : '先在暗盒上：两个开关都合上，再只断开左开关。') : '去复原台，把你怀疑的接法也拨一遍，看哪一种两条记录都对得上。'; kind = 'info'; renderDock(); } }, '💡 求助')));
+        dock.appendChild(K.el('div', { class: 'cards', 'data-k': 'cards' }, cs.cards.length ? cs.cards.slice().reverse().map(cd => caseCard(cs, cd, false, benchLabel(cd.bench))) : K.el('div', { class: 'muted', style: { fontSize: '13px' }, text: '还没有测试记录。' })));
+        dock.appendChild(K.el('button', { class: 'btn secondary block', 'data-k': 'to-check', onclick: () => setStep(3) }, '去核对 →'));
+      }
+      mk(); renderDock(); body.append(stageEl, dock);
+      return () => board && board.destroy();
+    }
+    if (cs.step === 3) {
+      const [pn, col] = pane();
+      const get = (b, t) => { const x = cs.cards.find(cd => cd.bench === b && cd.test === t); return x ? x.code : null; };
+      const cols = [['box', '暗盒']].concat([['series', '甲'], ['parallel', '乙'], ['masterL', '丙·左总控'], ['masterR', '丙·右总控']]);
+      const tbl = K.el('table', { class: 'cmp', 'data-k': 'compare-table' }, K.el('tr', {}, K.el('th', { text: '测试' }), cols.map(([b, t]) => K.el('th', { text: t }))),
+        ['L', 'R'].map(t => K.el('tr', {}, K.el('th', { text: `只断${sideName(t)}` }), cols.map(([b]) => { const cd = get(b, t), bx = get('box', t); return K.el('td', { class: b !== 'box' && cd && bx ? (cd === bx ? 'hit' : 'miss') : '' }, cd ? VIEWB.lampsChip(cd, ['左', '右']) : '？'); }))));
+      const submit = () => {
+        const cards = cs.cards.filter(x => cs.sel.includes(x.id));
+        const say = m => { cs.fb = m; K.Sound.play('err'); store.save(); ctx.render(); };
+        if (!cs.choice) return say('先选一种接法。');
+        if (cs.choice === 'master' && !cs.side) return say('总控开关在哪一边？先选好。');
+        const boxCards = cards.filter(x => x.bench === 'box');
+        const hasT = t => boxCards.some(x => x.test === t);
+        if (!hasT('L') || !hasT('R')) {
+          if (cs.choice === 'series' || !cs.cards.some(x => x.bench === 'box' && x.test === (V.given === 'L' ? 'R' : 'L'))) return say(`还有哪种接法也会一起灭？把两个开关都合上，这次只关${sideName(V.given === 'L' ? 'R' : 'L')}边。`);
+          return say('暗盒上的两条测试（只断左、只断右）都要挑进来。');
+        }
+        const key = cs.choice === 'master' ? 'master' + cs.side : cs.choice;
+        const bc = cards.filter(x => x.bench === key);
+        const truthKey = V.wiring === 'leftMaster' ? 'masterL' : 'masterR';
+        if (key !== truthKey) {
+          const t = ['L', 'R'].find(tt => { const bx = boxCards.find(x => x.test === tt).code; const w = circ('double', benchW[key], { SL: { closed: tt !== 'L' }, SR: { closed: tt !== 'R' } }); return codeOf(w) !== bx; });
+          const bx = boxCards.find(x => x.test === t).code;
+          return say(`对照第二条：暗盒只断${sideName(t)}开关时是“${bx === '00' ? '两盏都灭' : bx === '10' ? '只有左灯亮' : bx === '01' ? '只有右灯亮' : '两盏都亮'}”。去复原台把你选的接法拨一遍，看它在这一步是不是一样。`);
+        }
+        if (!bc.some(x => x.test === 'L') || !bc.some(x => x.test === 'R')) return say(`在复原台上把你选的接法也拨一遍，重现这两条记录，再一起提交。`);
+        cs.fb = null; cs.solved = true; cs.keyCards = cards.map(x => x.id); K.Sound.play('ok'); store.save(); setStep(4);
+      };
+      col.append(K.el('h2', { style: { color: 'var(--top-ink)' }, text: '核对证据' }),
+        K.el('div', { class: 'card' }, K.el('h3', { text: '对照表（来自你的测试记录）' }), tbl, K.el('p', { class: 'muted', style: { fontSize: '12.5px', margin: '6px 0 0' }, text: '绿色：和暗盒一样；红色：不一样；问号：还没在那里测过。' })),
+        K.el('div', { class: 'card' }, K.el('h3', { text: '1. 暗盒里是哪种接法？' }), hypButtons(cs, 'choice', candList),
+          K.el('div', { style: { marginTop: '8px' } }, K.el('div', { class: 'muted', style: { fontSize: '13px', fontWeight: 700 }, text: '如果选丙，总控在哪一边：' }), K.seg([['L', '左开关总控'], ['R', '右开关总控']], cs.side, s => { cs.side = s; store.save(); ctx.render(); }, '总控在哪边')),
+          K.el('h3', { style: { marginTop: '12px' }, text: '2. 挑出能说明问题的记录（可多选）' }),
+          K.el('div', { class: 'cards', 'data-k': 'pick-cards' }, cs.cards.length ? cs.cards.map(cd => caseCard(cs, cd, true, benchLabel(cd.bench))) : K.el('div', { class: 'muted', text: '还没有记录，先去测试。' })),
+          cs.fb ? K.sayBox(cs.fb, 'bad') : null,
+          K.el('div', { class: 'row', style: { marginTop: '10px' } }, K.el('button', { class: 'btn', 'data-k': 'back-probe', onclick: () => setStep(2) }, '← 回去测试'), K.el('button', { class: 'btn primary grow', 'data-k': 'submit', onclick: submit }, '提交核对'))));
+      body.appendChild(pn); return;
+    }
+    if (cs.step === 5) {
+      const [pn, col] = pane();
+      const keys = (cs.keyCards || []).map(id => cs.cards.find(x => x.id === id)).filter(Boolean);
+      const orig = box0(); orig.wires = orig.hidden.map((x, i) => ({ id: 'o' + i, a: x.a, b: x.b })); delete orig.hidden;
+      const st1 = K.el('div', { style: { height: '230px', display: 'flex', justifyContent: 'center' } }), st2 = K.el('div', { style: { height: '230px', display: 'flex', justifyContent: 'center' } });
+      const b1 = VIEWB.Board({ circuit: orig, names: N, toggles: ['SL', 'SR'], tag: '原来的暗盒（已打开，可以拨开关）' }); st1.appendChild(b1.el);
+      const b2 = VIEWB.Board({ circuit: cs.fixC || orig, names: N, toggles: ['SL', 'SR'], tag: '修好以后（可以拨开关）' }); st2.appendChild(b2.el);
+      col.append(K.el('div', { class: 'card', 'data-k': 'closing' }, K.el('h2', { text: `🎉 结案！暗盒是“${sideName(V.side)}开关总控、${sideName(V.side === 'L' ? 'R' : 'L')}开关分控”` }),
+        K.el('p', { text: `只看“只断${sideName(V.given)}开关、两盏全灭”，甲（共用一条路）和丙都说得通；你又试了只断${sideName(V.given === 'L' ? 'R' : 'L')}开关，才排除了甲。乙在第一条记录就对不上。` }),
+        keys.map(cd => K.el('div', { class: 'rec-row', style: { background: 'var(--panel2)' } }, K.el('span', { text: benchLabel(cd.bench) + ' · ' + cd.text }), VIEWB.lampsChip(cd.code, LBL))),
+        st1, st2, K.sayBox(c.closing, 'ok', '🔎'), K.el('div', { class: 'parent-q', text: '家长可以追问：' + c.parentQ }),
+        K.el('div', { class: 'row', style: { marginTop: '10px' } }, v === 'main' ? K.el('button', { class: 'btn primary grow', 'data-k': 'to-retest', onclick: () => router.go('case', { id: c.id, ver: 'retest' }, { replace: true }) }, '开始复验 →') : null, K.el('button', { class: 'btn', 'data-k': 'to-cases', onclick: () => router.back() }, '回到案卷'))));
+      body.appendChild(pn);
+      return () => { b1.destroy(); b2.destroy(); };
+    }
+  }
+
+  /* ======================= 我来出一题 ======================= */
+  router.add('puzzle', () => {
+    const P = store.data.puzzle || (store.data.puzzle = { phase: 'make', c: circ('double', 'series'), recs: [], solve: null });
+    let msg = '', kind = 'info'; let board = null; const hist = K.History();
+    const node = screen(''); const work = K.el('div', { class: 'work' }); const dock = K.el('div', { class: 'dock panel' }); const stageEl = K.el('div', { class: 'stage' });
+    node.append(K.topbar({ title: '我来出一题', sub: '留下两次开关记录，交给家人还原', onBack: () => router.back(), app: APP }), work);
+    const swText = s => `左开关${s[0] === '1' ? '合' : '断'}、右开关${s[1] === '1' ? '合' : '断'}`;
+    function evalOn(cc, sw) { const x = K.clone(cc); x.devices.find(d => d.id === 'SL').closed = sw[0] === '1'; x.devices.find(d => d.id === 'SR').closed = sw[1] === '1'; return codeOf(x); }
+    function build() {
+      if (board) board.destroy(); K.clear(work); K.clear(stageEl);
+      if (P.phase === 'handoff') {
+        work.appendChild(K.el('div', { class: 'scroll grow', style: { padding: '20px', display: 'grid', placeItems: 'center' } }, K.el('div', { class: 'card', style: { maxWidth: '460px', textAlign: 'center' } },
+          K.el('div', { style: { fontSize: '54px' }, text: '🤝' }), K.el('h2', { text: '题目出好了！' }), K.el('p', { text: '把设备交给家人。答题的人只看得到两条亮灭记录，看不到你是怎么接的。任何能同时满足两条记录的接法都算对。' }),
+          K.el('button', { class: 'btn primary block', 'data-k': 'start-solve', onclick: () => { P.phase = 'solve'; P.solve = circ('double', []); msg = ''; hist.clear(); store.save(); build(); } }, '我是答题的人，开始'))));
+        return;
+      }
+      const cc = P.phase === 'make' ? P.c : P.solve;
+      board = VIEWB.Board({ circuit: cc, names: N, editWires: true, toggles: ['SL', 'SR'], onChange: (nc, info) => { if (info.before) hist.push(info.before); if (P.phase === 'make') P.c = K.clone(nc); else P.solve = K.clone(nc); msg = explainChange(info.before || nc, nc, false) || ''; kind = 'info'; store.save(); renderDock(); }, onSelectWire: () => renderDock() });
+      stageEl.appendChild(board.el); work.append(stageEl, dock); renderDock();
+    }
+    function renderDock() {
+      K.clear(dock);
+      if (P.phase === 'make') {
+        dock.appendChild(K.sayBox(msg || '出题人：接好两盏灯（也可以用现成接法），拨开关，点“记下这一种”。记两种不同的开关状态。', kind));
+        dock.appendChild(lampReadouts(P.c));
+        dock.appendChild(K.el('div', { class: 'ctl-row' }, PRESETS.map(([w, t]) => K.el('button', { class: 'btn small', 'data-k': 'preset-' + w, onclick: () => { P.c = circ('double', w === 'empty' ? [] : w); P.recs = []; store.save(); build(); } }, t))));
+        P.recs.forEach((r, i) => dock.appendChild(K.el('div', { class: 'rec-row', style: { background: 'var(--panel2)' } }, K.el('span', { text: `记录 ${i + 1}：${swText(r.sw)}` }), VIEWB.lampsChip(r.code, ['左灯', '右灯']))));
+        if (board && board.selWire) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'remove-wire', onclick: () => board.removeWire(board.selWire) }, '✂ 拆下选中的线'));
+        dock.appendChild(K.el('div', { class: 'ctl-row' },
+          K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { P.c = pr; store.save(); build(); } } }, '↩ 撤销'),
+          K.el('button', { class: 'btn small', 'data-k': 'rec', onclick: () => { const sw = swOf(P.c); if (P.recs.some(r => r.sw === sw)) { msg = '这种开关状态已经记过了，拨成另一种再记。'; kind = 'warn'; renderDock(); return; } if (P.recs.length >= 2) P.recs.shift(); P.recs.push({ sw, code: codeOf(P.c) }); K.Sound.play('shot'); msg = '记下了。'; store.save(); renderDock(); } }, '📷 记下这一种'),
+          K.el('button', { class: 'btn primary grow', 'data-k': 'freeze-target', disabled: P.recs.length === 2 ? null : true, onclick: () => { P.solution = K.clone(P.c); P.phase = 'handoff'; store.save(); build(); } }, '交给家人')));
+      } else {
+        dock.appendChild(K.el('div', { class: 'goal' }, K.el('span', { class: 'gi', text: '🎯' }), K.el('span', { text: '接出一种接法，同时满足下面两条记录' })));
+        P.recs.forEach((r, i) => { const mine = evalOn(P.solve, r.sw); dock.appendChild(K.el('div', { class: 'rec-row', style: { background: mine === r.code ? '#dff6ea' : 'var(--panel2)' } }, K.el('span', { text: `${swText(r.sw)} →` }), VIEWB.lampsChip(r.code, ['左灯', '右灯']))); });
+        dock.appendChild(K.sayBox(msg || '答题的人：接线、拨开关试试。准备好就点“核对”。', kind));
+        if (board && board.selWire) dock.appendChild(K.el('button', { class: 'btn small', 'data-k': 'remove-wire', onclick: () => board.removeWire(board.selWire) }, '✂ 拆下选中的线'));
+        dock.appendChild(K.el('div', { class: 'ctl-row' },
+          K.el('button', { class: 'btn small', 'data-k': 'undo', disabled: hist.size() ? null : true, onclick: () => { const pr = hist.pop(); if (pr) { P.solve = pr; store.save(); build(); } } }, '↩ 撤销'),
+          K.el('button', { class: 'btn small', 'data-k': 'show-solution', onclick: async () => { if (await K.confirm('看原解？', '看了就知道出题人是怎么接的。', '看原解')) { const host = K.el('div', { style: { height: '220px', display: 'flex', justifyContent: 'center' } }); const b = VIEWB.Board({ circuit: P.solution, names: N, tag: '出题人的接法' }); host.appendChild(b.el); await K.modal({ title: '出题人的接法', body: host }); b.destroy(); } } }, '看原解'),
+          K.el('button', { class: 'btn small ghost', 'data-k': 'new-round', onclick: () => { Object.assign(P, { phase: 'make', c: circ('double', 'series'), recs: [], solve: null }); msg = ''; store.save(); build(); } }, '再来一局')));
+        dock.appendChild(K.el('button', { class: 'btn primary block', 'data-k': 'check-puzzle', onclick: () => {
+          const bad = P.recs.find(r => evalOn(P.solve, r.sw) !== r.code);
+          if (!bad) { msg = '两条记录都对上了！接法不一定和出题人一样，只要结果一样就算对。'; kind = 'ok'; K.Sound.play('win'); K.confetti(); }
+          else { const got = evalOn(P.solve, bad.sw); msg = `${swText(bad.sw)}时，你的接法是“${got === '00' ? '两盏都灭' : got === '11' ? '两盏都亮' : got === '10' ? '只有左灯亮' : '只有右灯亮'}”，记录要的是“${bad.code === '00' ? '两盏都灭' : bad.code === '11' ? '两盏都亮' : bad.code === '10' ? '只有左灯亮' : '只有右灯亮'}”。`; kind = 'bad'; K.Sound.play('err'); }
+          renderDock();
+        } }, '✓ 核对'));
+      }
+    }
+    build();
+    return { node, cleanup: () => board && board.destroy() };
+  });
+
+  /* ======================= 我的发现 ======================= */
+  router.add('progress', () => {
+    const list = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px', padding: '0 16px 24px', maxWidth: '760px', margin: '0 auto', width: '100%' } });
+    list.appendChild(K.el('h2', { style: { color: 'var(--top-ink)' }, text: '3 次挑战发现' }));
+    D.challenges.forEach((c, i) => {
+      const s = store.data.ch[c.id];
+      list.appendChild(K.el('div', { class: 'prog-item', 'data-k': 'prog-' + c.id }, K.el('div', { style: { width: '76px', height: '76px', borderRadius: '16px', background: '#0e2230', display: 'grid', placeItems: 'center', flex: 'none' } }, menuArt(s && s.done ? ['one', 'mat', 'two'][i] : 'off')),
+        K.el('div', { class: 'grow' }, K.el('h3', { text: c.title }), K.el('p', { class: 'muted', style: { fontSize: '13.5px', margin: 0 }, text: s && s.done ? c.done : '还没完成' })),
+        K.el('button', { class: 'btn small', 'data-k': 'redo-' + c.id, onclick: () => router.go('challenge', { id: c.id }) }, s && s.done ? '重做' : '去试试')));
+    });
+    list.appendChild(K.el('h2', { style: { color: 'var(--top-ink)', marginTop: '8px' }, text: '2 份结案记录' }));
+    D.cases.forEach(c => ['main', 'retest'].forEach(v => {
+      const s = (store.data.cases[c.id] || {})[v]; const closed = s && s.closed;
+      list.appendChild(K.el('div', { class: 'prog-item', 'data-k': `prog-${c.id}-${v}` }, K.el('div', { style: { width: '76px', height: '76px', borderRadius: '16px', background: '#1d1208', display: 'grid', placeItems: 'center', flex: 'none' } }, menuArt('case')),
+        K.el('div', { class: 'grow' }, K.el('h3', { text: c.title + (v === 'retest' ? ' · 复验' : '') }), K.el('p', { class: 'muted', style: { fontSize: '13.5px', margin: 0 }, text: closed ? `已结案，留下 ${s.cards.length} 条测试记录` : (s && s.step ? '调查中' : '还没开始') })),
+        K.el('button', { class: 'btn small', 'data-k': `open-${c.id}-${v}`, onclick: () => { if (v === 'retest' && !((store.data.cases[c.id] || {}).main || {}).closed) { K.toast('先把主案结案'); return; } router.go('case', { id: c.id, ver: v }); } }, closed ? '看记录' : '去调查')));
+    }));
+    return screen('', K.topbar({ title: '我的发现', sub: '点任意一项重做或看自己的实验', onBack: () => router.back(), app: APP }), K.el('div', { class: 'scroll grow' }, list));
+  });
+
+  /* ======================= 家长页 ======================= */
+  router.add('parent', () => {
+    const col = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '0 16px 24px', maxWidth: '760px', margin: '0 auto', width: '100%' } });
+    col.appendChild(K.el('div', { class: 'card' }, K.el('h2', { text: '这个作品在练什么' }), K.el('p', { text: '孩子在屏幕里接线、换材料、拨开关，看灯怎么变；再用同一套装置一次只改一样东西，排查故障、推断暗盒里的接法。重点是“完整的一圈才亮”和“一次只换一件”。' })));
+    let any = false;
+    D.challenges.forEach(c => {
+      const s = store.data.ch[c.id]; if (!s || !s.done) return; any = true;
+      const did = c.id === 'B1' ? '孩子把灯的另一头接回电池让灯亮，再只用开关让灯灭、再亮。' : c.id === 'B2' ? '孩子实际测了：' + Object.entries(s.discovery.tested || {}).filter(([m]) => m !== 'metal').map(([m, r]) => `${Circuit.MATERIALS[m].name}${r.lit ? '亮' : '不亮'}`).join('，') + '。' : '孩子把两盏灯改成了各自经过自己开关的两条路，并做到了只亮左、只亮右、一起亮。';
+      col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '挑战：' + c.title }), K.el('p', { class: 'muted', text: did }), K.el('div', { class: 'parent-q', text: '可以问：' + c.parentQ })));
+    });
+    D.cases.forEach(c => ['main', 'retest'].forEach(v => {
+      const s = (store.data.cases[c.id] || {})[v]; if (!s || !s.closed) return; any = true;
+      const keys = (s.keyCards || []).map(id => s.cards.find(x => x.id === id)).filter(Boolean);
+      col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '案件：' + c.title + (v === 'retest' ? '（复验）' : '') }),
+        keys.map(cd => K.el('p', { class: 'muted', text: `${cd.bench ? (cd.bench === 'box' ? '暗盒' : '复原台') + '：' : ''}${cd.text} → ${cd.labels.map((l, i) => l + (cd.code[i] === '1' ? '亮' : '灭')).join('、')}` })),
+        K.el('div', { class: 'parent-q', text: '可以问：' + c.parentQ })));
+    }));
+    if (!any) col.appendChild(K.el('div', { class: 'card' }, K.el('p', { text: '孩子完成挑战或结案后，这里会出现他实际做过的对照和一句可以追问的问题。这里不打分，也不贴能力标签。' })));
+    col.appendChild(K.el('details', { class: 'card' }, K.el('summary', { style: { fontWeight: 800, cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center' }, text: '展开：对应学段和内容边界' }), D.parent.levels.map(([h, t]) => K.el('p', {}, K.el('b', { text: h + '：' }), t))));
+    return screen('', K.topbar({ title: '家长看这里', sub: '一分钟看懂孩子做了什么', onBack: () => router.back(), app: APP }), K.el('div', { class: 'scroll grow' }, col));
+  });
+
+  /* ======================= 设置 ======================= */
+  router.add('settings', () => {
+    const s = store.data.settings;
+    const col = K.el('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', padding: '0 16px 24px', maxWidth: '560px', margin: '0 auto', width: '100%' } });
+    col.appendChild(K.el('div', { class: 'card' }, K.el('div', { class: 'ctl-row' }, K.toggle('静音', s.muted, b => { s.muted = b; K.applySettings(s); store.save(); }, { 'data-k': 'set-mute' }), K.toggle('减少动态效果', s.reduceMotion, b => { s.reduceMotion = b; K.applySettings(s); store.save(); }, { 'data-k': 'set-motion' }))));
+    col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '存档' }),
+      K.el('p', { class: 'muted', 'data-k': 'storage-state', text: store.available ? '进度自动保存在这台设备的这个浏览器里，不会上传，也不能跨设备同步。' : '这个浏览器现在不能存档：可以正常玩，但关掉后进度不会保留。' }),
+      K.el('button', { class: 'btn ghost', 'data-k': 'wipe', onclick: async () => { if (!await K.confirm('清除全部存档？', '挑战、案件、出题和设置都会清空。', '继续')) return; if (!await K.confirm('真的要清除吗？', '清除后不能恢复。', '确定清除')) return; store.wipe(); K.applySettings(store.data.settings); K.toast('存档已清除'); router.reset('home'); } }, '清除存档')));
+    col.appendChild(K.el('div', { class: 'card' }, K.el('h3', { text: '关于与安全' }), K.el('p', { class: 'muted', text: `${D.product.sub}《${D.product.title}》v${D.product.version}。单文件离线运行，无登录、无广告、无数据上传。全部操作只在屏幕内完成，模拟的是低压电池电路；请不要尝试家用电路和插座。` })));
+    return screen('', K.topbar({ title: '设置', onBack: () => router.back() }), K.el('div', { class: 'scroll grow' }, col));
+  });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !K.modalOpen && router.cur && router.cur.name !== 'home') router.back(); });
+  router.reset('home');
+  if (!store.available) setTimeout(() => K.toast('这个浏览器不能存档：可以玩，但本次进度不会保存'), 800);
+})();
+
+</script>
+</body>
+</html>
