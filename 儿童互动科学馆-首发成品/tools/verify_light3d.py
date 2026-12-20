@@ -84,7 +84,7 @@ probe = []
 for C in D['challenges']:
     for sc, v in list(variants(C))[::7]: probe.append(sc)
 js = "const S=require(process.argv[1]);const ps=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(ps.map(p=>({sh:S.compute(p).shadows.map(s=>[s.left,s.right,s.cy]),dark:S.compute(p).darkWidth}))))"
-out = json.loads(subprocess.run(['node', '-e', js, os.path.join(P, 'src/model.js')], input=json.dumps(probe), capture_output=True, text=True).stdout)
+out = json.loads(subprocess.run(['node', '-e', js, os.path.join(ROOT, 'shared/light/model.js')], input=json.dumps(probe), capture_output=True, text=True).stdout)
 bad = 0
 for sc, m in zip(probe, out):
     mine = shadows(sc)

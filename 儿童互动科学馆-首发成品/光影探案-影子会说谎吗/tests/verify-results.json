@@ -1,0 +1,447 @@
+[
+ {
+  "name": "K1 两种说法的现场轮廓一样",
+  "ok": true,
+  "detail": "[(0.0, 8.0)]"
+ },
+ {
+  "name": "K1 真实现场就是“复原到现场”的状态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1 彩排和演出不一样",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1 复验答案和主案不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "near:[(-3.0, 8.0)] big:[(-1.0, 8.0)]"
+ },
+ {
+  "name": "K1/main 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K1/main 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 复原台甲测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K1/main 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K1/main 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 复原台乙测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K1/retest 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "big:[(1.0, 8.0)] near:[(3.0, 8.0)]"
+ },
+ {
+  "name": "K1/retest 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K1/retest 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 复原台甲测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K1/retest 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K1/retest 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 复原台乙测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K2 两种说法的现场轮廓一样",
+  "ok": true,
+  "detail": "[(-3.0, 4.0), (3.0, 4.0)]"
+ },
+ {
+  "name": "K2 真实现场就是“复原到现场”的状态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2 复验答案和主案不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/main 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "lamps:[(3.0, 4.0)] props:[(-3.0, 4.0), (3.0, 4.0)]"
+ },
+ {
+  "name": "K2/main 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K2/main 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/main 复原台甲测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K2/main 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K2/main 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/main 复原台乙测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K2/retest 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "props:[(-3.0, 4.0), (3.0, 4.0)] lamps:[(3.0, 4.0)]"
+ },
+ {
+  "name": "K2/retest 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K2/retest 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/retest 复原台甲测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K2/retest 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K2/retest 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/retest 复原台乙测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K3 两种说法的现场轮廓一样",
+  "ok": true,
+  "detail": "[(-2.0, 4.0)]"
+ },
+ {
+  "name": "K3 真实现场就是“复原到现场”的状态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3 彩排和演出不一样",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3 复验答案和主案不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/main 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "lamp:[(-4.0, 6.0)] bunny:[(-3.0, 6.0)]"
+ },
+ {
+  "name": "K3/main 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K3/main 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/main 复原台甲测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K3/main 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K3/main 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/main 复原台乙测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K3/retest 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "bunny:[(-4.0, 8.0)] lamp:[(-6.0, 8.0)]"
+ },
+ {
+  "name": "K3/retest 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K3/retest 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/retest 复原台甲测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K3/retest 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K3/retest 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/retest 复原台乙测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K4 两种说法的现场轮廓一样",
+  "ok": true,
+  "detail": "[(-6.0, 8.0), (6.0, 8.0)]"
+ },
+ {
+  "name": "K4 真实现场就是“复原到现场”的状态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4 复验答案和主案不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/main 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "diff:[(-9.0, 8.0), (5.0, 8.0)] same:[(-9.0, 8.0), (3.0, 8.0)]"
+ },
+ {
+  "name": "K4/main 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K4/main 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/main 复原台甲测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K4/main 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K4/main 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/main 复原台乙测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K4/retest 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "same:[(-3.0, 8.0), (9.0, 8.0)] diff:[(-3.0, 8.0), (7.0, 8.0)]"
+ },
+ {
+  "name": "K4/retest 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K4/retest 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/retest 复原台甲测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K4/retest 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K4/retest 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/retest 复原台乙测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K5 两种说法的现场轮廓一样",
+  "ok": true,
+  "detail": "[(0.0, 6.0)]"
+ },
+ {
+  "name": "K5 真实现场就是“复原到现场”的状态",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5 彩排和演出不一样",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5 复验答案和主案不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5/main 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "twin:[(-1.0, 4.0)] near:[(0.0, 6.0)]"
+ },
+ {
+  "name": "K5/main 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K5/main 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5/main 复原台甲测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "K5/main 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K5/main 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5/main 复原台乙测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K5/retest 测试后两种说法结果不同",
+  "ok": true,
+  "detail": "near:[(0.0, 6.0)] twin:[(-1.0, 4.0)]"
+ },
+ {
+  "name": "K5/retest 复原台甲能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K5/retest 复原台甲能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5/retest 复原台甲测试结果对不上记录",
+  "ok": true,
+  "detail": "False"
+ },
+ {
+  "name": "K5/retest 复原台乙能复原现场",
+  "ok": true,
+  "detail": "1 种"
+ },
+ {
+  "name": "K5/retest 复原台乙能做同一次测试",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K5/retest 复原台乙测试结果对得上记录",
+  "ok": true,
+  "detail": "True"
+ },
+ {
+  "name": "model.js 与独立求交在 20 个测试后状态上一致",
+  "ok": true,
+  "detail": "不一致 0"
+ }
+]

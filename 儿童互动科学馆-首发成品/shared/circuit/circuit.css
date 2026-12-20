@@ -1,0 +1,26 @@
+/* 电路两款：读数灯牌、真值表、材料分组、接线面板 */
+.home-seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 16px 0}
+.readout.lampr b{color:#7c8295}
+.readout.lampr.on{border-color:rgba(255,200,120,.6);background:radial-gradient(120% 100% at 50% 0,rgba(255,200,120,.22),rgba(255,200,120,.04))}
+.readout.lampr.on b{color:#ffd59a;text-shadow:0 0 12px rgba(255,190,100,.8)}
+.truth{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+.truth .tr{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr;gap:6px;padding:7px 10px;border-top:1px solid var(--line)}
+.truth .th{border-top:0;background:#1a1d25;color:var(--muted);font-weight:600;font-size:12.5px}
+.truth .tr.ok{background:rgba(76,195,138,.08)}.truth .tr.ok span:nth-child(2){color:#8fe0b6}
+.truth .tr.bad{background:rgba(255,122,107,.08)}.truth .tr.bad span:nth-child(2){color:#ffb0a6}
+.groups{display:flex;flex-direction:column;gap:6px}
+.grp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grp-name{min-width:120px;font-weight:600}
+.sel{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#1a1d25;color:var(--ink);padding:6px 10px;max-width:100%}
+.wirepanel{border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:#15171e}
+.wirepanel summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--muted)}
+.wirepanel .ctl-row{margin:6px 0}
+.wirelist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+.wirerow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:2px 0;border-top:1px dashed var(--line)}
+.wirerow .btn.small{min-height:36px;padding:4px 10px}
+.recs{display:flex;flex-direction:column;gap:6px}
+.prog-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 24px;max-width:760px;margin:0 auto;width:100%}
+.prog-list h2{color:#fff}
+.prog-item .ph{width:64px;height:54px;border-radius:10px;background:#1a1d25;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700;color:#7c8295;font-family:var(--num);font-size:20px}
+.prog-item .ph.on{color:#1a1206;background:linear-gradient(180deg,#f6c27c,#e8a24a);border:0}
+details.card summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}

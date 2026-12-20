@@ -1,0 +1,1004 @@
+{
+ "date": "2026-12-20T10:57:51.979Z",
+ "renderer": "Chromium + SwiftShader（软件 WebGL）",
+ "pass": 191,
+ "fail": 0,
+ "fails": [],
+ "results": [
+  {
+   "run": "phone",
+   "checks": [
+    {
+     "name": "3D 实验板创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只关左开关，两盏一起灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "挑战地图 8 关 + 自由台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 记录猜测",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 正负极直连被拒绝并说明危险",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 未完成时说明差哪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 接回负极后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 用拔线熄灯时提示要用开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 验证通过",
+     "ok": true,
+     "detail": "🎉\n你合上了开关，结果从“灯灭”变成了“灯亮”。\n又亮了！三步都做到了，点“验证”吧。"
+    },
+    {
+     "name": "c2 真值表四行都试到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c2 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，灯的亮灭没有变：灯灭。"
+    },
+    {
+     "name": "c3 放橡胶片灯不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 分错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 验证通过",
+     "ok": true,
+     "detail": "💡\n你缺口里换成了金属连接片，结果从“灯灭”变成了“灯亮”。\n记下了：放金属连接片时，灯亮了。"
+    },
+    {
+     "name": "c4 只合上开关还不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 查一查指出断点",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 验证通过",
+     "ok": true,
+     "detail": "💡\n你改了接线，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "c5 两盏都亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 拧下左灯，右灯也灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 验证通过",
+     "ok": true,
+     "detail": "🎉\n你装回了左灯，结果从“左灯被拧下、右灯灭”变成了“左灯亮、右灯亮”。\n又一起亮了。点“验证”吧。"
+    },
+    {
+     "name": "c6 原接法只关左开关两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 只亮一边时提示换给另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 验证通过",
+     "ok": true,
+     "detail": "🎉\n你断开了右开关，结果从“左灯亮、右灯亮”变成了“左灯亮、右灯灭”。\n这次成功了。"
+    },
+    {
+     "name": "c7 原接法不符合时指出哪一行不对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c7 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了右开关，灯的亮灭没有变：左灯灭、右灯灭。"
+    },
+    {
+     "name": "c8 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "8 关全部完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台切到两灯两条路",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后出现对比",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才显示提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换材料",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台查一查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板核对给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：家人接出等效接法即通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "我的发现 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后存档保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后有继续上次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet",
+   "checks": [
+    {
+     "name": "3D 实验板创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只关左开关，两盏一起灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "挑战地图 8 关 + 自由台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 记录猜测",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 正负极直连被拒绝并说明危险",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 未完成时说明差哪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 接回负极后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 用拔线熄灯时提示要用开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 验证通过",
+     "ok": true,
+     "detail": "🎉\n你合上了开关，结果从“灯灭”变成了“灯亮”。\n又亮了！三步都做到了，点“验证”吧。"
+    },
+    {
+     "name": "c2 真值表四行都试到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c2 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，灯的亮灭没有变：灯灭。"
+    },
+    {
+     "name": "c3 放橡胶片灯不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 分错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 验证通过",
+     "ok": true,
+     "detail": "💡\n你缺口里换成了金属连接片，结果从“灯灭”变成了“灯亮”。\n记下了：放金属连接片时，灯亮了。"
+    },
+    {
+     "name": "c4 只合上开关还不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 查一查指出断点",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 验证通过",
+     "ok": true,
+     "detail": "💡\n你改了接线，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "c5 两盏都亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 拧下左灯，右灯也灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 验证通过",
+     "ok": true,
+     "detail": "🎉\n你装回了左灯，结果从“左灯被拧下、右灯灭”变成了“左灯亮、右灯亮”。\n又一起亮了。点“验证”吧。"
+    },
+    {
+     "name": "c6 原接法只关左开关两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 只亮一边时提示换给另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 验证通过",
+     "ok": true,
+     "detail": "🎉\n你断开了右开关，结果从“左灯亮、右灯亮”变成了“左灯亮、右灯灭”。\n这次成功了。"
+    },
+    {
+     "name": "c7 原接法不符合时指出哪一行不对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c7 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了右开关，灯的亮灭没有变：左灯灭、右灯灭。"
+    },
+    {
+     "name": "c8 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "8 关全部完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台切到两灯两条路",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后出现对比",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才显示提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换材料",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台查一查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板核对给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：家人接出等效接法即通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "我的发现 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后存档保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后有继续上次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "laptop",
+   "checks": [
+    {
+     "name": "3D 实验板创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只关左开关，两盏一起灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "挑战地图 8 关 + 自由台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 记录猜测",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 正负极直连被拒绝并说明危险",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 未完成时说明差哪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 接回负极后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 用拔线熄灯时提示要用开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 验证通过",
+     "ok": true,
+     "detail": "🎉\n你合上了开关，结果从“灯灭”变成了“灯亮”。\n又亮了！三步都做到了，点“验证”吧。"
+    },
+    {
+     "name": "c2 真值表四行都试到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c2 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，灯的亮灭没有变：灯灭。"
+    },
+    {
+     "name": "c3 放橡胶片灯不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 分错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 验证通过",
+     "ok": true,
+     "detail": "💡\n你缺口里换成了金属连接片，结果从“灯灭”变成了“灯亮”。\n记下了：放金属连接片时，灯亮了。"
+    },
+    {
+     "name": "c4 只合上开关还不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 查一查指出断点",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 验证通过",
+     "ok": true,
+     "detail": "💡\n你改了接线，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "c5 两盏都亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 拧下左灯，右灯也灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 验证通过",
+     "ok": true,
+     "detail": "🎉\n你装回了左灯，结果从“左灯被拧下、右灯灭”变成了“左灯亮、右灯亮”。\n又一起亮了。点“验证”吧。"
+    },
+    {
+     "name": "c6 原接法只关左开关两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 只亮一边时提示换给另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 验证通过",
+     "ok": true,
+     "detail": "🎉\n你断开了右开关，结果从“左灯亮、右灯亮”变成了“左灯亮、右灯灭”。\n这次成功了。"
+    },
+    {
+     "name": "c7 原接法不符合时指出哪一行不对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c7 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了右开关，灯的亮灭没有变：左灯灭、右灯灭。"
+    },
+    {
+     "name": "c8 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "8 关全部完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台切到两灯两条路",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后出现对比",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才显示提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换材料",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台查一查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板核对给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：家人接出等效接法即通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "我的发现 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后存档保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后有继续上次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "desktop",
+   "checks": [
+    {
+     "name": "3D 实验板创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只关左开关，两盏一起灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "挑战地图 8 关 + 自由台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 记录猜测",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 正负极直连被拒绝并说明危险",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 未完成时说明差哪一步",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 接回负极后灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 用拔线熄灯时提示要用开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1 验证通过",
+     "ok": true,
+     "detail": "🎉\n你合上了开关，结果从“灯灭”变成了“灯亮”。\n又亮了！三步都做到了，点“验证”吧。"
+    },
+    {
+     "name": "c2 真值表四行都试到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c2 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，灯的亮灭没有变：灯灭。"
+    },
+    {
+     "name": "c3 放橡胶片灯不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 分错组时给出真实记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c3 验证通过",
+     "ok": true,
+     "detail": "💡\n你缺口里换成了金属连接片，结果从“灯灭”变成了“灯亮”。\n记下了：放金属连接片时，灯亮了。"
+    },
+    {
+     "name": "c4 只合上开关还不亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 查一查指出断点",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c4 验证通过",
+     "ok": true,
+     "detail": "💡\n你改了接线，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "c5 两盏都亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 拧下左灯，右灯也灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c5 验证通过",
+     "ok": true,
+     "detail": "🎉\n你装回了左灯，结果从“左灯被拧下、右灯灭”变成了“左灯亮、右灯亮”。\n又一起亮了。点“验证”吧。"
+    },
+    {
+     "name": "c6 原接法只关左开关两盏都灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 只亮一边时提示换给另一边",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c6 验证通过",
+     "ok": true,
+     "detail": "🎉\n你断开了右开关，结果从“左灯亮、右灯亮”变成了“左灯亮、右灯灭”。\n这次成功了。"
+    },
+    {
+     "name": "c7 原接法不符合时指出哪一行不对",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c7 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了右开关，灯的亮灭没有变：左灯灭、右灯灭。"
+    },
+    {
+     "name": "c8 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，结果从“灯灭”变成了“灯亮”。"
+    },
+    {
+     "name": "8 关全部完成",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台切到两灯两条路",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "定格后出现对比",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "看刚才显示提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "撤销",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台换材料",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "自由台查一查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：空板核对给出差距",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "出题：家人接出等效接法即通过",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "我的发现 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后存档保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后有继续上次",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "清档",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "mouse+keyboard",
+   "checks": [
+    {
+     "name": "鼠标从灯的接线柱拖到电池负极接上线",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "点 3D 闸刀开关能拨动",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "点导线能选中",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Delete 键拆掉选中的线",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "先点一个接线柱：提示再点另一个",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "再点另一个接线柱接上线",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "键盘 Tab 能走到开关按钮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "键盘 Enter 拨开关",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "touch",
+   "checks": [
+    {
+     "name": "触摸拖线接上",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "触摸接好后两盏亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "点 3D 灯泡把它拧下",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "landscape+no-storage",
+   "checks": [
+    {
+     "name": "横屏：舞台和操作区并排",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "c1(横屏无存档) 验证通过",
+     "ok": true,
+     "detail": "🎉\n你合上了开关，结果从“灯灭”变成了“灯亮”。\n又亮了！三步都做到了，点“验证”吧。"
+    },
+    {
+     "name": "禁用存档时说明",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet-full-motion",
+   "checks": [
+    {
+     "name": "c2(完整动画) 验证通过",
+     "ok": true,
+     "detail": "💡\n你合上了开关甲，灯的亮灭没有变：灯灭。"
+    },
+    {
+     "name": "完整动画下没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

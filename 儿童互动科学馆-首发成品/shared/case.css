@@ -1,0 +1,63 @@
+/* 探案篇：案卷、现场记录仪、说法、证据卡、结案 */
+.home-seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 16px 0}
+.casefile{display:flex;flex-direction:column;gap:0}
+.casefile .lv{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.casefile .retest{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:#101117;color:var(--ink);font-weight:600;font-size:14px;text-align:left}
+.casefile .retest .muted{font-weight:500;font-size:12.5px;flex:1}
+.casefile .retest.locked{opacity:.55}
+.case-pane{padding:4px 14px 24px}
+.case-col{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.case-col h2{color:#fff}
+.story{background:linear-gradient(135deg,rgba(239,178,96,.12),rgba(239,178,96,.02));border:1px solid rgba(239,178,96,.3);border-radius:16px;padding:16px 18px}
+.story .who{font-size:12px;letter-spacing:3px;color:#ffd59a;font-weight:700;margin-bottom:6px}
+.story p{font-size:16.5px;line-height:1.75;margin:0;color:#f3efe6}
+.recbox{background:#0d1220;border:1px solid rgba(159,180,216,.25);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 40px rgba(60,90,160,.12)}
+.rec-head{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.rec-head b{color:#cfe0ff;letter-spacing:2px;font-size:14px}
+.rec-head .muted{font-size:12px;color:#8ea2c8}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 8px #ff5d5d;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.frames{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.frame{flex:none;width:220px;display:flex;flex-direction:column;gap:6px}
+.frame canvas{width:100%;border-radius:10px;border:1px solid rgba(159,180,216,.2)}
+.frame .cap{font-size:12.5px;line-height:1.5;color:#c8d5ef}
+.frame .cap b{color:#fff}
+.frame.new canvas{box-shadow:0 0 0 2px #9fc8ff,0 0 20px rgba(159,200,255,.4)}
+.frame.locked .lockbox{height:99px;border-radius:10px;border:1px dashed rgba(159,180,216,.4);display:grid;place-items:center;text-align:center;padding:8px;font-size:12.5px;color:#8ea2c8}
+.hyps{display:flex;flex-direction:column;gap:10px}
+.hyp{display:flex;gap:12px;align-items:center;min-height:60px;padding:10px 14px;border-radius:14px;background:#171a22;border:1px solid var(--line);text-align:left;font-size:15.5px;font-weight:600;color:var(--ink)}
+.hyp .badge{width:36px;height:36px;border-radius:10px;flex:none;display:grid;place-items:center;font-weight:700;color:#ffd59a;box-shadow:inset 0 0 0 1px rgba(239,178,96,.45)}
+.hyp[aria-pressed=true]{border-color:rgba(239,178,96,.7);background:rgba(239,178,96,.1)}
+.hyp[aria-pressed=true] .badge{background:linear-gradient(180deg,#f6c27c,#e8a24a);color:#1a1206;box-shadow:none}
+.bench-tabs .seg{width:100%}
+.bench-tabs .seg button{flex:1}
+.bench-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bench-title b{color:#fff}
+.ecard{background:#171a22;border:1px solid var(--line);color:var(--ink)}
+.ecard.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(239,178,96,.2)}
+.ecard .pic canvas{background:#111;border-radius:6px}
+.ecard .tag{color:var(--muted)}
+.ecard .pic{gap:4px}
+.ecard .pic canvas:only-child{width:100%;height:auto}
+.closing{position:relative;overflow:hidden}
+.closed-stamp{position:absolute;right:16px;top:14px;border:2px solid #e8a24a;color:#e8a24a;border-radius:8px;padding:2px 12px;font-weight:800;letter-spacing:6px;transform:rotate(8deg);opacity:.85}
+.closing h2{color:#fff;padding-right:80px}
+.rec-final canvas{width:100%;max-width:320px;border-radius:10px;display:block;margin-bottom:6px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.side-item{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#12141a}
+.side-item canvas{width:100%;border-radius:8px}
+.side-item.match{border-color:rgba(76,195,138,.5)}.side-item.match b{color:#8fe0b6}
+.side-item.miss{opacity:.85}.side-item.miss b{color:#ffb0a6}
+.prog-list{display:flex;flex-direction:column;gap:10px;padding:0 16px 24px;max-width:760px;margin:0 auto;width:100%}
+.prog-list h2{color:#fff}
+.prog-item .ph{width:120px;height:54px;border-radius:8px;background:#1a1d25;border:1px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700;color:#7c8295}
+.case-body .stage{padding-top:4px}
+@media (max-width:600px){ .side{grid-template-columns:1fr} .frame{width:180px} .frame.locked .lockbox{height:81px} .story p{font-size:15.5px} }
+/* 电路探案：记录列表 */
+.rec-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:#c8d5ef;font-size:14.5px}
+.rec-list b{color:#fff}
+.reclist{display:flex;flex-direction:column;gap:6px}
+.recrow{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:#171a22;text-align:left;font-size:14px;color:var(--ink)}
+.recrow .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#232631;flex:none;font-family:var(--num)}
+button.recrow.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(239,178,96,.2)}
+button.recrow.sel .n{background:var(--accent);color:#1a1206}

@@ -1,0 +1,1879 @@
+{
+ "date": "2026-12-20T10:54:25.365Z",
+ "renderer": "Chromium + SwiftShader（软件 WebGL）",
+ "pass": 366,
+ "fail": 0,
+ "fails": [],
+ "results": [
+  {
+   "run": "phone",
+   "checks": [
+    {
+     "name": "3D 画面创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：挪近摆法灯右挪 1 格，影子跑 3 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：换大兔摆法只跑 1 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷列出 5 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "主案未结时复验锁住",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 未拿到第二段记录不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 灯挪错格数：记录里灯只走了一格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 起点没对齐现场时说明哪里没对齐",
+     "ok": true,
+     "detail": "🤔\n复原台甲的这张：这张对比卡开始时影子 8 格宽，中心 −6，和现场没对齐。"
+    },
+    {
+     "name": "K1/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "10 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 10/10",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页列出 10 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "重开主案只清主案，复验保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet",
+   "checks": [
+    {
+     "name": "3D 画面创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：挪近摆法灯右挪 1 格，影子跑 3 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：换大兔摆法只跑 1 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷列出 5 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "主案未结时复验锁住",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 未拿到第二段记录不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 灯挪错格数：记录里灯只走了一格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 起点没对齐现场时说明哪里没对齐",
+     "ok": true,
+     "detail": "🤔\n复原台甲的这张：这张对比卡开始时影子 8 格宽，中心 −6，和现场没对齐。"
+    },
+    {
+     "name": "K1/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "10 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 10/10",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页列出 10 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "重开主案只清主案，复验保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "laptop",
+   "checks": [
+    {
+     "name": "3D 画面创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：挪近摆法灯右挪 1 格，影子跑 3 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：换大兔摆法只跑 1 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷列出 5 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "主案未结时复验锁住",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 未拿到第二段记录不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 灯挪错格数：记录里灯只走了一格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 起点没对齐现场时说明哪里没对齐",
+     "ok": true,
+     "detail": "🤔\n复原台甲的这张：这张对比卡开始时影子 8 格宽，中心 −6，和现场没对齐。"
+    },
+    {
+     "name": "K1/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "10 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 10/10",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页列出 10 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "重开主案只清主案，复验保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "desktop",
+   "checks": [
+    {
+     "name": "3D 画面创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏出现提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：挪近摆法灯右挪 1 格，影子跑 3 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：换大兔摆法只跑 1 格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷列出 5 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "主案未结时复验锁住",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 未拿到第二段记录不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 灯挪错格数：记录里灯只走了一格",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 起点没对齐现场时说明哪里没对齐",
+     "ok": true,
+     "detail": "🤔\n复原台甲的这张：这张对比卡开始时影子 8 格宽，中心 −6，和现场没对齐。"
+    },
+    {
+     "name": "K1/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n第一张只能数出影子。遮住一盏灯，才看得出影子是怎样来的。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 没选说法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 只交照片：两个说法都做得到",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 证据不全：提示还缺另一台",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 选错说法：给出两台与记录的对照",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n让影子往左跑有两种办法：挪灯，或者挪小兔。再把小兔挪近一点，两种办法的影子就跑得不一样远了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n影子一样宽，不等于东西一样大。让灯走一步，看两道影子是不是跑得一样远。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/main 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K5/retest 结案",
+     "ok": true,
+     "detail": "🎉\n轮廓一样，影子里面可能不一样：两盏灯叠出来的影子，中间更黑、两边浅。遮住一盏灯就看出来了。"
+    },
+    {
+     "name": "K5 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "10 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 10/10",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页列出 10 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "重开主案只清主案，复验保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "drag+keyboard+reload",
+   "checks": [
+    {
+     "name": "鼠标拖动复原台上的小兔",
+     "ok": true,
+     "detail": "3"
+    },
+    {
+     "name": "键盘方向键把小兔挪到最近（离灯 3）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "复原台甲复原后自动标记",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "记下的卡片不随后来的操作改变",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新后首页出现“继续上次”",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新续查：回到取证，复原台状态保留",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "landscape+no-storage",
+   "checks": [
+    {
+     "name": "横屏触摸拖动灯",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "横屏：舞台和操作区并排",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "禁用存档时可玩并说明",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "puzzle",
+   "checks": [
+    {
+     "name": "出题：家人还原成功",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet-full-motion",
+   "checks": [
+    {
+     "name": "K1/main 进入取证时第二段记录未出现",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台甲复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 复原台乙复原出现场",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 两台都复原后出现第二段记录",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": "🎉\n第一张照片只能看出影子一样宽。让灯走一步，再看影子跑多远，两种说法就分开了。"
+    },
+    {
+     "name": "完整动画下没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

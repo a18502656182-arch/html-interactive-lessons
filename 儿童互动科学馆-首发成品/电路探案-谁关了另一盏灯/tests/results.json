@@ -1,0 +1,1279 @@
+{
+ "date": "2026-12-20T11:02:36.872Z",
+ "renderer": "Chromium + SwiftShader（软件 WebGL）",
+ "pass": 246,
+ "fail": 0,
+ "fails": [],
+ "results": [
+  {
+   "run": "phone",
+   "checks": [
+    {
+     "name": "3D 暗盒创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开左开关两盏全灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开右开关左灯还亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷 4 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选部件时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只换过灯泡就下结论：提示还有部件没试过",
+     "ok": true,
+     "detail": "🤔\n电池、连接片还没试过。什么操作能把剩下的说法分开？"
+    },
+    {
+     "name": "K1/main 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 选错部件：用记录指出问题在哪",
+     "ok": true,
+     "detail": "🤔\n你挑的记录里，只换连接片灯就亮了——说明问题在连接片，不是电池。"
+    },
+    {
+     "name": "K1/main 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 总控接法没选边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两盏灯共用一条路”也做得出来。还有哪种接法也会一起灭？把两个开关都合上，这次只关另一边。"
+    },
+    {
+     "name": "K2/main 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台丙（左开关是总开关）上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K2/main 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两个开关并排，各开一条路”也做得出来。这几种接法里，有的只关左边会灭、有的只关右边会灭。两边都要单独试一次。"
+    },
+    {
+     "name": "K3/retest 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台甲上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "8 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet",
+   "checks": [
+    {
+     "name": "3D 暗盒创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开左开关两盏全灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开右开关左灯还亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷 4 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选部件时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只换过灯泡就下结论：提示还有部件没试过",
+     "ok": true,
+     "detail": "🤔\n电池、连接片还没试过。什么操作能把剩下的说法分开？"
+    },
+    {
+     "name": "K1/main 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 选错部件：用记录指出问题在哪",
+     "ok": true,
+     "detail": "🤔\n你挑的记录里，只换连接片灯就亮了——说明问题在连接片，不是电池。"
+    },
+    {
+     "name": "K1/main 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 总控接法没选边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两盏灯共用一条路”也做得出来。还有哪种接法也会一起灭？把两个开关都合上，这次只关另一边。"
+    },
+    {
+     "name": "K2/main 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台丙（左开关是总开关）上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K2/main 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两个开关并排，各开一条路”也做得出来。这几种接法里，有的只关左边会灭、有的只关右边会灭。两边都要单独试一次。"
+    },
+    {
+     "name": "K3/retest 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台甲上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "8 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "laptop",
+   "checks": [
+    {
+     "name": "3D 暗盒创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开左开关两盏全灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开右开关左灯还亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷 4 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选部件时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只换过灯泡就下结论：提示还有部件没试过",
+     "ok": true,
+     "detail": "🤔\n电池、连接片还没试过。什么操作能把剩下的说法分开？"
+    },
+    {
+     "name": "K1/main 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 选错部件：用记录指出问题在哪",
+     "ok": true,
+     "detail": "🤔\n你挑的记录里，只换连接片灯就亮了——说明问题在连接片，不是电池。"
+    },
+    {
+     "name": "K1/main 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 总控接法没选边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两盏灯共用一条路”也做得出来。还有哪种接法也会一起灭？把两个开关都合上，这次只关另一边。"
+    },
+    {
+     "name": "K2/main 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台丙（左开关是总开关）上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K2/main 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两个开关并排，各开一条路”也做得出来。这几种接法里，有的只关左边会灭、有的只关右边会灭。两边都要单独试一次。"
+    },
+    {
+     "name": "K3/retest 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台甲上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "8 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "desktop",
+   "checks": [
+    {
+     "name": "3D 暗盒创建成功",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏提问",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开左开关两盏全灭",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "首屏：只断开右开关左灯还亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "案卷 4 个案件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没选部件时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只换过灯泡就下结论：提示还有部件没试过",
+     "ok": true,
+     "detail": "🤔\n电池、连接片还没试过。什么操作能把剩下的说法分开？"
+    },
+    {
+     "name": "K1/main 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 选错部件：用记录指出问题在哪",
+     "ok": true,
+     "detail": "🤔\n你挑的记录里，只换连接片灯就亮了——说明问题在连接片，不是电池。"
+    },
+    {
+     "name": "K1/main 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/main 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 每次只换一件，三条记录各换一件",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 只有换坏件那次灯亮",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 核对通过，进入修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 没换件前拨开关不算修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 换上备用件并拨开关检查：修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1/retest 结案回放真的复现（旧件放回去灯灭）",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K1 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 总控接法没选边时提示",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两盏灯共用一条路”也做得出来。还有哪种接法也会一起灭？把两个开关都合上，这次只关另一边。"
+    },
+    {
+     "name": "K2/main 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台丙（左开关是总开关）上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K2/main 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/main 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 核对通过，进入按委托修好",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 修好前不能结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K2/retest 结案",
+     "ok": true,
+     "detail": "🎉\n两盏灯一起灭，不一定是同一条路。再关另一边试一次，才分得清。"
+    },
+    {
+     "name": "K2 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 没选接法时提示先选",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/retest 单条记录还有别的接法能解释：给出提示",
+     "ok": true,
+     "detail": "🤔\n你挑的记录，“两个开关并排，各开一条路”也做得出来。这几种接法里，有的只关左边会灭、有的只关右边会灭。两边都要单独试一次。"
+    },
+    {
+     "name": "K3/retest 复原台上还没重现：提示去复原台",
+     "ok": true,
+     "detail": "🔍\n在复原台甲上也做一次“只断开左开关”，确认结果和暗盒一样。"
+    },
+    {
+     "name": "K3/retest 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "K3 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/main 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 复验是独立的新调查",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K4/retest 结案",
+     "ok": true,
+     "detail": "🎉\n开关看不出两盏灯是不是一条路。拧下一盏，另一盏的反应会告诉你。"
+    },
+    {
+     "name": "K4 主案记录不受复验影响",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "8 个版本全部结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "结案记录 8/8",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "家长页 8 份结案",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "零外部请求",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "mouse+reload+keyboard",
+   "checks": [
+    {
+     "name": "点 3D 暗盒上的左开关做测试并自动记下",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "一次改两处时不记、提示先恢复",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "刷新续查：回到暗盒测试，记录还在",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "键盘 Tab 能走到“恢复起点”",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "键盘 Enter 恢复起点",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "landscape+touch+no-storage",
+   "checks": [
+    {
+     "name": "横屏触摸点 3D 灯泡拧下并记下",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "横屏：舞台和操作区并排",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "禁用存档时说明",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "puzzle",
+   "checks": [
+    {
+     "name": "出题：家人接出符合两条记录的接法即通过",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "run": "tablet-full-motion",
+   "checks": [
+    {
+     "name": "K3/main 暗盒上每个单步测试各记一条",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "K3/main 结案",
+     "ok": true,
+     "detail": "🎉\n“都合上亮、都断开灭”三种接法都做得到。把每个开关单独拨一次，答案就出来了。"
+    },
+    {
+     "name": "完整动画下没有页面错误",
+     "ok": true,
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

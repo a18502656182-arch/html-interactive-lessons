@@ -1,0 +1,3 @@
+{ "out": "dist/影子会说谎吗.html", "title": "影子会说谎吗 · 光影探案", "theme": "#0a0b0f",
+  "css": ["../shared/core.css", "../shared/light/theme.css", "../shared/case.css"],
+  "js": ["../shared/core.js", "../shared/vendor/three.min.js", "../shared/light/model.js", "../shared/light/screenart.js", "../shared/light/art3d.js", "../shared/light/stage3d.js", "../shared/light/ui.js", "@data/content.json", "src/game.js"] }

@@ -1,0 +1,3 @@
+{ "out": "dist/点亮小灯泡.html", "title": "点亮小灯泡 · 电力实验室", "theme": "#0a0b0f",
+  "css": ["../shared/core.css", "../shared/light/theme.css", "../shared/circuit/circuit.css"],
+  "js": ["../shared/core.js", "../shared/vendor/three.min.js", "../shared/light/art3d.js", "../shared/circuit/model.js", "../shared/circuit/art3d.js", "../shared/circuit/stage3d.js", "../shared/circuit/ui.js", "@data/content.json", "src/game.js"] }

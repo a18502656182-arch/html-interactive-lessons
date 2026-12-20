@@ -1,3 +1,20 @@
-{ "out": "dist/影子变变变.html", "title": "影子变变变 · 光影实验室", "theme": "#21183f",
-  "css": ["../shared/core.css", "src/theme.css"],
-  "js": ["../shared/core.js", "../shared/vendor/three.min.js", "src/model.js", "src/screenart.js", "src/art3d.js", "src/stage3d.js", "@data/content.json", "src/game.js"] }
+{
+ "out": "dist/影子变变变.html",
+ "title": "影子变变变 · 光影实验室",
+ "theme": "#0a0b0f",
+ "css": [
+  "../shared/core.css",
+  "../shared/light/theme.css"
+ ],
+ "js": [
+  "../shared/core.js",
+  "../shared/vendor/three.min.js",
+  "../shared/light/model.js",
+  "../shared/light/screenart.js",
+  "../shared/light/art3d.js",
+  "../shared/light/stage3d.js",
+  "../shared/light/ui.js",
+  "@data/content.json",
+  "src/game.js"
+ ]
+}

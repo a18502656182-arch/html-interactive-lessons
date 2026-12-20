@@ -1,0 +1,192 @@
+[
+ {
+  "name": "K1/main 原装置不亮",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 只换B：不亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 只换La：不亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 只换K：亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/main 现场给出的“只换灯泡”分不出电池和连接片",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 原装置不亮",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 只换B：亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 只换La：不亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 只换K：不亮（规格 B4 表）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1/retest 现场给出的“只换灯泡”分不出电池和连接片",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K1 主案和复验坏的不是同一件",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/main 现场记录能被多种接法解释（2 种）",
+  "ok": true,
+  "detail": "['shared', 'master:left']"
+ },
+ {
+  "name": "K2/main 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'shared': ('00', '00'), 'indep': ('01', '10'), 'master:left': ('00', '10'), 'master:right': ('01', '00')}"
+ },
+ {
+  "name": "K2/main 需要两次不同的测试（单靠一次排除不完）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2/retest 现场记录能被多种接法解释（2 种）",
+  "ok": true,
+  "detail": "['shared', 'master:right']"
+ },
+ {
+  "name": "K2/retest 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'shared': ('00', '00'), 'indep': ('01', '10'), 'master:left': ('00', '10'), 'master:right': ('01', '00')}"
+ },
+ {
+  "name": "K2/retest 需要两次不同的测试（单靠一次排除不完）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2 两个版本候选顺序不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2 两个版本真相不同（照抄答案会错）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3/main 现场记录能被多种接法解释（3 种）",
+  "ok": true,
+  "detail": "['and', 'or', 'dummy']"
+ },
+ {
+  "name": "K3/main 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'and': ('0', '0'), 'or': ('1', '1'), 'dummy': ('1', '0')}"
+ },
+ {
+  "name": "K3/retest 现场记录能被多种接法解释（3 种）",
+  "ok": true,
+  "detail": "['and', 'or', 'dummy']"
+ },
+ {
+  "name": "K3/retest 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'and': ('0', '0'), 'or': ('1', '1'), 'dummy': ('1', '0')}"
+ },
+ {
+  "name": "K3 两个版本候选顺序不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K3 两个版本真相不同（照抄答案会错）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4/main 现场记录能被多种接法解释（2 种）",
+  "ok": true,
+  "detail": "['series', 'parallel']"
+ },
+ {
+  "name": "K4/main 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'series': ('00', '00'), 'parallel': ('01', '10')}"
+ },
+ {
+  "name": "K4/retest 现场记录能被多种接法解释（2 种）",
+  "ok": true,
+  "detail": "['series', 'parallel']"
+ },
+ {
+  "name": "K4/retest 单步测试能排除所有其他接法",
+  "ok": true,
+  "detail": "{'series': ('00', '00'), 'parallel': ('01', '10')}"
+ },
+ {
+  "name": "K4 两个版本候选顺序不同",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K4 两个版本真相不同（照抄答案会错）",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "K2 候选“shared”只断左/只断右的结果符合规格 B5 表",
+  "ok": true,
+  "detail": "('00', '00')"
+ },
+ {
+  "name": "K2 候选“indep”只断左/只断右的结果符合规格 B5 表",
+  "ok": true,
+  "detail": "('01', '10')"
+ },
+ {
+  "name": "K2 候选“master:left”只断左/只断右的结果符合规格 B5 表",
+  "ok": true,
+  "detail": "('00', '10')"
+ },
+ {
+  "name": "K2 候选“master:right”只断左/只断右的结果符合规格 B5 表",
+  "ok": true,
+  "detail": "('01', '00')"
+ },
+ {
+  "name": "K2 修复目标（两路独立）能做到只亮左、只亮右、两盏一起亮",
+  "ok": true,
+  "detail": "{'11', '00', '10', '01'}"
+ },
+ {
+  "name": "游戏模型与独立路径枚举在 84 个状态上一致",
+  "ok": true,
+  "detail": "不一致 0"
+ },
+ {
+  "name": "所有候选接法都不短路、不绕过灯",
+  "ok": true,
+  "detail": ""
+ }
+]

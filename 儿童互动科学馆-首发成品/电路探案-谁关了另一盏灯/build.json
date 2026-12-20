@@ -1,0 +1,3 @@
+{ "out": "dist/谁关了另一盏灯.html", "title": "谁关了另一盏灯 · 电力探案", "theme": "#0a0b0f",
+  "css": ["../shared/core.css", "../shared/light/theme.css", "../shared/circuit/circuit.css", "../shared/case.css"],
+  "js": ["../shared/core.js", "../shared/vendor/three.min.js", "../shared/light/art3d.js", "../shared/circuit/model.js", "../shared/circuit/art3d.js", "../shared/circuit/stage3d.js", "../shared/circuit/ui.js", "@data/content.json", "src/game.js"] }
