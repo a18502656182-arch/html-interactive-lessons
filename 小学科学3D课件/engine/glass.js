@@ -68,7 +68,7 @@ const GLX = (function () {
           for(int i=0;i<4;i++){float age=uT-uS[i].w;if(uS[i].w<-50.)continue;vec3 r=position-uS[i].xyz;float d=length(r);float ta=age-d/2.6;if(ta<=0.)continue;
             float e=uQ[i].z*exp(-ta*uQ[i].y)*smoothstep(0.,.25,ta)*smoothstep(.35,1.5,d)/(1.+.16*d);float ph=6.28318*uQ[i].x*ta;dp+=r/max(d,.2)*e*.13*sin(ph);float cc=max(cos(ph),0.);float c=e*cc*cc*1.5;cm+=c;col+=mix(uA,uB,uQ[i].w)*c;}
           p+=dp;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float ed=smoothstep(9.2,5.5,abs(position.x))*smoothstep(8.6,5.8,position.y);
-          gl_PointSize=uPx*(.05+.06*min(cm,1.2))/-mv.z;vC=vec4(col/max(cm,.001),ed*(.07+1.1*min(cm,1.2)));}`,
+          gl_PointSize=uPx*(.05+.06*min(cm,1.2))/-mv.z;vC=vec4(col/max(cm,.001),ed*(.07+.95*min(cm,.95)));}`,
       fragmentShader: `varying vec4 vC;uniform float uShow,uL;void main(){float a=smoothstep(.5,.1,length(gl_PointCoord-.5))*vC.a*uShow;if(a<.008)discard;vec3 c=mix(vC.rgb*1.7+.03,vC.rgb*.62,uL);gl_FragColor=vec4(c*mix(a,1.,uL),a);}`
     });
     const o = new THREE.Points(g, m); o.frustumCulled = false; o.userData = { S, Q }; return o;

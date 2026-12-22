@@ -102,7 +102,10 @@ R3D.create = function (host, opt) {
     if (E.auto && raw < 1) { acc += raw; if (++cnt >= 45) { const avg = acc / cnt; acc = cnt = 0; if (avg > .03 && E.qname === 'high') E.setQuality('mid', true); else if (avg > .034 && E.qname === 'mid') E.setQuality('low', true); } }
   }
   E.start = () => { last = performance.now(); raf = requestAnimationFrame(loop); };
+  /* 离开页面时立刻放掉显卡资源；从“后退缓存”回来则重新载入 */
+  addEventListener('pagehide', () => { dead = true; cancelAnimationFrame(raf); renderer.forceContextLoss(); });
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   E.destroy = () => { dead = true; cancelAnimationFrame(raf); renderer.dispose(); };
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (opt.onLost) opt.onLost(); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!dead && opt.onLost) opt.onLost(); });
   return E;
 };

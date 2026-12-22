@@ -22,11 +22,11 @@ STAGE.create = function (host, cb) {
   const tg = new THREE.ExtrudeGeometry(shape, { depth: .34, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 4, curveSegments: 12 }); tg.rotateX(-Math.PI / 2); tg.translate(0, -.40, 0); { const p = tg.attributes.position, uv = tg.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 7, (p.getZ(i) + p.getY(i)) / 3.4); }
   const table = new THREE.Mesh(tg, tableMat); table.receiveShadow = true; room.add(table);
   const brass = new THREE.MeshStandardMaterial({ color: 0xc89a55, roughness: .24, metalness: 1 }), dark = new THREE.MeshStandardMaterial({ color: 0x1a1c22, roughness: .5, metalness: .4 });
-  const legG = new THREE.CylinderGeometry(.09, .06, 5, 16); [[-5.7, 1.9], [5.7, 1.9], [-5.7, -1.9], [5.7, -1.9]].forEach(([x, z]) => { const m = new THREE.Mesh(legG, brass); m.position.set(x, -2.9, z); room.add(m); });
-  const floorMat = new THREE.MeshStandardMaterial({ color: 0x14161d, roughness: .75 }), floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -5.4; room.add(floor);
-  const slatMat = new THREE.MeshStandardMaterial({ map: wood, color: 0x9a7355, roughness: .62, envMapIntensity: .25 }), NS = 74, slats = new THREE.InstancedMesh(new THREE.BoxGeometry(.3, 17, .5), slatMat, NS), o3 = new THREE.Object3D();
-  for (let i = 0; i < NS; i++) { const a = (i / (NS - 1) - .5) * 2.3, r = 13 + Math.sin(i * .55) * .35 + Math.sin(i * .21) * .4; o3.position.set(Math.sin(a) * r, 2.6, 3.2 - Math.cos(a) * r); o3.rotation.y = -a; o3.scale.set(1, 1, 1 + .8 * Math.abs(Math.sin(i * .55))); o3.updateMatrix(); slats.setMatrixAt(i, o3.matrix); } slats.receiveShadow = true; slats.frustumCulled = false; room.add(slats);
-  const back = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 22, 48, 1, true, Math.PI * .5, Math.PI), new THREE.MeshStandardMaterial({ color: 0x0c0d12, roughness: .9, side: THREE.BackSide })); back.position.set(0, 2, 3.2); room.add(back);
+  const legG = new THREE.CylinderGeometry(.09, .06, 12, 16); [[-5.7, 1.9], [5.7, 1.9], [-5.7, -1.9], [5.7, -1.9]].forEach(([x, z]) => { const m = new THREE.Mesh(legG, brass); m.position.set(x, -6.4, z); room.add(m); });
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x14161d, roughness: .75 }), floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -15; room.add(floor);
+  const slatMat = new THREE.MeshStandardMaterial({ map: wood, color: 0x9a7355, roughness: .62, envMapIntensity: .25 }), NS = 104, slats = new THREE.InstancedMesh(new THREE.BoxGeometry(.3, 40, .5), slatMat, NS), o3 = new THREE.Object3D();
+  for (let i = 0; i < NS; i++) { const a = (i / (NS - 1) - .5) * 3.2, r = 13 + Math.sin(i * .55) * .35 + Math.sin(i * .21) * .4; o3.position.set(Math.sin(a) * r, 2.6, 3.2 - Math.cos(a) * r); o3.rotation.y = -a; o3.scale.set(1, 1, 1 + .8 * Math.abs(Math.sin(i * .55))); o3.updateMatrix(); slats.setMatrixAt(i, o3.matrix); } slats.receiveShadow = true; slats.frustumCulled = false; room.add(slats);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(15, 15, 44, 48, 1, true, Math.PI * .35, Math.PI * 1.3), new THREE.MeshStandardMaterial({ color: 0x0c0d12, roughness: .9, side: THREE.BackSide })); back.position.set(0, 2, 3.2); room.add(back);
   /* 只给反射看的柔光箱（玻璃边缘的长条高光来自这里） */
   const boxes = [[-7.5, 5, 5, 1.6, 7, 5.5, 0xfff1dc], [8, 5.5, 3.5, 1.2, 7, 4.2, 0xcfeaff], [0, 11, 1, 7, 2.4, 3.6, 0xffffff], [-4.6, 3.6, -7.5, .55, 6, 2.4, 0xffb56b], [4.8, 3.6, -7.5, .55, 6, 2.4, 0x6fe6ee]].map(([x, y, z, w, h, k, c]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 2.5, 0); m.layers.set(1); m.userData.k = k; m.userData.c = c; scene.add(m); return m; });
   const hemi = new THREE.HemisphereLight(0xbfd2ff, 0x3a2516, .25), key = new THREE.SpotLight(0xffe2bd, 300, 40, .48, .7, 2), w1 = new THREE.PointLight(0xff9a45, 90, 18, 2), w2 = new THREE.PointLight(0x35c6d8, 80, 18, 2), w3 = new THREE.PointLight(0x9fb4e8, 60, 16, 2), top = new THREE.SpotLight(0xffffff, 60, 30, .7, 1, 2);
@@ -115,10 +115,10 @@ STAGE.create = function (host, cb) {
   S.freqOf = (i, m) => AC.freq(m || S.mode, S.target[i]);
   S.play = function (i, o = {}) {
     const mode = o.mode || S.mode, f = AC.freq(mode, S.target[i]), force = o.force === undefined ? S.force : o.force, b = bottles[i], delay = o.quiet ? 0 : (mode === 'tap' ? .06 : .04);
-    if (!o.mute) SND[mode](f, force, (i - 2) * .22, delay);
+    if (!o.mute) SND[mode](f, force, (i - 2) * .22, delay, o.dur);
     b.vib = { kind: mode, t: -delay, a: force, ph: 0, f: f / AC.SLOW }; const y = mode === 'tap' ? 2 : 4.7;
     if (mode === 'tap') { mal.i = i; mal.t = 0; mal.force = force; } else { pip.i = i; pip.on = 1.35; }
-    const u = field.userData; u.S[srcI].set(X(i), y, 0, E.time + delay); u.Q[srcI].set(f / AC.SLOW, mode === 'tap' ? .42 : .30, .45 + force * .8, mode === 'tap' ? 0 : 1); srcI = (srcI + 1) % 4;
+    const u = field.userData; if (!o.keep) u.Q.forEach(q => q.z *= .22); u.S[srcI].set(X(i), y, 0, E.time + delay); u.Q[srcI].set(f / AC.SLOW, mode === 'tap' ? .42 : .30, (mode === 'tap' ? .45 : .22) + force * (mode === 'tap' ? .8 : .55), mode === 'tap' ? 0 : 1); srcI = (srcI + 1) % 4;
     b.nextShell = 0; if (cb.onPlay) cb.onPlay(i, mode, f, force); return f;
   };
   S.mark = (mode, i, on = true) => { S.marks[mode][i] = on; }; S.clearMarks = m => { (m ? [m] : ['tap', 'blow']).forEach(k => S.marks[k] = []); };
@@ -131,7 +131,7 @@ STAGE.create = function (host, cb) {
   /* ---------- 指针：点瓶发声，上下拖水面，横扫连奏，空白处转镜头 ---------- */
   const ray = new THREE.Raycaster(), P2 = new THREE.Vector2(), picks = bottles.map(b => b.pick); let D = null;
   const hit = e => { const r = E.canvas.getBoundingClientRect(); P2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(P2, camera); const h = ray.intersectObjects(picks, false)[0]; return h ? h.object.userData.i : -1; };
-  E.canvas.addEventListener('pointerdown', e => { SND.unlock(); const i = hit(e); D = { id: e.pointerId, x: e.clientX, y: e.clientY, i, last: i, mv: 0, yaw: E.cam.to.yaw, pitch: E.cam.to.pitch, lv: i >= 0 ? S.target[i] : 0, kind: i < 0 ? 'orbit' : 'wait' }; try { E.canvas.setPointerCapture(e.pointerId); } catch (x) { } });
+  E.canvas.addEventListener('pointerdown', e => { if (!e.isPrimary) return; SND.unlock(); const i = hit(e); D = { id: e.pointerId, x: e.clientX, y: e.clientY, i, last: i, mv: 0, yaw: E.cam.to.yaw, pitch: E.cam.to.pitch, lv: i >= 0 ? S.target[i] : 0, kind: i < 0 ? 'orbit' : 'wait' }; try { E.canvas.setPointerCapture(e.pointerId); } catch (x) { } });
   E.canvas.addEventListener('pointermove', e => {
     if (!D || e.pointerId !== D.id) { if (e.pointerType === 'mouse') { const i = hit(e); E.canvas.style.cursor = i >= 0 ? 'pointer' : 'grab'; S.hover = i; } return; }
     const dx = e.clientX - D.x, dy = e.clientY - D.y; D.mv = Math.max(D.mv, Math.abs(dx) + Math.abs(dy));
@@ -149,11 +149,11 @@ STAGE.create = function (host, cb) {
   function frame(dt, T) {
     if (!S.ready) return; const px = E.H * E.dpr / Math.tan(camera.fov * Math.PI / 360) / 2 * E.canvas.height / (E.H * E.dpr); let pouring = -1;
     bottles.forEach((b, i) => {
-      const df = S.target[i] - S.levels[i]; S.levels[i] += Math.sign(df) * Math.min(Math.abs(df), dt * (D && D.kind === 'level' ? 2.6 : .55)); if (df > .004) pouring = i;
+      const df = S.target[i] - S.levels[i]; S.levels[i] += Math.sign(df) * Math.min(Math.abs(df), dt * (D && D.kind === 'level' ? 2.6 : (S.rate || .55))); if (df > .004) pouring = i;
       const x = S.levels[i], h = YH(x), v = b.vib; v.t += dt; let gA = 0, aA = 0; const live = v.kind && v.t > 0;
       if (live) { const dec = v.kind === 'tap' ? .42 : .30, e = v.a * Math.exp(-v.t * dec) * Math.min(1, v.t * 8); v.ph += dt * 2 * Math.PI * v.f; if (e < .03) v.kind = null; if (v.kind === 'tap') gA = e; else aA = e; b.nextShell -= dt * v.f; if (b.nextShell <= 0 && e > .12 && S.show.wave) { b.nextShell = 1; spawnShell(X(i), v.kind === 'tap' ? 2 : 4.7, v.kind, e); } }
       b.hot = ease(b.hot, live ? Math.min(1, (gA + aA) * 1.2) : (S.hover === i ? .12 : 0), 9, dt); const hc = v.kind === 'blow' ? CYAN : GOLD;
-      [b.mw, b.mb, b.mf].forEach(m => { m.uniforms.uAmp.value = gA * .15; m.uniforms.uPh.value = v.ph; }); b.mf.uniforms.uHot.value = b.hot * (v.kind === 'blow' ? .25 : .9); b.mf.uniforms.uHotC.value.copy(hc); b.mw.uniforms.uHot.value = gA; b.mw.uniforms.uRip.value = gA + (pouring === i ? .9 : 0); b.mw.uniforms.uH.value = h;
+      [b.mw, b.mb, b.mf].forEach(m => { m.uniforms.uAmp.value = gA * .24; m.uniforms.uPh.value = v.ph; }); b.mf.uniforms.uHot.value = b.hot * (v.kind === 'blow' ? .25 : .9); b.mf.uniforms.uHotC.value.copy(hc); b.mw.uniforms.uHot.value = gA; b.mw.uniforms.uRip.value = gA + (pouring === i ? .9 : 0); b.mw.uniforms.uH.value = h;
       if (pouring === i) b.mw.uniforms.uPh.value = T * 14;
       b.sh.scale.y = h; b.sh.position.y = h / 2; const a = b.air.material.uniforms; a.uH.value = h; a.uFrac.value = K.clamp((1 - x) * .92 + .1, 0, 1); a.uA.value = aA; a.uPh.value = v.ph; a.uPx.value = px; a.uT.value = T; a.uShow.value = ease(a.uShow.value, S.show.air ? .85 : (aA > .02 ? .95 : 0), 5, dt);
       b.grip.visible = !!S.edit[i]; b.grip.position.y = h; b.grip.scale.setScalar(1 + .02 * Math.sin(T * 4));
@@ -164,7 +164,7 @@ STAGE.create = function (host, cb) {
     ['tap', 'blow'].forEach(md => { const r = ribbons[md], full = S.show.pitch && [0, 1, 2, 3, 4].every(i => S.marks[md][i]); r.k = K.clamp(r.k + dt * (full ? 1.1 : -3), 0, 1); r.m.visible = r.k > .01; if (!r.m.visible) return; const ys = bottles.map((b, i) => b.puck[md].y); for (let s = 0; s <= SEG; s++) { const u = Math.min(s / SEG, r.k) * 4, j = Math.min(3, u | 0), t = u - j, a = ys[Math.max(0, j - 1)], b = ys[j], c = ys[j + 1], d = ys[Math.min(4, j + 2)]; const y = .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), x = X(0) + u * GAP; r.P.set([x, y + .026, PB.z, x, y - .026, PB.z], s * 6); } r.m.geometry.attributes.position.needsUpdate = true; });
     grid.forEach(g => g.material.opacity = ease(g.material.opacity, S.show.pitch ? (E.light ? .3 : .2) : 0, 5, dt));
     /* 木锤 */
-    mal.t += dt; const useTap = S.mode === 'tap'; { const t = mal.t; let ang, lift = 0; if (t < .06) ang = .55 * (1 - t / .06); else if (t < .4) ang = .5 * Math.sin((t - .06) / .34 * Math.PI / 2) * (.5 + mal.force * .6); else ang = .5 * (.5 + mal.force * .6); malletPose(mal.i, ang, lift); tmp.copy(mallet.position); if (!useTap) tmp.set(X(mal.i) + 7, 1.2, 5); else if (t > .06) tmp.addScaledVector(hitN, .1); const k = t < .07 ? 60 : 5; mal.pos.lerp(tmp, 1 - Math.exp(-k * dt)); mallet.position.copy(mal.pos); mallet.visible = useTap || mal.pos.distanceTo(tmp) > .8; }
+    mal.t += dt; const useTap = S.mode === 'tap'; { const t = mal.t; let ang, lift = 0; if (t < .06) ang = .55 * (1 - t / .06); else if (t < .4) ang = .5 * Math.sin((t - .06) / .34 * Math.PI / 2) * (.5 + mal.force * .6); else ang = .5 * (.5 + mal.force * .6); malletPose(mal.i, ang, lift); tmp.copy(mallet.position); if (!useTap) tmp.set(X(mal.i) + 7, 1.2, 5); else if (t > .75) { tmp.x += 1.05; tmp.y -= 1.15; tmp.z += .75; } else if (t > .06) tmp.addScaledVector(hitN, .1); const k = t < .07 ? 60 : 5; mal.pos.lerp(tmp, 1 - Math.exp(-k * dt)); mallet.position.copy(mal.pos); mallet.visible = useTap || mal.pos.distanceTo(tmp) > .8; }
     /* 吹气管 */
     pip.on = Math.max(0, pip.on - dt); pip.x = ease(pip.x, X(pip.i), 16, dt); pip.y = ease(pip.y, S.mode === 'blow' ? 4.80 : 10, S.mode === 'blow' ? 6 : 3, dt); pipe.position.set(pip.x, pip.y, 0); pipe.visible = pip.y < 9.6; const pv = bottles[pip.i].vib; breathM.uniforms.uT.value = T; breathM.uniforms.uPx.value = px; breathM.uniforms.uPh.value = pv.ph; breathM.uniforms.uO.value = ease(breathM.uniforms.uO.value, pv.kind === 'blow' ? Math.min(1, pv.a * Math.exp(-pv.t * .3) * 1.6) : 0, 10, dt);
     /* 声波壳 */

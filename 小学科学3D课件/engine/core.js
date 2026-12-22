@@ -100,6 +100,15 @@ K.makeStore = function (key, defaults) {
   return st;
 };
 
+/* 页面很忙时刷新，浏览器偶尔会给新页面一个空存储（磁盘上的数据还在，再载入一次就恢复）。
+   用 window.name 记住“这个标签页存过进度”：存过却读到空，就自动重新载入一次。返回 true 表示正在重载。 */
+K.recoverStore = function (st) {
+  const TAG = 'kejian:' + st.key; let has = false; try { has = window.localStorage.getItem(st.key) !== null; } catch (e) { return false; }
+  if (!has && window.name === TAG) { window.name = TAG + ':retry'; window.location.reload(); return true; }
+  window.name = has ? TAG : ''; const save = st.save; st.save = function () { const ok = save(); if (ok) window.name = TAG; return ok; };
+  return false;
+};
+
 /* ---------------- 声音：WebAudio 合成，无外部文件 ---------------- */
 K.Sound = (function () {
   let ctx = null;

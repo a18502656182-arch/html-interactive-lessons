@@ -1,0 +1,300 @@
+{
+ "run": "phone",
+ "checks": [
+  {
+   "name": "3D 启动",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "首页：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "首页点瓶子会响",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "内容位置弹窗",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "家长页有安全提醒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "猜敲：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "没猜之前不能下一步",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "猜的时候点瓶子=选择，不提前出声",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "可以下一步",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "敲：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "五只都敲过",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "结论出现",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "回看自己的猜想",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "敲：①→⑤ 真实音高递减",
+   "ok": true,
+   "detail": "1573,1448,1248,1080,980"
+  },
+  {
+   "name": "吹：①→⑤ 真实音高递增",
+   "ok": true,
+   "detail": "244,271,308,365,477"
+  },
+  {
+   "name": "反转结论",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "两条线真的交叉",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "慢看敲：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "敲：瓶壁在变形，空气不动",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "答错给提示，不放行",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "答对放行",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "标签指出谁在振动",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "吹：空气在动，瓶壁不变形",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "找规律：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "选错有提示",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "规律拼对",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "调音：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "拖水面能调准 ②",
+   "ok": true,
+   "detail": "[0.3779065112872311,0.09559028417564235]"
+  },
+  {
+   "name": "按钮也能调准 ④",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "敲着演奏",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "换成吹再奏",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "用一用：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "倒水：水位连续上升到快满",
+   "ok": true,
+   "detail": "86 个采样"
+  },
+  {
+   "name": "轻重变化时音高不变",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "染色前后音高相同",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "收获页",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "记录 10 步",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "收获：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "自由实验：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "加水：敲变低",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "水位有上限",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "听音猜瓶不泄露答案",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "猜对计分",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "课堂：按钮都在屏内且没被挡",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "速讲 8 步",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "举手计票",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "提问提示",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "键盘发声",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "翻页笔换步",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "揭晓答案",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "画笔打开",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "画笔有笔迹",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "画笔收起",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "明亮画面",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "静音不报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "画质可切换",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "刷新后保留设置与进度",
+   "ok": true,
+   "detail": "刷新前 {\"v\":1,\"settings\":{\"muted\":true,\"reduceMotion\":true,\"light\":true,\"q\":\"mid\"},\"done\":{\"guess-tap\":1,\"try-tap\":1,\"guess-blow\":1,\"try-blow\":1,\"see-tap\":1,\"see-blow\":1,\"rule\":1,\"tune\":1,\"life\":1,\"card\":1}} 刷新后 {\"v\":1,\"settings\":{\"muted\":true,\"reduceMotion\":true,\"light\":true,\"q\":\"mid\"},\"done\":{\"guess-tap\":1,\"try-tap\":1,\"guess-blow\":1,\"try-blow\":1,\"see-tap\":1,\"see-blow\":1,\"rule\":1,\"tune\":1,\"life\":1,\"card\":1}} 刷新瞬间读到 {\"v\":1,\"settings\":{\"muted\":true,\"reduceMotion\":true,\"light\":true,\"q\":\"mid\"},\"done\":{\"guess-tap\":1,\"try-tap\":1,\"guess-blow\":1,\"try-blow\":1,\"see-tap\":1,\"see-blow\":1,\"rule\":1,\"tune\":1,\"life\":1,\"card\":1}} keys=sci3d.sound03.v1 3秒后 {\"v\":1,\"settings\":{\"muted\":true,\"reduceMotion\":true,\"light\":true,\"q\":\"mid\"},\"done\":{\"guess-tap\":1,\"try-tap\":1,\"guess-blow\":1,\"try-blow\":1,\"see-tap\":1,\"see-blow\":1,\"rule\":1,\"tune\":1,\"life\":1,\"card\":1}}"
+  },
+  {
+   "name": "没有脚本错误",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "没有外部请求",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

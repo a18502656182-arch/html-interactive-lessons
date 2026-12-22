@@ -18,7 +18,7 @@ const AC = (function () {
   /* 0..1：只在同一种玩法里比较高低 */
   M.height = (mode, f) => { const [a, b] = M.range[mode]; return Math.log2(f / a) / Math.log2(b / a); };
   M.order = (mode, levels) => levels.map((x, i) => [i, M.freq(mode, x)]).sort((p, q) => q[1] - p[1]).map(p => p[0]);
-  M.PRESET = { stairs: [.15, .33, .51, .69, .87], same: [.5, .5, .5, .5, .5], scale: [1, 2, 3, 4, 5].map(n => M.solve('tap', NOTE[n])) };
+  M.PRESET = { stairs: [.15, .33, .51, .69, .87], same: [.5, .5, .5, .5, .5], scale: [5, 4, 3, 2, 1].map(n => M.solve('tap', NOTE[n])) };
   M.PRESET.blowScale = [261.63, 293.66, 329.63, 349.23, 392].map(f => M.solve('blow', f));
   return M;
 })();
