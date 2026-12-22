@@ -1,5 +1,6 @@
-/* 真实浏览器端到端测试。用法：node e2e.js [phone|tablet|laptop|desktop|landscape] */
-const K = require('../../../tools/testkit.js'), path = require('path'), fs = require('fs'), F = path.join(__dirname, '../dist/敲瓶与吹瓶.html');
+/* 真实浏览器端到端测试。用法：node e2e.js [phone|tablet|laptop|desktop|landscape]
+   测其他版本：KEJIAN_FILE=那一版的html KEJIAN_OUT=结果目录 node e2e.js phone */
+const K = require('../../../tools/testkit.js'), path = require('path'), fs = require('fs'), F = process.env.KEJIAN_FILE ? path.resolve(process.env.KEJIAN_FILE) : path.join(__dirname, '../dist/敲瓶与吹瓶.html'), OUT = process.env.KEJIAN_OUT || __dirname;
 const Z = { phone: [390, 844, 1], tablet: [768, 1024, 1], laptop: [1366, 768, 0], desktop: [1920, 1080, 0], landscape: [844, 390, 1] };
 const LOW = () => { try { window.__seen = localStorage.getItem('sci3d.sound03.v1'); window.__n = Object.keys(localStorage).join(); } catch (e) { window.__seen = 'ERR ' + e.message; } if (!/^kejian/.test(window.name) && !localStorage.getItem('sci3d.sound03.v1')) localStorage.setItem('sci3d.sound03.v1', JSON.stringify({ v: 1, settings: { muted: false, reduceMotion: true, light: false, q: 'low' }, done: {} })); };
 async function run(name) {
@@ -38,4 +39,4 @@ async function run(name) {
   const b4 = await S('localStorage.getItem("sci3d.sound03.v1")'); await p.reload(); await until('!!(window.__APP&&__APP.ready)'); const af = await S('JSON.stringify(__APP.store.data)'); C('刷新后保留设置与进度', JSON.parse(af).settings.muted && Object.keys(JSON.parse(af).done).length === 10, '刷新前 ' + b4 + ' 刷新后 ' + af + ' 刷新瞬间读到 ' + await S('window.__seen+" keys="+window.__n') + ' 3秒后 ' + (await p.waitForTimeout(3000), await S('localStorage.getItem("sci3d.sound03.v1")')));
   C('没有脚本错误', !T.log.errors.length, T.log.errors.slice(0, 3).join(' | ')); C('没有外部请求', !T.log.external.length, T.log.external.join()); await T.close(); return { run: name, checks: T.log.checks };
 }
-(async () => { const n = process.argv[2] || 'laptop'; let r; try { r = await run(n); } catch (e) { console.log(n, '中断', e.message.slice(0, 400)); process.exit(1); } const s = K.summarize([r]); fs.writeFileSync(path.join(__dirname, `result-${n}.json`), JSON.stringify(r, null, 1)); console.log(`${n}: ${s.pass} 通过, ${s.fail} 失败`); process.exit(s.fail ? 1 : 0); })();
+(async () => { const n = process.argv[2] || 'laptop'; let r; try { r = await run(n); } catch (e) { console.log(n, '中断', e.message.slice(0, 400)); process.exit(1); } const s = K.summarize([r]); fs.writeFileSync(path.join(OUT, `result-${n}.json`), JSON.stringify(r, null, 1)); console.log(`${n}: ${s.pass} 通过, ${s.fail} 失败`); process.exit(s.fail ? 1 : 0); })();
