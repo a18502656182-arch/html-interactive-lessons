@@ -5,7 +5,7 @@ const Z = { phone: [390, 844, 1], tablet: [768, 1024, 1], laptop: [1366, 768, 0]
 const LOW = () => { try { window.__seen = localStorage.getItem('sci3d.sound03.v1'); window.__n = Object.keys(localStorage).join(); } catch (e) { window.__seen = 'ERR ' + e.message; } if (!/^kejian/.test(window.name) && !localStorage.getItem('sci3d.sound03.v1')) localStorage.setItem('sci3d.sound03.v1', JSON.stringify({ v: 1, settings: { muted: false, reduceMotion: true, light: false, q: 'low' }, done: {} })); };
 async function run(name) {
   const [w, h, m] = Z[name], T = await K.open(F, { w, h, touch: !!m, mobile: !!m, init: LOW, persist: true }), { page: p } = T, C = (n, ok, d) => T.check(n, ok, d);
-  const until = async f => { for (let i = 0; i < 150; i++) { if (await p.evaluate(f)) return true; await p.waitForTimeout(100); } return false; };
+  const until = async f => { for (let i = 0; i < 150; i++) { if (await p.evaluate(f).catch(() => false)) return true; await p.waitForTimeout(100); } return false; };
   const S = f => p.evaluate(f), has = k => p.$(`[data-k="${k}"]`).then(Boolean), txt = s => p.$eval(s, e => e.innerText).catch(() => ''), modal = t => p.click(`.modal button:has-text("${t}")`);
   const bottle = async (i, y = 2) => { await p.waitForTimeout(120); return S(`(()=>{const S=__APP.S,q=S.E.project(new THREE.Vector3(S.X(${i}),${y},0));return q})()`); };
   const tap = async i => { const q = await bottle(i); await p.mouse.click(q.x, q.y); await p.waitForTimeout(60); };

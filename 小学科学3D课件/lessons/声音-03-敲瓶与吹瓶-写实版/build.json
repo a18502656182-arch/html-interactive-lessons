@@ -1,0 +1,2 @@
+{"title": "敲瓶与吹瓶 · 声音的高低", "theme": "#eef2f5", "out": "dist/敲瓶与吹瓶-写实版.html", "css": ["../../engine/shell.css", "src/v2.css"],
+ "js": ["../../engine/core.js", "../../engine/vendor/three-pro.min.js", "../../engine/render3d.js", "src/glass.js", "!assets/bg.jpg", "!assets/env.png", "@data/lesson.json", "src/model.js", "src/audio.js", "src/stage.js", "src/ui.js"]}

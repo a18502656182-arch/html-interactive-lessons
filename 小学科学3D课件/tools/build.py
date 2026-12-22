@@ -9,11 +9,17 @@ def build(pdir):
     css = '\n'.join(open(os.path.join(base, f), encoding='utf-8').read() for f in cfg['css'])
     parts = []
     for f in cfg['js']:
+        if f.startswith('!'):   # 图片素材：内嵌成 data URL，放进 ASSETS
+            import base64, mimetypes
+            fp = os.path.join(base, f[1:]); mt = mimetypes.guess_type(fp)[0]
+            parts.append('ASSETS[%s] = "data:%s;base64,%s";' % (json.dumps(os.path.basename(fp)), mt, base64.b64encode(open(fp, 'rb').read()).decode()))
+            continue
         if f.startswith('@'):
             data = json.load(open(os.path.join(base, f[1:]), encoding='utf-8'))
             parts.append('const DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
         else:
             parts.append('/* ---- %s ---- */\n' % f + open(os.path.join(base, f), encoding='utf-8').read())
+    if any(f.startswith('!') for f in cfg['js']): parts.insert(0, 'const ASSETS = {};')
     js = '\n'.join(parts).replace('</script', '<\\/script')
     csp = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
            "img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'")

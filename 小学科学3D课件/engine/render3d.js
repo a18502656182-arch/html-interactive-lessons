@@ -40,7 +40,7 @@ R3D.create = function (host, opt) {
     if (q.bloom) { bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w / 2, h / 2), .5, .7, .9); composer.addPass(bloom); } else bloom = null;
     (E.passes || []).forEach(x => composer.addPass(x)); final = new THREE.ShaderPass(Final); composer.addPass(final); E.applyLook();
   }
-  E.applyLook = function () { const L = E.light; if (final) { final.uniforms.uVig.value = L ? .16 : .8; final.uniforms.uExp.value = L ? .92 : 1; } if (bloom) { bloom.strength = L ? .1 : .5; bloom.threshold = L ? 1.35 : .85; } };
+  E.applyLook = function () { if (E.look && E.setLook) return E.setLook(E.look); const L = E.light; if (final) { final.uniforms.uVig.value = L ? .16 : .8; final.uniforms.uExp.value = L ? .92 : 1; } if (bloom) { bloom.strength = L ? .1 : .5; bloom.threshold = L ? 1.35 : .85; } };
   E.setLook = function (o) { if (final) { final.uniforms.uVig.value = o.vig; final.uniforms.uExp.value = o.exp; final.uniforms.uSat.value = o.sat || 1; final.uniforms.uCon.value = o.con || 1; } if (bloom) { bloom.strength = o.bs; bloom.threshold = o.bt; } };
   E.setQuality = function (name, auto) { E.qname = name; E.q = R3D.QUALITY[name]; E.auto = !!auto; E.dpr = Math.min(window.devicePixelRatio || 1, E.q.dpr); renderer.setPixelRatio(1); E.resize(true); if (opt.onQuality) opt.onQuality(name); };
   E.resize = function (force) {
@@ -92,10 +92,20 @@ R3D.create = function (host, opt) {
   /* ---- 主循环 ---- */
   let raf = 0, last = 0, acc = 0, cnt = 0, dead = false;
   E.step = function (dt) {
-    E.time += dt; const k = 1 - Math.exp(-cam.k * dt); for (const p in cam.cur) cam.cur[p] += (cam.to[p] - cam.cur[p]) * k; for (const p in ins) E.insets[p] += (ins[p] - E.insets[p]) * (1 - Math.exp(-6 * dt));
-    frameCam(); if (opt.onFrame) opt.onFrame(dt, E.time);
+    const vdt = dt * (E.timeScale || 1); E.time += vdt; const k = 1 - Math.exp(-cam.k * dt); for (const p in cam.cur) cam.cur[p] += (cam.to[p] - cam.cur[p]) * k; for (const p in ins) E.insets[p] += (ins[p] - E.insets[p]) * (1 - Math.exp(-6 * dt));
+    frameCam(); if (opt.onFrame) opt.onFrame(vdt, E.time);
   };
-  E.draw = function () { renderMirror(); if (final) final.uniforms.uT.value = E.time; composer.render(); E.frames++; };
+  const pip = { comp: null, fin: null, w: 0, h: 0 };
+  function drawPip() {
+    const P = E.pip; if (!P || !P.el || !P.cam) return; const r = P.el.getBoundingClientRect(); if (r.width < 20 || r.height < 20 || P.el.offsetParent === null) return;
+    const w = Math.round(r.width * E.dpr), h = Math.round(r.height * E.dpr), x = Math.round(r.left * E.dpr), y = Math.round((E.H - r.bottom) * E.dpr);
+    if (!pip.comp || pip.w !== w || pip.h !== h) { if (pip.comp) { pip.comp.renderTarget1.dispose(); pip.comp.renderTarget2.dispose(); } pip.comp = new THREE.EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: E.q.msaa })); pip.comp.setPixelRatio(1); pip.comp.setSize(w, h); pip.comp.addPass(new THREE.RenderPass(scene, P.cam)); pip.fin = new THREE.ShaderPass(Final); pip.comp.addPass(pip.fin); pip.w = w; pip.h = h; }
+    P.cam.aspect = w / h; P.cam.updateProjectionMatrix(); pip.fin.uniforms.uVig.value = .1; pip.fin.uniforms.uExp.value = final ? final.uniforms.uExp.value : 1; pip.fin.uniforms.uSat.value = final ? final.uniforms.uSat.value : 1; pip.fin.uniforms.uT.value = E.time;
+    const rk = mirror.uniforms.uReflK.value; mirror.uniforms.uReflK.value = 0; const hid = (P.hide || []).map(o => o.visible); (P.hide || []).forEach(o => o.visible = false);
+    if (P.before) P.before(); renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.setScissorTest(true); pip.comp.render(); if (P.after) P.after();
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, E.W * E.dpr, E.H * E.dpr); mirror.uniforms.uReflK.value = rk; (P.hide || []).forEach((o, i) => o.visible = hid[i]);
+  }
+  E.draw = function () { renderMirror(); if (final) final.uniforms.uT.value = E.time; composer.render(); drawPip(); E.frames++; };
   function loop(t) {
     if (dead) return; raf = requestAnimationFrame(loop); if (document.hidden) { last = t; return; }
     const raw = (t - last) / 1000; last = t; E.resize(); E.step(Math.min(.05, Math.max(.001, raw))); E.draw();
