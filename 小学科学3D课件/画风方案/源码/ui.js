@@ -1,0 +1,10 @@
+const F='file://'+require('path').resolve(__dirname,'../vend/node_modules/@fontsource');
+const css=['ma-shan-zheng/index.css','zcool-xiaowei/index.css','noto-serif-sc/700.css','noto-sans-sc/500.css','noto-sans-sc/700.css'];
+const base=`.u{position:fixed;inset:0;color:var(--c);font-family:var(--f)}.u h1{position:absolute;left:34px;top:22px;margin:0;font-weight:var(--w,400);font-size:var(--s,40px);line-height:1.15;letter-spacing:var(--ls,2px)}.u p{position:absolute;left:36px;top:calc(26px + var(--s,40px)*1.18);margin:0;font-size:18px;letter-spacing:.5px;font-family:var(--g,var(--f))}.b{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:14px}.b span{font-family:var(--g,var(--f));font-size:20px;padding:0 30px;height:52px;display:grid;place-items:center;border-radius:var(--r,26px);background:var(--b);color:var(--bc);border:var(--bd,0)}.b .on{background:var(--o);color:var(--oc)}`;
+const T={
+A:['敲瓶与吹瓶','同样五瓶水，哪一瓶的声音最高？',`--f:"Ma Shan Zheng";--g:"Noto Serif SC";--s:54px;--c:#3a2412;--r:4px;--b:rgba(246,229,190,.92);--bc:#3a2412;--bd:2px solid #a87424;--o:#a3260f;--oc:#fff0cf`],
+B:['瓶中的小海','同样五瓶水，哪一瓶的声音最高？',`--f:"ZCOOL XiaoWei";--s:44px;--c:#fff1da;--b:rgba(48,22,24,.72);--bc:#ffe7c4;--bd:1.5px solid rgba(255,214,150,.6);--o:#ffd18a;--oc:#4a200c`],
+C:['奇械发声工坊','同样五瓶水，哪一瓶的声音最高？',`--f:"Noto Serif SC";--w:700;--s:36px;--c:#ffe3ae;--r:8px;--b:#231a12;--bc:#f3cf92;--bd:2px solid #a9742e;--o:linear-gradient(#f0c274,#b57a30);--oc:#241403`],
+D:['纸上听声','同样五瓶水，哪一瓶的声音最高？',`--f:"Noto Sans SC";--w:700;--s:38px;--c:#fff;--r:14px;--b:#fff;--bc:#3a2f86;--o:#ff7a55;--oc:#fff`],
+E:['声音实验室','同样五瓶水，哪一瓶的声音最高？',`--f:"Noto Sans SC";--w:500;--s:38px;--ls:1px;--c:#fff;--b:rgba(62,28,130,.58);--bc:#fff;--bd:1.5px solid rgba(255,255,255,.7);--o:#fff;--oc:#5a2fc0`]};
+module.exports={head:css.map(c=>`<link rel=stylesheet href="${F}/${c}">`).join('')+`<style>${base}</style>`,body:k=>`<div class=u style='${T[k][2]}'><h1>${T[k][0]}</h1><p>${T[k][1]}</p><div class=b><span class=on>敲一敲</span><span>吹一吹</span><span>放慢看振动</span></div></div>`};
