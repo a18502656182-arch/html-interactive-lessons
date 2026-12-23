@@ -1,0 +1,12 @@
+{
+  "title": "二维联合分布",
+  "h1": "二维联合分布",
+  "sub": "概率论　/　从随机样本到联合密度",
+  "theme": "nebula",
+  "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M2 25C9 25 9 5 16 5S23 25 30 25ZM4 20H28M8 14H24M16 5V25\"/></svg>",
+  "js": [
+    "../资料/概率核心.js",
+    "lesson.js"
+  ],
+  "out": "二维联合分布-codex.html"
+}
