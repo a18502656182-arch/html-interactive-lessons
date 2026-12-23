@@ -251,17 +251,8 @@
       const hit=K.pick(e,rings.filter(o=>o.visible))[0];
       if(hit)select(hit.object.userData.i);
     },
-    key(dir){select((S.i+dir+S.n)%S.n);return true;},
+    step(dir){select((S.i+dir+S.n)%S.n);},
     play(){change('apart',!S.apart);}
   };
-  K.start({
-    key:'codex.calc.volume.v1', pages:{disc},
-    about:'<p>把区间等分，取每片的半径 f(x)，以底面积乘厚度。片数趋向无穷时，圆片之和的极限就是定积分。</p>'+
-      fx('<em>V</em> = '+int('a','b','π [f(x)]² dx')).outerHTML+
-      '<p>拖动旋转，滚轮或双指缩放。点实体、点二维图或用左右键选片。空格合拢或拉开。拉开只改变片间距离，不改变体积。</p>'+
-      '<p>体积由程序按定积分现算，并用解析结果核对过。瓷器、水和木转盘是画出来的示意。用于教学，没有经过高校数学教师审稿。</p>',
-    credit:'',
-    quiz:[{q:'y = √x、x 轴、x = 4 围成的区域绕 x 轴转一圈，体积是：',o:['4π','8π','16π','16π/3'],a:1,go:'disc',e:'每片是半径 √x 的圆，面积 πx，从 0 到 4 积分得 8π。'}]
-  });
-  K.$('#nav [data-k="p-disc"] i').textContent='02';
+  Lab.pages.disc=disc;
 })();
