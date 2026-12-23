@@ -1,0 +1,12 @@
+{
+  "title": "电磁感应",
+  "h1": "电磁感应",
+  "sub": "大学物理　/　磁通变化与能量转换",
+  "theme": "darklab",
+  "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M2 20Q9 1 16 16T30 12M2 25Q9 6 16 21T30 17\"/></svg>",
+  "js": [
+    "../资料/电磁核心.js",
+    "lesson.js"
+  ],
+  "out": "电磁感应-codex.html"
+}
