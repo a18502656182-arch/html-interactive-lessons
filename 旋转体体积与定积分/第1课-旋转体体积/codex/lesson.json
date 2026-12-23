@@ -1,0 +1,8 @@
+{
+  "title": "旋转体体积与定积分 · 02 切成圆片",
+  "h1": "旋转体体积与定积分",
+  "sub": "点选圆片查看半径与厚度，拖动模型旋转",
+  "icon": "<svg viewBox='0 0 40 40' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M2 24 38 15'/><g transform='rotate(-14 20 20)'><ellipse cx='28' cy='20' rx='7' ry='16'/><ellipse cx='19' cy='20' rx='5.5' ry='12.6'/><ellipse cx='11' cy='20' rx='4' ry='8.5'/></g></svg>",
+  "out": "旋转体体积-codex.html",
+  "js": ["../资料/体积核心.js", "disc.js"]
+}
