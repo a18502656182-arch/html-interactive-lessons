@@ -1,0 +1,12 @@
+{
+  "title": "矩阵变换",
+  "h1": "矩阵变换",
+  "sub": "线性代数　/　空间中的线性变换",
+  "theme": "holo",
+  "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 9 16 2 29 9 29 23 16 30 3 23Z M3 9 16 16 29 9M16 16V30M16 2V16\"/></svg>",
+  "js": [
+    "../资料/矩阵核心.js",
+    "lesson.js"
+  ],
+  "out": "矩阵变换-codex.html"
+}
