@@ -1,0 +1,11 @@
+{
+ "title": "画风示例·神经",
+ "h1": "词卡和连线",
+ "sub": "神经网络：信息在层间流动",
+ "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"16\" cy=\"16\" r=\"11\"/><path d=\"M5 16h22M16 5c5 6 5 16 0 22M16 5c-5 6-5 16 0 22\"/></svg>",
+ "theme": "neural",
+ "js": [
+  "../demo.js"
+ ],
+ "out": "画风示例-神经.html"
+}

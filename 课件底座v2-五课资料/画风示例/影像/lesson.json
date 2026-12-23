@@ -1,0 +1,11 @@
+{
+ "title": "画风示例·影像",
+ "h1": "切开一只模型",
+ "sub": "影像暗室：真实体数据的切面",
+ "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"16\" cy=\"16\" r=\"11\"/><path d=\"M5 16h22M16 5c5 6 5 16 0 22M16 5c-5 6-5 16 0 22\"/></svg>",
+ "theme": "film",
+ "js": [
+  "../demo.js"
+ ],
+ "out": "画风示例-影像.html"
+}
