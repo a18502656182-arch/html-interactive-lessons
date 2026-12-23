@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src data: blob:"><title>旋转体体积与定积分 · 02 切成圆片</title><style>:root{--bg1:#e8e4db;--bg2:#b9beba;--txt:#1c2326;--mid:#465056;--dim:#5f6a6f;--line:rgba(28,35,38,.15);--key:#1d3440;--ac:#c93f28;--blue:#2352a0;--gold:#9a6b10;--ok:#1f7f50;--card:rgba(255,255,255,.72);--P:372px;--H:70px;--N:54px;--num:"SF Mono",Consolas,Menlo,monospace;--ser:"Cambria Math","STIX Two Math","Times New Roman",serif}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src data: blob:"><title>旋转体体积与定积分</title><style>:root{--bg1:#e8e4db;--bg2:#b9beba;--txt:#1c2326;--mid:#465056;--dim:#5f6a6f;--line:rgba(28,35,38,.15);--key:#1d3440;--ac:#c93f28;--blue:#2352a0;--gold:#9a6b10;--ok:#1f7f50;--card:rgba(255,255,255,.72);--P:372px;--H:70px;--N:54px;--num:"SF Mono",Consolas,Menlo,monospace;--ser:"Cambria Math","STIX Two Math","Times New Roman",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}body{font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--txt);background:radial-gradient(120% 95% at 38% 40%,var(--bg1),var(--bg2))}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
 #stage{position:fixed;left:0;top:0;right:var(--P);bottom:var(--N)}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 90px),transparent)}body.cine #gl{-webkit-mask-image:none;mask-image:none}
@@ -32,7 +32,7 @@ body.cine{--S:100vh;--N:0px}body.cine #tools{top:auto;bottom:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="stage"><canvas id="gl" tabindex="-1" aria-label="三维场景，拖动旋转"></canvas><div id="lab" aria-hidden="true"></div></div>
-<header id="top"><div id="brand"><svg viewBox='0 0 40 40' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M2 24 38 15'/><g transform='rotate(-14 20 20)'><ellipse cx='28' cy='20' rx='7' ry='16'/><ellipse cx='19' cy='20' rx='5.5' ry='12.6'/><ellipse cx='11' cy='20' rx='4' ry='8.5'/></g></svg><h1>旋转体体积与定积分<small>点选圆片查看半径与厚度，拖动模型旋转</small></h1></div><div id="pick"></div><div id="acts"><button data-k="big" class="opt">大字</button><button data-k="cine">只看画面</button><button data-k="about" class="opt">说明</button><button data-k="quiz" class="pri">自测</button></div></header>
+<header id="top"><div id="brand"><svg viewBox='0 0 40 40' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M2 24 38 15'/><g transform='rotate(-14 20 20)'><ellipse cx='28' cy='20' rx='7' ry='16'/><ellipse cx='19' cy='20' rx='5.5' ry='12.6'/><ellipse cx='11' cy='20' rx='4' ry='8.5'/></g></svg><h1>旋转体体积与定积分<small>高等数学　/　定积分的几何应用</small></h1></div><div id="pick"></div><div id="acts"><button data-k="big" class="opt">大字</button><button data-k="cine">只看画面</button><button data-k="about" class="opt">说明</button><button data-k="quiz" class="pri">自测</button></div></header>
 <div id="tools"></div><aside id="panel" aria-label="讲解与操作"></aside><nav id="nav"></nav>
 <div id="toast" role="status"></div><div id="ov"><div class="card" role="dialog" aria-modal="true"></div></div><div id="boot">正在载入</div>
 <script>
@@ -3459,6 +3459,67 @@ const Vol = (() => {
 })(); if (typeof module !== 'undefined') module.exports = Vol;
 
 ;
+/* 各页共享底座材质、坐标图与保存方式。 */
+const Lab=(()=>{
+ const {V3,el,lerp,clamp,TAU}=K, pages={};
+ const mat={por:M.porcelain(),red:M.cut('#bc321c'),rim:M.glaze('#bd311c'),blue:M.glaze(),gold:M.gold(),ink:M.ink(),cream:M.porcelain('#fff7e9'),wood:M.wood(),water:M.water(),glass:M.sheet('#e5e5d9',.25)};
+ for(const [k,m] of Object.entries(mat))if(!m.transparent)m.side=THREE.FrontSide;
+ const group=(parent=K.root)=>{const g=new THREE.Group();parent.add(g);return g};
+ const drop=g=>{if(g){K.disposeAll(g);g.removeFromParent()}};
+ const num=(v,p=3)=>v.toFixed(p), pct=(a,b)=>{let e=100*(a/b-1);return (Math.abs(e)<.005?'0.00':(e<0?'−':'+')+num(Math.abs(e),2))+' %'};
+ const dot=(parent,p,r,m)=>{let o=M.mesh(new THREE.SphereGeometry(r,24,16),m,parent);o.position.copy(p);return o};
+ const bar=(parent,p,q,r,m)=>M.mesh(M.rod(p.toArray(),q.toArray(),r),m,parent);
+ const point=(g,...a)=>g.localToWorld(new V3(...a));
+ const ink='#1c2326',red='#c93f28',gold='#9a6b10',blue='#2352a0';
+ function line(c,x,y,x2,y2,color=ink,t=1){
+   c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=t;c.stroke()
+ }
+ function ball(c,x,y,color=red,r=4){
+   c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=color;c.fill();c.strokeStyle='white';c.lineWidth=1.3;c.stroke()
+ }
+ function graph(s,{H=153,axis='x',k=0,paint,select}={}){
+   let map;
+   const fig=K.chart(H,(c,w,h)=>{
+     const y0=Math.min(s===Vol.SH.ring?-1:0,k),y1=Math.max(s===Vol.SH.sin||s===Vol.SH.ring?1:2,k);
+     const X=x=>24+x*(w-51)/s.b,Y=y=>h-24-(y-y0)/(y1-y0)*(h-45);
+     map={X,Y,tx:x=>(x-24)*s.b/(w-51),ty:y=>y0+(h-24-y)*(y1-y0)/(h-45)};
+     c.beginPath();Vol.poly(s).forEach(([x,y])=>c.lineTo(X(x),Y(y)));c.closePath();
+     c.fillStyle='rgba(201,63,40,.15)';c.fill();c.lineWidth=1.65;c.strokeStyle=red;c.stroke();
+     line(c,X(0)-6,Y(0),w-9,Y(0),ink);line(c,X(0),h-15,X(0),8,ink);
+     if(axis==='y')line(c,X(0),h-15,X(0),8,gold,2);
+     else line(c,X(0)-5,Y(k),w-9,Y(k),gold,2);
+     c.fillStyle=ink;c.textAlign='right';c.fillText('0',X(0)-5,Y(0)+5);c.fillText('y',X(0)-5,14);
+     c.fillText('x',w-5,Y(0)-6);c.fillText(s===Vol.SH.sin?'π':'4',X(s.b)+4,Y(0)+15);
+     if(k!==0){c.fillStyle=gold;c.textAlign='left';c.fillText('y = '+(k<0?'−1':k),X(.08),Y(k)+(k===-1?15:-6))}
+     if(paint)paint(c,map,w,h);
+   });
+   if(select){
+     const act=e=>{if(!map)return;const b=fig.getBoundingClientRect();select(clamp(map.tx(e.clientX-b.left),s.a,s.b),map.ty(e.clientY-b.top))};
+     fig.style.cursor='crosshair';fig.onpointerdown=e=>{fig.setPointerCapture(e.pointerId);act(e)};
+     fig.onpointermove=e=>{if(fig.hasPointerCapture(e.pointerId))act(e)};
+   }
+   return fig;
+ }
+ // 白瓷外皮和实心朱红截面共用同一条母线。保留剖面两侧各自的朝向。
+ function lathe(parent,poly,opt,wall=mat.por,cut=mat.red){
+   const {wall:g,caps}=M.revolve(poly,opt);
+   return {body:M.mesh(g,wall,parent),caps:caps?M.mesh(caps,cut,parent):null}
+ }
+ function sliced(parent,r,R,h,hot=false,N=84){
+   const g=M.washer(r,R,h,N),o=M.mesh(g,hot?[mat.red,mat.rim]:mat.por,parent);
+   if(hot){const step=g.index.count/(r?8:5);g.addGroup(0,step,0);g.addGroup(step,step*3,1);g.addGroup(4*step,step,0);if(r)g.addGroup(5*step,3*step,1)}
+   return o;
+ }
+ // 每次只保留当前页最近一次命令，避免连续点选时动画相互覆盖。
+ function animate(d,fn,end){K.stop();K.tween(d,fn,end);K.touch()}
+ function enter(g){if(K.reduced())return;K.tween(.54,t=>{g.scale.setScalar(.84+.16*t);g.rotation.y=(1-t)*-.23})}
+ function swap(g,build){
+   animate(.56,t=>{g.scale.setScalar(1-.34*Math.sin(Math.PI*t));g.rotation.y=-.28*Math.sin(Math.PI*t);if(t>=.5&&build){build();build=null}})
+ }
+ return {pages,mat,group,drop,num,pct,dot,bar,point,graph,ink,red,blue,gold,line,ball,lathe,sliced,animate,enter,swap}
+})();
+
+;
 /* 第 02 页 · 切成圆片
  * 坐标约定：局部 x 与图中的 x 同向。为了露出横截面，从较小的一端观察。
  * 片间留白只参与展示坐标，取样半径、厚度和体积均基于未分开的区间。
@@ -3712,19 +3773,737 @@ const Vol = (() => {
       const hit=K.pick(e,rings.filter(o=>o.visible))[0];
       if(hit)select(hit.object.userData.i);
     },
-    key(dir){select((S.i+dir+S.n)%S.n);return true;},
+    step(dir){select((S.i+dir+S.n)%S.n);},
     play(){change('apart',!S.apart);}
   };
-  K.start({
-    key:'codex.calc.volume.v1', pages:{disc},
-    about:'<p>把区间等分，取每片的半径 f(x)，以底面积乘厚度。片数趋向无穷时，圆片之和的极限就是定积分。</p>'+
-      fx('<em>V</em> = '+int('a','b','π [f(x)]² dx')).outerHTML+
-      '<p>拖动旋转，滚轮或双指缩放。点实体、点二维图或用左右键选片。空格合拢或拉开。拉开只改变片间距离，不改变体积。</p>'+
-      '<p>体积由程序按定积分现算，并用解析结果核对过。瓷器、水和木转盘是画出来的示意。用于教学，没有经过高校数学教师审稿。</p>',
-    credit:'',
-    quiz:[{q:'y = √x、x 轴、x = 4 围成的区域绕 x 轴转一圈，体积是：',o:['4π','8π','16π','16π/3'],a:1,go:'disc',e:'每片是半径 √x 的圆，面积 πx，从 0 到 4 积分得 8π。'}]
-  });
-  K.$('#nav [data-k="p-disc"] i').textContent='02';
+  Lab.pages.disc=disc;
+})();
+
+;
+(() => {
+  const {V3,TAU,clamp,store,h2,seg,p,tip,kv,slider,btn,fx,L}=K;
+  const {mat,group,drop,num,point,lathe,graph,bar,dot,line,ball,animate}=Lab;
+  const names={sqrt:['8π','128π/5','一头圆的子弹头','中间挖出尖底坑的圆柱'],sin:['π²/2','2π²','两头尖的橄榄','中间凹下去的面包圈'],leaf:['8π/3','64π/15','空心漏斗','浅浅的漏斗盘'],ring:['','6π²','','游泳圈']};
+  const hidden= M.ink('#705f51'); hidden.depthWrite=false; hidden.depthFunc=THREE.GreaterDepth;
+  let S,stage,base,solid,guide,contact,track,control,volume,scale,phi;
+  const save=()=>store.set('spin',S),shape=()=>Vol.SH[S.id],vertical=()=>S.axis==='y';
+  const angle=()=>S.deg*TAU/360;
+  function xyz(x,y,a){
+    return vertical()?new V3(x*Math.cos(a),y,-x*Math.sin(a)):new V3(x,y*Math.cos(a),y*Math.sin(a));
+  }
+  const radius=()=>Math.abs(S.at[vertical()?0:1]);
+  function trace(){
+    drop(track);track=group(base);
+    const [x,y]=S.at,rad=radius(),at=xyz(x,y,phi),center=vertical()?new V3(0,y,0):new V3(x,0,0);
+    if(rad>.001){
+      const circle=Array.from({length:96},(_,j)=>xyz(x,y,phi+TAU*j/96));
+      M.mesh(M.tube(circle,.014/scale,true),mat.ink,track);
+      const dash=M.tube(circle,.009/scale,true);
+      dash.setIndex(Array.from(dash.index.array).filter((_,i)=>Math.floor(i/48)%6<3));
+      M.mesh(dash,hidden,track).renderOrder=8;
+      bar(track,center,at,.015/scale,mat.cream);
+    }
+    dot(track,at,.077/scale,mat.gold);
+    K.touch();
+  }
+  function rotate(){
+    drop(solid);solid=group(base);
+    const a=angle(),s=shape(),poly=Vol.poly(s,54);
+    phi=(vertical()?-1.07:.68)+(TAU-a)*.5;
+    if(!S.deg){
+      contact=M.mesh(M.plate(poly,.016),mat.red,solid);
+      if(vertical())contact.rotation.y=phi;else contact.rotation.x=phi;
+    }else{
+      const q=lathe(solid,poly,{axis:S.axis,ang:a,from:phi,seg:108});
+      contact=q.caps;
+    }
+    trace();
+  }
+  function setAngle(n){
+    S.deg=n;control?.set(n);rotate();K.refresh();K.touch();
+  }
+  function sweep(){
+    stage.scale.setScalar(1);stage.rotation.y=0;animate(1,t=>setAngle(t*360),()=>{S.deg=360;save();K.refresh()});
+  }
+  function mount(){
+    drop(base);base=group(stage);
+    const y=vertical(),s=shape(),isRing=S.id==='ring',factor=y?3.53/s.b:S.id==='sin'?2.18:1.58;
+    scale=factor;base.scale.setScalar(factor);
+    volume=y?Vol.shell(s):Vol.washer(s);
+    if(y){
+      base.position.y=isRing?0:S.id==='sin'?-.53:-.9;
+      M.axis([0,isRing?-1:-.03,0],[0,isRing?2.42:(S.id==='sin'?2.76:3.92),0],mat.gold,base,.037/factor);
+      K.floor.position.y=base.position.y-(isRing?factor:0)-.025;
+    }else{
+      base.rotation.y=1.13;base.position.x=-Math.cos(1.13)*s.b*factor*.5;
+      base.position.z=Math.sin(1.13)*s.b*factor*.5;
+      M.axis([-1.15/factor,0,0],[s.b+1/factor,0,0],mat.gold,base,.038/factor);
+      K.floor.position.y=-(S.id==='sin'?1:2)*factor-.02;
+    }
+    rotate();
+  }
+  function resetPoint(){
+    const s=shape(),x=s.a+(s.b-s.a)*.68;
+    S.at=[x,K.lerp(s.g(x),s.f(x),.70)];
+  }
+  function camera(snap=false){
+    const y=vertical();
+    K.view({th:.48,ph:y?1.02:1.19,tg:[0,y?.42:0,0],r:y?3.52:S.id==='sin'?3.35:4.14,w:y?4.42:4.97},snap);
+  }
+  function change(id,axis){
+    if(S.id===id&&S.axis===axis)return;
+    S.id=id;S.axis=id==='ring'?'y':axis;resetPoint();
+    save();mount();labels();camera();K.build();
+    animate(.6,t=>{stage.scale.setScalar(.78+.22*t);stage.rotation.y=-.32*(1-t)});
+  }
+  function choose(x,y){
+    const s=shape();x=clamp(x,s.a,s.b);
+    S.at=[x,clamp(y,s.g(x),s.f(x))];trace();K.refresh();save();
+  }
+  function chart(){
+    return graph(shape(),{axis:S.axis,H:167,select:choose,paint(c,{X,Y}){
+      const [x,y]=S.at;
+      line(c,X(x),Y(y),X(vertical()?0:x),Y(vertical()?y:0),Lab.ink,1.6);ball(c,X(x),Y(y));
+    }});
+  }
+  function labels(){
+      K.labels([
+        {side:vertical()?'r':'l',txt:()=>'半径 <b>'+num(radius(),2)+'</b><em>点到转轴的距离</em>',p:()=>base.localToWorld(xyz(...S.at,phi))},
+        {side:vertical()?'l':'r',t:'平面区域',p:()=>{const s=shape(),x=s.b*.85;return base.localToWorld(xyz(x,K.lerp(s.g(x),s.f(x),.8),angle()+phi))},on:()=>S.deg>0&&S.deg<360},
+        {side:'l',txt:()=>'<b>'+S.axis+'</b> 轴',p:()=>vertical()?point(base,0,S.id==='ring'?2.3:S.id==='sin'?2.65:3.72,0):point(base,-.9/scale,0,0),pri:1}
+      ]);
+  }
+  Lab.pages.spin={
+    t:'转出一个体',
+    init(){
+      S={id:'ring',axis:'y',deg:267,...store.get('spin')};
+      if(!S.at)resetPoint();stage=group();base=solid=track=null;mount();
+      labels();      camera(true);
+    },
+    tap(e){
+      if(!contact)return;
+      const h=K.pick(e,[contact])[0];if(!h)return;
+      const q=base.worldToLocal(h.point.clone());
+      if(vertical())choose(Math.hypot(q.x,q.z),q.y);else choose(q.x,Math.hypot(q.y,q.z));
+    },
+    pick:()=>seg([['sqrt','√x'],['sin','sin x'],['leaf','√x 与 x/2'],['ring','圆']],S.id,id=>change(id,S.axis),'area'),
+    tools:()=>[control=slider({id:'angle',label:'转角',min:0,max:360,step:1,value:S.deg,fmt:x=>Math.round(x)+'°',c:Lab.red,on:x=>{K.stop();stage.scale.setScalar(1);stage.rotation.y=0;setAngle(x);save()}}),btn('转一圈',sweep,'pri','sweep')],
+    play:sweep,
+    panel(){
+      const y=+vertical(),n=names[S.id],axes=seg([['x','绕 x 轴'],['y','绕 y 轴']],S.axis,a=>change(S.id,a),'axis');
+      axes.firstChild.disabled=S.id==='ring';
+      return [h2('01','转出一个体'),p('拖动转角，观察朱红区域绕金色轴扫过的空间。'),axes,chart(),
+        fx(S.id==='ring'?'(x − 3)² + y² = 1':S.id==='leaf'?'x/2 ≤ y ≤ √x':shape().name),
+        kv([['点到轴的距离',()=>num(radius())],['旋转进度',()=>Math.round(S.deg)+'° / 360°'],['完整体积',()=>S.deg>=360?n[y]+' ≈ '+num(volume):'转满后显示','hl']]),
+        tip('点二维图或朱红截面上的一点，看看它转出的圆。转满后，形状像<b>'+n[y+2]+'</b>。','no')];
+    }
+  };
+})();
+
+;
+(() => {
+  const {V3,store,lerp,clamp,h2,p,seg,btn,fx,int,kv,tip}=K;
+  const {mat,point,group,drop,bar,dot,num,sliced,graph,line,red,blue,animate}=Lab;
+  const shape=Vol.SH.leaf,N=8,axes=[0,-1,2,3];
+  const formula=[['√x','x/2'],['√x + 1','x/2 + 1'],['2 − x/2','2 − √x'],['3 − x/2','3 − √x']];
+  const redMark=M.glaze('#dd321e');
+  let S,parent,stack,selected,rings,volume,wrong,actual;
+  const save=()=>store.set('wash',S);
+  function target(){
+    const k=axes[S.axis],b=(S.axis%2?3:2),scale=2.72/b;
+    volume=Vol.washer(shape,k);wrong=Vol.wrong(shape,k);
+    return Array.from({length:N},(_,j)=>{
+      const c=Vol.cut(shape,N,j),[r,R]=Vol.radii(shape,c.x,k);
+      const gap=j<S.i?-3.36:j>S.i?.39:0;
+      const off=(S.i===0?.39:S.i===N-1?-3.36:-2.97)/2;
+      return {x:(j-3.5)*.67+gap-off,r:r*scale,R:R*scale};
+    });
+  }
+  function draw(data){
+    actual=data;drop(stack);stack=group(parent);rings=[];
+    data.forEach(({x,r,R},i)=>{
+      const o=sliced(stack,r,R,.60,i===S.i,88);
+      o.position.x=x-.30;o.userData.i=i;rings.push(o);
+    });
+    const {x,r,R}=data[S.i],a=x-.334,center=new V3(a,0,0);
+    const far=new V3(a,.96*R,.28*R),near=new V3(a,-.6*r,.8*r);
+    bar(stack,center,far,.025,redMark);bar(stack,center,near,.028,mat.blue);
+    dot(stack,far,.049,redMark);dot(stack,near,.052,mat.blue);
+    selected={far,near,center};
+    M.axis([data[0].x-1.12,0,0],[data.at(-1).x+.85,0,0],mat.gold,stack,.028);
+    K.floor.position.y= -Math.max(...data.map(q=>q.R))-.02;K.touch();
+  }
+  const radii=()=>Vol.radii(shape,Vol.cut(shape,N,S.i).x,axes[S.axis]);
+  function choose(i,a=S.axis){
+    i=clamp(i,0,N-1);if(i===S.i&&a===S.axis)return;
+    const from=actual;S.i=i;S.axis=a;save();const to=target();
+    animate(.63,t=>draw(to.map((q,j)=>({x:lerp(from[j].x,q.x,t),r:lerp(from[j].r,q.r,t),R:lerp(from[j].R,q.R,t)}))));
+    K.refresh();
+  }
+  function chart(){
+    return graph(shape,{H:145,k:axes[S.axis],select:x=>choose(Math.floor(x*N/4)),paint(c,{X,Y}){
+      const {x,x0,x1}=Vol.cut(shape,N,S.i),k=axes[S.axis],y1=shape.f(x),y2=shape.g(x),inv=k>=2;
+      c.fillStyle='rgba(201,63,40,.55)';c.fillRect(X(x0),Y(y1),X(x1)-X(x0),Y(y2)-Y(y1));
+      const a=X(x)-3,b=X(x)+3;
+      line(c,a,Y(k),a,Y(inv?y2:y1),red,2.8);line(c,b,Y(k),b,Y(inv?y1:y2),blue,2.8);
+      Lab.ball(c,a,Y(inv?y2:y1),red);Lab.ball(c,b,Y(inv?y1:y2),blue);
+    }});
+  }
+  function compare(){
+    return K.chart(121,(c,w,h)=>{
+      const [r,R]=radii(),s=36/R;
+      function disc(x,rad,col){c.fillStyle=col;c.beginPath();c.arc(x,39,rad,0,K.TAU);c.fill()}
+      c.textAlign='center';disc(w*.25,36,red);disc(w*.25,r*s,'#e3e3db');
+      c.strokeStyle=blue;c.lineWidth=1.6;c.stroke();disc(w*.75,(R-r)*s,red);
+      c.fillStyle=Lab.ink;c.fillText('垫圈  π(R²−r²)',w*.25,93);c.fillText('小圆  π(R−r)²',w*.75,93);
+      c.fillText(num(volume),w*.25,114);c.fillText(num(wrong),w*.75,114);
+    });
+  }
+  Lab.pages.wash={
+    t:'挖掉中间',
+    init(){
+      S={axis:0,i:4,wrong:false,...store.get('wash')};
+      parent=group();parent.rotation.y=1.24;stack=null;
+      draw(target());
+      K.labels([
+        {side:'l',c:red,txt:()=>'外半径 <b>R</b><em>'+num(radii()[1])+'</em>',p:()=>parent.localToWorld(selected.far.clone())},
+        {side:'r',c:blue,txt:()=>'内半径 <b>r</b><em>'+num(radii()[0])+'</em>',p:()=>parent.localToWorld(selected.near.clone())},
+        {side:'l',pri:1,txt:()=>'转轴 <b>y = '+axes[S.axis]+'</b>',p:()=>point(parent,actual[0].x-.94,0,0)}
+      ]);
+      K.view({th:.54,ph:1.23,tg:[0,-.06,0],r:3.68,w:5.65},true);
+    },
+    tools:()=>[seg(axes.map((a,i)=>[i,'y = '+(a===-1?'−1':a)]),S.axis,i=>{choose(S.i,i);K.build()},'axis')],
+    tap(e){const h=K.pick(e,rings)[0];if(h)choose(h.object.userData.i)},
+    step:dir=>choose((S.i+dir+N)%N),
+    panel(){
+      const [R,r]=formula[S.axis];
+      return [h2('03','挖掉中间'),p('外、内半径都是到转轴的距离。移动转轴，比较同一片的两个半径。'),chart(),
+        fx('<span class="c1">R = '+R+'</span>　<span class="c2">r = '+r+'</span>','s'),
+        fx('V = '+int('0','4','π(<span class="c1">R²</span> − <span class="c2">r²</span>) dx')),
+        kv([['垫圈法体积',()=>(S.axis%2?'16π/3':'8π/3')+' ≈ '+num(volume),'hl']]),
+        btn(S.wrong?'收起对比':'常见错误　π(R−r)²',()=>{S.wrong=!S.wrong;save();K.build();if(S.wrong)K.$('#panel').scrollTop=K.$('#panel').scrollHeight},'','wrong'),
+        S.wrong?[compare(),p('先减再平方得到半径 R−r 的实心小圆。四根轴都算出 8π/15 ≈ '+num(wrong)+'，漏掉了转轴位置的影响。')]:null,
+        tip('y=0 和 y=2 算出来一样大，是这个区域的巧合，不是规律。','no')];
+    }
+  };
+})();
+
+;
+/* 圆筒展开。s 是中面弧长，k 是曲率。中心曲线的导数为 (cos ks, 0, sin ks)，长度恒为 1。 */
+(() => {
+ const {TAU,V3,store,clamp,lerp,seg,slider,p,tip,kv,h2,btn,int,fx}=K;
+ const {mat,num,pct,group,drop,point,graph,line,bar,animate}=Lab;
+ const U=144;
+ function bandGeometry(q){
+   const {x,d,h}=q,b=Math.min(.024,d*.15,h*.14),J=8;
+   const ring=[[-d/2+b,0],[d/2-b,0],[d/2,b],[d/2,h-b],[d/2-b,h],[-d/2+b,h],[-d/2,h-b],[-d/2,b]];
+   const g=new THREE.BufferGeometry(),I=[];
+   const pos=new THREE.BufferAttribute(new Float32Array(((U+1)*J*2+2*J)*3),3);
+   const nor=new THREE.BufferAttribute(new Float32Array(pos.array.length),3);
+   g.setAttribute('position',pos);g.setAttribute('normal',nor);
+   for(let i=0;i<U;i++)for(let j=0;j<J;j++){
+     const a=(i*J+j)*2,c=a+2*J;I.push(a,a+1,c,c,a+1,c+1);
+   }
+   const sides=I.length,offset=(U+1)*J*2;
+   for(let j=1;j<J-1;j++)I.push(offset,offset+j+1,offset+j,offset+J,offset+J+j,offset+J+j+1);
+   g.setIndex(I);g.addGroup(0,sides,0);g.addGroup(sides,I.length-sides,1);
+   function coords(t,s,delta=0,y=0){
+     const a=(1-t)*s/x;
+     const sinc=Math.abs(a)<1e-5?1-a*a/6:Math.sin(a)/a;
+     const vers=Math.abs(a)<1e-5?a/2-a*a*a/24:(1-Math.cos(a))/a;
+     return new V3(s*sinc+delta*Math.sin(a),y,s*vers-x*(1-t)-delta*Math.cos(a));
+   }
+   function bend(t){
+     for(let i=0;i<=U;i++){
+       const s=x*TAU*(i/U-.5),a=(1-t)*s/x,sa=Math.sin(a),ca=Math.cos(a);
+       const p=coords(t,s);
+       for(let j=0;j<J;j++){
+         const A=ring[j],B=ring[(j+1)%J],dr=B[0]-A[0],dh=B[1]-A[1],len=Math.hypot(dr,dh);
+         for(let f=0;f<2;f++){
+           const [r,y]=f?B:A,n=(i*J+j)*2+f;
+           pos.setXYZ(n,p.x+r*sa,y,p.z-r*ca);
+           nor.setXYZ(n,sa*dh/len,-dr/len,-ca*dh/len);
+         }
+         if(i===0||i===U){
+           const end=i===0?-1:1,index=offset+(i===0?0:J)+j;
+           pos.setXYZ(index,p.x+A[0]*sa,A[1],p.z-A[0]*ca);
+           nor.setXYZ(index,end*ca,0,end*sa);
+         }
+       }
+     }
+     g.setDrawRange(0,t>0?I.length:sides);
+     pos.needsUpdate=nor.needsUpdate=true;g.computeBoundingSphere();
+   }
+   return {g,bend,coords};
+ }
+ let S,unit,stage,base,rings,hot,strip,all,amount,truth,peak,angleBar,u,lift,stamp,release=null;
+ function settle(){if(release)release();release=null}
+ const save=()=>store.set('shell',S),shape=()=>Vol.SH[S.id];
+ function part(s,n,i){
+   const q=Vol.cut(s,n,i),y=s.g(q.x);return {...q,y,h:s.f(q.x)-y};
+ }
+ // M.washer 沿局部 x 轴生成；立起来后高度方向为 y。
+ function closed(q,parent,chosen=false,segments=84){
+   const o=Lab.sliced(parent,q.x0,q.x1,q.h,chosen,segments);
+   o.rotation.z=Math.PI/2;o.position.y=q.y;return o;
+ }
+ Lab.shellPiece=closed;Lab.shellSample=part;
+ function build(){
+   release=null;const s=shape();
+   all=Array.from({length:S.n},(_,i)=>part(s,S.n,i));
+   amount=Vol.sumShell(s,S.n);truth=Vol.shell(s);
+   drop(base);base=group(stage);
+   unit=3.7/s.b;base.scale.setScalar(unit);
+   peak=S.id==='sin'?1:S.id==='ring'?1:2;
+   base.position.y=S.id==='ring'?-.72:-1.61;
+   K.floor.position.y=base.position.y+unit*Math.min(...all.map(q=>q.y))-.02;
+   M.axis([0,Math.min(...all.map(q=>q.y)),0],[0,peak+.27,0],mat.gold,base,.029/unit);
+   rings=all.map((q,i)=>{
+     if(S.i===i){
+       strip=bandGeometry(q);
+       hot=M.mesh(strip.g,[mat.rim,mat.red],base);hot.name='selected-shell';
+       hot.userData.i=i;return hot;
+     }
+     const o=closed(q,base,false,S.n>32?56:88);o.userData.i=i;return o;
+   });
+   stamp=-1;position();
+ }
+ function position(){
+   const q=all[S.i];
+   if(stamp!==u){strip.bend(u);stamp=u}
+   hot.position.y=lerp(q.y,peak+.83/unit,lift);
+   hot.rotation.y=.26*u;
+   const span=q.x*TAU;
+   hot.userData.midLength=span;hot.userData.radius=q.x;
+   hot.userData.open=u;hot.userData.thickness=q.d;
+   K.touch();
+ }
+ const world=(t,b=0,y=0)=>{
+   const q=all[S.i];return hot.localToWorld(strip.coords(u,q.x*TAU*t,b*q.d,y*q.h));
+ };
+ function view(snap=false,keep=false){
+   const q=all[S.i],maxW=Math.max(4.55,Math.PI*q.x*unit*Math.min(u*1.65,1)+.53);
+   const height=S.id==='ring'?3.97:3.78;
+   K.view({th:keep?K.goal.th:.48,ph:keep?K.goal.ph:1.03,tg:[0,S.id==='ring'?.14:-.36,0],r:height,w:maxW},snap);
+ }
+ function showLabels(){
+   K.labels([
+     {side:'l',txt:()=>u>.99?'长 <b>2πx</b><em>'+num(TAU*all[S.i].x)+'</em>':'圆周长 <b>2πx</b><em>'+num(TAU*all[S.i].x)+'</em>',p:()=>world(u>.99?-.33:-.24,0,1)},
+     {side:'r',txt:()=>'高 <b>'+ (S.id==='ring'?'f−g':'f(x)')+'</b><em>'+num(all[S.i].h)+'</em>',p:()=>world(u>.99?.5:.29,.42,.5)},
+     {side:'r',txt:()=>'厚 <b>Δx</b><em>'+num(all[S.i].d)+'</em>',p:()=>world(u>.99?.38:.46,0,1),on:()=>u>.93||lift>.9}
+   ]);
+ }
+ function setOpen(v){
+   settle();S.open=u=v;S.lifted=true;lift=1;position();view(false,true);K.refresh();save();
+   if(K.$('[data-k=flat]'))K.$('[data-k=flat]').textContent=v>.5?'卷起来':'摊平';
+ }
+ function motion(a,b){
+   settle();const start=u,y=lift;S.open=a;S.lifted=!!b;save();
+   animate(.84,t=>{
+     const openT=b?K.ss(0,.42*(1-y)||.01,t):K.ss(start>0?.54:0,1,t);
+     const unfold=b?K.ss(.42*(1-y),1,t):K.ss(0,start>0?.54:1,t);
+     lift=lerp(y,b,openT);u=lerp(start,a,unfold);
+     position();angleBar.set(u*100);view(false,true);
+   },()=>{u=a;lift=b;position();K.build()});
+ }
+ function choose(i){
+   i=clamp(i,0,S.n-1);if(i===S.i)return;
+   settle();const old=hot,oldQ=all[S.i],oldLift=lift,oldU=u,oldStrip=strip;
+   const q=all[i];dropSingle(rings[i]);S.i=i;S.open=0;S.lifted=true;save();
+   strip=bandGeometry(q);hot=M.mesh(strip.g,[mat.rim,mat.red],base);
+   hot.userData.i=i;hot.name='selected-shell';rings[i]=hot;
+   release=()=>{oldStrip.bend(0);old.rotation.y=0;old.position.y=oldQ.y;old.name='';K.touch()};old.material=[mat.por,mat.por];
+   u=0;lift=0;stamp=-1;position();view(false,true);
+   // 拖二维图时保持画布与指针的绑定。只同步当前圆筒的操作状态。
+   angleBar.set(0);K.$('[data-k=flat]').textContent='摊平';
+   K.$('[data-k=extract]').textContent='放回去';K.refresh();
+   animate(.78,t=>{
+     if(oldU)oldStrip.bend(oldU*(1-K.ss(0,.45,t)));
+     old.rotation.y=oldU*.26*(1-K.ss(0,.45,t));
+     old.position.y=lerp(peak+.83/unit,oldQ.y,1-oldLift+oldLift*K.ss(oldU?.45:0,.86,t));
+     lift=K.ss(oldU?.48:.15,1,t);position();
+   },settle);
+ }
+ function dropSingle(o){o.geometry.dispose();o.removeFromParent()}
+ function reset(){
+   u=S.open;lift=+S.lifted;build();view();K.build();save();
+ }
+ function change(id){
+   if(id===S.id)return;
+   K.stop();S.id=id;S.lifted=true;S.open=0;reset();
+   lift=0;animate(.72,t=>{lift=t;position()});
+ }
+ function chart(){
+   return graph(shape(),{H:98,axis:'y',select:x=>choose(Math.floor((x-shape().a)/(shape().b-shape().a)*S.n)),paint(c,{X,Y}){
+     const q=all[S.i];
+     c.fillStyle='rgba(201,63,40,.76)';c.fillRect(X(q.x0),Y(q.y+q.h),X(q.x1)-X(q.x0),Y(q.y)-Y(q.y+q.h));
+     line(c,X(q.x),Y(q.y),X(q.x),Y(q.y+q.h),Lab.red,1.8);
+     Lab.ball(c,X(q.x),Y(q.y+q.h));
+   }});
+ }
+ Lab.pages.shell={
+   t:'套成圆筒',
+   init(){
+     S={id:'sin',i:5,n:12,lifted:true,open:0,...store.get('shell')};stage=group();base=null;
+     u=S.open;lift=+S.lifted;build();showLabels();view(true);
+   },
+   pick:()=>seg([['sin','sin x'],['sqrt','√x'],['ring','圆']],S.id,change,'shell'),
+   tools:()=>[angleBar=slider({id:'unroll',label:'剪开摊平',min:0,max:100,step:1,value:u*100,c:Lab.red,fmt:x=>Math.round(x)+'%',on:x=>{
+     K.stop();setOpen(x/100);
+     // 拖动时保留当前 range，避免滑块丢失指针捕获。
+     const action=K.$('[data-k=extract]');if(action)action.textContent='放回去';
+   }}),btn(S.open>.5?'卷起来':'摊平',()=>motion(S.open>.5?0:1,1),'pri','flat')],
+   play:()=>motion(S.open>.5?0:1,1),
+   tap(e){const o=K.pick(e,rings)[0]?.object;if(!o)return;if(o===hot)motion(0,S.lifted?0:1);else choose(o.userData.i)},
+   step:dir=>choose((S.i+dir+S.n)%S.n),
+   panel(){
+     const ring=S.id==='ring',sin=S.id==='sin';
+     return [h2('04','套成圆筒'),p('沿平行于 y 轴的方向切。点圆筒或图中竖条，抽出一层，再拖动下方滑块。'),
+       chart(),slider({id:'count',label:'筒数 n',min:4,max:60,step:1,value:S.n,c:Lab.red,on:x=>{
+         K.stop();S.i=Math.floor((S.i+.5)*x/S.n);S.n=x;u=S.open;lift=+S.lifted;build();view(false,true);save();K.refresh()
+       }}),
+       btn(S.lifted?'放回去':'抽出来',()=>motion(0,S.lifted?0:1),'','extract'),
+       fx('ΔV ≈ 2πx · '+(ring?'(f − g)':'f(x)')+' · Δx'),
+       kv([['圆筒体积之和',()=>num(amount),'hl'],['真实体积',()=>num(truth)],['相对误差',()=>pct(amount,truth)]]),
+       fx('V = '+int(ring?'2':'0',sin?'π':'4','2πx '+(ring?'h(x)':sin?'sin x':'√x')+' dx = '+(ring?'6π²':sin?'2π²':'128π/5')),'s'),
+       tip(ring?'圆的上下边界决定高度 h(x) = 2√(1−(x−3)²)。':'中面长度始终为 2πx。长 × 高 × 厚，得到这一层的体积。','no')];
+   }
+ };
+})();
+
+;
+(() => {
+ const {V3,store,seg,btn,h2,kv,p,tip,fx,int,lerp}=K;
+ const {mat,group,drop,graph,num,bar,dot,point,animate}=Lab;
+ const problems=[
+   ['sqrt','x',0,'√x 下方，绕 x 轴',0,'区域紧贴着轴，中间没有空。','4','πx','8π'],
+   ['sin','y',0,'sin x 下方，绕 y 轴',2,'横着切要把 x 用 y 表示，得解出两个 arcsin。竖着切，半径就是 x，高就是 sin x。','π','2πx sin x','2π²'],
+   ['leaf','x',0,'√x 与 x/2 之间，绕 x 轴',1,'区域和轴之间有空隙，切出来是垫圈。','4','π(x−x²/4)','8π/3'],
+   ['leaf','x',-1,'√x 与 x/2 之间，绕 y=−1',1,'轴离区域有距离，内外半径都要加 1。','4','π[(√x+1)²−(x/2+1)²]','16π/3'],
+   ['sqrt','y',0,'√x 下方，绕 y 轴',2,'两种都写写看。横切时外半径 4、内半径 y²，竖切时半径 x、高 √x。','2','π(16−y⁴)','128π/5']
+ ];
+ const horizontal={a:0,b:2,g:y=>y*y,f:()=>4};
+ const choices=['圆片','垫圈','圆筒'],q5=['只能垫圈','只能圆筒','两种都行'];
+ let S,g,stage,wrong=null,vol;
+ const current=()=>problems[S.index],passed=()=>S.ok[S.index],save=()=>store.set('method',S);
+ const isShell=()=>S.index===1||S.index===4&&S.method==='shell';
+ const methodName=()=>S.index===4?isShell()?'圆筒法':'垫圈法':choices[current()[4]]+'法';
+ function scene(reveal=false){
+   K.stop();drop(g);g=group(stage);
+   const [id,axis,k]=current(),s=Vol.SH[id],vertical=axis==='y',solved=passed();
+   const useShell=isShell(),flat=vertical&&!useShell,unit=vertical?3.68/s.b:k===-1?1.03:1.48;
+   vol=useShell?Vol.shell(s):Vol.washer(flat?horizontal:s,k);
+   const base=group(g);base.scale.setScalar(unit);
+   let marks=[],list=[],h,tg;
+   if(!vertical){
+     base.rotation.y=1.19;const len=solved?4*unit+3.4:4*unit;
+     M.axis([-(len/2+.89)/unit,0,0],[(len/2+.89)/unit,0,0],mat.gold,base,.034/unit);
+     h=3.98;tg=-.1;
+   }else{
+     base.position.y=solved?-1.85:-.89;
+     M.axis([0,0,0],[0,(solved?4.79:3.58)/unit,0],mat.gold,base,.034/unit);
+     h=solved?4.42:3.72;tg=solved?-.10:.24;
+   }
+   K.floor.position.y=(vertical?base.position.y:-(2-k)*unit)-.02;
+   if(!solved){
+     const poly=Vol.poly(s,66).map(([x,y])=>vertical?[x,y]:[x-2,y-k]);
+     Lab.lathe(base,poly,{axis,seg:112});
+     marks.push({side:'l',t:'转轴 <b>'+(k?'y = −1':axis)+'</b>',p:()=>vertical?point(base,0,3.38/unit,0):point(base,-2-.76/unit,0,0)});
+   }else if(useShell){
+     const n=10;
+     for(let i=0;i<n;i++){
+       const q=Lab.shellSample(s,n,i),hot=i===4,o=Lab.shellPiece(q,base,hot);
+       if(hot){
+         list.push(t=>o.position.y=q.y+2.43*t/unit);
+         marks.push({side:'l',t:'半径 <b>x</b>',p:()=>point(base,-q.x,o.position.y+q.h,0)},
+           {side:'r',t:'高 <b>f(x)</b>',p:()=>point(base,q.x1,o.position.y+q.h*.5,0)});
+       }
+     }
+   }else{
+     const n=8,mid=flat?7:4;
+     for(let i=0;i<n;i++){
+       const q=Vol.cut(flat?horizontal:s,n,i),[r,R]=Vol.radii(flat?horizontal:s,q.x,k);
+       const o=Lab.sliced(base,r,R,q.d,i===mid);
+       if(flat){
+         o.rotation.z=Math.PI/2;
+         list.push(t=>o.position.y=q.x0+t*(i<mid?i*.055:1.78));
+       }else{
+         list.push(t=>o.position.x=q.x0-2+t*((i-3.5)*.07+(i<mid?-1.45:i===mid?.86:1.46))/unit);
+       }
+       if(i===mid){
+         const start=new V3(-.018,0,0),outer=new V3(-.018,.96*R,.28*R),inner=new V3(-.018,-.6*r,.8*r);
+         if(flat){start.x=outer.x=inner.x=q.d+.018;outer.y=-R*.81;outer.z=R*.586;inner.y=.6*r}
+         bar(o,start,outer,.020/unit,mat.cream);dot(o,outer,.042/unit,mat.cream);
+         marks.push({side:flat?'r':'l',t:'外半径 <b>R</b>',p:()=>o.localToWorld(outer.clone())});
+         if(r>0){bar(o,start,inner,.027/unit,mat.blue);dot(o,inner,.05/unit,mat.blue);marks.push({side:flat?'l':'r',t:'内半径 <b>r</b>',c:Lab.blue,p:()=>o.localToWorld(inner.clone())})}
+       }
+     }
+   }
+   K.labels(marks);
+   K.view({th:.50,ph:vertical?.97:1.18,tg:[0,tg,0],r:h,w:vertical?4.75:solved?5.75:4.62},!reveal);
+   const update=t=>{list.forEach(f=>f(t));K.touch()};
+   if(reveal){update(0);animate(.8,update)}else update(1);
+ }
+ function go(i){
+   if(i<0||i>4||i>0&&!S.ok[i-1])return;
+   S.index=i;wrong=null;save();scene();K.build();K.$('#panel').scrollTop=0;Lab.enter(g);
+ }
+ function answer(i){
+   if(passed())return;
+   if(i!==current()[4]){wrong=i;K.build();K.toast('再看切片与转轴的方向');return}
+   S.ok[S.index]=true;wrong=null;save();scene(true);K.build();K.$('#panel').scrollTop=0;
+ }
+ function switchTo(v){
+   if(v===S.method)return;
+   S.method=v;save();scene(true);K.build();
+ }
+ function restart(){S.ok=[false,false,false,false,false];S.method='washer';go(0)}
+ Lab.pages.method={
+   t:'该用哪种切法',
+   init(){S={index:0,method:'washer',ok:Array(5).fill(false),...store.get('method')};stage=group();g=null;wrong=null;scene()},
+   pick(){
+     const nav=seg(problems.map((q,i)=>[i,''+(i+1)]),S.index,go,'qstep');
+     [...nav.children].forEach((b,i)=>{b.disabled=i>0&&!S.ok[i-1];b.classList.toggle('ok',!!S.ok[i]);if(b.disabled)b.style.opacity='.48'});return nav;
+   },
+   tools(){
+     if(!passed()){
+       const ops=seg((S.index===4?q5:choices).map((s,i)=>[i,s]),-1,answer,'answer');
+       if(wrong!==null){ops.children[wrong].style.color=Lab.red;ops.children[wrong].style.background='#ffe3dc'}
+       return [ops];
+     }
+     return [S.index===4?seg([['washer','垫圈法'],['shell','圆筒法']],S.method,switchTo,'compare'):btn('下一题',()=>go(S.index+1),'pri','next-problem')];
+   },
+   panel(){
+     const [id,axis,k,title,a,hint,stop,f,exact]=current(),last=S.index===4,done=passed();
+     return [h2('05','该用哪种切法'),p('第 '+(S.index+1)+' / 5 题　<b>'+title+'</b>'),graph(Vol.SH[id],{axis,k,H:143}),
+       done?[tip('<b>答对了</b>　'+(last?'两种方法得到相同体积。':hint),'ok'),
+         fx(int('0',stop,f+' d'+(last?'y':'x'))+' = '+exact,'s'),
+         last?fx(int('0','4','2πx√x dx')+' = 128π/5','s'):null,
+         kv([[methodName()+' · 体积',()=>num(vol),'hl']]),
+         last?btn('再做一轮',restart,'','retry'):null]:
+       [tip(wrong===null?'观察转轴和区域，在画面下方选择切法。':hint,wrong===null?'':'no'),p('垂直于轴切，得到圆片或垫圈。平行于轴切，得到圆筒。选半径和高更容易表达的方法。')]];
+   }
+ };
+})();
+
+;
+(() => {
+  const {store,V3,seg,btn,slider,tip,p,fx,h2,kv,clamp,lerp}=K;
+  const {mat,num,point,bar,dot,group,drop,animate,lathe}=Lab;
+  const levels=['水杯','小口大肚','半杯水'],start=[2,2.3,2.5,2.6,2.8],heights=[0,2.5,5,7.5,10];
+  const reward=['半径每大一点，容积按平方涨。所以粗的地方最“值钱”。','形状完全不同，容积可以一样。定积分只关心每个高度上的截面积。','水面在 7.94 cm 高，不是 5 cm。水到一半高时只有 1/8 杯，因为体积按高度的立方涨。'];
+  const cone=h=>.4*h;
+  const sv=.623,face=.095,from=-.96,ang=K.TAU-1.13;
+  let S,stage,parent,body,water,handles,sliders,profile,capacity,total,won,drag,focus,fill;
+  const conic=()=>S.level===2,rs=()=>S.r[S.level],save=()=>store.set('cup',S);
+  const coord=(r,y,theta=face)=>new V3(r*Math.cos(theta),y,-r*Math.sin(theta));
+  const local=v=>parent.localToWorld(v);
+  function compute(){
+    profile=conic()?cone:Vol.profile(rs(),10);
+    total=Vol.capacity(profile,10);
+    capacity=conic()?Vol.capacity(profile,S.h):total;
+    won=conic()?S.reveal&&Math.abs(capacity/total-.5)<=.01+1e-12:
+      S.level===0?Math.abs(capacity-250)<=5&&rs()[4]>=2.5:
+      Math.abs(capacity-300)<=6&&Math.max(...rs().slice(1,4))-rs()[4]>=.6-1e-10;
+    if(won)S.done[S.level]=true;
+  }
+  function platform(){
+    const foot=M.mesh(M.washer(0,5.9,.42,112),mat.wood,parent);
+    foot.rotation.z=Math.PI/2;foot.position.y=-1.02;
+    const base=M.mesh(M.washer(0,5.48,.16,112),mat.ink,parent);
+    base.rotation.z=Math.PI/2;base.position.y=-1.18;
+    K.floor.position.y=-1.18*sv-.02;
+  }
+  // 半径函数只描述内腔。底板从 -0.6 到 0，外壁各高度处径向外移 0.3 cm。
+  function form(){
+    drop(body);body=group(parent);
+    const r0=profile(0),r1=profile(10),outer=r0+.3;
+    const poly=[[0,-.6],[outer-.09,-.6],[outer,-.51]];
+    for(let j=0;j<=44;j++){const h=j*10/44;poly.push([profile(h)+.3,h]);}
+    poly.splice(-1,1,[profile(9.94)+.3,9.94],[r1+.234,10],[r1+.066,10],[profile(9.94),9.94]);
+    for(let j=43;j>=0;j--){const h=j*10/44;poly.push([profile(h),h])}
+    if(r0>0)poly.push([0,0]);
+    lathe(body,poly,{axis:'y',ang,from,seg:104});
+    handles=[];
+    if(!conic()){
+      rs().forEach((r,i)=>{
+        const a=coord(r+.32,heights[i]);
+        const o=dot(body,a,.218,mat.rim);o.name='radius-'+i;o.userData.control=i;
+        dot(body,a.clone().add(new V3(.04,.04,.144)),.092,mat.cream);
+        handles.push(o);
+      });
+      const path=[];
+      for(let i=0;i<=60;i++){let h=i/6;path.push(coord(profile(h)+.312,h))}
+      M.mesh(M.tube(path,.028),mat.rim,body);
+    }
+    K.touch();
+  }
+  function liquid(h){
+    fill=h;drop(water);water=group(parent);
+    if(h>.015){
+      const outline=[[0,.005]];
+      const n=conic()?2:40;
+      for(let i=0;i<=n;i++){
+        const y=.008+(h-.008)*i/n;
+        const r=profile(y)-.012;
+        if(r>0)outline.push([r,y]);
+      }
+      outline.push([0,h]);
+      const w=lathe(water,outline,{axis:'y',from:from+.003,ang:ang-.006,seg:88},mat.water,mat.water);
+      w.body.renderOrder=1;if(w.caps)w.caps.renderOrder=2;
+      const pts=Array.from({length:75},(_,j)=>coord(Math.max(.003,profile(h)-.023),h,from+ang*j/74));
+      if(h>.15)M.mesh(M.tube(pts,.024),mat.blue,water);
+    }
+    if(conic()){
+      const a=coord(profile(h)+.03,h,from);
+      const knob=dot(water,a,.205,mat.blue);knob.name='water-handle';
+      handles=[knob];
+      bar(water,coord(.005,h,from),a,.025,mat.blue);
+    }
+    K.touch();
+  }
+  function draw(){
+    compute();form();liquid(conic()?S.h:won?9.988:0);
+  }
+  function labels(){
+    K.labels([
+      {side:'r',txt:()=>conic()?'杯口半径 <b>4 cm</b>':'杯口 <b>'+num(rs()[4],2)+'</b><em>内半径 / cm</em>',p:()=>local(coord(profile(10)+.28,10))},
+      {side:'l',txt:()=>conic()?'水高 <b>'+num(S.h,2)+'</b><em>cm</em>':'杯壁 <b>0.3 cm</b>',p:()=>local(conic()?coord(profile(S.h)+.03,S.h,from):coord(profile(6.7)+.16,6.7,from+ang))},
+      {side:'r',txt:()=>conic()?'内高 <b>10 cm</b>':'半径 <b>'+num(rs()[focus],2)+'</b><em>高 '+heights[focus]+' cm 处</em>',p:()=>local(conic()?coord(profile(4.3)+.3,4.3):coord(profile(heights[focus])+.32,heights[focus])),pri:1},
+      {side:'l',t:'杯底 <b>0.6 cm</b>',p:()=>local(coord(conic()?.15:profile(0)*.66,-.31,from+ang)),pri:1}
+    ]);
+  }
+  function change(i){
+    if(i===S.level)return;
+    K.stop();S.level=i;focus=2;drag=null;draw();labels();save();K.build();K.$('#panel').scrollTop=0;
+    Lab.enter(stage);
+  }
+  function reset(){
+    if(conic()){S.h=5;S.reveal=false;S.response=null}
+    else S.r[S.level]=start.slice();
+    K.stop();stage.rotation.y=0;stage.scale.setScalar(1);focus=2;
+    save();draw();K.build();Lab.enter(stage);
+  }
+  const nextTitle=()=>!won?'调整中':!conic()?'下一关':S.done.every(Boolean)?'完成三关':'继续闯关';
+  function update(i,v,manual=false){
+    const prev=won;
+    if(conic()){if(!S.reveal)return;S.h=clamp(Math.round(v*100)/100,0,10)}
+    else{rs()[i]=clamp(Math.round(v*100)/100,1.2,5);if(i!==4)focus=i}
+    compute();
+    if(!conic())form();
+    if(conic())liquid(S.h);
+    else if(prev!==won){
+      const a=fill,b=won?9.988:0;
+      K.stop();stage.scale.setScalar(1);stage.rotation.y=0;
+      animate(.72,t=>liquid(lerp(a,b,t)));
+    }else if(won||fill>0)liquid(fill);
+    if(manual)sliders[i]?.set(conic()?S.h:rs()[i]);
+    save();K.refresh();K.touch();
+    if(won&&!prev)K.toast('第 '+(S.level+1)+' 关通过');
+    const next=K.$('[data-k=cup-next]');
+    if(next){next.disabled=!won;next.textContent=nextTitle()}
+    const badge=K.$('[data-k=level-'+S.level+']');
+    if(badge)badge.classList.toggle('ok',S.done[S.level]);
+  }
+  function reveal(i){
+    S.response=i;S.reveal=true;save();K.build();K.touch();
+  }
+  function handleInput(i){
+    return slider({id:conic()?'water':'r'+i,label:conic()?'水高 h':(i===0?'杯底':i===4?'杯口':'高 '+heights[i]+' cm')+' · 半径',min:conic()?0:1.2,max:conic()?10:5,step:.01,
+      value:conic()?S.h:rs()[i],fmt:x=>num(x,2)+' cm',c:conic()?Lab.blue:Lab.red,on:v=>update(i,v)});
+  }
+  const status=()=>K.L(()=>won?'<b>已通过</b>　'+reward[S.level]:conic()?'拖动蓝点，让水量达到满杯的 50% ± 1 个百分点。':S.level?'中段最大半径 − 杯口半径 = '+num(Math.max(...rs().slice(1,4))-rs()[4],2)+' cm。':'杯口半径不小于 2.5 cm。');
+  function message(){return K.el('div',{class:'tip no'},status())}
+  const screen=p=>K.project(local(p));
+  function cursor(e){const r=K.$('#gl').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  function handleXY(i,t){return screen(conic()?coord(cone(t)+.03,t,from):coord(t+.32,heights[i]))}
+  Lab.pages.cup={
+    t:'拉一只杯子',
+    init(){
+      S={level:0,r:[start.slice(),start.slice()],done:[false,false,false],h:5,reveal:false,response:null,...store.get('cup')};
+      focus=2;drag=null;body=null;water=null;stage=group();parent=group(stage);parent.scale.setScalar(sv);platform();draw();labels();
+      K.view({th:.48,ph:1.25,tg:[0,2.62,0],r:4.98,w:4.37},true);
+    },
+    pick(){
+      const a=seg(levels.map((s,i)=>[i,s]),S.level,change,'level');
+      [...a.children].forEach((b,i)=>b.classList.toggle('ok',S.done[i]));return a;
+    },
+    down(e){
+      if(conic()&&!S.reveal)return false;
+      const [x,y]=cursor(e);
+      const d=handles.map(o=>{const p=K.project(o.getWorldPosition(new V3()));return Math.hypot(p.x-x,p.y-y)});
+      const i=d.indexOf(Math.min(...d));if(i<0||d[i]>(e.pointerType==='touch'?24:17))return false;
+      K.spin=false;
+      const start=conic()?S.h:rs()[i],a=handleXY(i,start);
+      drag={i,dx:x-a.x,dy:y-a.y};return true;
+    },
+    move(e){
+      if(!drag)return;
+      const {i,dx,dy}=drag,[xx,yy]=cursor(e),x=xx-dx,y=yy-dy;
+      // 对透视投影后的控制轨迹二分，镜头旋转或缩放后仍然跟手。
+      let lo=conic()?0:1.2,hi=conic()?10:5;
+      const a=handleXY(i,lo),b=handleXY(i,hi);
+      for(let j=0;j<15;j++){
+        const mid=(lo+hi)*.5,m=handleXY(i,mid);
+        if((x-m.x)*(b.x-a.x)+(y-m.y)*(b.y-a.y)>0)lo=mid;else hi=mid;
+      }
+      update(i,(lo+hi)*.5,true);
+    },
+    up(){drag=null;save()},
+    tools(){
+      const next=btn(nextTitle(),()=>{
+        if(!won)return;
+        if(!conic())change(S.level+1);else{
+          const miss=S.done.indexOf(false);
+          if(miss>=0)change(miss);else K.modal(K.el('h3',{text:'三关全部完成'}),p(reward[2]),btn('回到杯子',K.close,'pri','cup-close'));
+        }
+      },'pri','cup-next');next.disabled=!won;
+      if(conic()&&!S.reveal)return [btn('现在是几分之几杯？',()=>reveal(null),'pri','guess')];
+      if(conic())sliders=[handleInput(0)];
+      return [conic()?sliders[0]:btn('重置杯形',reset,'','reset-cup'),next];
+    },
+    panel(){
+      const title=h2('06','拉一只杯子');
+      if(conic())return [title,p('圆锥杯内高 10 cm，杯口半径 4 cm。内半径随高度变化，r(h) = 0.4h。'),
+        fx('V = '+K.int('0','h','π(0.4t)² dt')),
+        kv([['满杯容积',()=>num(total,2)+' mL']]),
+        !S.reveal?[K.sec('水面在 5 cm 高，现在是几分之几杯？'),seg([['half','1/2'],['quarter','1/4'],['eighth','1/8']],null,reveal,'fraction')]:
+        [tip((S.response==='eighth'?'答对了。':'')+'水高一半时只有 1/8 杯。试着倒出半杯水。'),
+         kv([['当前水量',()=>num(capacity,2)+' mL'],['占满杯',()=>num(100*capacity/total,2)+' %','hl']]),message(),btn('重新猜一次',reset,'','reset-cone')]];
+      sliders=heights.map((_,i)=>handleInput(i));
+      return [title,p(S.level?'目标 <b>300 mL ± 2%</b>。中间三个半径的最大值要比杯口至少大 0.6 cm。':'目标 <b>250 mL ± 2%</b>。在杯壁左右拖动红点，改变内半径。'),
+        kv([['当前容积',()=>num(capacity,2)+' mL','hl']]),message(),
+        ...sliders,p('内高 10 cm。按内壁计算，1 cm³ = 1 mL。')];
+    }
+  };
+})();
+
+;
+(()=>{
+ const list=['spin','disc','wash','shell','method','cup'];
+ const pages=Object.fromEntries(list.filter(id=>Lab.pages[id]).map(id=>[id,Lab.pages[id]]));
+ const quiz=[
+ {q:'y = √x、x 轴、x = 4 围成的区域绕 x 轴转一圈，体积是：',o:['4π','8π','16π','16π/3'],a:1,go:'disc',e:'每片是半径 √x 的圆，面积 πx，从 0 到 4 积分得 8π。'},
+ {q:'切出来是垫圈，外半径 R、内半径 r，截面积是：',o:['π(R−r)²','π(R²−r²)','2π(R−r)','π(R+r)²'],a:1,go:'wash',e:'大圆面积减小圆面积。先减再平方，算的是另一个小圆。'},
+ {q:'同一块区域，把转轴从 y=0 移到 y=−1（区域在 x 轴上方），R 和 r 会：',o:['都不变','都增加 1','只有 R 增加 1','都减少 1'],a:1,go:'wash',e:'R 和 r 都是到轴的距离，轴往下挪 1，距离都多 1。'},
+ {q:'用圆筒法求 y=f(x) 下方区域绕 y 轴的体积，被积函数是：',o:['πf(x)²','2πf(x)','2πx·f(x)','πx²·f(x)'],a:2,go:'shell',e:'圆筒摊平是薄板，长 2πx，高 f(x)，厚 dx。'},
+ {q:'y=sin x（0 到 π）下方区域绕 y 轴，为什么圆筒法更省事？',o:['圆片法算出来是错的','横着切要反解出 x，左右两边都是反三角函数','圆筒法不用积分','这个体没有对称轴'],a:1,go:'method',e:'横切需要 x=arcsin y 和 x=π−arcsin y，能算但麻烦。竖切直接用 x 和 sin x。'},
+ {q:'圆锥形杯子里的水到杯高的一半，水量是满杯的：',o:['1/2','1/3','1/4','1/8'],a:3,go:'cup',e:'高减半，水面半径也减半，体积是 (1/2)³=1/8。'}
+ ];
+ // 底座对聚焦中的 range 默认保留方向键。统一让左右键、翻页笔走导航。
+ window.addEventListener('keydown',e=>{
+   if(K.$('#ov').classList.contains('show')||e.altKey||e.ctrlKey||e.metaKey)return;
+   const ids=Object.keys(pages),keys=['ArrowLeft','PageUp','ArrowRight','PageDown'],i=keys.indexOf(e.key);
+   if(i!==-1){
+     e.preventDefault();e.stopImmediatePropagation();
+     const to=ids[ids.indexOf(K.page)+(i<2?-1:1)];if(to)K.go(to);
+   }else if(['ArrowUp','ArrowDown'].includes(e.key)&&pages[K.page]?.step){
+     e.preventDefault();e.stopImmediatePropagation();pages[K.page].step(e.key==='ArrowUp'?1:-1);
+   }
+ },true);
+ K.start({key:'codex.calc.volume.v1',pages,quiz,credit:'',
+ about:'<p>把区间等分，圆片近似体积是底面积乘厚度。片数趋向无穷，圆片之和的极限就是定积分。</p>'+K.fx('V = '+K.int('a','b','π[f(x)]² dx')).outerHTML+
+ '<p>拖动旋转，滚轮或双指缩放，右键平移。左右键和翻页笔换页，上下键选片或选筒，H 切换纯画面。点二维图也可选片。片间距离不计入体积。</p><p>体积由程序按定积分现算，并用解析结果核对过。瓷器、水和木转盘是画出来的示意。用于教学，没有经过高校数学教师审稿。</p>'});
 })();
 
 </script></body></html>
