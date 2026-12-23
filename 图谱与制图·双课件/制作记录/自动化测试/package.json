@@ -1,0 +1,10 @@
+{
+  "name": "dual-lesson-checks",
+  "private": true,
+  "scripts": {
+    "test": "node all.cjs && node qa.cjs && node gestures.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
