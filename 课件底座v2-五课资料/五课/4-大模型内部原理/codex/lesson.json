@@ -1,0 +1,12 @@
+{
+  "title": "大模型内部原理",
+  "h1": "大模型内部原理",
+  "sub": "人工智能　/　下一词预测实验",
+  "theme": "neural",
+  "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 6 16 16 27 6M5 26 16 16 27 26M5 6V26M27 6V26M16 3V29\"/></svg>",
+  "js": [
+    "../资料/小模型核心.js",
+    "lesson.js"
+  ],
+  "out": "大模型内部原理-codex.html"
+}
