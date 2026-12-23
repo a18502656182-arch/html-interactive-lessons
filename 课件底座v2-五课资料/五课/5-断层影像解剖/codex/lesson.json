@@ -1,0 +1,13 @@
+{
+  "title": "断层影像解剖",
+  "h1": "断层影像解剖",
+  "sub": "医学影像　/　胸腹部断层解剖",
+  "theme": "film",
+  "icon": "<svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 12V4H11M21 4H29V12M3 20V28H11M21 28H29V20M8 16H24M16 8V24\"/></svg>",
+  "js": [
+    "../资料/断层数据.js",
+    "../资料/断层核心.js",
+    "lesson.js"
+  ],
+  "out": "断层影像解剖-codex.html"
+}
