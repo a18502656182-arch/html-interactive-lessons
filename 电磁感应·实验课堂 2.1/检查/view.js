@@ -1,0 +1,1 @@
+for(let i=0;i<6;i++){await click('catalog');await click('go'+i);await click('guess1');await click('predict');await shot('d'+i,630);await click('skip');if(i===0)await shot('see');await click('board');for(let j=0;j<3;j++)await click('reveal');await shot('b'+i,720)}

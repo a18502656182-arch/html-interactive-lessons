@@ -1,0 +1,15 @@
+{
+  "theme": "darklab",
+  "title": "电磁感应 · 大学物理实验课堂 2.1",
+  "h1": "电磁感应",
+  "sub": "大学物理　/　电磁学",
+  "icon": "<svg viewBox=\"0 0 38 38\" stroke=\"currentColor\" stroke-width=\"1.9\" fill=\"none\"><ellipse cx=\"10\" cy=\"19\" rx=\"7\" ry=\"13\" transform=\"rotate(16 10 19)\"/><ellipse cx=\"16\" cy=\"19\" rx=\"7\" ry=\"13\" transform=\"rotate(16 16 19)\"/><ellipse cx=\"22\" cy=\"19\" rx=\"7\" ry=\"13\" transform=\"rotate(16 22 19)\"/><ellipse cx=\"28\" cy=\"19\" rx=\"7\" ry=\"13\" transform=\"rotate(16 28 19)\"/></svg>",
+  "out": "../电磁感应 2.1.html",
+  "js": [
+    "core.js",
+    "physics.js",
+    "bench.js","models.js","more.js",
+    "ui.js",
+    "class.js","inset.js","features.js","studio.js","split.js","workshop.js","tools.js","learn.js","movie.js","extra.js"
+  ]
+}

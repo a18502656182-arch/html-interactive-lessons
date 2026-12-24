@@ -1,0 +1,847 @@
+[
+  {
+    "i": 0,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "switch",
+      "param",
+      "secondary",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 11,
+    "scroll": 313,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 145,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 0,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "switch",
+      "param",
+      "secondary",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 11,
+    "scroll": 214,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 169,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 1,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "on",
+      "off",
+      "param",
+      "secondary",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 221,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 145,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 2,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "switch",
+      "param",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 10,
+    "scroll": 281,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 189,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 3,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "switch",
+      "param",
+      "secondary",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 11,
+    "scroll": 214,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 145,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 4,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "guess",
+    "keys": [
+      "light",
+      "more",
+      "guess0",
+      "guess1",
+      "guess2",
+      "predict",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "do",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "switch",
+      "param",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 10,
+    "scroll": 281,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "see",
+    "keys": [
+      "light",
+      "more",
+      "run",
+      "time",
+      "SELECT",
+      "CANVAS",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 9,
+    "scroll": 189,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "board1",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "board2",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "board3",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "teach",
+    "keys": [
+      "light",
+      "more",
+      "bstep",
+      "reveal",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 7,
+    "scroll": 0,
+    "errors": []
+  },
+  {
+    "i": 5,
+    "step": "practice",
+    "keys": [
+      "light",
+      "more",
+      "solution",
+      "transfer",
+      "moreTasks",
+      "ask",
+      "test",
+      "BUTTON",
+      "BUTTON",
+      "prior",
+      "catalog",
+      "after"
+    ],
+    "n": 12,
+    "scroll": 37,
+    "errors": []
+  }
+]
