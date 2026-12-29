@@ -1,0 +1,5 @@
+# Preserve the checked reference files byte-for-byte on all platforms.
+* -text
+*.jpg binary
+*.webp binary
+*.hdr binary

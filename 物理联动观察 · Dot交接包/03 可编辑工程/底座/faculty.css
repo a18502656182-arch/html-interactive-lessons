@@ -1,0 +1,139 @@
+/* Above the scene, the entry follows the lesson title. In the scene, use the palette of its own controls. */
+#tools #focusBtn{
+ display:inline-flex;align-items:center;justify-content:center;gap:.52em;
+ color:var(--ink,#125e89);background:var(--soft,#e5f1fa);
+ padding:.7em 1.03em;border:0;border-radius:.55em;line-height:1.35;
+ margin:0;font-size:.94em;font-weight:600;box-shadow:none
+}
+#tools #focusBtn svg{height:1.24em;width:1.24em}
+#tools #focusBtn span{display:inline}
+#tools #focusBtn:is(:hover,[aria-expanded=true]){background:var(--ink,#112b42);color:#fff}
+#app.tools-open #tools{visibility:hidden}
+#app.tools-wide header>.brand,#app.tools-wide header>.logo{visibility:hidden}
+#blackout{
+ position:fixed;inset:0;isolation:isolate;z-index:99;touch-action:none;overscroll-behavior:none;
+ overflow:hidden;user-select:none;line-height:1.35;color:#243f52;
+ --bar:#f6f9fb;--hair:#1e4f6b26;--hover:var(--pale);--picked:var(--tone);
+ --lit:white;--tip-bg:#fcfefffa;--tip-fg:#233c50;--glyph:var(--tone);
+ --ring:var(--tone);--rim:#fff;--shade:var(--pale);--mark:var(--tone);
+ --depth:0 .3em 1.3em #0c25381b;
+ --s:clamp(14px,min(1.02vw,1.85vh),23px)
+}
+#blackout.night-kit{
+ color:#e7f1f9;--hair:#c6e2f340;--bar:#11283af5;--hover:#ffffff1f;
+ --picked:#ffc16a;--lit:#102537;--glyph:#ffd18e;--ring:#ffc16a;--rim:#102435;
+ --tip-bg:#11283af5;--tip-fg:#edf6fc;--shade:#11293d;--mark:#ffd18e;--depth:0 .35em 1em #04142238
+}
+#blackout.iron-kit{--bar:#102539f5;--picked:#ffb45e;--glyph:#ffbd76;--ring:#ffb45e;--shade:#0e2437;--mark:#ffbd76}
+#blackout.operate{pointer-events:none;touch-action:auto}
+#blackout[hidden],#kit [hidden],#focusTip[hidden],#magDeck[hidden]{display:none!important}
+#inkpad{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;pointer-events:auto}
+#magDeck{position:absolute;overflow:hidden;pointer-events:none;border-radius:50%;isolation:isolate;contain:strict}
+#kit{
+ position:absolute;top:calc(var(--head)/2);right:2.35vw;transform:translateY(-50%);
+ display:flex;align-items:center;gap:.64em;padding:.36em .43em;
+ background:var(--bar);border:1px solid var(--hair);border-radius:.8em;
+ font-size:var(--s);width:max-content;max-width:99vw;pointer-events:auto;touch-action:manipulation
+}
+#kit>div{display:flex;gap:.18em;align-items:center}
+#kit #settings{padding-left:.64em;border-left:1px solid var(--hair)}
+#kit button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.4em;height:2.64em;padding:0 .75em;
+ background:transparent;color:inherit;box-shadow:none;border-radius:.52em;border:none;white-space:nowrap;
+ font:inherit;font-weight:600;line-height:1.2;margin:0;cursor:pointer;touch-action:manipulation;
+ transition:color .14s,background-color .14s
+}
+#kit button svg,#focusTip svg{flex:none;width:1.24em;height:1.24em;stroke:currentColor}
+#kit button:disabled{opacity:.4;cursor:default}
+#kit button:not(.on):enabled:hover{color:var(--glyph);background:var(--hover)}
+#kit button.on{background:var(--picked);color:var(--lit)}
+#kit #hold.on{box-shadow:none}
+#kit :is(#less,#more,#closeKit,#pigment){min-width:2.25em;padding:0}
+#kit :is(#less,#more){background:#8099b220;height:2.3em}
+#kit :is(#less,#more):hover{background:#829fb247}
+#kit #closeKit{margin-left:.18em;width:2.32em;height:2.3em}
+#kit #closeKit svg{width:1.37em;height:1.37em}
+#kit #pigment{
+ width:1.42em;height:1.42em;min-width:1.42em;margin-inline:.51em;
+ border-radius:50%;box-shadow:0 0 0 1px #5d738559,inset 0 0 0 2px white
+}
+#kit #pigment:hover{box-shadow:0 0 0 2px var(--glyph),inset 0 0 0 2px white}
+#focusTip{
+ position:absolute;bottom:max(1.3vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:.66em;max-width:96vw;width:max-content;
+ background:var(--tip-bg);color:var(--tip-fg);padding:.66em 1em;border-radius:.65em;
+ border:1px solid var(--hair);box-shadow:var(--depth);font-size:var(--s);font-weight:500;
+ pointer-events:none;text-align:center;text-wrap:pretty;line-height:1.42
+}
+#focusTip svg{color:var(--glyph)}
+#blackout.low #kit,#blackout.wide-kit #kit{
+ left:50%;right:auto;top:max(6px,env(safe-area-inset-top));transform:translateX(-50%);
+ box-shadow:var(--depth);backdrop-filter:blur(14px)
+}
+#blackout.low #kit{bottom:max(1.4vh,env(safe-area-inset-bottom));top:auto}
+#blackout.low #focusTip{top:max(1.2vh,env(safe-area-inset-top));bottom:auto}
+html[data-still] #app *,html[data-still] #app *:before,html[data-still] #app *:after{animation-play-state:paused!important}
+@media(max-width:1360px){
+ #kit button{padding-inline:.56em;gap:.32em}
+ #kit{gap:.44em}#kit #settings{padding-left:.44em}
+}
+@media(max-width:1150px){
+ #kit button{padding-inline:.47em}
+ #kit{font-size:13px}
+ #kit #settings :is(#undo,#erase,#flipKit) svg{display:none}
+}
+@media(max-width:900px){
+ #kit{padding:.28em .34em}
+ #kit button{height:2.55em;padding-inline:.44em}
+ #kit #settings{gap:.13em}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #kit{font-size:12px;min-height:34px}
+ #kit button{height:2.35em}#tools #focusBtn{font-size:1em;padding:.5em .8em}
+ #blackout.wide-kit:not(.low) #kit{top:2px}#focusTip{font-size:12px;padding:.36em .76em}
+}
+@media(max-width:770px){
+ #kit{flex-direction:column;gap:.25em;font-size:13px;padding:.34em .46em;border-radius:.86em}
+ #kit>div{gap:.16em;justify-content:space-between;min-width:100%}
+ #kit button{height:2.65em;gap:.32em;padding-inline:.63em}
+ #kit #settings{border-left:none;padding:.26em 0 0;border-top:1px solid var(--hair)}
+ #kit #settings :is(#undo,#erase,#flipKit) svg{display:inline}
+ #kit #settings button{padding-inline:.52em}
+ #blackout.wide-kit #kit{max-width:97vw}
+ #focusTip{font-size:12px;line-height:1.5;padding:.5em .83em;gap:.41em}
+}
+@media(max-width:505px){
+ #tools #focusBtn{font-size:.9em;gap:.38em;padding:.62em .82em}
+ #kit{width:min(95vw,420px);font-size:clamp(11px,3.25vw,13px);padding:.4em .48em;gap:.28em}
+ #kit #brushes button{flex:1;flex-direction:column;height:3.54em;padding:.25em .12em;gap:.2em}
+ #kit #brushes svg{width:1.48em;height:1.48em}
+ #kit #settings button{padding-inline:.41em}
+ #kit #settings :is(#undo,#erase,#flipKit,#hold) svg{display:none}
+ #kit #settings button:has(span){flex:auto}
+ #kit #settings #pigment{margin-inline:.46em}
+ #focusTip svg{display:none}
+}
+@media(max-width:345px){
+ #tools #focusBtn{font-size:.88em;padding:.58em .63em}
+ #kit #settings button{padding-inline:.32em}
+}
+@media print{#blackout{display:none!important}}
+
+#kit button,#tools #focusBtn,#inkpad{-webkit-tap-highlight-color:transparent}
+#focusTip{transition:opacity .22s ease-out}
+#blackout.hint-done #focusTip{opacity:0}
+#blackout.hint-done #kit:hover~#focusTip{opacity:1}
+
+@media(min-width:771px){
+ #kit #settings:has(#pigment[hidden])::before{content:"";width:2.44em} #kit #settings:has(#less[hidden])::before{width:7.3em}
+}
+@media(max-width:1100px) and (min-width:901px){
+ #kit #brushes button{padding-inline:.38em}
+ #kit #settings button{padding-inline:.34em}
+}
+@media(prefers-reduced-motion:reduce){#focusTip{transition:none}}
+
+
+
+#dialog:has(#swap){width:min(96vw,53em);padding:1.48em 1.7em}#swap .overline{font-size:.87em;color:#2b607d;font-weight:600}#swap h2{margin:.3em 0 .62em}#swap .meth,#swap .row{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}#swap .meth button{flex:auto}#swap .equation,#swap .feedback,#swap .note{padding:.65em .9em;background:#e9f3f9;border-radius:.6em;margin:.8em 0;line-height:1.55}#swap .equation{font-weight:600;color:#145986}#swap .feedback{background:#f4f7f9}#swap .feedback p{margin:.2em 0}#swap button{border:1px solid #bccfda;padding:.51em .8em;border-radius:.54em;font-size:.93em;font-weight:600;background:#fafcfd;white-space:normal}#swap button:not(:disabled):hover{border-color:#178aad}#swap .gear{display:grid;grid-template-columns:1fr 1fr;gap:.8em}#swap .gear button{display:flex;width:100%;justify-content:start;gap:1em;margin-top:.48em}#swap .gear svg{width:5.3em;height:3.3em}#swap h3{font-size:1em}#swap .hot,#swap .on{color:white;background:#1265a5;border-color:#1265a5}#swap .right{margin-left:auto}#swap button:disabled{opacity:.45;cursor:default}#swap .ok{background:#e1f8ee;color:#056854;border-color:#23ae93}#swap .wrong{color:#9b3813;border-color:#ed9761;background:#fff0df}
+@media(max-width:680px){#dialog:has(#swap){padding:1.5em .89em}#swap .gear button{gap:.36em;flex-direction:column}#swap button{font-size:.86em}#swap .overline{font-size:.74em}}
