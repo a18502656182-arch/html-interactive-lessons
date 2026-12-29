@@ -1,0 +1,218 @@
+{
+ "sha": "7c0ab64446511115499cb06e8ac368bd6d28784bce0387691694e89ab94dd53b",
+ "scenes": [
+  {
+   "name": "社区投放",
+   "conditions": [
+    {
+     "name": "空铝罐",
+     "read": "物品\n空铝罐\n选择\n自动示范\n复核\n可回收物",
+     "parts": []
+    },
+    {
+     "name": "菜叶",
+     "read": "物品\n菜叶\n选择\n自动示范\n复核\n厨余垃圾",
+     "parts": []
+    },
+    {
+     "name": "废药品",
+     "read": "物品\n废药品\n选择\n自动示范\n复核\n有害垃圾",
+     "parts": []
+    },
+    {
+     "name": "污损纸巾",
+     "read": "物品\n污损纸巾\n选择\n自动示范\n复核\n其他垃圾",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    0.1,
+    0.76
+   ]
+  },
+  {
+   "name": "街区调查",
+   "conditions": [
+    {
+     "name": "小区门口",
+     "read": "小区门口\n待录入\n食堂旁\n待录入",
+     "parts": []
+    },
+    {
+     "name": "食堂旁",
+     "read": "小区门口\n待录入\n食堂旁\n待录入",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    0,
+    0.67
+   ]
+  },
+  {
+   "name": "磁选分流",
+   "conditions": [
+    {
+     "name": "磁选运行",
+     "read": "铁罐\n受磁力分出\n铝罐\n沿输送方向落下",
+     "parts": []
+    },
+    {
+     "name": "关闭磁选",
+     "read": "铁罐\n随铝罐同路\n铝罐\n沿输送方向落下",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.406,
+    1.04
+   ]
+  },
+  {
+   "name": "午餐减量",
+   "conditions": [
+    {
+     "name": "全班换用",
+     "read": "每周午餐\n200 份\n少用餐盒\n200 个\n仍需一次性\n0 个",
+     "parts": []
+    },
+    {
+     "name": "半数换用",
+     "read": "每周午餐\n200 份\n少用餐盒\n100 个\n仍需一次性\n100 个",
+     "parts": []
+    },
+    {
+     "name": "维持一次性",
+     "read": "每周午餐\n200 份\n少用餐盒\n0 个\n仍需一次性\n200 个",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.056,
+    1.3199999999999998
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

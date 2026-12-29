@@ -1,0 +1,84 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "R03",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "R03/model.js": "8935d7e2c085576c5e50620301a31d7f6ead75ae4c3b2a3adebf38dafecc8e9f",
+        "R03/meters.js": "a50a477f1b74eddc534435615c05c73727c6bf30858561c78f26358cf25ae723",
+        "R03/title.json": "101ac34f85f0f409f4253f9ce534e9d20dd1889fc5dfb19221571b47bd0f5cd9",
+        "R03/data.json": "4cc1417f273c8e3f4b51f2c061850be85fbf0f6caabe67d1b91ce623c03c12bc",
+        "R03/diagrams.js": "7e003a40bef49d806ea4f51f93b8dc3e1ab8a2a182a5e0de84aacb5ca73869e4",
+        "R03/tests.json": "75fd6dffcaa7c0eae0844c614cbe0aa92e3de96a5558a329ab477b7ba6a659fb",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 1818,
+      "matrixStates": 198,
+      "microStates": 303,
+      "assertions": 23,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "紫薯盲样",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "洗手液排位",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "双片验酸",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "氧化物取色",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "气体去哪儿",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "三瓶破题",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        }
+      ]
+    }
+  ]
+}

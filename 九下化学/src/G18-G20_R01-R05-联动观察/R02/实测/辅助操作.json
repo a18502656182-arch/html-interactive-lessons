@@ -1,0 +1,188 @@
+{
+ "sha": "9181b6f2564d456bdd204f23fc4a83bbadc54404f8ca8bf091b9438db711babb",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 191
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 186
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 265
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 202
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 136
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 236
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 191
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 186
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 265
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 202
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 136
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 236
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 191
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 186
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 265
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 202
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 136
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 236
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 191
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 186
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 265
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 202
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 136
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 236
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "杯中盐 3 g\n杯中水 0 g\n杯内总量\n3 g\n质量分数\n待混匀",
+  "杯中盐 3 g\n杯中水 19.01 g\n杯内总量\n22.01 g\n质量分数\n待混匀",
+  "杯中盐 3 g\n杯中水 47 g\n杯内总量\n50 g\n质量分数\n6%",
+  "杯中盐 3 g\n杯中水 47 g\n杯内总量\n50 g\n质量分数\n6%"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

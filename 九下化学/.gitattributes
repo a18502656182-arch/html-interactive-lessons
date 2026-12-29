@@ -1,0 +1,6 @@
+* -text
+*.html -diff
+*.hdr binary
+*.jpg binary
+*.webp binary
+

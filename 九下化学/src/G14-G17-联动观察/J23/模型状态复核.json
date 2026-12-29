@@ -1,0 +1,83 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "J23",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J23/model.js": "98f99e9cbbd0c3841a3141b0842515d68273e599e30a5d0fe737174e49c4eded",
+        "J23/explore.js": "6951322971f839159806638786933a9df681fb56f05e09ba1d1fa63949e63a4c",
+        "J23/data.json": "ef15d7124196b1c20b06ae5506afa4adec3fc81fbcb4cd9f52423db217f68a67",
+        "J23/diagrams.js": "fba9d33106ea9c51120892ca0932571bc5aa780d1d8b3e71aca823fcc862e9ba",
+        "J23/tests.json": "4b4a6adb436fd506dd6f014a4910e47cb2461ecf3f5ea41cafe9086b9e598ad2",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "ae4c09661395645721158ebdcde0653b8cc86831198623110a1ea64bb9484cdb"
+      },
+      "states": 5050,
+      "matrixStates": 550,
+      "microStates": 1313,
+      "assertions": 21,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "食盐和盐类",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "盐水选种",
+          "conditions": 3,
+          "settings": 30,
+          "states": 3030,
+          "microStates": 0,
+          "matrixStates": 330,
+          "assertions": 3
+        },
+        {
+          "title": "三种盐的用途",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "气体去哪了",
+          "conditions": 4,
+          "settings": 8,
+          "states": 808,
+          "microStates": 808,
+          "matrixStates": 88,
+          "assertions": 6
+        },
+        {
+          "title": "饼干气孔",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 202,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "饼干中的盐",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J20",
+  "sha": "89d1457d43c8f82ca16465c6eaae4daf568f0aec3228932943e021e6d57a75da",
+  "scenes": [
+   {
+    "title": "表面吸湿",
+    "stats": "空气\n潮湿\n样品表面\n液膜\n白片\n变小",
+    "memo": "短时观察，忽略空气中 CO₂",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     231,
+     231
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "双管测温",
+    "stats": "样品管\n32.3 ℃\n空白管\n20 ℃\n温差\n12.3 ℃",
+    "memo": "两管加水量相同，温度示意",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     223,
+     227
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "固体与液相",
+    "stats": "外观\n浑浊\n悬浮颗粒\n可见\n未溶固体\n仍有",
+    "memo": "微溶也可形成澄清溶液",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     229,
+     229
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "表面与冲洗",
+    "stats": "接触液\n含碱清洁剂\n冲洗\n未冲洗\n残留\n较多",
+    "memo": "保持相同时间，比较残留",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     237,
+     237
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "白层与刷料",
+    "stats": "涂刷高度\n56.08%\n悬浮颗粒\n较多\n白层\n明显",
+    "memo": "同一高度，观察即时外观",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     223,
+     225
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "分子去向",
+    "stats": "出口 CO₂\n0 / 4\n出口水分\n0 / 2\n消耗 CO₂\n0 / 4",
+    "memo": "先看吸水，再看目标气体",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     226,
+     224
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

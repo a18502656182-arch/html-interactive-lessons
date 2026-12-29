@@ -1,0 +1,91 @@
+{
+  "sha": "ec993e6113b3a64aef8690b6ebdd7aa9cf0995c0167388d76ee46812db84c8ae",
+  "models": [
+    {
+      "name": "近海调查",
+      "target": [
+        386,
+        283,
+        "海上风电　记录风能的优势与限制。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 1,
+        "p": 0.7016032064498919,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "盐田收盐",
+      "target": [
+        368,
+        283,
+        "储水池　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.012162162162162161,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "精制车间",
+      "target": [
+        469,
+        339,
+        "化盐　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.015254237288135592,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "一水多用",
+      "target": [
+        469,
+        339,
+        "热源　切换加热和冷凝条件。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 1,
+        "p": 0.851603206449892,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "海岛集水器",
+      "target": [
+        548,
+        283,
+        "坡度　左右拖动调节坡度，点按切换档位。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 0.762,
+        "run": false,
+        "choice": [
+          18
+        ]
+      }
+    }
+  ],
+  "fallback": 15,
+  "errors": []
+}

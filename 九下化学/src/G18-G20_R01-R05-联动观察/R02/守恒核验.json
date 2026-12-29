@@ -1,0 +1,93 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "R02",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "R02/model.js": "87743985a63b4e26f3ff4f1d3b7a26583f847f25bd14287a3b0ffc044897e851",
+        "R02/explore.js": "21651b7d44a69fcf67f0ebb5fa6c4c7c8315cd9cadd2de9f6460272a57d9cd8c",
+        "R02/meters.js": "dd101c960ca9a759514298d2ec494300e19bd1431d23565ee6e159827b808a19",
+        "R02/title.json": "c32736dd7d467c23d77c30704804174f0a53d8ea1e73d9618724049d1c7b0aef",
+        "R02/data.json": "97b98ed2c9a2fa00a9c3e05e0518e537fef5e74af91c5bd3191e4d2c8b12823d",
+        "R02/diagrams.js": "c731af9d5c8a36a04b1a772a376d46a860d12e0c2bdc85f909ef1e17abdb5f38",
+        "R02/tests.json": "952391dce6934d47c5725bf0064895d15aa93b7f917db2e0071d52cb748e50d3",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 1919,
+      "matrixStates": 209,
+      "microStates": 606,
+      "assertions": 23,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "查表定上限",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "加入七十克",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "余晶去哪儿",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "降温结晶",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "选对分母",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "配制纠偏",
+          "conditions": 4,
+          "settings": 4,
+          "states": 404,
+          "microStates": 0,
+          "matrixStates": 44,
+          "assertions": 5
+        }
+      ],
+      "balance": {
+        "pass": 7044,
+        "ionStates": 606,
+        "surfaces": 520,
+        "maxMassErrorG": 2.842170943040401e-14,
+        "maxSurfaceRange": 2.363225233281696e-7,
+        "maxVolumeResidual": 1.6612915332281375e-7
+      }
+    }
+  ]
+}

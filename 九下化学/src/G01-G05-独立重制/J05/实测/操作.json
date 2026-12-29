@@ -1,0 +1,73 @@
+{
+  "sha": "8aba2e514681861f1af4fabcfbb95cbceabe539f3bb1f5af03bcae61a22e177c",
+  "models": [
+    {
+      "name": "高炉剖面",
+      "target": [
+        469,
+        339,
+        "炉壳　切换外观与内部结构。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 1,
+        "p": 0.911603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "矿物图鉴",
+      "target": [
+        469,
+        339,
+        "翻看晶面　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.5760777827210785,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "还原取证",
+      "target": [
+        467,
+        285,
+        "反应管　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.7161116810261631,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "物料衡算",
+      "target": [
+        469,
+        339,
+        "计量仓　定位换算完成时刻。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.64,
+        "run": false,
+        "choice": 0
+      }
+    }
+  ],
+  "fallback": 14,
+  "errors": []
+}

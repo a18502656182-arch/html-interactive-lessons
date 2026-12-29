@@ -1,0 +1,279 @@
+{
+ "sha": "a828970ff603a37df8f2c794f8aee226612124ae1d8fcfa6ceb394dbc5f519e0",
+ "scenes": [
+  {
+   "name": "四管对照",
+   "conditions": [
+    {
+     "name": "稀盐酸",
+     "read": "观察镁 · 气泡停止\n反应Mg + 2HCl → MgCl₂ + H₂↑",
+     "parts": [
+      "MgI",
+      "H2"
+     ]
+    },
+    {
+     "name": "稀硫酸",
+     "read": "观察镁 · 气泡停止\n反应Mg + H₂SO₄ → MgSO₄ + H₂↑",
+     "parts": [
+      "MgI",
+      "H2"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Mg": "73,14.5",
+     "H⁺": "73,195.5",
+     "Mg²⁺": "332,14.5",
+     "H₂": "332,195.5"
+    }
+   },
+   "orbit": [
+    -2.606,
+    0.62
+   ]
+  },
+  {
+   "name": "空气中加热",
+   "conditions": [
+    {
+     "name": "铜片",
+     "read": "条件加热\n现象逐渐变黑\n反应2Cu + O₂ → 2CuO",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+     ]
+    },
+    {
+     "name": "镁片",
+     "read": "条件加热\n现象白色固体\n反应2Mg + O₂ → 2MgO",
+     "parts": [
+      "Mg",
+      "Mg",
+      "Mg",
+      "Mg",
+      "Mg",
+      "Mg",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+     ]
+    },
+    {
+     "name": "黄金",
+     "read": "条件加热\n现象无明显变化\n反应未见明显反应",
+     "parts": [
+      "Au",
+      "Au",
+      "Au",
+      "Au",
+      "Au",
+      "Au",
+      "O2",
+      "O2",
+      "O2"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,17.5",
+     "O₂": "332,17.5",
+     "O": "73,218.5"
+    }
+   },
+   "orbit": [
+    -2.346,
+    0.9299999999999999
+   ]
+  },
+  {
+   "name": "并排集气",
+   "conditions": [
+    {
+     "name": "酸过量",
+     "read": "镁\n27.08 mmol\n锌\n10.00 mmol\n铁\n11.61 mmol",
+     "parts": []
+    },
+    {
+     "name": "金属过量",
+     "read": "镁\n10.00 mmol\n锌\n10.00 mmol\n铁\n10.00 mmol",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 227,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.496,
+    0.5
+   ]
+  },
+  {
+   "name": "置换辨析",
+   "conditions": [
+    {
+     "name": "锌与盐酸",
+     "read": "金属锌\n结果Zn + 2HCl → ZnCl₂ + H₂↑",
+     "parts": [
+      "ZnI",
+      "H2"
+     ]
+    },
+    {
+     "name": "铁与硫酸铜",
+     "read": "组合铁 + CuSO₄\n表面析出铜\n溶液趋向浅绿",
+     "parts": [
+      "FeI",
+      "Cu"
+     ]
+    },
+    {
+     "name": "铜与盐酸",
+     "read": "金属铜\n结果不反应",
+     "parts": [
+      "Cu",
+      "HI",
+      "HI"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Zn": "73,17.5",
+     "H⁺": "73,218.5",
+     "Zn²⁺": "332,17.5",
+     "H₂": "332,218.5"
+    }
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

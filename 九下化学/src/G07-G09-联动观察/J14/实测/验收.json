@@ -1,0 +1,289 @@
+{
+ "sha": "c00b5770e33d0e236ec484c83ffc5c1b5e04d29c6c822f63fe33e5c8912e4746",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "天平称量",
+   "conditions": [
+    {
+     "name": "准确称量",
+     "read": "左盘净质量\n3 g\n右盘砝码\n3 g\n指针\n中央\n配入 47 g 水\n6%"
+    },
+    {
+     "name": "少称0.2g",
+     "read": "左盘净质量\n2.8 g\n右盘砝码\n3 g\n指针\n向右\n配入 47 g 水\n5.62%"
+    },
+    {
+     "name": "多称0.2g",
+     "read": "左盘净质量\n3.2 g\n右盘砝码\n3 g\n指针\n向左\n配入 47 g 水\n6.37%"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "量取与视差",
+   "conditions": [
+    {
+     "name": "平视",
+     "read": "目标\n47 mL\n实际水量\n47 mL\n3 g 盐配成\n6%"
+    },
+    {
+     "name": "俯视",
+     "read": "目标\n47 mL\n实际水量\n46 mL\n3 g 盐配成\n6.12%"
+    },
+    {
+     "name": "仰视",
+     "read": "目标\n47 mL\n实际水量\n48 mL\n3 g 盐配成\n5.88%"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "转移溶解",
+   "conditions": [
+    {
+     "name": "全部转入",
+     "read": "入杯的盐3 g\n水47 g\n充分溶解后6%"
+    },
+    {
+     "name": "漏洒0.3g",
+     "read": "入杯的盐2.7 g\n水47 g\n充分溶解后5.43%"
+    },
+    {
+     "name": "多加2g水",
+     "read": "入杯的盐3 g\n水49 g\n充分溶解后5.77%"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "Cl⁻": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "原液稀释",
+   "conditions": [
+    {
+     "name": "按密度量取",
+     "read": "应取原液\n24.04 mL\n本次原液\n24.04 mL\n水\n25 mL\n混匀后\n3%"
+    },
+    {
+     "name": "误取25mL",
+     "read": "应取原液\n24.04 mL\n本次原液\n25 mL\n水\n25 mL\n混匀后\n3.06%"
+    },
+    {
+     "name": "少加2mL水",
+     "read": "应取原液\n24.04 mL\n本次原液\n24.04 mL\n水\n23 mL\n混匀后\n3.13%"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "装瓶交接",
+   "conditions": [
+    {
+     "name": "按浓度贴签",
+     "read": "左瓶\n3 g / 50 g\n右瓶\n1.5 g / 50 g\n核对\n标签相符"
+    },
+    {
+     "name": "标签互换",
+     "read": "左瓶\n3 g / 50 g\n右瓶\n1.5 g / 50 g\n核对\n两张标签颠倒"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "配液纠偏",
+   "conditions": [
+    {
+     "name": "少称0.3g",
+     "read": "盐 / 水\n2.7 / 47 g\n总量\n49.7 g\n质量分数\n5.43%\n检查\n偏稀"
+    },
+    {
+     "name": "少加5g水",
+     "read": "盐 / 水\n3 / 42 g\n总量\n45 g\n质量分数\n6.67%\n检查\n偏浓"
+    },
+    {
+     "name": "准确组",
+     "read": "盐 / 水\n3 / 47 g\n总量\n50 g\n质量分数\n6%\n检查\n两项达标"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

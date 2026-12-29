@@ -1,0 +1,303 @@
+{
+ "sha": "89d1457d43c8f82ca16465c6eaae4daf568f0aec3228932943e021e6d57a75da",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "白片上的水",
+   "conditions": [
+    {
+     "name": "潮湿空气",
+     "read": "环境潮湿空气\n样品NaOH\n表面有液膜\n白片逐渐变小"
+    },
+    {
+     "name": "干燥空气",
+     "read": "环境干燥空气\n样品NaOH\n表面干燥\n白片基本不变"
+    },
+    {
+     "name": "干燥密封",
+     "read": "环境干燥密封\n样品NaOH\n表面干燥\n白片基本不变"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "OH⁻": "332,17.5",
+     "H₂O": "73,218.5"
+    }
+   }
+  },
+  {
+   "name": "溶解与温升",
+   "conditions": [
+    {
+     "name": "少量水",
+     "read": "样品管28.8 ℃\n空白管20 ℃\n温差示意8.8 ℃\n固体已溶解"
+    },
+    {
+     "name": "增加水量",
+     "read": "样品管25 ℃\n空白管20 ℃\n温差示意5 ℃\n固体已溶解"
+    },
+    {
+     "name": "不放碱片",
+     "read": "样品管\n20 ℃\n空白管\n20 ℃\n温差示意\n0 ℃\n固体\n未放入"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "OH⁻": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "石灰水与石灰乳",
+   "conditions": [
+    {
+     "name": "一小药匙",
+     "read": "加水30 mL\n烧杯上层澄清\n未溶固体仍有\n操作静置"
+    },
+    {
+     "name": "微量样品",
+     "read": "加水30 mL\n烧杯澄清\n未溶固体未见\n操作静置"
+    },
+    {
+     "name": "持续搅拌",
+     "read": "加水30 mL\n烧杯浑浊\n未溶固体仍有\n操作搅拌"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Ca²⁺": "73,17.5",
+     "OH⁻": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "清洁剂与油膜",
+   "conditions": [
+    {
+     "name": "含碱清洁剂",
+     "read": "用液\n含碱清洁剂\n反应示意\n油脂发生变化\n冲洗\n完成\n可见油污\n明显减少"
+    },
+    {
+     "name": "清水对照",
+     "read": "用液\n清水\n反应示意\n未显示\n冲洗\n完成\n可见油污\n较多"
+    },
+    {
+     "name": "清洁后未冲洗",
+     "read": "用液\n含碱清洁剂\n反应示意\n油脂发生变化\n冲洗\n未冲洗\n可见油污\n较多"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "树干的白带",
+   "conditions": [
+    {
+     "name": "石灰浆",
+     "read": "刷料\n石灰浆\n悬浮颗粒\n较多\n涂刷范围\n100%\n可见白层\n明显"
+    },
+    {
+     "name": "石灰水",
+     "read": "刷料\n石灰水\n悬浮颗粒\n未见\n涂刷范围\n100%\n可见白层\n不明显"
+    },
+    {
+     "name": "清水",
+     "read": "刷料\n清水\n悬浮颗粒\n未见\n涂刷范围\n100%\n可见白层\n不明显"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "气体干燥剂",
+   "conditions": [
+    {
+     "name": "浓硫酸",
+     "read": "出口 CO₂4 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分2 / 2"
+    },
+    {
+     "name": "固体 NaOH",
+     "read": "出口 CO₂0 / 4\n出口水蒸气0 / 2\nCO₂ 损失4 / 4\n吸收水分2 / 2"
+    },
+    {
+     "name": "空管对照",
+     "read": "出口 CO₂4 / 4\n出口水蒸气2 / 2\nCO₂ 损失0 / 4\n吸收水分0 / 2"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "CO₂": "73,17.5",
+     "H₂O": "332,17.5"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

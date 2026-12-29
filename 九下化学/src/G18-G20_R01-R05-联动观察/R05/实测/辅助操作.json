@@ -1,0 +1,188 @@
+{
+ "sha": "b436c3d8a9dd6a09df7ea62e1a5aec154a865c6aa995369cb3b178d4be724e47",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 198
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 147
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 150
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 260
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 390
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 145
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 198
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 147
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 150
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 260
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 390
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 145
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 198
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 147
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 150
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 260
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 390
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 145
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 198
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 147
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 150
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 260
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 390
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 145
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "月份\n1 月\n2012\n约 51\n2022\n约 4\n单位\nμg/m³",
+  "月份\n5 月\n2012\n约 15\n2022\n约 3\n单位\nμg/m³",
+  "月份\n8 月\n2012\n约 5\n2022\n约 3\n单位\nμg/m³",
+  "月份\n12 月\n2012\n约 28\n2022\n约 3\n单位\nμg/m³"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

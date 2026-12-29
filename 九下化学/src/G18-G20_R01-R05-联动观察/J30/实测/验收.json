@@ -1,0 +1,293 @@
+{
+ "sha": "79ffea8a56fa4ee6cf9509b3ad7af6610cae8983e60c501aa5f74312bf486aff",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "天和展翼",
+   "conditions": [
+    {
+     "name": "正对阳光",
+     "read": "对象\n天和核心舱\n展幅比\n100%\n受光投影比\n100%\n光照\n正对阳光"
+    },
+    {
+     "name": "斜对阳光",
+     "read": "对象\n天和核心舱\n展幅比\n100%\n受光投影比\n50%\n光照\n斜对阳光"
+    },
+    {
+     "name": "处在地影",
+     "read": "对象\n天和核心舱\n展幅比\n100%\n受光投影比\n0%\n光照\n处在地影"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "神舟三舱",
+   "conditions": [
+    {
+     "name": "关注返回舱",
+     "read": "选中\n返回舱\n主要作用\n载人返回\n识别线索\n防热大底\n结构示意\n分舱观察"
+    },
+    {
+     "name": "关注轨道舱",
+     "read": "选中\n轨道舱\n主要作用\n生活与实验\n识别线索\n舱门与对接\n结构示意\n分舱观察"
+    },
+    {
+     "name": "关注推进舱",
+     "read": "选中\n推进舱\n主要作用\n动力与能源\n识别线索\n能源部件\n结构示意\n分舱观察"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "蜂窝夹层",
+   "conditions": [
+    {
+     "name": "蜂窝芯",
+     "read": "芯部\n蜂窝芯\n面板\n2 张\n内部\n有孔格与壁\n芯材用量\n比实心少"
+    },
+    {
+     "name": "实心芯",
+     "read": "芯部\n实心芯\n面板\n2 张\n内部\n材料填满\n芯材用量\n三组最多"
+    },
+    {
+     "name": "只留面板",
+     "read": "芯部\n只留面板\n面板\n2 张\n内部\n无中间支撑\n芯材用量\n没有芯材"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "长征五号",
+   "conditions": [
+    {
+     "name": "芯级氢氧",
+     "read": "对象芯级\n输入液氢\n氧化剂液氧\n结果生成水"
+    },
+    {
+     "name": "助推器煤油",
+     "read": "对象\n助推器\n输入\n煤油\n氧化剂\n液氧\n结果\nCO₂ 和水"
+    },
+    {
+     "name": "对照太阳翼",
+     "read": "对象\n太阳翼\n输入\n太阳光\n氧化剂\n不涉及\n结果\n获得电能"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "O": "73,17.5",
+     "H": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "月昼唤醒",
+   "conditions": [
+    {
+     "name": "光照充足",
+     "read": "对象\n玉兔二号\n固定翼\n受光充分\n活动翼\n展开\n桅杆\n已立起"
+    },
+    {
+     "name": "光照偏弱",
+     "read": "对象\n玉兔二号\n固定翼\n弱光\n活动翼\n收拢\n桅杆\n未升起"
+    },
+    {
+     "name": "仍在月夜",
+     "read": "对象\n玉兔二号\n固定翼\n缺光\n活动翼\n收拢\n桅杆\n未升起"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "月面设想",
+   "conditions": [
+    {
+     "name": "试样暴露",
+     "read": "依据\n2024 年任务\n地点\n空间站舱外\n材料\n模拟月壤砖\n待查\n样品耐久性"
+    },
+    {
+     "name": "日照建站设想",
+     "read": "依据\n未来设想\n地点\n月球表面\n材料\n拟用月壤砖\n待查\n拱顶与密封"
+    },
+    {
+     "name": "储能供电设想",
+     "read": "依据\n未来设想\n地点\n月球表面\n材料\n拟用月壤砖\n待查\n可供电时长"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

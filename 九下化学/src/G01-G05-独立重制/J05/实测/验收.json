@@ -1,0 +1,279 @@
+{
+ "sha": "8aba2e514681861f1af4fabcfbb95cbceabe539f3bb1f5af03bcae61a22e177c",
+ "scenes": [
+  {
+   "name": "高炉剖面",
+   "conditions": [
+    {
+     "name": "半剖",
+     "read": "炉顶矿石 · 焦炭 · 石灰石\n炉腰高温 · CO 还原氧化铁\n下部渣在上，铁在下",
+     "parts": [
+      "Fe",
+      "Fe",
+      "G",
+      "G",
+      "G"
+     ]
+    },
+    {
+     "name": "外壳",
+     "read": "炉顶矿石 · 焦炭 · 石灰石\n炉腰高温 · CO 还原氧化铁\n下部渣在上，铁在下",
+     "parts": [
+      "Fe",
+      "Fe",
+      "G",
+      "G",
+      "G"
+     ]
+    },
+    {
+     "name": "冷风对照",
+     "read": "炉顶矿石 · 焦炭 · 石灰石\n炉腰供热不足\n下部暂停出铁",
+     "parts": [
+      "Fe",
+      "Fe",
+      "CO",
+      "O",
+      "CO",
+      "O",
+      "CO",
+      "O"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Fe": "73,218.5",
+     "CO": "73,17.5",
+     "O": "332,218.5",
+     "CO₂": "332,17.5"
+    }
+   },
+   "orbit": [
+    -2.986,
+    0.6
+   ]
+  },
+  {
+   "name": "矿物图鉴",
+   "conditions": [
+    {
+     "name": "赤铁矿",
+     "read": "矿样\n赤铁矿\n主要成分\nFe₂O₃\n主样转角\n360°",
+     "parts": []
+    },
+    {
+     "name": "磁铁矿",
+     "read": "矿样\n磁铁矿\n主要成分\nFe₃O₄\n主样转角\n360°",
+     "parts": []
+    },
+    {
+     "name": "铝土矿",
+     "read": "矿样\n铝土矿\n主要成分\nAl₂O₃\n主样转角\n360°",
+     "parts": []
+    },
+    {
+     "name": "赤铜矿",
+     "read": "矿样\n赤铜矿\n主要成分\nCu₂O\n主样转角\n360°",
+     "parts": []
+    },
+    {
+     "name": "钛铁矿",
+     "read": "矿样\n钛铁矿\n主要成分\nFeTiO₃\n主样转角\n360°",
+     "parts": []
+    },
+    {
+     "name": "软锰矿",
+     "read": "矿样\n软锰矿\n主要成分\nMnO₂\n主样转角\n360°",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  },
+  {
+   "name": "还原取证",
+   "conditions": [
+    {
+     "name": "高温通CO",
+     "read": "固体黑色\n石灰水出现浑浊",
+     "parts": [
+      "Fe",
+      "Fe",
+      "G",
+      "G",
+      "G"
+     ]
+    },
+    {
+     "name": "不加热",
+     "read": "固体红棕色\n石灰水澄清",
+     "parts": [
+      "Fe",
+      "Fe",
+      "CO",
+      "O",
+      "CO",
+      "O",
+      "CO",
+      "O"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Fe": "73,218.5",
+     "CO": "73,17.5",
+     "O": "332,218.5",
+     "CO₂": "332,17.5"
+    }
+   },
+   "orbit": [
+    -0.07,
+    0.19
+   ]
+  },
+  {
+   "name": "物料衡算",
+   "conditions": [
+    {
+     "name": "80%矿·96%铁",
+     "read": "氧化铁\n800 t\n纯铁\n560 t\n生铁\n583.3 t",
+     "parts": []
+    },
+    {
+     "name": "64%矿·96%铁",
+     "read": "氧化铁\n640 t\n纯铁\n448 t\n生铁\n466.7 t",
+     "parts": []
+    },
+    {
+     "name": "80%矿·98%铁",
+     "read": "氧化铁\n800 t\n纯铁\n560 t\n生铁\n571.4 t",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

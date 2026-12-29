@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J24",
+  "sha": "3cf06da292a806b32a42929b5e297c782896bfdeadd350dd473a03aaf100232e",
+  "scenes": [
+   {
+    "title": "白色从哪里来",
+    "stats": "滴加液\nNa₂CO₃\n接触位置\n液面\n沉淀\nCaCO₃",
+    "memo": "液滴与石灰水在液面接触",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     243,
+     243
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "比较两支试管",
+    "stats": "左管沉淀\nCu(OH)₂\n右管沉淀\nBaSO₄\n当前追踪\n左管",
+    "memo": "蓝色液体和蓝色沉淀要分开",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     241,
+     241
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "气泡与浮沉",
+    "stats": "气体\nCO₂\n附着\n较多\n运动状态\n上浮",
+    "memo": "看气泡是否附着在蛋壳上",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     238,
+     236
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "是否发生置换",
+    "stats": "金属单质\n铁丝\n盐溶液\nCuSO₄\n反应\n置换",
+    "memo": "先看有没有单质参加",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     229,
+     232
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "按行列查表",
+    "stats": "第 5 行\nBa²⁺\n第 4 列\nSO₄²⁻\n室温\n查交点",
+    "memo": "室温，横线含义见表下注",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     253,
+     253
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "六瓶十五组",
+    "stats": "第 1 瓶\nH₂SO₄\n第 6 瓶\nBa(NO₃)₂\n第 5 组\nBaSO₄↓",
+    "memo": "每对溶液只计一次",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     236,
+     235
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

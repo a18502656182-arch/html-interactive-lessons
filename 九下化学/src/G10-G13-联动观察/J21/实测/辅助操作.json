@@ -1,0 +1,164 @@
+{
+ "sha": "afe0dc383132d67dd76488bd3649371d8ac2ee96814243462c2cba09b06a18c7",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 152
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 95
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 132
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 163
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 143
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 152
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 95
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 132
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 163
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 143
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 152
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 95
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 132
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 163
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 143
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 152
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 95
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 132
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 163
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 143
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "待测NaOH 溶液\n开关断开\n灯泡未亮\n检测未通电",
+  "待测NaOH 溶液\n开关闭合\n灯泡发光\n检测导电",
+  "待测NaOH 溶液\n开关闭合\n灯泡发光\n检测导电",
+  "待测NaOH 溶液\n开关断开\n灯泡未亮\n检测未通电"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "R05",
+  "sha": "b436c3d8a9dd6a09df7ea62e1a5aec154a865c6aa995369cb3b178d4be724e47",
+  "scenes": [
+   {
+    "title": "统一计量基准",
+    "stats": "比较体积\n200 mL\n牛奶\n待换算\n标签基准\n100 mL",
+    "memo": "仅比较这三种示例标签",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     249,
+     251
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "从氮量反推",
+    "stats": "蛋白质中氮占\n16%\n总氮\n3.5 g\n判读\n待比较",
+    "memo": "前提是氮全部来自蛋白质",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     244,
+     244
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "构件与材料",
+    "stats": "样品\n复合纸盒\n材料类别\n待查\n展开\n48%",
+    "memo": "只展开所选部分，厚度放大",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     237,
+     246
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "追踪供电链",
+    "stats": "上游\n煤\n电池\n2 格\n电能\n二次能源",
+    "memo": "充电格数只表示过程",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     242,
+     241
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "十个空瓶身",
+    "stats": "单个\n20 g\n已收集\n0 个\n用料\n200 g",
+    "memo": "三处质量合计等于原总量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     254,
+     254
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "教材折线估读",
+    "stats": "月份\n7 月\n2012\n约 6\n2022\n约 2",
+    "memo": "同一地点的两年同月对照",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

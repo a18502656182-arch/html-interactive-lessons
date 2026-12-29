@@ -1,0 +1,251 @@
+{
+ "sha": "ec993e6113b3a64aef8690b6ebdd7aa9cf0995c0167388d76ee46812db84c8ae",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "近海调查",
+   "conditions": [
+    {
+     "name": "海水取样",
+     "read": "站点\n海水取样\n资源\n水与溶解物\n记录\nNaCl 等\n任务\n存入对照簿"
+    },
+    {
+     "name": "海上风能",
+     "read": "站点\n风电场\n资源\n风能\n记录\n可再生 · 有波动\n任务\n存入对照簿"
+    },
+    {
+     "name": "海水养殖",
+     "read": "站点\n养殖网箱\n资源\n生物资源\n记录\n关注养殖密度\n任务\n存入对照簿"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "盐田收盐",
+   "conditions": [
+    {
+     "name": "晴朗多风",
+     "read": "余水2 g\n溶解 NaCl0.72 g\n析盐2.28 g\n状态饱和"
+    },
+    {
+     "name": "阴湿少风",
+     "read": "余水11 g\n溶解 NaCl3 g\n析盐0 g\n状态未饱和"
+    },
+    {
+     "name": "降雨回溶",
+     "read": "余水16 g\n溶解 NaCl3 g\n析盐0 g\n状态未饱和"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "Cl⁻": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "精制车间",
+   "conditions": [
+    {
+     "name": "完整精制",
+     "read": "滤渣泥沙\n溶解杂质已专门处理\n产物精盐待检"
+    },
+    {
+     "name": "跳过净化",
+     "read": "滤渣泥沙\n溶解杂质仍需处理\n产物含杂质的盐"
+    },
+    {
+     "name": "仅过滤",
+     "read": "滤渣泥沙\n溶解杂质仍需处理\n产物滤液"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "Cl⁻": "332,17.5",
+     "Mg²⁺": "332,218.5",
+     "泥沙": "73,218.5"
+    }
+   }
+  },
+  {
+   "name": "一水多用",
+   "conditions": [
+    {
+     "name": "冷凝回收",
+     "read": "模拟海水\n100 g\n盐留在左侧\n3 g\n蒸出水\n32 g\n收集到水\n32 g"
+    },
+    {
+     "name": "不冷凝",
+     "read": "模拟海水\n100 g\n盐留在左侧\n3 g\n蒸出水\n32 g\n收集到水\n0 g"
+    },
+    {
+     "name": "减少供热",
+     "read": "模拟海水\n100 g\n盐留在左侧\n3 g\n蒸出水\n13.44 g\n收集到水\n13.44 g"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "海岛集水器",
+   "conditions": [
+    {
+     "name": "斜盖集水",
+     "read": "蒸出水\n26 g\n收集水\n23.92 g\n回滴或滞留\n2.08 g\n未收集总量\n76.08 g"
+    },
+    {
+     "name": "平盖回滴",
+     "read": "蒸出水\n26 g\n收集水\n0 g\n回滴或滞留\n26 g\n未收集总量\n100 g"
+    },
+    {
+     "name": "阴天斜盖",
+     "read": "蒸出水\n9.72 g\n收集水\n8.95 g\n回滴或滞留\n0.78 g\n未收集总量\n91.05 g"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

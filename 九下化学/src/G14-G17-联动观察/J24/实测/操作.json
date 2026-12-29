@@ -1,0 +1,112 @@
+{
+  "sha": "3cf06da292a806b32a42929b5e297c782896bfdeadd350dd473a03aaf100232e",
+  "models": [
+    {
+      "name": "沉淀初生",
+      "target": [
+        476,
+        283,
+        "比浊背板　拖动查看白色微粒形成和沉降。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.8638186857536542,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "两种沉淀",
+      "target": [
+        469,
+        339,
+        "左管　点按追踪左管的铜离子。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.9277703184568213,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "鸡蛋浮沉",
+      "target": [
+        469,
+        339,
+        "液体　拖动跟踪附着气泡与高度变化。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.9021894017122002,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "换出金属",
+      "target": [
+        494,
+        283,
+        "液相　拖动比较溶液颜色。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.6177323413721958,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "查溶解性表",
+      "target": [
+        469,
+        339,
+        "Al³⁺ / NO₃⁻　点按定位交叉格，拖动回看查表步骤。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 1,
+        "run": false,
+        "choice": [
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "name": "六瓶十五组",
+      "target": [
+        469,
+        339,
+        "试剂 2 · HCl　连续点两瓶自由配对，重复点一瓶可轮换搭档。"
+      ],
+      "change": true,
+      "action": {
+        "k": 5,
+        "v": 0,
+        "p": 0.9327703184568215,
+        "run": false,
+        "choice": [
+          1
+        ]
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 19,
+  "errors": []
+}

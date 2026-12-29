@@ -1,0 +1,20 @@
+{
+  "name": "chemistry-3d-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "verify": "node tools/build.cjs --verify",
+    "test": "node tools/check.cjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.5",
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

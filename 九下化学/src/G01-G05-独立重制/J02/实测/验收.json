@@ -1,0 +1,250 @@
+{
+ "sha": "6ddb6deb5b75e37c75bbdf858cfd50b83b8af831c8c520da831cb92901a8ecb4",
+ "scenes": [
+  {
+   "name": "互刻比较",
+   "conditions": [
+    {
+     "name": "铜与黄铜",
+     "read": "互刻铜 / 黄铜\n明显划痕铜",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Zn",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Zn",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu"
+     ]
+    },
+    {
+     "name": "铝与硬铝",
+     "read": "互刻铝 / 硬铝\n明显划痕铝",
+     "parts": [
+      "Al",
+      "Al",
+      "Cu",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Cu",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,17.5",
+     "Zn": "332,17.5"
+    }
+   },
+   "orbit": [
+    -2.806,
+    1.2
+   ]
+  },
+  {
+   "name": "熔点比较",
+   "conditions": [
+    {
+     "name": "焊锡与铅锡",
+     "read": "温度\n360 ℃\n达到熔点\n焊锡、锡、铅",
+     "parts": []
+    },
+    {
+     "name": "武德合金",
+     "read": "温度\n360 ℃\n达到熔点\n武德合金、锡、铋、镉、铅",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.496,
+    1.04
+   ]
+  },
+  {
+   "name": "钢与生铁",
+   "conditions": [
+    {
+     "name": "钢丝束",
+     "read": "含碳量\n0.03%～2%\n试样\n卸载",
+     "parts": []
+    },
+    {
+     "name": "生铁试条",
+     "read": "含碳量\n2%～4%\n试样\n脆断",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  },
+  {
+   "name": "记忆天线",
+   "conditions": [
+    {
+     "name": "达到转变温度",
+     "read": "合金\n镍钛合金示意\n状态\n恢复曲面",
+     "parts": []
+    },
+    {
+     "name": "温度不足",
+     "read": "合金\n镍钛合金示意\n状态\n保持收拢",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    0.38,
+    0.36
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

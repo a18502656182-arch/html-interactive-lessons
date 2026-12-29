@@ -1,0 +1,584 @@
+{
+ "sha": "f273c5f5da57cb99e5bfb9ce51d67a04d184392eaa448b852425da3716a2c2c4",
+ "scenes": [
+  {
+   "name": "光泽观察",
+   "conditions": [
+    {
+     "name": "锌",
+     "read": "灯下样品\n锌\n抛光进度\n100%",
+     "parts": []
+    },
+    {
+     "name": "铁",
+     "read": "灯下样品\n铁\n抛光进度\n100%",
+     "parts": []
+    },
+    {
+     "name": "铜",
+     "read": "灯下样品\n铜\n抛光进度\n100%",
+     "parts": []
+    },
+    {
+     "name": "铝",
+     "read": "灯下样品\n铝\n抛光进度\n100%",
+     "parts": []
+    },
+    {
+     "name": "镁",
+     "read": "灯下样品\n镁\n抛光进度\n100%",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.376,
+    0.532
+   ]
+  },
+  {
+   "name": "硬度互刻",
+   "conditions": [
+    {
+     "name": "铜和铁",
+     "read": "左侧样片\n铜\n划痕较明显\n铜",
+     "parts": []
+    },
+    {
+     "name": "铝和铜",
+     "read": "左侧样片\n铝\n划痕较明显\n铝",
+     "parts": []
+    },
+    {
+     "name": "铝和铁",
+     "read": "左侧样片\n铝\n划痕较明显\n铝",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.236,
+    1.17
+   ]
+  },
+  {
+   "name": "自主验证",
+   "conditions": [
+    {
+     "name": "铁",
+     "read": "样品铁\n指针发生偏转",
+     "parts": [
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "铜",
+     "read": "样品铜\n指针发生偏转",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "铝",
+     "read": "样品铝\n指针发生偏转",
+     "parts": [
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "锌",
+     "read": "样品锌\n指针发生偏转",
+     "parts": [
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "Zn",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "玻璃",
+     "read": "样品\n玻璃\n指针\n停在零位",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Fe": "73,14.5",
+     "e⁻": "332,14.5"
+    }
+   },
+   "orbit": [
+    -0.05,
+    0.074
+   ]
+  },
+  {
+   "name": "铜片受热",
+   "conditions": [
+    {
+     "name": "加热",
+     "read": "条件加热\n现象逐渐变黑\n反应2Cu + O₂ → 2CuO",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O",
+      "O"
+     ]
+    },
+    {
+     "name": "不加热",
+     "read": "条件常温对照\n现象无明显变化\n反应未见明显反应",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "O2",
+      "O2",
+      "O2"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,17.5",
+     "O₂": "332,17.5",
+     "O": "73,218.5"
+    }
+   },
+   "orbit": [
+    -2.346,
+    0.9299999999999999
+   ]
+  },
+  {
+   "name": "五种金属",
+   "conditions": [
+    {
+     "name": "稀盐酸",
+     "read": "观察镁 · 气泡停止\n反应Mg + 2HCl → MgCl₂ + H₂↑",
+     "parts": [
+      "MgI",
+      "H2"
+     ]
+    },
+    {
+     "name": "稀硫酸",
+     "read": "观察镁 · 气泡停止\n反应Mg + H₂SO₄ → MgSO₄ + H₂↑",
+     "parts": [
+      "MgI",
+      "H2"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Mg": "73,14.5",
+     "H⁺": "73,195.5",
+     "Mg²⁺": "332,14.5",
+     "H₂": "332,195.5"
+    }
+   },
+   "orbit": [
+    -2.606,
+    0.62
+   ]
+  },
+  {
+   "name": "设计验证",
+   "conditions": [
+    {
+     "name": "铁银入铜盐",
+     "read": "左组析出铜\n右组无明显变化\n微观对应左组",
+     "parts": [
+      "FeI",
+      "Cu"
+     ]
+    },
+    {
+     "name": "铜入两种盐",
+     "read": "左组析出银\n右组无明显变化\n微观对应左组",
+     "parts": [
+      "CuI",
+      "Ag",
+      "Ag"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Fe": "73,17.5",
+     "Cu²⁺": "73,218.5",
+     "Fe²⁺": "332,17.5",
+     "Cu": "332,218.5"
+    }
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  },
+  {
+   "name": "铝膜探究",
+   "conditions": [
+    {
+     "name": "常规膜",
+     "read": "右侧氧化膜0%\n带膜组冷却，压强回落",
+     "parts": [
+      "AlI",
+      "AlI",
+      "H2",
+      "H2",
+      "H2"
+     ]
+    },
+    {
+     "name": "较厚膜",
+     "read": "右侧氧化膜0%\n带膜组冷却，压强回落",
+     "parts": [
+      "AlI",
+      "AlI",
+      "H2",
+      "H2",
+      "H2"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 262,
+    "syncErrors": 0,
+    "draws": 265,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Al": "73,17.5",
+     "O": "332,17.5",
+     "H⁺": "73,218.5",
+     "Al³⁺": "332,17.5",
+     "H₂": "332,218.5"
+    }
+   },
+   "orbit": [
+    0.56,
+    0.15
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

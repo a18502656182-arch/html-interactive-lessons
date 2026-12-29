@@ -1,0 +1,72 @@
+{
+  "sha": "6ddb6deb5b75e37c75bbdf858cfd50b83b8af831c8c520da831cb92901a8ecb4",
+  "models": [
+    {
+      "name": "互刻比较",
+      "target": [
+        296,
+        283,
+        "黄铜尖端　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.861603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "熔点比较",
+      "target": [
+        469,
+        339,
+        "锡　定位该材料熔点。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.638235294117647,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "钢与生铁",
+      "target": [
+        469,
+        339,
+        "吊载　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.6861116810261633,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "记忆天线",
+      "target": [
+        469,
+        339,
+        "记忆骨架　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.8061286301787055,
+        "run": true,
+        "choice": 0
+      }
+    }
+  ],
+  "fallback": 8,
+  "errors": []
+}

@@ -1,0 +1,144 @@
+{
+ "row": {
+  "j": "J21",
+  "sha": "afe0dc383132d67dd76488bd3649371d8ac2ee96814243462c2cba09b06a18c7",
+  "scenes": [
+   {
+    "title": "同滴比色",
+    "stats": "试剂\n紫色石蕊\n两种碱液\n蓝色\n水对照\n紫色",
+    "memo": "右管保留指示剂原色",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     235
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "气体进入溶液",
+    "stats": "气阀\n打开\n石灰水\n白色浑浊\nNaOH 溶液\n澄清",
+    "memo": "白色来自难溶的碳酸钙",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "内外气压",
+    "stats": "左侧\n明显鼓起\n右侧\n略鼓起\n两瓶形变\n左侧较大",
+    "memo": "气球开口通大气，轮廓示意",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     227,
+     228
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "追踪蓝液",
+    "stats": "①加入\n碱液\n蓝液\n沿管上升\n②内\n未见沉淀",
+    "memo": "只看②和③之间的液柱",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     226,
+     226
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "导电检测",
+    "stats": "电路\n闭合\n指示灯\n发光\n定向移动\n有",
+    "memo": "低于阈值时灯泡不亮",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     243,
+     243
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

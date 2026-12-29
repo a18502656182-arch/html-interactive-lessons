@@ -1,0 +1,124 @@
+{
+  "sha": "f273c5f5da57cb99e5bfb9ce51d67a04d184392eaa448b852425da3716a2c2c4",
+  "models": [
+    {
+      "name": "光泽观察",
+      "target": [
+        364,
+        285,
+        "铝　点选该样品移至灯下。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 3,
+        "p": 0.591603206449892,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "硬度互刻",
+      "target": [
+        572,
+        285,
+        "铜片　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.6461116810261632,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "自主验证",
+      "target": [
+        364,
+        285,
+        "内置电源通断表　点击更换测试材料。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 1,
+        "p": 0.5416032064498919,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "铜片受热",
+      "target": [
+        467,
+        198,
+        "金属片　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.8160947318736208,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "五种金属",
+      "target": [
+        469,
+        339,
+        "锌　选择这支试管观察微观过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 0.4416032064498919,
+        "run": false,
+        "choice": 2
+      },
+      "particle": 1
+    },
+    {
+      "name": "设计验证",
+      "target": [
+        572,
+        285,
+        "右组　换一种设计方式。"
+      ],
+      "change": true,
+      "action": {
+        "k": 5,
+        "v": 1,
+        "p": 0.781603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "铝膜探究",
+      "target": [
+        364,
+        285,
+        "铝条　改变右组膜厚。"
+      ],
+      "change": true,
+      "action": {
+        "k": 6,
+        "v": 1,
+        "p": 0.641603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 21,
+  "errors": []
+}

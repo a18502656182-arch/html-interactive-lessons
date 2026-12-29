@@ -1,0 +1,84 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "R05",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "R05/model.js": "fdcbc48662b34f92065006b1a0d83d5d1cb1190b5ac4c97e0fea09dfb57b6707",
+        "R05/meters.js": "b29252a420215d0cf7eb7a56a5440211a9d5d14cc382fd5fb0a4e7bdffa75ba9",
+        "R05/title.json": "c99d0b9a4851430b5c1b18587759b95b9280e47d50da27cca069e6610031cf72",
+        "R05/data.json": "d44a7f87744fb81498b8b5fd378fd66fa4626a776f6979a10962267ff8802728",
+        "R05/diagrams.js": "01c27a3cb2fedc36f3767ca1e6db5d63fa6ecdb823dfba3c151d6f2d1b751930",
+        "R05/tests.json": "0a7e347a766cede455f4e2c42af74585a9eff1b8d62ad65471b1a1235a1e0ced",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 3030,
+      "matrixStates": 330,
+      "microStates": 101,
+      "assertions": 27,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "三种饮品",
+          "conditions": 3,
+          "settings": 15,
+          "states": 1515,
+          "microStates": 0,
+          "matrixStates": 165,
+          "assertions": 5
+        },
+        {
+          "title": "奶粉的含氮量",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "包装拆层",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "配送车的电",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 101,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "十瓶的去向",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 6
+        },
+        {
+          "title": "两年空气记录",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        }
+      ]
+    }
+  ]
+}

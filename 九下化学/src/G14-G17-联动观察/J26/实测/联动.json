@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J26",
+  "sha": "ad9af344d3622f0a104d85f1f905139e93fa851d0e0eb0e0714d6a38e98d8dbf",
+  "scenes": [
+   {
+    "title": "按孔位比较",
+    "stats": "石蕊\n2 / 4\n酚酞\n2 / 4",
+    "memo": "横线表示暂未加指示剂",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     225,
+     225
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "独立取样",
+    "stats": "样品\n白醋\n估读\n待点样",
+    "memo": "游标在色卡上移动",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     225,
+     225
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两枚铁钉",
+    "stats": "锈层\n无\n乙钉铁芯\n反应中",
+    "memo": "比较提起时间和浸泡时间",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     193,
+     203
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "先生成，再溶解",
+    "stats": "初始\nCuSO₄\n后加\n未加\n沉淀\n有",
+    "memo": "分开记录固体和液体的颜色",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     244,
+     244
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "褪色后的溶质",
+    "stats": "取样\n—\n蒸发\n未开始\n固体\n未见",
+    "memo": "观察蒸发前后的剩余物",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     214,
+     214
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "液相与固体",
+    "stats": "甲管\n显红\n乙管\n显红\n乙管底\n有固体",
+    "memo": "观察红色和管底两种证据",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     242,
+     240
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

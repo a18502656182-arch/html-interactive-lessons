@@ -1,0 +1,307 @@
+{
+ "sha": "d57cc160d11decb0cd2ddbf4b8c4225118f24b9023fbb31a506b63553119ad7d",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "食盐和盐类",
+   "conditions": [
+    {
+     "name": "食盐中的 NaCl",
+     "read": "样品氯化钠\n阳离子钠离子\n阴离子氯离子\n个数比1 ∶ 1"
+    },
+    {
+     "name": "氯化铵",
+     "read": "样品氯化铵\n阳离子铵根离子\n阴离子氯离子\n个数比1 ∶ 1"
+    },
+    {
+     "name": "纯碱",
+     "read": "样品碳酸钠\n阳离子钠离子\n阴离子碳酸根离子\n个数比2 ∶ 1"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Na⁺": "73,17.5",
+     "Cl⁻": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "盐水选种",
+   "conditions": [
+    {
+     "name": "适中盐水",
+     "read": "右槽密度\n1.08 g/cm³\n所选籽粒\n2 号 · 较轻\n清水槽\n全部下沉\n右槽\n4 浮 6 沉"
+    },
+    {
+     "name": "换成清水",
+     "read": "右槽密度\n1.00 g/cm³\n所选籽粒\n2 号 · 较轻\n清水槽\n全部下沉\n右槽\n全部下沉"
+    },
+    {
+     "name": "盐水过浓",
+     "read": "右槽密度\n1.17 g/cm³\n所选籽粒\n2 号 · 较轻\n清水槽\n全部下沉\n右槽\n全部上浮"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "三种盐的用途",
+   "conditions": [
+    {
+     "name": "纯碱",
+     "read": "名称\n纯碱\n化学式\nNa₂CO₃\n观察对象\n玻璃制品\n用途\n制玻璃"
+    },
+    {
+     "name": "小苏打",
+     "read": "名称\n小苏打\n化学式\nNaHCO₃\n观察对象\n发酵粉\n用途\n使面坯膨松"
+    },
+    {
+     "name": "碳酸钙",
+     "read": "名称\n碳酸钙\n化学式\nCaCO₃\n观察对象\n汉白玉栏杆\n用途\n建筑材料"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "气体去哪了",
+   "conditions": [
+    {
+     "name": "Na₂CO₃",
+     "read": "样品Na₂CO₃\n反应管有气泡\n气路接通\n石灰水变浑浊"
+    },
+    {
+     "name": "NaHCO₃",
+     "read": "样品NaHCO₃\n反应管有气泡\n气路接通\n石灰水变浑浊"
+    },
+    {
+     "name": "CaCO₃",
+     "read": "样品CaCO₃\n反应管有气泡\n气路接通\n石灰水变浑浊"
+    },
+    {
+     "name": "NaCl 对照",
+     "read": "样品NaCl\n反应管无明显气泡\n气路接通\n石灰水仍澄清"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "CO₃²⁻": "73,14.5",
+     "H⁺": "332,14.5",
+     "CO₂": "73,180.5",
+     "H₂O": "332,180.5"
+    }
+   }
+  },
+  {
+   "name": "饼干气孔",
+   "conditions": [
+    {
+     "name": "酸料遇水",
+     "read": "配料条件酸料遇水\n小苏打已反应\n由此生成 CO₂有\n剖面可见较大气孔"
+    },
+    {
+     "name": "单独受热",
+     "read": "配料条件加热分解\n小苏打已反应\n由此生成 CO₂有\n剖面可见较大气孔"
+    },
+    {
+     "name": "不加小苏打",
+     "read": "配料条件\n不加小苏打\n小苏打\n未加入\n由此生成 CO₂\n未见\n剖面\n孔小而少"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "HCO₃⁻": "73,17.5",
+     "H⁺": "332,17.5",
+     "CO₂": "73,218.5",
+     "H₂O": "332,218.5"
+    }
+   }
+  },
+  {
+   "name": "饼干中的盐",
+   "conditions": [
+    {
+     "name": "完全分解",
+     "read": "样品前提\n完全分解\n滤液加酸\n有气泡\n石灰水\n变浑浊\nNa₂CO₃\n支持存在"
+    },
+    {
+     "name": "小苏打残留",
+     "read": "样品前提\n小苏打残留\n滤液加酸\n有气泡\n石灰水\n变浑浊\nNa₂CO₃\n无法确定"
+    },
+    {
+     "name": "空白对照",
+     "read": "样品前提\n空白对照\n滤液加酸\n无明显气泡\n石灰水\n澄清\nNa₂CO₃\n未检出"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

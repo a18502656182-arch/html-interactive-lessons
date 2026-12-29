@@ -1,0 +1,342 @@
+{
+ "sha": "dfdec409c352faab3290d7cca57ec40cb2861810121d562456e7bf38b7a6f0ea",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "盐湖两季",
+   "conditions": [
+    {
+     "name": "夏季蒸发",
+     "read": "温度\n40 ℃\n余水\n66 g\n食盐\n析出 5.84 g\n碳酸钠\n未析出"
+    },
+    {
+     "name": "冬季降温",
+     "read": "温度\n5 ℃\n余水\n100 g\n食盐\n未析出\n碳酸钠\n可能析晶"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "百克水标准",
+   "conditions": [
+    {
+     "name": "氯化钾",
+     "read": "加入\n21.25 g\n平衡溶解量\n17 g\n剩余\n4.25 g\n20 ℃ 溶解度\n34 g"
+    },
+    {
+     "name": "氯化钠",
+     "read": "加入\n22.5 g\n平衡溶解量\n18 g\n剩余\n4.5 g\n20 ℃ 溶解度\n36 g"
+    },
+    {
+     "name": "硝酸钾",
+     "read": "加入\n19.75 g\n平衡溶解量\n15.8 g\n剩余\n3.95 g\n20 ℃ 溶解度\n31.6 g"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "画曲线",
+   "conditions": [
+    {
+     "name": "逐点作图",
+     "read": "温度\n100 ℃\nNaCl\n39.8 g\nKCl\n56.7 g\nNH₄Cl\n77.3 g\nKNO₃\n246 g"
+    },
+    {
+     "name": "25℃估读",
+     "read": "温度\n25 ℃\nNaCl\n36.15 g\nKCl\n35.5 g\nNH₄Cl\n39.3 g\nKNO₃\n38.7 g"
+    },
+    {
+     "name": "85℃估读",
+     "read": "温度\n85 ℃\nNaCl\n38.7 g\nKCl\n52.55 g\nNH₄Cl\n68.45 g\nKNO₃\n185.5 g"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "反常趋势",
+   "conditions": [
+    {
+     "name": "升温",
+     "read": "右杯温度\n80 ℃\n气体\n两杯均隔绝 CO₂"
+    },
+    {
+     "name": "冷却复原",
+     "read": "右杯温度\n20 ℃\n气体\n两杯均隔绝 CO₂"
+    },
+    {
+     "name": "恒温对照",
+     "read": "右杯温度\n20 ℃\n气体\n两杯均隔绝 CO₂"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "汽水开瓶",
+   "conditions": [
+    {
+     "name": "冷藏开盖",
+     "read": "温度较低\n瓶口已开盖\nCO₂ 分压降低"
+    },
+    {
+     "name": "温热开盖",
+     "read": "温度较高\n瓶口已开盖\nCO₂ 分压降低"
+    },
+    {
+     "name": "低温密封",
+     "read": "温度较低\n瓶口密封\nCO₂ 分压保持较高"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "CO₂": "73,17.5",
+     "H₂O": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "池塘增氧",
+   "conditions": [
+    {
+     "name": "高温开机",
+     "read": "增氧机运转\n氧溶解度较低"
+    },
+    {
+     "name": "高温停机",
+     "read": "增氧机关闭\n氧溶解度较低"
+    },
+    {
+     "name": "凉爽停机",
+     "read": "增氧机关闭\n氧溶解度较高"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "O₂": "73,17.5",
+     "H₂O": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "潜入鱼塘",
+   "conditions": [
+    {
+     "name": "底部曝气",
+     "read": "探头位置中层\n示例溶氧较多\n氧溶解度条件不变\n曝气量底部曝气"
+    },
+    {
+     "name": "关闭气泵",
+     "read": "探头位置中层\n示例溶氧中等\n氧溶解度条件不变\n曝气量关闭气泵"
+    },
+    {
+     "name": "增强曝气",
+     "read": "探头位置中层\n示例溶氧较多\n氧溶解度条件不变\n曝气量增强曝气"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "O₂": "73,17.5",
+     "H₂O": "332,17.5"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

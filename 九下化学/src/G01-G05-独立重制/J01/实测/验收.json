@@ -1,0 +1,463 @@
+{
+ "sha": "0c65735960d1bf65d0c332de046643ea17159de476da94bd2115df50acd9b7e1",
+ "scenes": [
+  {
+   "name": "厨房选材",
+   "conditions": [
+    {
+     "name": "隔热把手",
+     "read": "热源锅底加热\n握把升温较慢\n橙色环传热区域示意",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu"
+     ]
+    },
+    {
+     "name": "金属把手",
+     "read": "热源锅底加热\n握把升温较快\n橙色环传热区域示意",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,17.5"
+    }
+   },
+   "orbit": [
+    0.59,
+    0.55
+   ]
+  },
+  {
+   "name": "表面光泽",
+   "conditions": [
+    {
+     "name": "铜",
+     "read": "样品\n铜\n新鲜表面\n紫红色金属光泽",
+     "parts": []
+    },
+    {
+     "name": "铁",
+     "read": "样品\n铁\n新鲜表面\n银白色金属光泽",
+     "parts": []
+    },
+    {
+     "name": "铝",
+     "read": "样品\n铝\n新鲜表面\n银白色金属光泽",
+     "parts": []
+    },
+    {
+     "name": "镁",
+     "read": "样品\n镁\n新鲜表面\n银白色金属光泽",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.316,
+    1.1
+   ]
+  },
+  {
+   "name": "接通电路",
+   "conditions": [
+    {
+     "name": "铜",
+     "read": "电极两端接触\n灯丝发光",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "铁",
+     "read": "电极两端接触\n灯丝发光",
+     "parts": [
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "铝",
+     "read": "电极两端接触\n灯丝发光",
+     "parts": [
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "Al",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E",
+      "E"
+     ]
+    },
+    {
+     "name": "玻璃",
+     "read": "电极\n两端接触\n灯丝\n未亮",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,14.5",
+     "e⁻": "332,14.5"
+    }
+   },
+   "orbit": [
+    -2.606,
+    0.6799999999999999
+   ]
+  },
+  {
+   "name": "热的传递",
+   "conditions": [
+    {
+     "name": "铜棒",
+     "read": "试棒铜棒\n脱落5 / 5",
+     "parts": [
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu",
+      "Cu"
+     ]
+    },
+    {
+     "name": "钢棒",
+     "read": "试棒钢棒\n脱落3 / 5",
+     "parts": [
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe",
+      "Fe"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Cu": "73,17.5"
+    }
+   },
+   "orbit": [
+    -0.18,
+    0.29
+   ]
+  },
+  {
+   "name": "拉丝与压片",
+   "conditions": [
+    {
+     "name": "拉丝",
+     "read": "长度比\n3.29\n截面积比\n0.30",
+     "parts": []
+    },
+    {
+     "name": "压片",
+     "read": "长度比\n3.29\n截面积比\n0.30",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -1.9660000000000002,
+    0.83
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

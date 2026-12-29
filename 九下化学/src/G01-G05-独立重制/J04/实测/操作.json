@@ -1,0 +1,58 @@
+{
+  "sha": "d3fbadb94010d35ee7ddd623918abdc329aaa12937998f88a97f8609496483a2",
+  "models": [
+    {
+      "name": "金属置换",
+      "target": [
+        364,
+        285,
+        "铝片　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.6961116810261633,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "顺序预测",
+      "target": [
+        364,
+        285,
+        "铜　选这组进行验证。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 1,
+        "p": 0.751603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "混合盐过滤",
+      "target": [
+        572,
+        198,
+        "滤渣　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.9561116810261631,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 12,
+  "errors": []
+}

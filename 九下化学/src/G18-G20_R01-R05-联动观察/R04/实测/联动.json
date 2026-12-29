@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "R04",
+  "sha": "b0625db67af6bd9c8db798fd8a1375ffb13a49cbfdaadccbd398fa394401ca89",
+  "scenes": [
+   {
+    "title": "中和曲线",
+    "stats": "终点\nA · 5 mL\n模型 pH\n11.77\n溶质\nNaCl、NaOH",
+    "memo": "三站共享同一条参照线",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "沉降分层",
+    "stats": "澄清液\n两种\n白色沉淀\n生成\n取上层液\n待取",
+    "memo": "看液相，也看缸底",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     239,
+     238
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "证据对照",
+    "stats": "遇酸\n乙、丙产气\n受热\n未查\n能确认\n仅甲",
+    "memo": "两行分别取样",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "查交叉格",
+    "stats": "行与列\nAg⁺ / Cl⁻\n溶解性\n难\n判断\nAgCl↓",
+    "memo": "室温，依据附录Ⅰ节选",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     247,
+     248
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两路汇流",
+    "stats": "加入\nNaOH\n气泡\n无\n新物质\n待判断",
+    "memo": "结合宏观现象和粒子去向",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     231,
+     230
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "核对养分",
+    "stats": "需要\nN、K\n这袋\nN、K\n结果\n待核对",
+    "memo": "只比较氮、磷、钾",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     239,
+     240
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

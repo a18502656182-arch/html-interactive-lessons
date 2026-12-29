@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J22",
+  "sha": "9b372d15a2231bbb3927b15fe8862bdff674ecdabdddf6b1878bc3d3f8052d75",
+  "scenes": [
+   {
+    "title": "滴加与变色",
+    "stats": "原碱液\n5 mL\n已滴入\n3.43 mL\n酚酞\n红色",
+    "memo": "白线对应 5 mL 等体积点",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     247,
+     244
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "中和点附近",
+    "stats": "中和点\n5.00 mL\n已滴入\n5.100 mL\npH\n4.00",
+    "memo": "酸滴入碱，pH 下降",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     233,
+     234
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "数一数粒子",
+    "stats": "剩余 H⁺\n1 个\n剩余 OH⁻\n1 个\n生成 H₂O\n1 个",
+    "memo": "只统计图示反应与新生成水",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     233,
+     235
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "水与热的证据",
+    "stats": "甲 / 乙\n蓝 / 蓝\n丙\n变色中\n水柱\n左低右高",
+    "memo": "外瓶气压大于外界气压",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     220,
+     220
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "投加与剩余",
+    "stats": "原水性质\n酸性\n中和剂\n67.9%\n量的关系\n酸过量",
+    "memo": "示意值仅比较酸碱用量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     227,
+     227
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "土样浸提液",
+    "stats": "对照 pH\n4.5\n处理后 pH\n待复测\n与目标比较\n待比较",
+    "memo": "同批土样，使用相同浸提方法",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     245,
+     245
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

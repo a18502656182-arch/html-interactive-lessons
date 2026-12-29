@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J17",
+  "sha": "9598108c21398f57fa5b7ef9d6ed244e376b29b3052dc7253afa8464b02db810",
+  "scenes": [
+   {
+    "title": "三杯显色",
+    "stats": "甲\n粉红\n乙\n待滴\n丙\n待滴",
+    "memo": "一份指示剂 · 三种样品",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     241,
+     241
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "分组对照",
+    "stats": "石蕊\n红 ／ 蓝\n酚酞\n待观察",
+    "memo": "两个样品各分两份",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     225,
+     220
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "颜色匹配",
+    "stats": "色格\n6\n核对\n先点样",
+    "memo": "移动色卡游标选色",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     228,
+     229
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "相对位置",
+    "stats": "浸入进度\n100%\n示意\nH⁺ 多于 OH⁻",
+    "memo": "25 ℃ · pH 与 7 比较",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     238,
+     238
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "食品的 pH",
+    "stats": "测量\n苹果汁\npH\n—",
+    "memo": "第 64 页 · 同组样品",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     245,
+     242
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "雨样 pH",
+    "stats": "本次\n17:20\npH\n4.88\n判断\n酸雨",
+    "memo": "横轴 · 采样时刻",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     221,
+     220
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

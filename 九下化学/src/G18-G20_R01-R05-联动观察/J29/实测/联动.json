@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J29",
+  "sha": "a7191c7fbf0ed70ce338f2310636303e1d0eb0d6f8891a8a6395a5c0782a38f0",
+  "scenes": [
+   {
+    "title": "气柱对照",
+    "stats": "氢气\n7.2 mL\n氧气\n3.6 mL\n体积比\n2∶1",
+    "memo": "同温同压，体积为模拟值",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     225,
+     227
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "叶片截面",
+    "stats": "纤维\n保留\n树脂\n保留\n样片\n复合层",
+    "memo": "下图为蒙皮样片的分层",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     240,
+     241
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "热压截面",
+    "stats": "阶段\n冷却\n甲\n保留弯曲\n乙\n不熔融",
+    "memo": "比较相同进度的弯曲程度",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     238,
+     238
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "纤维末端",
+    "stats": "样品\n棉纤维\n熔缩\n未见\n残留\n待观察",
+    "memo": "结合资料记录和受热现象",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     241,
+     240
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "按材质分流",
+    "stats": "瓶身\n01\n瓶盖\n05\n去向\n分拣中",
+    "memo": "另分表示本线不直接接收",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     247,
+     248
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "质量核算",
+    "stats": "入线\n80 kg\n已分出\n11 kg\n已造粒\n0 kg",
+    "memo": "按干物质质量核算，模拟值",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     234,
+     234
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

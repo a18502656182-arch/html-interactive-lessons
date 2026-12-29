@@ -1,0 +1,188 @@
+{
+ "sha": "ad9af344d3622f0a104d85f1f905139e93fa851d0e0eb0e0714d6a38e98d8dbf",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 164
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 261
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 306
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 156
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 164
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 261
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 306
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 156
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 164
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 261
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 306
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 156
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 164
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 261
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 306
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 133
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 156
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "甲管\n未显红 · 有固体\n乙管\n未显红 · 有固体\n乙管追加\n尚未加完",
+  "甲管\n红色 · 有固体\n乙管\n红色 · 有固体\n乙管追加\n尚未加完",
+  "甲管\n红色 · 有固体\n乙管\n红色 · 有固体\n乙管追加\n尚未加完",
+  "甲管\n红色 · 有固体\n乙管\n未显红 · 无固体\n乙管追加\n足量酸"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

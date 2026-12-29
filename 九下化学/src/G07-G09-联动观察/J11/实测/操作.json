@@ -1,0 +1,112 @@
+{
+  "sha": "1781d51f5f402a5ee9ddc7ecf46f46f4212daa8855b175834b91758ae134e735",
+  "models": [
+    {
+      "name": "盐能溶完吗",
+      "target": [
+        469,
+        339,
+        "杯底　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.8368574437380275,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "升温再冷却",
+      "target": [
+        476,
+        283,
+        "硝酸钾　拖动查看加热与冷却。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.6968574437380276,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "晶体生长",
+      "target": [
+        469,
+        339,
+        "针状晶体　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.8268574437380275,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "浓缩与饱和",
+      "target": [
+        469,
+        339,
+        "蒸发皿　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.015254237288135592,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "混合盐提纯",
+      "target": [
+        469,
+        339,
+        "母液　点按互换主盐和杂质。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 1,
+        "p": 1,
+        "run": false,
+        "choice": [
+          60,
+          60
+        ]
+      }
+    },
+    {
+      "name": "晶种培育",
+      "target": [
+        440,
+        283,
+        "晶种　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 5,
+        "v": 1,
+        "p": 1,
+        "run": false,
+        "choice": [
+          0
+        ]
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 17,
+  "errors": []
+}

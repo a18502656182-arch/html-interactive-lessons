@@ -1,0 +1,188 @@
+{
+ "sha": "040ca53600de7e6d36703e1048cd28fdbdaa3b491f550dfd0c7a503c2c5ad171",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 266
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 128
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 80
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 119
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 531
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 247
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 266
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 128
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 80
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 119
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 531
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 247
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 266
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 128
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 80
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 119
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 531
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 247
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 266
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 128
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 80
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 119
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 531
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 247
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "出口 CO₂0 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分0 / 2",
+  "出口 CO₂0 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分0 / 2",
+  "出口 CO₂0 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分2 / 2",
+  "出口 CO₂4 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分2 / 2"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

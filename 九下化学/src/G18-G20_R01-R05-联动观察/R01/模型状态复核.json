@@ -1,0 +1,85 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "R01",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "R01/model.js": "b5773d5e9f3e56eb1d90b83e054182a4758484cdd1357d4b358499bff7b47628",
+        "R01/explore.js": "062ad175c1f583a195afb934205b08e0b18e1704f3006cbd145d83769f02bd17",
+        "R01/meters.js": "dec553cde61c93a43734498147010193109033454c127c1def42f0df7bcd962d",
+        "R01/title.json": "cef6600797d86b5b89d56c6b9bfbc41725a9055abcc5dfa6b36128145081c7f3",
+        "R01/data.json": "58283727f5502a2cc8047f7b70f80dc4efb3bd45f0b15ad1057f1b2c41bead1d",
+        "R01/diagrams.js": "7b6082e03f1c20d5a135b6901813b6521f0199232cf86992dc49cfbee75b7bf2",
+        "R01/tests.json": "e8bd0011ebcaa6982c68f75e82b90a3716e3a7e7c164667fc27ccde3047e4bbb",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 3333,
+      "matrixStates": 363,
+      "microStates": 101,
+      "assertions": 21,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "导线选材",
+          "conditions": 3,
+          "settings": 12,
+          "states": 1212,
+          "microStates": 0,
+          "matrixStates": 132,
+          "assertions": 4
+        },
+        {
+          "title": "合金熔点",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "推断活动性",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "高炉里的氧",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 101,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "矿石到生铁",
+          "conditions": 3,
+          "settings": 9,
+          "states": 909,
+          "microStates": 0,
+          "matrixStates": 99,
+          "assertions": 4
+        },
+        {
+          "title": "防锈证据",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        }
+      ]
+    }
+  ]
+}

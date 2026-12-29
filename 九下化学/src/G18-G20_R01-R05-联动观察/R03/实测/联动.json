@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "R03",
+  "sha": "af95655c1680877f3f48a4159dae7bd12c14e99d0fd708f7a4fc363702081827",
+  "scenes": [
+   {
+    "title": "三杯作参照",
+    "stats": "已显色\n2 / 4\nX 的颜色\n待观察",
+    "memo": "同一批紫薯汁，依次比较",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     230,
+     230
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "洗手液 pH",
+    "stats": "a\n约 4.5\nb\n待读",
+    "memo": "25 ℃，先分左右，再比大小",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     250,
+     247
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "同液双片",
+    "stats": "液体\n稀盐酸\n锌片气泡\n可见\n铜片气泡\n未见",
+    "memo": "对照两种金属与同一种液体",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     235
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "氧化物比较",
+    "stats": "所加液体\n适量稀硫酸\n固体\n仍有",
+    "memo": "看固体量和上层液颜色",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     242,
+     238
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "气相余量",
+    "stats": "左筒\n减少\n右筒\n减少\n右筒液相\n澄清",
+    "memo": "等温等压，柱长只表示趋势",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     228
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "分两轮检验",
+    "stats": "上排\n酚酞检验\n下排\n互滴\n能否分清\n先预测",
+    "memo": "下排用显红样液另取样",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     228,
+     228
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

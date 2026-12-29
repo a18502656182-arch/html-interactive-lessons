@@ -1,0 +1,296 @@
+{
+ "sha": "9b372d15a2231bbb3927b15fe8862bdff674ecdabdddf6b1878bc3d3f8052d75",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "红色消失了",
+   "conditions": [
+    {
+     "name": "酚酞＋盐酸",
+     "read": "原碱液\n5.00 mL\n已加稀盐酸\n6.00 mL\n杯中颜色\n无色\n酸碱性\n酸性"
+    },
+    {
+     "name": "酚酞＋水",
+     "read": "原碱液\n5.00 mL\n已加水\n6.00 mL\n杯中颜色\n红色\n酸碱性\n碱性"
+    },
+    {
+     "name": "不加酚酞",
+     "read": "原碱液\n5.00 mL\n已加稀盐酸\n6.00 mL\n杯中颜色\n无色\n酸碱性\n酸性"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "最后一滴",
+   "conditions": [
+    {
+     "name": "同浓度",
+     "read": "杯内初液\n碱液 5 mL\n已滴入\n10.000 mL\n理想 pH\n2.48\n酸碱性\n酸性"
+    },
+    {
+     "name": "盐酸加倍",
+     "read": "杯内初液\n碱液 5 mL\n已滴入\n10.000 mL\n理想 pH\n2.00\n酸碱性\n酸性"
+    },
+    {
+     "name": "碱滴入酸",
+     "read": "杯内初液\n盐酸 5 mL\n已滴入\n10.000 mL\n理想 pH\n11.52\n酸碱性\n碱性"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "粒子去哪了",
+   "conditions": [
+    {
+     "name": "NaOH＋HCl",
+     "read": "H⁺ / OH⁻0 / 0\n新生成 H₂O2 个\nNa⁺2 个\nCl⁻2 个"
+    },
+    {
+     "name": "石灰水＋HCl",
+     "read": "H⁺ / OH⁻0 / 0\n新生成 H₂O2 个\nCa²⁺1 个\nCl⁻2 个"
+    },
+    {
+     "name": "NaOH＋硫酸",
+     "read": "H⁺ / OH⁻0 / 0\n新生成 H₂O2 个\nNa⁺2 个\nSO₄²⁻1 个"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "OH⁻": "73,218.5",
+     "H⁺": "332,218.5",
+     "Na⁺": "73,17.5",
+     "Cl⁻": "332,17.5",
+     "H₂O": "203,17.5"
+    }
+   }
+  },
+  {
+   "name": "水从何来",
+   "conditions": [
+    {
+     "name": "干燥原料",
+     "read": "甲 / 乙\n蓝 / 蓝\n丙硅胶\n红色\nU 形管\n相平\n丙条件\n干燥原料"
+    },
+    {
+     "name": "碱已受潮",
+     "read": "甲 / 乙\n红 / 蓝\n丙硅胶\n红色\nU 形管\n相平\n丙条件\n碱已受潮"
+    },
+    {
+     "name": "丙仅受热",
+     "read": "甲 / 乙\n蓝 / 蓝\n丙硅胶\n蓝色\nU 形管\n相平\n丙条件\n外瓶受热"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "废水中和池",
+   "conditions": [
+    {
+     "name": "酸水＋熟石灰",
+     "read": "流程\n待检\n中和剂\n100%\n理论剩余\n0%\n酸碱量比较\n理论配平"
+    },
+    {
+     "name": "碱水＋稀酸",
+     "read": "流程\n待检\n中和剂\n100%\n理论剩余\n0%\n酸碱量比较\n理论配平"
+    },
+    {
+     "name": "酸水＋水",
+     "read": "流程\n待检\n中和剂\n未加\n理论剩余\n100%\n酸碱量比较\n酸过量"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "根区与酸度",
+   "conditions": [
+    {
+     "name": "适量熟石灰",
+     "read": "同批对照\npH 4.5\n处理后\npH 6.3\n本题目标\n6.0～7.0\n模拟结果\n在目标内"
+    },
+    {
+     "name": "过量熟石灰",
+     "read": "同批对照\npH 4.5\n处理后\npH 8.1\n本题目标\n6.0～7.0\n模拟结果\n高于目标"
+    },
+    {
+     "name": "只加水",
+     "read": "同批对照\npH 4.5\n处理后\npH 4.5\n本题目标\n6.0～7.0\n模拟结果\n低于目标"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J28",
+  "sha": "c4ad9e12d585f054b976115e04ff195916553444e4d124fe3a7833ae8f8eb3e6",
+  "scenes": [
+   {
+    "title": "按质量计数",
+    "stats": "总质量\n50 kg\n所选\n61%\n相应质量\n待换算",
+    "memo": "着色格数代表质量份数",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     250,
+     250
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两处放大",
+    "stats": "核对\n铁 Fe\n含量分类\n待核对",
+    "memo": "分辨含量和作用的区别",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     234
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "每份与每百克",
+    "stats": "上秤\n0 g\n钠\n0 mg\n份数\n0 / 1",
+    "memo": "一条脆片代表一份",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     240,
+     240
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "核对原子数",
+    "stats": "所选\n碳 C\n反应前\n6 个\n反应后\n待核对",
+    "memo": "按总反应计数，省略过程",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     228,
+     228
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "早餐记录",
+    "stats": "已出现\n2 组\n奶豆\n未见\n蔬果\n未见",
+    "memo": "按主要食材归组",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     220,
+     221
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "外盒与成分",
+    "stats": "资料\n1 / 2\n核对\n信息不足",
+    "memo": "教学样例，非完整说明书",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     238,
+     237
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

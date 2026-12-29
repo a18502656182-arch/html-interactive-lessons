@@ -1,0 +1,188 @@
+{
+ "sha": "79ffea8a56fa4ee6cf9509b3ad7af6610cae8983e60c501aa5f74312bf486aff",
+ "more": [
+  {
+   "w": 1366,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 589
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 381
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 200
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 208
+    }
+   ]
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 589
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 381
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 200
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 208
+    }
+   ]
+  },
+  {
+   "w": 1920,
+   "h": 1080,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 589
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 381
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 200
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 208
+    }
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "list": [
+    {
+     "i": 0,
+     "bad": [],
+     "overflow": 0,
+     "draws": 589
+    },
+    {
+     "i": 1,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 2,
+     "bad": [],
+     "overflow": 0,
+     "draws": 381
+    },
+    {
+     "i": 3,
+     "bad": [],
+     "overflow": 0,
+     "draws": 200
+    },
+    {
+     "i": 4,
+     "bad": [],
+     "overflow": 0,
+     "draws": 290
+    },
+    {
+     "i": 5,
+     "bad": [],
+     "overflow": 0,
+     "draws": 208
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "依据\n2024 年任务\n地点\n空间站舱外\n材料\n模拟月壤砖\n待查\n样品耐久性",
+  "依据\n2024 年任务\n地点\n空间站舱外\n材料\n模拟月壤砖\n待查\n样品耐久性",
+  "依据\n2024 年任务\n地点\n空间站舱外\n材料\n模拟月壤砖\n待查\n样品耐久性",
+  "依据\n2024 年任务\n地点\n空间站舱外\n材料\n模拟月壤砖\n待查\n样品耐久性"
+ ],
+ "events": [
+  "标注",
+  "俯视",
+  "缩放",
+  "对照簿复现",
+  "观察时换条件",
+  "播放时切幕"
+ ],
+ "errors": []
+}

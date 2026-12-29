@@ -1,0 +1,74 @@
+{
+  "sha": "a828970ff603a37df8f2c794f8aee226612124ae1d8fcfa6ceb394dbc5f519e0",
+  "models": [
+    {
+      "name": "四管对照",
+      "target": [
+        364,
+        285,
+        "锌　选择这支试管观察微观过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.41160320644989196,
+        "run": false,
+        "choice": 1
+      },
+      "particle": 1
+    },
+    {
+      "name": "空气中加热",
+      "target": [
+        467,
+        198,
+        "金属片　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.5961116810261632,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "并排集气",
+      "target": [
+        467,
+        285,
+        "铁　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.5316032064498919,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "置换辨析",
+      "target": [
+        364,
+        285,
+        "浸入　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.7461286301787056,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 10,
+  "errors": []
+}

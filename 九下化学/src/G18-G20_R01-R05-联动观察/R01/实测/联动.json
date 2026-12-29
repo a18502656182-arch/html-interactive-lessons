@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "R01",
+  "sha": "0f2e1a900c1f6c03edec717a013d912b147572cb5f5ee07f36044befed0f77cc",
+  "scenes": [
+   {
+    "title": "质量与导电性",
+    "stats": "密度\n9 g/cm³\n相对导电性\n99",
+    "memo": "条长表示同体积线芯的质量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     240,
+     241
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "读熔点",
+    "stats": "当前\n137 ℃\n终温\n200 ℃\n超过熔点\n0 种",
+    "memo": "橙线为此刻温度，单位为 ℃",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     241,
+     246
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "证据接龙",
+    "stats": "第一组\nX ＞ Y\n第二组\n观察中\n能否排全序\n证据不足",
+    "memo": "用共同的金属 Y 串联现象",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     237,
+     237
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "剖面追踪",
+    "stats": "阶段\n高温还原\n炉料方向\n向下\n还原气体\n向上",
+    "memo": "高温下 CO 把氧化铁还原为铁",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     239,
+     239
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "换算对象",
+    "stats": "品位\n80%\n回收率\n100%\n生铁含铁\n96%",
+    "memo": "从第 3 行到第 4 行要除以 96%",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     229,
+     231
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "控制条件",
+    "stats": "乙管\n缺氧\n丙管\n干燥\n破漆处\n观察中",
+    "memo": "观察期相同，只比较锈斑趋势",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     244,
+     244
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

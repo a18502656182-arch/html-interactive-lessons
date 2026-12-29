@@ -1,0 +1,15 @@
+node_modules/
+dist/
+checks/
+*.log
+.env*
+.DS_Store
+__pycache__/
+*.pdf
+*.ppt*
+*.doc*
+*.zip
+*.mp4
+*.bak
+*.tmp
+

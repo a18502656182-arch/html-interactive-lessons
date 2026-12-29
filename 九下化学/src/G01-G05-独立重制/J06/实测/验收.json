@@ -1,0 +1,228 @@
+{
+ "sha": "e659f3c8d93850f7e7d4870a6c22046faf2ff26271acc0968b04a5f5faa64f55",
+ "scenes": [
+  {
+   "name": "雨中单车",
+   "conditions": [
+    {
+     "name": "涂层划破",
+     "read": "暴露\n涂层划破\n上管\n锈斑扩展",
+     "parts": []
+    },
+    {
+     "name": "完整涂层",
+     "read": "暴露\n完整涂层\n上管\n未见锈斑",
+     "parts": []
+    },
+    {
+     "name": "未涂漆",
+     "read": "暴露\n未涂漆\n上管\n锈斑扩展",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -0.33,
+    0.31
+   ]
+  },
+  {
+   "name": "铁钉对照",
+   "conditions": [
+    {
+     "name": "三管对照",
+     "read": "明显锈斑\n①\n对照因素\n水分与氧气",
+     "parts": []
+    },
+    {
+     "name": "撤去油层",
+     "read": "明显锈斑\n① ②\n对照因素\n水分与氧气",
+     "parts": []
+    },
+    {
+     "name": "让干燥管进水",
+     "read": "明显锈斑\n① ③\n对照因素\n水分与氧气",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.456,
+    0.44999999999999996
+   ]
+  },
+  {
+   "name": "铜绿探因",
+   "conditions": [
+    {
+     "name": "完整组",
+     "read": "左舱\n水线附近变绿\n右舱\n同样变绿",
+     "parts": []
+    },
+    {
+     "name": "缺水",
+     "read": "左舱\n水线附近变绿\n右舱\n未见明显铜绿",
+     "parts": []
+    },
+    {
+     "name": "缺氧气",
+     "read": "左舱\n水线附近变绿\n右舱\n未见明显铜绿",
+     "parts": []
+    },
+    {
+     "name": "缺CO₂",
+     "read": "左舱\n水线附近变绿\n右舱\n未见明显铜绿",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -0.18,
+    0.29
+   ]
+  },
+  {
+   "name": "旧料新用",
+   "conditions": [
+    {
+     "name": "清洁废铝",
+     "read": "进入回收线\n100 kg\n铝占比\n100%\n按九成回收\n90 kg",
+     "parts": []
+    },
+    {
+     "name": "夹杂异物",
+     "read": "进入回收线\n100 kg\n铝占比\n75%\n按九成回收\n67.5 kg",
+     "parts": []
+    },
+    {
+     "name": "减量设计",
+     "read": "进入回收线\n80 kg\n铝占比\n100%\n按九成回收\n72 kg",
+     "parts": []
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 0,
+    "empty": 0,
+    "drift": [],
+    "positions": {}
+   },
+   "orbit": [
+    -2.216,
+    0.85
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

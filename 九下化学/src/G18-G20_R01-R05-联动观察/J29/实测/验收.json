@@ -1,0 +1,297 @@
+{
+ "sha": "a7191c7fbf0ed70ce338f2310636303e1d0eb0d6f8891a8a6395a5c0782a38f0",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "风电制氢",
+   "conditions": [
+    {
+     "name": "正常供电",
+     "read": "电源已接通\n负极16.0 mL\n正极8.0 mL\n体积比2∶1"
+    },
+    {
+     "name": "加大供电",
+     "read": "电源已接通\n负极24.0 mL\n正极12.0 mL\n体积比2∶1"
+    },
+    {
+     "name": "停风断电",
+     "read": "电源未接通\n负极0.0 mL\n正极0.0 mL\n体积比—"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "H₂O": "73,17.5",
+     "H₂": "332,17.5",
+     "O₂": "73,218.5"
+    }
+   }
+  },
+  {
+   "name": "风叶剖面",
+   "conditions": [
+    {
+     "name": "复合层",
+     "read": "样片\n复合层\n纤维\n保留\n树脂\n保留"
+    },
+    {
+     "name": "取走树脂",
+     "read": "样片\n取走树脂\n纤维\n保留\n树脂\n移走"
+    },
+    {
+     "name": "取走纤维",
+     "read": "样片\n取走纤维\n纤维\n移走\n树脂\n保留"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "两次热压",
+   "conditions": [
+    {
+     "name": "两次加热",
+     "read": "阶段冷却\n压力加载\n甲再成型\n乙不熔融"
+    },
+    {
+     "name": "再压不加热",
+     "read": "阶段冷压\n压力加载\n甲保留弯曲\n乙不熔融"
+    },
+    {
+     "name": "再热不加压",
+     "read": "阶段冷却\n压力无\n甲保留弯曲\n乙不熔融"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "链段甲": "73,17.5",
+     "链段乙": "332,17.5"
+    }
+   }
+  },
+  {
+   "name": "三束纤维",
+   "conditions": [
+    {
+     "name": "棉纤维",
+     "read": "样品\n棉纤维\n遇热\n燃烧\n气味记录\n似烧纸味\n残留物\n细软灰"
+    },
+    {
+     "name": "羊毛纤维",
+     "read": "样品\n羊毛纤维\n遇热\n燃烧\n气味记录\n烧焦羽毛味\n残留物\n黑色脆渣"
+    },
+    {
+     "name": "涤纶",
+     "read": "样品\n涤纶\n遇热\n熔缩\n气味记录\n刺激性气味\n残留物\n硬珠"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "识别与分拣",
+   "conditions": [
+    {
+     "name": "分开瓶盖",
+     "read": "样品\n01 身 · 05 盖\n拆分\n已分开\n去向\n入两种料箱"
+    },
+    {
+     "name": "整瓶投入",
+     "read": "样品\n01 身 · 05 盖\n拆分\n未拆\n去向\n另行分选"
+    },
+    {
+     "name": "放入薄膜",
+     "read": "样品\n04 薄膜\n拆分\n单一材料\n去向\n另行分选"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "塑料再生",
+   "conditions": [
+    {
+     "name": "净料较多",
+     "read": "进入本线\n80 kg\n未收集\n20 kg\n分出物\n12 kg\n再生料\n68 kg"
+    },
+    {
+     "name": "混杂料较多",
+     "read": "进入本线\n80 kg\n未收集\n20 kg\n分出物\n24 kg\n再生料\n56 kg"
+    },
+    {
+     "name": "改进收集",
+     "read": "进入本线\n100 kg\n未收集\n0 kg\n分出物\n15 kg\n再生料\n85 kg"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

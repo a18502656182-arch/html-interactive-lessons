@@ -1,0 +1,275 @@
+{
+ "sha": "d3fbadb94010d35ee7ddd623918abdc329aaa12937998f88a97f8609496483a2",
+ "scenes": [
+  {
+   "name": "金属置换",
+   "conditions": [
+    {
+     "name": "铝与铜盐",
+     "read": "组合铝 + CuSO₄\n表面析出铜\n溶液蓝色变浅",
+     "parts": [
+      "AlI",
+      "AlI",
+      "Cu",
+      "Cu",
+      "Cu"
+     ]
+    },
+    {
+     "name": "铜与银盐",
+     "read": "组合铜 + AgNO₃\n表面析出银\n溶液蓝色加深",
+     "parts": [
+      "CuI",
+      "Ag",
+      "Ag"
+     ]
+    },
+    {
+     "name": "铜与铝盐",
+     "read": "组合铜 + Al₂(SO₄)₃\n表面无明显变化\n溶液浅色或无色",
+     "parts": [
+      "Cu",
+      "AlI"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Al": "73,17.5",
+     "Cu²⁺": "73,218.5",
+     "Al³⁺": "332,17.5",
+     "Cu": "332,218.5"
+    }
+   },
+   "orbit": [
+    -2.616,
+    0.49
+   ]
+  },
+  {
+   "name": "顺序预测",
+   "conditions": [
+    {
+     "name": "锌与铁盐",
+     "read": "绿色 · 金属Zn\n橙色 · 盐中金属Fe\n验证析出铁",
+     "parts": [
+      "ZnI",
+      "Fe"
+     ]
+    },
+    {
+     "name": "铜与铁盐",
+     "read": "绿色 · 金属Cu\n橙色 · 盐中金属Fe\n验证无明显变化",
+     "parts": [
+      "Cu",
+      "FeI"
+     ]
+    },
+    {
+     "name": "铁与铜盐",
+     "read": "绿色 · 金属Fe\n橙色 · 盐中金属Cu\n验证析出铜",
+     "parts": [
+      "FeI",
+      "Cu"
+     ]
+    },
+    {
+     "name": "银与铜盐",
+     "read": "绿色 · 金属Ag\n橙色 · 盐中金属Cu\n验证无明显变化",
+     "parts": [
+      "Ag",
+      "CuI"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Zn": "73,14.5",
+     "Fe²⁺": "73,180.5",
+     "Zn²⁺": "332,14.5",
+     "Fe": "332,180.5"
+    }
+   },
+   "orbit": [
+    -2.716,
+    0.6499999999999999
+   ]
+  },
+  {
+   "name": "混合盐过滤",
+   "conditions": [
+    {
+     "name": "1份铁",
+     "read": "滤渣Ag × 2\n滤液阳离子Fe²⁺ × 1，Ag⁺ × 2，Cu²⁺ × 2\n阴离子NO₃⁻ × 8",
+     "parts": [
+      "Ag",
+      "Ag",
+      "AgI",
+      "AgI",
+      "CuI",
+      "CuI",
+      "FeI"
+     ]
+    },
+    {
+     "name": "2份铁",
+     "read": "滤渣Ag × 4\n滤液阳离子Fe²⁺ × 2，Cu²⁺ × 2\n阴离子NO₃⁻ × 8",
+     "parts": [
+      "Ag",
+      "Ag",
+      "Ag",
+      "Ag",
+      "CuI",
+      "CuI",
+      "FeI",
+      "FeI"
+     ]
+    },
+    {
+     "name": "3份铁",
+     "read": "滤渣Ag × 4，Cu × 1\n滤液阳离子Fe²⁺ × 3，Cu²⁺ × 1\n阴离子NO₃⁻ × 8",
+     "parts": [
+      "Ag",
+      "Ag",
+      "Ag",
+      "Ag",
+      "Cu",
+      "CuI",
+      "FeI",
+      "FeI",
+      "FeI"
+     ]
+    },
+    {
+     "name": "4份铁",
+     "read": "滤渣Ag × 4，Cu × 2\n滤液阳离子Fe²⁺ × 4\n阴离子NO₃⁻ × 8",
+     "parts": [
+      "Ag",
+      "Ag",
+      "Ag",
+      "Ag",
+      "Cu",
+      "Cu",
+      "FeI",
+      "FeI",
+      "FeI",
+      "FeI"
+     ]
+    },
+    {
+     "name": "5份铁",
+     "read": "滤渣Ag × 4，Cu × 2，Fe × 1\n滤液阳离子Fe²⁺ × 4\n阴离子NO₃⁻ × 8",
+     "parts": [
+      "Ag",
+      "Ag",
+      "Ag",
+      "Ag",
+      "Cu",
+      "Cu",
+      "FeI",
+      "FeI",
+      "FeI",
+      "FeI",
+      "Fe"
+     ]
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 443,
+    "syncErrors": 0,
+    "draws": 446,
+    "empty": 0,
+    "drift": [],
+    "positions": {
+     "Ag⁺": "73,14.5",
+     "Cu²⁺": "332,14.5",
+     "Fe": "203,14.5",
+     "Ag": "73,180.5",
+     "Fe²⁺": "203,180.5"
+    }
+   },
+   "orbit": [
+    -2.706,
+    1.2999999999999998
+   ]
+  }
+ ],
+ "errors": [],
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

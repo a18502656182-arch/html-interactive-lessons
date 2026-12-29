@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J25",
+  "sha": "17218092bed432716177ffc30fe9592dece1f1e7dd62b2bacb10b7b44139c964",
+  "scenes": [
+   {
+    "title": "追踪一批氮",
+    "stats": "作物吸收\n0 份\n田间暂留\n12 份\n随水输出\n0 份",
+    "memo": "金点代表等份氮，数量为示意",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     215,
+     216
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "按成分分类",
+    "stats": "样品\n乙\n主要养分\nN\n分类\n氮肥",
+    "memo": "只统计 N、P、K 三者中的种类",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     233
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "单一养分对照",
+    "stats": "右盆条件\n少氮\n模型风力\n0%\n观察\n叶色较浅",
+    "memo": "只改变右盆的一种养分供应",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     224,
+     223
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "从氮气到化合物",
+    "stats": "路径\n雷电固氮\n当前\n先生成 NO\n固氮产物\n先形成 NO",
+    "memo": "发光点标记氮的去向",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     210,
+     213
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "氮留在何处",
+    "stats": "起始\n6 份\n留土\n6 份\n逸出\n0 份",
+    "memo": "按处理槽清点，份数仅为示意",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     236,
+     238
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两种原料的贡献",
+    "stats": "钾目标 8\n8.0 kg\n氮目标 10\n3.5 kg\n氮仍缺\n6.5 kg",
+    "memo": "竖线标示两种元素的目标量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     239,
+     239
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

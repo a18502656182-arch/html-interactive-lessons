@@ -1,0 +1,84 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "J28",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J28/model.js": "940b9bd0525bb2dc3c7c589a03a0b52419372b7ab1af1871306c9aab33d74b29",
+        "J28/meters.js": "eca81ce9b3247fe4c5e885817c685ad901e2bf5393a2a8ca0f72e70f6c858e1e",
+        "J28/title.json": "afdfa8bb2dc04cb6c4fac066e948bb941cbf0221ff07dcf85a1ffe7b529bb050",
+        "J28/data.json": "78d72f3c315ab157ee2510deabae46b62192fe3a3dbfbdd98ce6a1ebda5c74f2",
+        "J28/diagrams.js": "4f08cc95d09dafac002d3b5b813ae11568fd7bfae45d6b717d9e3fc89ef755ab",
+        "J28/tests.json": "839b6e68a0769c6bdbe1b7da175d528ad584a9966d6f4913e173266d1aef18b0",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 3636,
+      "matrixStates": 396,
+      "microStates": 303,
+      "assertions": 22,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "人体里的元素",
+          "conditions": 3,
+          "settings": 21,
+          "states": 2121,
+          "microStates": 0,
+          "matrixStates": 231,
+          "assertions": 4
+        },
+        {
+          "title": "骨和血液",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "一份有多重",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "葡萄糖氧化",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "早餐怎么配",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "药盒上的线索",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        }
+      ]
+    }
+  ]
+}

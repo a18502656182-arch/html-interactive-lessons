@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J30",
+  "sha": "79ffea8a56fa4ee6cf9509b3ad7af6610cae8983e60c501aa5f74312bf486aff",
+  "scenes": [
+   {
+    "title": "太阳翼与光照",
+    "stats": "展幅比\n56%\n受光投影\n56%\n光照\n正对阳光",
+    "memo": "以完全展开且正对光为基准",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     249,
+     249
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "三舱定位",
+    "stats": "选中\n返回舱\n拆分\n70%",
+    "memo": "黄框色块对应当前舱段",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     246,
+     247
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "夹层截面",
+    "stats": "方案\n蜂窝芯\n面板\n2 张\n芯材\n少",
+    "memo": "面板、芯层分别看",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     234,
+     240
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "不同的供能任务",
+    "stats": "对象\n芯级氢氧\n能源形式\n化学能\n进度\n48%",
+    "memo": "区分燃料与氧化剂",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     243,
+     234
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "光照与唤醒",
+    "stats": "活动翼\n展开中\n桅杆\n未升起",
+    "memo": "固定翼先受光，再看桅杆",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     231,
+     199
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "从试样到设想",
+    "stats": "类型\n任务实例\n状态\n观察中",
+    "memo": "先核证据，再讨论设计",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     239,
+     216
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

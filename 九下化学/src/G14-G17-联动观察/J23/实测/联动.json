@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J23",
+  "sha": "d57cc160d11decb0cd2ddbf4b8c4225118f24b9023fbb31a506b63553119ad7d",
+  "scenes": [
+   {
+    "title": "核对电荷",
+    "stats": "阳离子\n3 个\n阴离子\n3 个\n个数比\n计数中",
+    "memo": "正、负电荷总量相等",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     244,
+     246
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "密度比较",
+    "stats": "轻籽\n1.04\n右槽\n1.08\n重籽\n1.13",
+    "memo": "右槽密度由选项改变",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     236,
+     237
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "从原料到用途",
+    "stats": "样品\n纯碱\n化学式\nNa₂CO₃\n用途\n玻璃制品",
+    "memo": "观察原料与制品的联系",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     231,
+     231
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "沿气路取证",
+    "stats": "稀盐酸\n2 mL\n气路\n接通\n石灰水\n澄清",
+    "memo": "下游现象取决于气路",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     245,
+     244
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "膨松过程",
+    "stats": "小苏打\n已加\n生成 CO₂\n有\n孔隙\n较大",
+    "memo": "规则压孔与内部气孔分开看",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     215,
+     215
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "滤液检验",
+    "stats": "假设\n完全分解\n滤液\n已收集\n石灰水\n澄清",
+    "memo": "先核对题设，再作判断",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     226,
+     226
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

@@ -1,0 +1,144 @@
+{
+ "row": {
+  "j": "J19",
+  "sha": "2c6255b35d00135f449e4c0aeaa07bec0fb972f032533886ed0d7216a1f5f757",
+  "scenes": [
+   {
+    "title": "点滴板记录",
+    "stats": "两酸 · 石蕊\n红色\n对照 · 石蕊\n紫色\n酚酞\n未滴",
+    "memo": "横线表示还没有加指示剂",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     221,
+     214
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "气泡与金属",
+    "stats": "试液\n稀盐酸\n追踪\n锌\n氢气\n生成",
+    "memo": "气泡疏密只作定性表示",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "锈层剖面",
+    "stats": "锈层\n减薄\n铁芯\n未明显变细\n气泡\n不明显",
+    "memo": "同看锈层和铁芯的变化",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     233,
+     233
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "粉末与溶液",
+    "stats": "试剂\n稀硫酸\n固体\n减少\n氢气\n未见",
+    "memo": "点瓶签切换微观反应",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     222,
+     222
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "回路与电流",
+    "stats": "样品\n稀盐酸\n开关\n闭合\n灯丝\n发光",
+    "memo": "同一电路，更换杯内样品",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     235
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

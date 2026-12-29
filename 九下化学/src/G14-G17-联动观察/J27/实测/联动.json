@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J27",
+  "sha": "4b47d5806bc2ba0f295f29e5b5c69235d2108290550c29f86594bd82f15e27e8",
+  "scenes": [
+   {
+    "title": "田块俯视图",
+    "stats": "已收\n3 / 5\n布点\n较分散\n代表性\n较好",
+    "memo": "比较点位，绿色为已取样",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     195,
+     195
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "土水混合",
+    "stats": "土样\n坡上样\n沉降\n进行中\n色卡\n待点样",
+    "memo": "按质量比制备浸出液",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     226,
+     231
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "同日比较",
+    "stats": "当前组\npH 7\n平均芽长\n29 mm\n光照\n各组相同",
+    "memo": "同组每杯 8 粒的模拟均值",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     210,
+     210
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "样方内计数",
+    "stats": "调查区\n林缘\n草本甲\n7 株\n草本乙\n0 株",
+    "memo": "同样大小，按基部位置计数",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     181,
+     184
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两地对照",
+    "stats": "南样\n约 5\n北样\n—\n条件\n两地概况",
+    "memo": "地形、降水与母质均需调查",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     224,
+     225
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "两盆复测",
+    "stats": "原土\npH 5\n复测\n待测\n目标\n待核对",
+    "memo": "只改变试验盆处理方案",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     235
+    ],
+    "diffs": 0,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

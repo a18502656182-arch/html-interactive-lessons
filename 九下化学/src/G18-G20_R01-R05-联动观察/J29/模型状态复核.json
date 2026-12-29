@@ -1,0 +1,85 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "J29",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J29/model.js": "f445bb7f5bbea0f764779305fd9fb2c70c492952e8524a41e4c0b9e053aafe35",
+        "J29/explore.js": "7f6d14d9b3f62e586c170f990b88232526b0008d763ab8e44d8a3bd8c728b0d9",
+        "J29/meters.js": "19baab6a5fbdda98d4af44e7b86840bef67bff585875e72c9cdc4d80daabd122",
+        "J29/title.json": "d3e02e227efa20c9007373999b87da9acd50aec6622e1625def0394acb53b4b5",
+        "J29/data.json": "45cc8e53d04d41dda6292f083eb92e771b63abcc5ddbaf7f236380837da366de",
+        "J29/diagrams.js": "3e0af4f5a76b874137c743bffdecb1e6e9bee6beb3bac3b43a0281bbc40bdb8e",
+        "J29/tests.json": "8468d842c770ce8a00fb9d80ef57e4b839b6acfbc60cdf66e11b86c4306daf21",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "c5ad6a90638933278e461ffd2266646e9343d8e3dd2a95bdc02dde3685a7cbf0"
+      },
+      "states": 1818,
+      "matrixStates": 198,
+      "microStates": 606,
+      "assertions": 22,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "风电制氢",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "风叶剖面",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "两次热压",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 5
+        },
+        {
+          "title": "三束纤维",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "识别与分拣",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "塑料再生",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        }
+      ]
+    }
+  ]
+}

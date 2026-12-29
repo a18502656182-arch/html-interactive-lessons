@@ -1,0 +1,454 @@
+{
+  "method": "模型源码计算，真实 Three.js 几何与变换，按 1% 进度步进全部实验条件及拨杆。每 10% 进度执行全部场景更新、检查矩阵和实例变换。无图形上下文，画布、按钮及资源加载为空实现。不能替代浏览器实测。",
+  "three": "171",
+  "records": [
+    {
+      "course": "J17",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J17/model.js": "75e5a34b469f6dc938cdff38ca7d4d41d873c80a1d002af442aec49484a6f98c",
+        "J17/explore.js": "ecc108e89cd253d1bb6eb07911feefb5e340ba2ef386d5107c9cabe393917d8f",
+        "J17/data.json": "73d4f9f3d4ea426b0db53e549ab864f48bcb09a97f67bac9a0cf63c846816617",
+        "J17/diagrams.js": "7b56c2bac9200bd387790c5f7ba4caa4a404c79a83ef8d962c38fb1d0f26f9b6",
+        "J17/tests.json": "2ce9743a1b3d4b6424cab5c2737b4bb44cd8e268d8aeb791e9d911b49ff185b3",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1"
+      },
+      "states": 5757,
+      "matrixStates": 627,
+      "microStates": 303,
+      "assertions": 21,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "紫甘蓝显色",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 2
+        },
+        {
+          "title": "双组对照",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 2
+        },
+        {
+          "title": "试纸比色",
+          "conditions": 3,
+          "settings": 42,
+          "states": 4242,
+          "microStates": 0,
+          "matrixStates": 462,
+          "assertions": 3
+        },
+        {
+          "title": "酸碱分界",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 2
+        },
+        {
+          "title": "食品转台",
+          "conditions": 4,
+          "settings": 4,
+          "states": 404,
+          "microStates": 0,
+          "matrixStates": 44,
+          "assertions": 4
+        },
+        {
+          "title": "雨水监测站",
+          "conditions": 2,
+          "settings": 2,
+          "states": 202,
+          "microStates": 0,
+          "matrixStates": 22,
+          "assertions": 8
+        }
+      ]
+    },
+    {
+      "course": "J18",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J18/dry.js": "704f7055798798e2b1c13447680ce4699dce5036c707993871f14354b197cd15",
+        "J18/model.js": "0ddfbab5b08616124096a17598e774954fde5967eaf06b4076e5fbd54c18bc16",
+        "J18/data.json": "7cd1fc279f9dba3d98c8b6421d20d68f9043d6880d192325c5be8345379c5830",
+        "J18/diagrams.js": "46b80fa3d00f4a8c0fbc0787ef4b57a40da38fe60909c20642b9b2b49ef0947e",
+        "J18/tests.json": "c68016540081c9de6bf3bce01599351d936d115330aa9d316c15ba05bb3e8ea3",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1",
+        "J18/dry.json": "e07ad2c0983de49bceef661b291610fdff96327bdd7b0cb346bc3ce343867d0f",
+        "J18/dryDiagram.js": "6428b77b66a4fee7507d65b391eeb96deab687ca48ea974d2d3c9b88fba41576"
+      },
+      "states": 1818,
+      "matrixStates": 198,
+      "microStates": 606,
+      "assertions": 16,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "瓶口白雾",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "等体积称量",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "纤维变黑",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 2
+        },
+        {
+          "title": "稀释与散热",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 2
+        },
+        {
+          "title": "身边的酸",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "气体干燥剂",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        }
+      ]
+    },
+    {
+      "course": "J19",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J19/model.js": "505f66bbf7f1a5f18046c2c0ebc4d757a586e2315942344730c8d0dacd374144",
+        "J19/data.json": "1fbdf74a0c110e3dd6857e919b3c43d7a36b16eeebd794a8e50a400586b3ee2f",
+        "J19/diagrams.js": "8b352dbad877ea2e56e436c5c316e8878c2662a09ca3bfd623f13eb06b6e1df4",
+        "J19/tests.json": "5a349997081382cf369e57c09dfc115e730c71204b8e5afffd92e68d80e41f6a",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1"
+      },
+      "states": 2828,
+      "matrixStates": 308,
+      "microStates": 2525,
+      "assertions": 18,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "同板显色",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "金属与稀酸",
+          "conditions": 3,
+          "settings": 12,
+          "states": 1212,
+          "microStates": 1212,
+          "matrixStates": 132,
+          "assertions": 5
+        },
+        {
+          "title": "锈层与铁芯",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "氧化物对照",
+          "conditions": 3,
+          "settings": 6,
+          "states": 606,
+          "microStates": 606,
+          "matrixStates": 66,
+          "assertions": 2
+        },
+        {
+          "title": "导电与共性",
+          "conditions": 4,
+          "settings": 4,
+          "states": 404,
+          "microStates": 404,
+          "matrixStates": 44,
+          "assertions": 5
+        }
+      ]
+    },
+    {
+      "course": "J20",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J18/dry.js": "704f7055798798e2b1c13447680ce4699dce5036c707993871f14354b197cd15",
+        "J20/model.js": "e49b9bab991f0520e9e622d8ad172d9384f9895a950b3babf170ee9691383a01",
+        "J20/explore.js": "212e5e2e0aefeb6843e3c3fd369dd7ddc0eea0c5735f8290686a3c251940004d",
+        "J20/data.json": "4ca44389a1d938bde3f416f4adfbb4385299c1fc80a9b9034a6c9bd57fa2593d",
+        "J20/diagrams.js": "f32c10fe586e06c1e060e79d34286c3ea5ff8ffa71db90ee94eddb3d0d85e1e3",
+        "J20/tests.json": "da13e329324cf21d0e02f02379de2a69cafbee1196bc0e9a09e94e2e14c88c52",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1",
+        "J18/dry.json": "e07ad2c0983de49bceef661b291610fdff96327bdd7b0cb346bc3ce343867d0f",
+        "J18/dryDiagram.js": "6428b77b66a4fee7507d65b391eeb96deab687ca48ea974d2d3c9b88fba41576"
+      },
+      "states": 1818,
+      "matrixStates": 198,
+      "microStates": 1111,
+      "assertions": 19,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "白片上的水",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "溶解与温升",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 202,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "石灰水与石灰乳",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "清洁剂与油膜",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "树干的白带",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "气体干燥剂",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        }
+      ]
+    },
+    {
+      "course": "J21",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J21/model.js": "3e6a876a57972590b022fc5fe52d1ca466a40794a2acd1d548374456516131d2",
+        "J21/explore.js": "165374899939f8fd446864fcc0819047c166c82a59d1bad340925177aafb3e1a",
+        "J21/data.json": "740becbcb9f393762e62a9ab162bbdec607647cdacd02299a5953d597031c843",
+        "J21/diagrams.js": "5c8a419f8a67a1af91c8aecdfae3d78732d533313b362ec72af47b253b76a0ca",
+        "J21/tests.json": "a54b10651fcd5110021ab99d7512c543525b9d9d4eec2640d16caa8d4c086957",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1"
+      },
+      "states": 6060,
+      "matrixStates": 660,
+      "microStates": 909,
+      "assertions": 17,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "显色对照",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "气液界面",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 3
+        },
+        {
+          "title": "压强对照",
+          "conditions": 3,
+          "settings": 48,
+          "states": 4848,
+          "microStates": 0,
+          "matrixStates": 528,
+          "assertions": 3
+        },
+        {
+          "title": "蓝液往哪走",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "离子与导电",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        }
+      ]
+    },
+    {
+      "course": "J22",
+      "files": {
+        "g-studio.js": "6b2ee0477f35b1d55f015e19d80047920067a0c5b495401cbb235f05dbcd9402",
+        "studio.js": "bb3647d749a2c53f5057b92955ee432bc7c0729543347ff5098944dc72cc11c7",
+        "solution.js": "c325e0b34ef4eadac1c7cfdb35f4f88e53231abb399f4854c081b4aefdb72373",
+        "evidence.js": "d75855bf6ea43686f31de25f6b6e3a07179939c1e08415b82f7d70a12209bf87",
+        "J22/model.js": "1eb5896a7d3eae7b4959e68f55a6bc4a5a3bfcbe61b66963c6e29ce31616815e",
+        "J22/explore.js": "75a40e80418ba9d34547fd0728a83486d460e79025744c31ee166e399383f626",
+        "J22/data.json": "c9c613e19e303af1982a277910412f6ee9d46a271ebbc73437a9a812b245ed39",
+        "J22/diagrams.js": "8daf037489b97263402cfbbe5a49552ffc796a0b4c3ac37fbefb8de42af11af6",
+        "J22/tests.json": "1db967817671fe9b1360276d7d597264e98b6a9244f0c42c26f56611031e0192",
+        "diagrams.js": "35eeb88a5cc9801f0814058738f8ecb4e5d55e223d245f13e7e5a2aae7007ef8",
+        "micro.js": "fe9a36bd21049e07c807867137524d93a65677b1fcb423b7f90e7651b7a203c1"
+      },
+      "states": 7878,
+      "matrixStates": 858,
+      "microStates": 303,
+      "assertions": 26,
+      "alerts": [],
+      "scenes": [
+        {
+          "title": "红色消失了",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 5
+        },
+        {
+          "title": "最后一滴",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 5
+        },
+        {
+          "title": "粒子去哪了",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 303,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "水从何来",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 4
+        },
+        {
+          "title": "废水中和池",
+          "conditions": 3,
+          "settings": 63,
+          "states": 6363,
+          "microStates": 0,
+          "matrixStates": 693,
+          "assertions": 5
+        },
+        {
+          "title": "根区与酸度",
+          "conditions": 3,
+          "settings": 3,
+          "states": 303,
+          "microStates": 0,
+          "matrixStates": 33,
+          "assertions": 3
+        }
+      ]
+    }
+  ]
+}

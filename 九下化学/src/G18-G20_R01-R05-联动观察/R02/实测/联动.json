@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "R02",
+  "sha": "9181b6f2564d456bdd204f23fc4a83bbadc54404f8ca8bf091b9438db711babb",
+  "scenes": [
+   {
+    "title": "查表与估读",
+    "stats": "温度\n29 ℃\n溶解度\n44.36 g\n饱和溶液\n144.36 g",
+    "memo": "溶剂质量固定为 100 g",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     228,
+     228
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "加入和溶解",
+    "stats": "已加入\n56.08 g\n已溶\n56.08 g\n未溶\n0 g",
+    "memo": "溶液质量不包括未溶物",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     243,
+     241
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "上限与总量",
+    "stats": "温度\n46.7 ℃\n水\n100 g\n最多可溶\n78.46 g",
+    "memo": "先看温度，再看水量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     242,
+     242
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "降温时的两部分",
+    "stats": "温度\n32.6 ℃\n已溶\n50.52 g\n析出\n19.48 g",
+    "memo": "不蒸发水，充分达到平衡",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     235,
+     235
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "分母怎样选",
+    "stats": "试选分母\n131.6 g\n试算\n待算\n正确值\n待验",
+    "memo": "比较试算值与正确值",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     243,
+     241
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "配制氯化钠溶液",
+    "stats": "盐\n3 g\n水\n47 g\n质量分数\n待混匀",
+    "memo": "金环保留量水时的读数",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     232,
+     232
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

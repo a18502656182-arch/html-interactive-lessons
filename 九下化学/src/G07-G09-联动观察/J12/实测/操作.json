@@ -1,0 +1,129 @@
+{
+  "sha": "dfdec409c352faab3290d7cca57ec40cb2861810121d562456e7bf38b7a6f0ea",
+  "models": [
+    {
+      "name": "盐湖两季",
+      "target": [
+        469,
+        339,
+        "盐池　点按切换季节，拖动查看结晶。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 1,
+        "p": 1,
+        "run": false,
+        "choice": [
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "name": "百克水标准",
+      "target": [
+        494,
+        283,
+        "加料　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.9216032064498919,
+        "run": false,
+        "choice": [
+          50
+        ]
+      }
+    },
+    {
+      "name": "画曲线",
+      "target": [
+        469,
+        339,
+        "游标　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.7368574437380275,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "反常趋势",
+      "target": [
+        469,
+        339,
+        "对照杯　点击切换右侧温度过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 1,
+        "p": 0.8216032064498919,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "汽水开瓶",
+      "target": [
+        469,
+        339,
+        "瓶内压力　切换温度或密封状态。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 1,
+        "p": 0.651603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "池塘增氧",
+      "target": [
+        530,
+        283,
+        "叶轮　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 5,
+        "v": 0,
+        "p": 0.6637653686120542,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 13
+    },
+    {
+      "name": "潜入鱼塘",
+      "target": [
+        458,
+        283,
+        "气泡　点按切换曝气量。"
+      ],
+      "change": true,
+      "action": {
+        "k": 6,
+        "v": 0,
+        "p": 0.8016032064498919,
+        "run": false,
+        "choice": [
+          65
+        ]
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 20,
+  "errors": []
+}

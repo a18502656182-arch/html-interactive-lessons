@@ -1,0 +1,95 @@
+{
+  "sha": "2c6255b35d00135f449e4c0aeaa07bec0fb972f032533886ed0d7216a1f5f757",
+  "models": [
+    {
+      "name": "同板显色",
+      "target": [
+        469,
+        339,
+        "点滴板　切换两种指示剂的滴加条件。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 1,
+        "p": 0.5558798151452575,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "金属与稀酸",
+      "target": [
+        350,
+        283,
+        "镁样品　点按查看这支试管的微观过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 0,
+        "p": 0.7837703184568214,
+        "run": false,
+        "choice": [
+          1
+        ]
+      },
+      "particle": 1
+    },
+    {
+      "name": "锈层与铁芯",
+      "target": [
+        469,
+        339,
+        "酸槽　换成长时间浸泡或水作对照。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 1,
+        "p": 0.7437703184568214,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "氧化物对照",
+      "target": [
+        469,
+        339,
+        "瓶底　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.8753087799952828,
+        "run": true,
+        "choice": [
+          1
+        ]
+      },
+      "particle": 1
+    },
+    {
+      "name": "导电与共性",
+      "target": [
+        469,
+        339,
+        "电源　拖动回看开关通断。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 0.864484604171107,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    }
+  ],
+  "fallback": 16,
+  "errors": []
+}

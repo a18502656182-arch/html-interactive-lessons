@@ -1,0 +1,296 @@
+{
+ "sha": "0f2e1a900c1f6c03edec717a013d912b147572cb5f5ee07f36044befed0f77cc",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "导线选材",
+   "conditions": [
+    {
+     "name": "铜线芯",
+     "read": "线芯\n铜线芯\n体积\n20 cm³\n称量\n180 g\n相对导电性\n99"
+    },
+    {
+     "name": "铝线芯",
+     "read": "线芯\n铝线芯\n体积\n20 cm³\n称量\n54 g\n相对导电性\n61"
+    },
+    {
+     "name": "银线芯",
+     "read": "线芯\n银线芯\n体积\n20 cm³\n称量\n210 g\n相对导电性\n100"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "合金熔点",
+   "conditions": [
+    {
+     "name": "升至 200 ℃",
+     "read": "温度\n200 ℃\n焊锡\n液态\n锡\n固态\n铅\n固态"
+    },
+    {
+     "name": "升至 250 ℃",
+     "read": "温度\n250 ℃\n焊锡\n液态\n锡\n液态\n铅\n固态"
+    },
+    {
+     "name": "升至 100 ℃",
+     "read": "温度\n100 ℃\n焊锡\n固态\n锡\n固态\n铅\n固态"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "推断活动性",
+   "conditions": [
+    {
+     "name": "两组证据",
+     "read": "稀硫酸\nX 放气\n硝酸银\nY 析银\n可推得\nX ＞ Y ＞ Z"
+    },
+    {
+     "name": "只看稀酸",
+     "read": "稀硫酸\nX 放气\n硝酸银\n已遮挡\n可推得\nX ＞ Y"
+    },
+    {
+     "name": "只看银盐",
+     "read": "稀硫酸\n已遮挡\n硝酸银\nY 析银\n可推得\nY ＞ Z"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "高炉里的氧",
+   "conditions": [
+    {
+     "name": "矿石还原",
+     "read": "追踪渣铁分层\n还原剂CO\n氧的去向进入 CO₂\n出铁口位于下层"
+    },
+    {
+     "name": "热风入炉",
+     "read": "追踪\n渣铁分层\n还原剂\nCO\n氧的去向\n进入 CO₂\n出铁口\n位于下层"
+    },
+    {
+     "name": "渣铁分层",
+     "read": "追踪\n渣铁分层\n还原剂\nCO\n氧的去向\n进入 CO₂\n出铁口\n位于下层"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Fe³⁺": "73,17.5",
+     "O²⁻": "332,17.5",
+     "CO": "73,218.5",
+     "Fe": "332,218.5",
+     "CO₂": "203,17.5"
+    }
+   }
+  },
+  {
+   "name": "矿石到生铁",
+   "conditions": [
+    {
+     "name": "按题设计算",
+     "read": "赤铁矿石\n1000 t\n氧化铁\n800 t\n计入的铁\n560 t\n生铁\n583.3 t"
+    },
+    {
+     "name": "矿石品位降低",
+     "read": "赤铁矿石\n1000 t\n氧化铁\n600 t\n计入的铁\n420 t\n生铁\n437.5 t"
+    },
+    {
+     "name": "假设少回收",
+     "read": "赤铁矿石\n1000 t\n氧化铁\n800 t\n计入的铁\n504 t\n生铁\n525 t"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "防锈证据",
+   "conditions": [
+    {
+     "name": "原实验",
+     "read": "水和空气\n有锈斑\n油隔绝\n未见锈斑\n干燥空气\n未见锈斑"
+    },
+    {
+     "name": "去掉隔油层",
+     "read": "水和空气\n有锈斑\n去油层\n有锈斑\n干燥空气\n未见锈斑"
+    },
+    {
+     "name": "干燥剂失效",
+     "read": "水和空气\n有锈斑\n油隔绝\n未见锈斑\n有湿气\n有锈斑"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

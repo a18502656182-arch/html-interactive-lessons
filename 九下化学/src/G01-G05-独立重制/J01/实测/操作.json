@@ -1,0 +1,90 @@
+{
+  "sha": "0c65735960d1bf65d0c332de046643ea17159de476da94bd2115df50acd9b7e1",
+  "models": [
+    {
+      "name": "厨房选材",
+      "target": [
+        469,
+        339,
+        "锅身与把手　点击改变把手材质。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 1,
+        "p": 0.671603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "表面光泽",
+      "target": [
+        469,
+        339,
+        "铁　点按选样，播放打磨。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 1,
+        "p": 0.751603206449892,
+        "run": false,
+        "choice": 0
+      }
+    },
+    {
+      "name": "接通电路",
+      "target": [
+        702,
+        285,
+        "灯泡　点击更换样品。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 1,
+        "p": 0.591603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "热的传递",
+      "target": [
+        364,
+        285,
+        "试棒　更换试棒材料。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 1,
+        "p": 0.611603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "拉丝与压片",
+      "target": [
+        702,
+        285,
+        "夹爪　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 0.6461116810261631,
+        "run": true,
+        "choice": 0
+      }
+    }
+  ],
+  "fallback": 14,
+  "errors": []
+}

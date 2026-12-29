@@ -1,0 +1,171 @@
+{
+ "row": {
+  "j": "J18",
+  "sha": "040ca53600de7e6d36703e1048cd28fdbdaa3b491f550dfd0c7a503c2c5ad171",
+  "scenes": [
+   {
+    "title": "瓶口与湿度",
+    "stats": "开闭\n开启\n外界\n潮湿空气\n白雾\n可见",
+    "memo": "白雾是盐酸小液滴",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     245,
+     245
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "体积与质量",
+    "stats": "浓盐酸\n9.73 g\n浓硫酸\n15.04 g\n相差\n5.31 g",
+    "memo": "净质量已扣除量器质量",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     244,
+     244
+    ],
+    "diffs": 8,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "接触区对照",
+    "stats": "材料\n白纸\n接触\n已接触\n炭化痕迹\n逐渐变褐",
+    "memo": "同样的材料，改变接触液体",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     211,
+     204
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "局部传热",
+    "stats": "接触\n放热\n热区\n扩散\n操作\n教师演示",
+    "memo": "持续搅拌帮助热量分散",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     237,
+     238
+    ],
+    "diffs": 6,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "图 10-9 证据",
+    "stats": "物品\n洁厕剂\n观察\n某产品标签\n含酸\n待判断",
+    "memo": "按标签和教材资料判断",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     246,
+     245
+    ],
+    "diffs": 4,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   },
+   {
+    "title": "分子去向",
+    "stats": "出口 CO₂\n0 / 4\n出口水分\n0 / 2\n消耗 CO₂\n0 / 4",
+    "memo": "先看吸水，再看目标气体",
+    "sideWidth": 0,
+    "clipped": [
+     0,
+     0
+    ],
+    "pics": [
+     226,
+     224
+    ],
+    "diffs": 2,
+    "diagrams": [
+     [
+      600,
+      456
+     ],
+     [
+      600,
+      456
+     ]
+    ],
+    "aligned": true,
+    "restored": true
+   }
+  ]
+ },
+ "errors": []
+}

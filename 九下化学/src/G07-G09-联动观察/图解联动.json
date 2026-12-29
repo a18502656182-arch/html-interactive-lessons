@@ -1,0 +1,987 @@
+{
+ "report": [
+  {
+   "j": "J11",
+   "sha": "1781d51f5f402a5ee9ddc7ecf46f46f4212daa8855b175834b91758ae134e735",
+   "scenes": [
+    {
+     "title": "溶解容量",
+     "stats": "能溶上限\n3.6 g\n实际投入\n4 g\n平衡时已溶\n3.6 g",
+     "memo": "超过上限的盐留在杯底",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      242,
+      240
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "温度与容量",
+     "stats": "可溶上限\n10.15 g\n累计投料\n6 g\n当前固相\n0 g",
+     "memo": "橙线为已投硝酸钾质量",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      235,
+      236
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "相同降温幅度",
+     "stats": "KNO₃ 析出\n46.82 g\nNaCl 析出\n0.71 g\n相差\n46.11 g",
+     "memo": "晶形示意，柱长按同一标尺",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      227,
+      226
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "饱和临界点",
+     "stats": "剩余水\n71.95 g\n可溶上限\n25.9 g\n新析出\n0 g",
+     "memo": "固定投入 21.6 g 食盐",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      230,
+      230
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "分离与回收",
+     "stats": "KNO₃ 析出率\n51.15%\nNaCl 析出率\n0%\n晶体合计\n46.03 g",
+     "memo": "柱长表示各盐的析出比例",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      223,
+      223
+     ],
+     "diffs": 8,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "晶体尺寸对比",
+     "stats": "蒸去水\n10.17 g\n晶种\n5.66 g\n质量倍数\n2.83 倍",
+     "memo": "体积随晶种质量成比例变化",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      229,
+      229
+     ],
+     "sealed": "B　当前　饱和密封　进度 51%\n蒸发水量0 g\n晶种\n2 g\n水\n100 g\n已溶盐\n36 g\n净变化\n0 g\n\n密封组不损失水。比较晶种和溶液中盐的质量。",
+     "diffs": 8,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  },
+  {
+   "j": "J12",
+   "sha": "dfdec409c352faab3290d7cca57ec40cb2861810121d562456e7bf38b7a6f0ea",
+   "scenes": [
+    {
+     "title": "两池分别判断",
+     "stats": "当前温度\n37.5 ℃\n各池余水\n82.66 g\n纯碱曲线\n读图估计",
+     "memo": "每池原有 30 g 溶质",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      233,
+      233
+     ],
+     "diffs": 8,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "同温折算",
+     "stats": "本杯上限\n17 g\n百克水上限\n34 g\n换算系数\n2 倍",
+     "memo": "上限按水的质量同比例变化",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      231,
+      231
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "相邻点估读",
+     "stats": "左端\n85.5 g\n当前位置\n87.95 g\n右端\n110 g",
+     "memo": "当前为两点间的估计值",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      241,
+      241
+     ],
+     "diffs": 10,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "透光条纹",
+     "stats": "溶质\nCa(OH)₂\n两杯温差\n30.6 ℃\n右杯\n有析出",
+     "memo": "升温后观察条纹清晰程度",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      228,
+      230
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "气液界面",
+     "stats": "容器\n开盖\n观察重点\n气泡逸出",
+     "memo": "气泡是已经离开溶液的气体",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      222,
+      223
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "气水交换",
+     "stats": "水温\n较高\n氧溶解度\n较低\n机械扰动\n有",
+     "memo": "搅动促进气水接触与混合",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      218,
+      217
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "取样水层",
+     "stats": "相对深度\n65%\n示例溶氧\n较多\n温度与气压\n相同",
+     "memo": "红色双球示意水中已溶的氧",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      186,
+      186
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  },
+  {
+   "j": "J13",
+   "sha": "0c822522bf40c17dc4318799bd91a199f5bdbe18c302b58dd8d9d82da8807588",
+   "scenes": [
+    {
+     "title": "同条件比色",
+     "stats": "选中\nⅠ·0.1g\n水的质量\n20 g\n全溶后\n0.5%",
+     "memo": "等量水中加入不同质量硫酸铜",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      212,
+      210
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "分母拆解",
+     "stats": "溶质\n8.15 g\n水\n90 g\n杯底剩余\n1.85 g",
+     "memo": "未溶固体不计入溶液",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      233,
+      236
+     ],
+     "diffs": 8,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "配方拆分",
+     "stats": "盐占比\n16%\n水占比\n84%\n检查\n150 g",
+     "memo": "盐和水的质量相加得到总量",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      223,
+      223
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "稀释前后",
+     "stats": "目标总量\n245 g\n当前总量\n149.45 g\n还需加水\n95.55 g",
+     "memo": "两边橙色等高，溶质质量不变",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      235,
+      243
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "反应质量关系",
+     "stats": "锌消耗\n7.76 g\n质量比\n65 ∶ 98 ∶ 2\n原液总量\n100 g",
+     "memo": "按同一反应进度折算",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      228,
+      227
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "原料中的水",
+     "stats": "目标蔗糖\n20 g\n已投蔗糖\n26 g\n当前质量分数\n25.88%",
+     "memo": "白线标出整批的目标糖量",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      226,
+      226
+     ],
+     "diffs": 0,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  },
+  {
+   "j": "J14",
+   "sha": "c00b5770e33d0e236ec484c83ffc5c1b5e04d29c6c822f63fe33e5c8912e4746",
+   "scenes": [
+    {
+     "title": "天平平衡",
+     "stats": "左盘净重\n2.24 g\n右盘砝码\n3 g\n调平用盐\n补加 0.76 g",
+     "memo": "指针偏向较重的一侧",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      226,
+      225
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "眼位与刻度",
+     "stats": "目标\n47 mL\n实际量\n44.3 mL\n与目标相差\n2.7 mL",
+     "memo": "局部示意，读凹液面最低处",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      223,
+      224
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "转移路径",
+     "stats": "已转入盐\n3 g\n已加入水\n46.04 g\n目标总量\n50 g",
+     "memo": "记录真正进入烧杯的质量",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      203,
+      193
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "体积换算",
+     "stats": "取原液\n24.04 mL\n原液质量\n25 g\n原液带入盐\n1.5 g",
+     "memo": "1 mL 原液的质量为 1.04 g",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      224,
+      224
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "核对瓶签",
+     "stats": "左瓶实际\n6%\n右瓶实际\n3%\n检查\n未贴好",
+     "memo": "由投入的盐和总量核算",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      249,
+      249
+     ],
+     "diffs": 0,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "双条件检验",
+     "stats": "盐的质量\n2.7 g\n水的质量\n47 g\n相差总质量\n0.3 g",
+     "memo": "两项同时符合才算配制成功",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      223,
+      223
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  },
+  {
+   "j": "J15",
+   "sha": "6b673139551143eab50f9c7d03e101211d55f9ed2395445e3b7efaafc9acebb8",
+   "scenes": [
+    {
+     "title": "固体成分",
+     "stats": "泥沙\n0.26 g\n未溶盐\n0.77 g\n已溶盐\n1.55 g",
+     "memo": "沉在杯底的可能不只有泥沙",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      209,
+      206
+     ],
+     "diffs": 8,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "筛分与透过",
+     "stats": "大颗粒\n被截留\n溶解的盐\n随水通过\n滤液\n澄清",
+     "memo": "紫色和绿色小球为溶解的离子",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      198,
+      198
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "热源与残液",
+     "stats": "热源\n加热中\n搅拌\n搅拌中\n示意余水\n较少",
+     "memo": "用晶体出现程度判断停火时机",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      199,
+      194
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "产率分母",
+     "stats": "最初粗盐\n5 g\n剩余粗盐\n1 g\n实际用量\n4 g",
+     "memo": "用初始质量减去余样",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      224,
+      225
+     ],
+     "diffs": 4,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "滤纸装配",
+     "stats": "动作\n撑开\n厚度\n一层对三层\n检查\n尚未装好",
+     "memo": "观察纸边、斗口和贴合处",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      216,
+      221
+     ],
+     "diffs": 0,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  },
+  {
+   "j": "J16",
+   "sha": "ec993e6113b3a64aef8690b6ebdd7aa9cf0995c0167388d76ee46812db84c8ae",
+   "scenes": [
+    {
+     "title": "近海资源分布",
+     "stats": "站点\n海水取样\n资源\n水与溶解物",
+     "memo": "三类资源的利用方式不同",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      204,
+      204
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "浓缩与回溶",
+     "stats": "原有食盐\n3 g\n析出\n0 g\n仍在母液\n3 g",
+     "memo": "余水超过 12 g，尚未析盐",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      226,
+      226
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "工序分流",
+     "stats": "泥沙\n泥沙\n净化\n待处理\n产物\n加工中",
+     "memo": "看清杂质在哪一步离开",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      231,
+      228
+     ],
+     "diffs": 0,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "蒸发与冷凝",
+     "stats": "已蒸出水\n18.56 g\n已收集水\n10.02 g\n蒸出未收集\n8.54 g",
+     "memo": "盐留在蒸发容器内",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      225,
+      224
+     ],
+     "diffs": 2,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    },
+    {
+     "title": "斜面导流",
+     "stats": "已蒸出水\n17.75 g\n已收集水\n7.48 g\n蒸出未收集\n10.26 g",
+     "memo": "坡度 14° · 示意水珠去向",
+     "sideWidth": 0,
+     "clipped": [
+      0,
+      0
+     ],
+     "pics": [
+      198,
+      210
+     ],
+     "diffs": 6,
+     "diagrams": [
+      [
+       600,
+       456
+      ],
+      [
+       600,
+       456
+      ]
+     ],
+     "aligned": true,
+     "restored": true
+    }
+   ]
+  }
+ ],
+ "errors": []
+}

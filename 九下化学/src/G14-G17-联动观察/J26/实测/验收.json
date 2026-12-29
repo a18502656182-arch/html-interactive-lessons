@@ -1,0 +1,295 @@
+{
+ "sha": "ad9af344d3622f0a104d85f1f905139e93fa851d0e0eb0e0714d6a38e98d8dbf",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "两板八孔",
+   "conditions": [
+    {
+     "name": "两板同滴",
+     "read": "石蕊 · 上排\n红色\n石蕊 · 下排\n蓝色\n酚酞 · 上排\n无色\n酚酞 · 下排\n红色"
+    },
+    {
+     "name": "只滴石蕊",
+     "read": "石蕊 · 上排\n红色\n石蕊 · 下排\n蓝色\n酚酞 · 上排\n未完成\n酚酞 · 下排\n未完成"
+    },
+    {
+     "name": "只滴酚酞",
+     "read": "石蕊 · 上排\n未完成\n石蕊 · 下排\n未完成\n酚酞 · 上排\n无色\n酚酞 · 下排\n红色"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "样品记录台",
+   "conditions": [
+    {
+     "name": "白醋",
+     "read": "石蕊\n红\n酚酞\n无色\n判断\n酸性\n游标\n第 7 格"
+    },
+    {
+     "name": "食盐水",
+     "read": "石蕊\n紫\n酚酞\n无色\n判断\n中性\n游标\n相符 · pH 7"
+    },
+    {
+     "name": "肥皂水",
+     "read": "石蕊\n蓝\n酚酞\n红\n判断\n碱性\n游标\n第 7 格"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "两枚铁钉",
+   "conditions": [
+    {
+     "name": "一取一留",
+     "read": "介质\n稀盐酸\n锈层\n已除去\n甲钉\n已洗净\n乙钉\n铁芯受损"
+    },
+    {
+     "name": "都及时取",
+     "read": "介质\n稀盐酸\n锈层\n已除去\n甲钉\n已洗净\n乙钉\n已洗净"
+    },
+    {
+     "name": "水作对照",
+     "read": "介质\n水\n锈层\n可见\n甲钉\n已洗净\n乙钉\n已洗净"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "蓝色沉淀",
+   "conditions": [
+    {
+     "name": "先碱后酸",
+     "read": "第一步加 NaOH\n第二步加稀盐酸\n蓝色沉淀已溶解\n液相蓝色"
+    },
+    {
+     "name": "再加水",
+     "read": "第一步加 NaOH\n第二步加水\n蓝色沉淀出现\n液相蓝色"
+    },
+    {
+     "name": "只加酸",
+     "read": "第一步不加碱\n第二步加稀盐酸\n蓝色沉淀无\n液相蓝色"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "Cu²⁺": "73,17.5",
+     "OH⁻": "332,17.5",
+     "H⁺": "73,218.5",
+     "H₂O": "332,218.5"
+    }
+   }
+  },
+  {
+   "name": "褪色与蒸发",
+   "conditions": [
+    {
+     "name": "中和后蒸发",
+     "read": "试管\n无色\n取样\n1 mL\n加热\n停止\n皿中\n白色固体"
+    },
+    {
+     "name": "蒸馏水对照",
+     "read": "试管\n无色\n取样\n1 mL\n加热\n停止\n皿中\n无可见固体"
+    },
+    {
+     "name": "不加热",
+     "read": "试管\n无色\n取样\n1 mL\n加热\n不加热\n皿中\n液体"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "加水还是加酸",
+   "conditions": [
+    {
+     "name": "水和足量酸",
+     "read": "甲管\n红色 · 有固体\n乙管\n未显红 · 无固体\n乙管追加\n足量酸"
+    },
+    {
+     "name": "两管加水",
+     "read": "甲管\n红色 · 有固体\n乙管\n红色 · 有固体\n乙管追加\n水"
+    },
+    {
+     "name": "水和少量酸",
+     "read": "甲管\n红色 · 有固体\n乙管\n红色 · 有固体\n乙管追加\n不足量酸"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

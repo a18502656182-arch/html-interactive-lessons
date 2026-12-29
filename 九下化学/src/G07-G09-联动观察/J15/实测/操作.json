@@ -1,0 +1,90 @@
+{
+  "sha": "6b673139551143eab50f9c7d03e101211d55f9ed2395445e3b7efaafc9acebb8",
+  "models": [
+    {
+      "name": "粗盐投料",
+      "target": [
+        469,
+        339,
+        "未溶物　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 0,
+        "v": 0,
+        "p": 0.6768574437380276,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "滤纸的选择",
+      "target": [
+        548,
+        283,
+        "滤纸　切换破损滤纸与重滤。"
+      ],
+      "change": true,
+      "action": {
+        "k": 1,
+        "v": 1,
+        "p": 0.771603206449892,
+        "run": false,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "蒸发时机",
+      "target": [
+        469,
+        339,
+        "蒸发皿　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 2,
+        "v": 0,
+        "p": 0.8028574437380276,
+        "run": true,
+        "choice": 0
+      },
+      "particle": 1
+    },
+    {
+      "name": "精盐产率",
+      "target": [
+        476,
+        283,
+        "左物　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 3,
+        "v": 0,
+        "p": 0.015254237288135592,
+        "run": true,
+        "choice": 0
+      }
+    },
+    {
+      "name": "折纸入斗",
+      "target": [
+        469,
+        339,
+        "折纸　点按播放或暂停，拖动回看过程。"
+      ],
+      "change": true,
+      "action": {
+        "k": 4,
+        "v": 0,
+        "p": 0.885603206449892,
+        "run": false,
+        "choice": 0
+      }
+    }
+  ],
+  "fallback": 15,
+  "errors": []
+}

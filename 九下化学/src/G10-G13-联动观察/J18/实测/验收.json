@@ -1,0 +1,298 @@
+{
+ "sha": "040ca53600de7e6d36703e1048cd28fdbdaa3b491f550dfd0c7a503c2c5ad171",
+ "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": [
+  {
+   "name": "瓶口白雾",
+   "conditions": [
+    {
+     "name": "潮湿空气",
+     "read": "两瓶外观无色液体\n浓盐酸瓶口无明显雾\n浓硫酸瓶口无明显雾\n瓶塞密闭"
+    },
+    {
+     "name": "干燥空气",
+     "read": "两瓶外观无色液体\n浓盐酸瓶口无明显雾\n浓硫酸瓶口无明显雾\n瓶塞密闭"
+    },
+    {
+     "name": "保持密闭",
+     "read": "两瓶外观无色液体\n浓盐酸瓶口无明显雾\n浓硫酸瓶口无明显雾\n瓶塞密闭"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "HCl": "73,17.5",
+     "H₂O": "332,17.5",
+     "Cl⁻": "73,218.5",
+     "H⁺": "332,218.5"
+    }
+   }
+  },
+  {
+   "name": "等体积称量",
+   "conditions": [
+    {
+     "name": "10 mL",
+     "read": "同体积\n10 mL\n浓盐酸\n11.9 g\n浓硫酸\n18.4 g\n质量差\n6.5 g"
+    },
+    {
+     "name": "25 mL",
+     "read": "同体积\n25 mL\n浓盐酸\n29.75 g\n浓硫酸\n46 g\n质量差\n16.25 g"
+    },
+    {
+     "name": "50 mL",
+     "read": "同体积\n50 mL\n浓盐酸\n59.5 g\n浓硫酸\n92 g\n质量差\n32.5 g"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "纤维变黑",
+   "conditions": [
+    {
+     "name": "白纸",
+     "read": "材料\n白纸\n水\n润湿\n浓硫酸\n变黑炭化\n范围\n接触部位"
+    },
+    {
+     "name": "小木片",
+     "read": "材料\n小木片\n水\n润湿\n浓硫酸\n变黑炭化\n范围\n接触部位"
+    },
+    {
+     "name": "棉布",
+     "read": "材料\n棉布\n水\n润湿\n浓硫酸\n变黑炭化\n范围\n接触部位"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "稀释与散热",
+   "conditions": [
+    {
+     "name": "沿壁搅拌",
+     "read": "初始液体\n水\n搅拌\n持续搅拌\n相对温度\n整体升高\n判定\n规范演示"
+    },
+    {
+     "name": "缺少搅拌⚠",
+     "read": "初始液体\n水\n搅拌\n无\n相对温度\n局部偏高\n判定\n危险，禁止"
+    },
+    {
+     "name": "反向风险⚠",
+     "read": "初始液体\n浓硫酸\n搅拌\n无\n相对温度\n表面骤升\n判定\n危险，禁止"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "身边的酸",
+   "conditions": [
+    {
+     "name": "洁厕剂",
+     "read": "观察对象\n洁厕剂\n查看\n某产品标签\n含有的酸\n盐酸\n证据来源\n图 10-9"
+    },
+    {
+     "name": "柠檬",
+     "read": "观察对象\n柠檬\n查看\n果肉和果汁\n含有的酸\n柠檬酸\n证据来源\n图 10-9"
+    },
+    {
+     "name": "铅蓄电池",
+     "read": "观察对象\n铅蓄电池\n查看\n电解液\n含有的酸\n硫酸\n证据来源\n图 10-9"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": false,
+   "playback": {
+    "frames": 20,
+    "draws": 0,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {}
+   }
+  },
+  {
+   "name": "气体干燥剂",
+   "conditions": [
+    {
+     "name": "浓硫酸",
+     "read": "出口 CO₂4 / 4\n出口水蒸气0 / 2\nCO₂ 损失0 / 4\n吸收水分2 / 2"
+    },
+    {
+     "name": "固体 NaOH",
+     "read": "出口 CO₂0 / 4\n出口水蒸气0 / 2\nCO₂ 损失4 / 4\n吸收水分2 / 2"
+    },
+    {
+     "name": "空管对照",
+     "read": "出口 CO₂4 / 4\n出口水蒸气2 / 2\nCO₂ 损失0 / 4\n吸收水分0 / 2"
+    }
+   ],
+   "errors": [],
+   "screens": [
+    {
+     "width": 1280,
+     "height": 720,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 820,
+     "height": 1180,
+     "bad": [],
+     "side": 0
+    },
+    {
+     "width": 390,
+     "height": 844,
+     "bad": [],
+     "side": 0
+    }
+   ],
+   "micro": true,
+   "playback": {
+    "frames": 20,
+    "draws": 22,
+    "drift": [],
+    "empty": 0,
+    "syncErrors": 0,
+    "positions": {
+     "CO₂": "73,17.5",
+     "H₂O": "332,17.5"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "mode": "限帧播放与关键区间复测"
+}

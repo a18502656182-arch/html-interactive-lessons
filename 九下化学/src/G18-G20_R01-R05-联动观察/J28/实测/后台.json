@@ -1,0 +1,41 @@
+{
+ "row": {
+  "j": "J28",
+  "sha": "c4ad9e12d585f054b976115e04ff195916553444e4d124fe3a7833ae8f8eb3e6",
+  "engine": "c4ad9e12d585f054b976115e04ff195916553444e4d124fe3a7833ae8f8eb3e6",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "boards": [
+   258,
+   102,
+   162,
+   105,
+   208,
+   173
+  ],
+  "hidden": {
+   "draws": 5227,
+   "frames": 21,
+   "peak": 2,
+   "pending": 0,
+   "p": 0.05142857142857143,
+   "run": true
+  },
+  "resumed": {
+   "draws": 7119,
+   "frames": 25,
+   "peak": 2,
+   "pending": 1,
+   "p": 0.0985714285712689,
+   "run": true
+  },
+  "paused": {
+   "draws": 7592,
+   "frames": 28,
+   "peak": 2,
+   "pending": 0,
+   "p": 0.0985714285712689,
+   "run": false
+  }
+ },
+ "errors": []
+}

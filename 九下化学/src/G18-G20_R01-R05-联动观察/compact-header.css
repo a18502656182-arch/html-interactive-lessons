@@ -1,0 +1,11 @@
+
+/* Keep both the label and the order slip clear on a short landscape display. */
+@media(max-height:530px) and (orientation:landscape) {
+  header .brand { display:flex; flex-flow:row nowrap; align-items:center; gap:1em }
+  header .brand h1 { margin:0; font-size:14px; line-height:1.2; white-space:nowrap; letter-spacing:.035em }
+}
+@media(max-height:530px) and (orientation:landscape) and (max-width:650px) {
+  header .brand { gap:.62em }
+  header .brand h1 { font-size:12px }
+  header .brand div { font-size:9px }
+}
