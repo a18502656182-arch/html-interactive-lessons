@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>波的干涉 · 实验课堂</title><style>{{css}}</style></head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><div class="brand"><svg viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke-width="2.2"><g stroke="#2368d6"><path d="M7 26a6 6 0 0 1 12 0M2 26a11 11 0 0 1 22 0"/></g><g stroke="#e2761b"><path d="M21 26a6 6 0 0 1 12 0M16 26a11 11 0 0 1 22 0"/></g></g></svg><h1>波的干涉</h1></div><nav id="nav" aria-label="场景"></nav><div class="act"><button class="b ic" id="bSnd" aria-pressed="false"></button><button class="b ic" id="bSplit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/></svg><span>对照</span></button><button class="b ic" id="bTri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M9 5v14M15 5v14"/></svg><span>三态</span></button><button class="b ic" id="bPen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19z"/></svg><span>书写</span></button><button class="b ic" id="bDark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/></svg><span>暗室</span></button><button class="b ic only" id="bFull" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="b" id="bMore">更多</button></div></header>
+<main>
+<div id="views" data-n="1"></div><canvas id="inkS" aria-hidden="true"></canvas>
+<div id="time"></div>
+<div id="dock"><div id="param"></div><div id="plot"><div class="ph"><b class="gname"></b><div class="legend"></div><div class="gb"><button class="b" id="gSweep">扫频</button><button class="b" id="gBase">设为基准</button><button class="b" id="gRec">记录</button></div></div><div class="pb"><canvas id="graph" aria-label="曲线图，可拖动"></canvas><button id="dialBox" class="nb" aria-label="放大振幅表"><canvas id="dial"></canvas><span id="dialT"></span><output id="dialV"></output></button></div></div></div>
+<button id="dockT" aria-expanded="true" aria-label="收起或展开参数区"></button>
+<aside id="side"><div id="tabs" role="tablist"><button data-k="board" role="tab" class="on">板书</button><button data-k="task" role="tab">任务</button><button data-k="rec" role="tab">记录</button><button data-k="cmp" role="tab" class="mt_">对照</button></div>
+<section class="tab" id="boardTab" data-k="board"><div class="bd"><div class="slate"><div id="chalk"></div><canvas id="inkB" aria-hidden="true"></canvas></div><div class="tray"><button class="b" id="bk">上一步</button><button class="b pri" id="bn">下一步</button><span id="bstep"></span><div id="bdots"></div><div class="tr2"><button class="b" id="ba">全部展开</button><button class="b" id="bc">清板</button><button class="b" id="br">重新讲</button><button class="b" id="bf" aria-pressed="false">自由探究</button></div></div></div><div id="ttip" hidden></div></section>
+<section class="tab" data-k="task" hidden><div id="task"></div></section><section class="tab" data-k="rec" hidden><div id="recs"></div></section><section class="tab" id="cmpTab" data-k="cmp" hidden><div id="cmp"></div></section></aside>
+</main>
+<div id="volBox" hidden><label for="vol">音量</label><input id="vol" type="range" min="0" max="1" step=".02" value=".5" oninput="AUDIO.vol=+this.value"><small id="vnote"></small></div>
+<div id="inkbar"></div>
+<div id="cover"><div class="cbox"><p class="ck">高中物理 选择性必修第一册　3.4</p><h2>波的干涉</h2><p class="cq">雨滴落进池塘，激起层层涟漪。<br>圈与圈相遇的地方，发生了什么？</p><div class="cb"><button class="b pri" id="cgo">开始上课</button><button class="b" id="cself">学生自学</button><button class="b" id="cfree">自由探究</button></div><p class="ct">点一点水面，或拖动手指划过去</p></div></div>
+<div id="mov"><canvas id="movc"></canvas><div class="mc"><i id="mbar"></i><span id="mstat"></span><button class="b" id="mp">暂停</button><button class="b" id="mh">停在这里，自己操作</button><button class="b" id="mq">退出</button></div></div>
+<dialog id="modal"><div class="mw"><div class="mhd"><h2 class="mt"></h2><button class="b mx">关闭</button></div><div class="mb"></div></div></dialog>
+<div id="toast" role="status"></div><div id="print"></div>
+<script id="cfg" type="application/json">null</script>
+<script>const CFG0=JSON.parse(document.getElementById("cfg").textContent);let SOURCE="";addEventListener("DOMContentLoaded",()=>{SOURCE="<!doctype html>"+document.documentElement.outerHTML},{once:true});</script>
+{{libs}}
+</body></html>
