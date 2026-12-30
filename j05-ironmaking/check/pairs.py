@@ -25,4 +25,6 @@ for name in ['bare','bright','close','w390','w1366','w1920']:
  items=[pic(src/f'{k}-{name}.jpg',420 if name=='w390' else 640) for k in range(1,6)]
  join(items,'check/'+name+'.jpg',5 if name=='w390' else 2)
 join([pic(next(Path('..').glob('波的干涉*/效果图/02*.jpg')),940),pic(src/'4-0.jpg',940)],'check/difference.jpg',2)
+join([pic(src/f'{site}-{stage}.jpg',940) for stage in ['start','middle','end','cold'] for site in ['tube','lime']],'check/sync.jpg',2)
+join([pic(p,288) for p in sorted(src.glob('phone-?-?.jpg'))],'check/portrait.jpg',7)
 join([pic(src/f'{k}-0.jpg',300) for k in range(1,6)],'check/thumbs.jpg',5)
