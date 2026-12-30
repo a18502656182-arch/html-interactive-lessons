@@ -21,7 +21,7 @@
   git switch --no-track -c codex/<课题英文简称> origin/claude/wave-interference-lesson
   git ls-tree --name-only HEAD codex-handoff/
 最后一条应列出 GUIDE.md、PROMPTS.md 和 reference。git 里有而磁盘上没有时，运行 git sparse-checkout disable 和 git restore codex-handoff 再看。
-如果分支已经存在，就切换到它，再运行 git merge --ff-only origin/claude/wave-interference-lesson。
+如果分支名已经存在，就在名字后加 -2 新建一个，不要删除或重置原来的分支。
 参考资料在其他分支时，检出到仓库外的独立文件夹阅读，不要合并进来，也不要提交：
   git fetch origin "+refs/heads/<资料分支>:refs/remotes/origin/<资料分支>"
   git worktree add --detach ../lesson-materials origin/<资料分支>
