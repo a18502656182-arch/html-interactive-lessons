@@ -1,0 +1,834 @@
+{
+  "checks": [
+    "tube start",
+    "tube middle",
+    "tube end",
+    "tube cold",
+    "先还原后浑浊 tube",
+    "lime start",
+    "lime middle",
+    "lime end",
+    "lime cold",
+    "先还原后浑浊 lime",
+    "正放加速，主次交换不中断",
+    "倒放并暂停",
+    "追踪继承氧转移位置并显示配平",
+    "返回恢复原有实验、倒放、速度和大小",
+    "常温进入独立原子幕从反应前开始",
+    "高炉微观窗 0",
+    "高炉微观窗 1",
+    "高炉微观窗 2",
+    "高炉微观窗 3",
+    "高炉微观窗 4",
+    "高温生成两份 CO",
+    "竖屏触摸放大、追踪、返回",
+    "逐步检查解说与模型边界、微观窗和控件"
+  ],
+  "samples": [
+    {
+      "v": 1,
+      "p": 0.1,
+      "heat": true,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "氧仍在氧化铁中"
+    },
+    {
+      "v": 1,
+      "p": 0.5,
+      "heat": true,
+      "fire": true,
+      "powder": 0.6077338513846505,
+      "cloud": 0.4208849989822919,
+      "site": "tube",
+      "micro": 0.6077338513846505,
+      "caption": "金环标出转移的氧"
+    },
+    {
+      "v": 1,
+      "p": 1,
+      "heat": true,
+      "fire": false,
+      "powder": 1,
+      "cloud": 1,
+      "site": "tube",
+      "micro": 1,
+      "caption": "氧进入了 CO₂"
+    },
+    {
+      "v": 1,
+      "p": 0.5,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 0,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 0.24,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 0.61,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 0.83,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 1,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0,
+      "caption": "常温 · 氧未转移"
+    },
+    {
+      "v": 1,
+      "p": 0.29,
+      "heat": true,
+      "fire": true,
+      "powder": 0.047723960047556,
+      "cloud": 0,
+      "site": "tube",
+      "micro": 0.047723960047556,
+      "caption": "金环标出转移的氧"
+    },
+    {
+      "v": 2,
+      "p": 0.1,
+      "heat": true,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "澄清 · 未检出 CO₂"
+    },
+    {
+      "v": 2,
+      "p": 0.5,
+      "heat": true,
+      "fire": true,
+      "powder": 0.6077338513846505,
+      "cloud": 0.4208849989822919,
+      "site": "lime",
+      "micro": 0.4208849989822919,
+      "caption": "生成白色沉淀"
+    },
+    {
+      "v": 2,
+      "p": 1,
+      "heat": true,
+      "fire": false,
+      "powder": 1,
+      "cloud": 1,
+      "site": "lime",
+      "micro": 1,
+      "caption": "碳酸钙使水浑浊"
+    },
+    {
+      "v": 2,
+      "p": 0.5,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "CO 通过 · 仍澄清"
+    },
+    {
+      "v": 2,
+      "p": 0,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "澄清 · 未检出 CO₂"
+    },
+    {
+      "v": 2,
+      "p": 0.24,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "CO 通过 · 仍澄清"
+    },
+    {
+      "v": 2,
+      "p": 0.61,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "CO 通过 · 仍澄清"
+    },
+    {
+      "v": 2,
+      "p": 0.83,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "CO 通过 · 仍澄清"
+    },
+    {
+      "v": 2,
+      "p": 1,
+      "heat": false,
+      "fire": false,
+      "powder": 0,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "澄清 · 未检出 CO₂"
+    },
+    {
+      "v": 2,
+      "p": 0.29,
+      "heat": true,
+      "fire": true,
+      "powder": 0.047723960047556,
+      "cloud": 0,
+      "site": "lime",
+      "micro": 0,
+      "caption": "CO 通过 · 仍澄清"
+    },
+    {
+      "v": 2,
+      "p": 0.6000000000000001,
+      "heat": true,
+      "fire": true,
+      "powder": 0.8781184416116959,
+      "cloud": 0.7614019947079181,
+      "site": "lime",
+      "micro": 0.7614019947079181,
+      "caption": "生成白色沉淀"
+    },
+    {
+      "v": 2,
+      "p": 0.51,
+      "heat": true,
+      "fire": true,
+      "powder": 0.6383132233343161,
+      "cloud": 0.45593323834724203,
+      "site": "lime",
+      "micro": 0.45593323834724203,
+      "caption": "生成白色沉淀"
+    },
+    {
+      "v": 1,
+      "p": 0.49,
+      "heat": true,
+      "fire": true,
+      "powder": 0.5767730227730642,
+      "cloud": 0.3861884795440667,
+      "site": "tube",
+      "micro": 0.5767730227730642,
+      "caption": "金环标出转移的氧"
+    }
+  ],
+  "layout": [
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 0,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 1,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 2,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 3,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 4,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 0,
+      "i": 5,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 1,
+      "i": 0,
+      "gap": 6.46875,
+      "lens": {
+        "gap": 6.46875,
+        "particles": 239.921875
+      },
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 1,
+      "i": 1,
+      "gap": 6.46875,
+      "lens": {
+        "gap": 6.46875,
+        "particles": 239.921875
+      },
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 1,
+      "i": 2,
+      "gap": 6.46875,
+      "lens": {
+        "gap": 6.46875,
+        "particles": 239.921875
+      },
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 1,
+      "i": 3,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 2,
+      "i": 0,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 2,
+      "i": 1,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 2,
+      "i": 2,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 3,
+      "i": 0,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 3,
+      "i": 1,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 3,
+      "i": 2,
+      "gap": 6.46875,
+      "lens": {
+        "gap": 6.46875,
+        "particles": 245.28125
+      },
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 3,
+      "i": 3,
+      "gap": 6.46875,
+      "lens": {
+        "gap": 6.46875,
+        "particles": 245.28125
+      },
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 3,
+      "i": 4,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 4,
+      "i": 0,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 4,
+      "i": 1,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 1366,
+      "id": 4,
+      "i": 2,
+      "gap": 9.109375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 0,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 1,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 2,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 3,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 4,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 0,
+      "i": 5,
+      "gap": 7.09375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 1,
+      "i": 0,
+      "gap": 7.9375,
+      "lens": {
+        "gap": 7,
+        "particles": 131.015625
+      },
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 1,
+      "i": 1,
+      "gap": 7.9375,
+      "lens": {
+        "gap": 7,
+        "particles": 131.015625
+      },
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 1,
+      "i": 2,
+      "gap": 7.9375,
+      "lens": {
+        "gap": 7,
+        "particles": 131.015625
+      },
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 1,
+      "i": 3,
+      "gap": 7.234375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 2,
+      "i": 0,
+      "gap": 6.515625,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 2,
+      "i": 1,
+      "gap": 6.515625,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 2,
+      "i": 2,
+      "gap": 6.515625,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 3,
+      "i": 0,
+      "gap": 7.21875,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 3,
+      "i": 1,
+      "gap": 6.53125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 3,
+      "i": 2,
+      "gap": 7.40625,
+      "lens": {
+        "gap": 7,
+        "particles": 158.609375
+      },
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 3,
+      "i": 3,
+      "gap": 7.40625,
+      "lens": {
+        "gap": 7,
+        "particles": 158.609375
+      },
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 3,
+      "i": 4,
+      "gap": 7.234375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 4,
+      "i": 0,
+      "gap": 6.484375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 4,
+      "i": 1,
+      "gap": 6.484375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 390,
+      "id": 4,
+      "i": 2,
+      "gap": 6.484375,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 0,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 1,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 2,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 3,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 4,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 0,
+      "i": 5,
+      "gap": 7.578125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 1,
+      "i": 0,
+      "gap": 6.765625,
+      "lens": {
+        "gap": 7,
+        "particles": 98.90625
+      },
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 1,
+      "i": 1,
+      "gap": 6.765625,
+      "lens": {
+        "gap": 7,
+        "particles": 98.90625
+      },
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 1,
+      "i": 2,
+      "gap": 6.765625,
+      "lens": {
+        "gap": 7,
+        "particles": 98.90625
+      },
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 1,
+      "i": 3,
+      "gap": 7.71875,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 2,
+      "i": 0,
+      "gap": 7,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 2,
+      "i": 1,
+      "gap": 7,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 2,
+      "i": 2,
+      "gap": 7,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 3,
+      "i": 0,
+      "gap": 7.703125,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 3,
+      "i": 1,
+      "gap": 7.015625,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 3,
+      "i": 2,
+      "gap": 7.171875,
+      "lens": {
+        "gap": 7,
+        "particles": 121.6875
+      },
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 3,
+      "i": 3,
+      "gap": 7.171875,
+      "lens": {
+        "gap": 7,
+        "particles": 121.6875
+      },
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 3,
+      "i": 4,
+      "gap": 7.71875,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 4,
+      "i": 0,
+      "gap": 6.96875,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 4,
+      "i": 1,
+      "gap": 6.96875,
+      "lens": null,
+      "over": []
+    },
+    {
+      "width": 360,
+      "id": 4,
+      "i": 2,
+      "gap": 6.96875,
+      "lens": null,
+      "over": []
+    }
+  ],
+  "errors": []
+}
