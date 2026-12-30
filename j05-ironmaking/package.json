@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"node build.cjs","check":"node check/run.cjs"},"dependencies":{"three":"0.171.0"},"devDependencies":{"esbuild":"0.25.5","playwright":"^1.57.0"}}
