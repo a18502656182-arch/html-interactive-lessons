@@ -19,7 +19,7 @@ vec3 col=mix(vec3(.22,.38,.54),ref,.57);float A=.095+.82*edge+.12*(1.-d);
 col=mix(col,vec3(.025,.066,.106),clamp(dk*.98+.64*edge,0.,1.));A+=.51*dk;
 if(kind>.5){
  float y=U.y; float swirl=.10*sin(8.*y+tm*2.3+U.x*14.)+.12*sin(7.*U.x+sin(U.z*6.+4.4*y+tm)*2.+2.*tm)+.06*cos(17.*y+4.*U.z+tm);
- float dense=smoothstep(.01,1.,cloud*1.24+.14*(.87-y)+swirl*sin(cloud*3.14));
+ float dense=smoothstep(.01,1.,cloud*1.24+.14*(.87-y)*cloud+swirl*sin(cloud*3.14));
  float plume=.13*exp(-6.*abs(U.x+.26+.14*cos(y*6.-3.*tm)+.042*sin(y*13.+tm*2.7)))*sin(3.12*cloud);dense=clamp(dense+plume,0.,1.);
  col=mix(vec3(.22,.49,.67),vec3(.969,.979,.976)*(.84+.16*d+.038*sin(4.*U.x+2.)+.052*cos(U.x*4.+1.4*U.z)),dense);
  col=mix(col,vec3(.06,.16,.23),.34*edge);
@@ -279,11 +279,11 @@ export function create({root,hit,tex}){
  tor(arm,0,2.514,0,.17,.026,chrome)
  hit(bag,'尾气收集袋','未反应的 CO 不能用石灰水除去，密闭收集后须交专业人员处理。',3)
  let matrix=new T.Matrix4(),prev=-1
- function updateLab({p,t,flow,heat:on}){
-  let heat=+on*step(p,.2,.215)*(1-step(p,.741,.75))
+ function updateLab({p,t,flow,heat:on,rx}){
+  const {heat,red,cloud}=rx
   flame.visible=heat>.01;flame.scale.y=.01+heat;flameMat.uniforms.t.value=t;hot.material.opacity=.57+.038*cos(t*16);light.intensity=heat*(1.29+.21*sin(t*12))
-  heatUniform.value=+on*step(p,.227,.704)
-  let cloud=+on*step(p,.31,.735);liquid.uniforms.cloud.value=cloud;liquid.uniforms.tm.value=t
+  heatUniform.value=red
+  liquid.uniforms.cloud.value=cloud;liquid.uniforms.tm.value=t
   let active=p>.003&&p<.976
   bubbles.visible=active
   bubbles.material.uniforms.ca.value=1-.47*cloud
@@ -327,7 +327,7 @@ export function create({root,hit,tex}){
 
  const views=[
   {name:'装置全景',target:[-.015,2.69,0],height:8.37,yaw:-.105,pitch:.221,pins:[['通入 CO',-4.53,3.54,0,1],['硬质玻璃管',-1.51,4.04,0,1],['石灰水',1.99,1.46,.81,2],['尾气收集',4.11,3.05,0,3]]},
-  {name:'反应管',target:[-1.53,3.205,0],height:2.65,yaw:-.211,pitch:.196,pins:[['氧化铁粉末',-1.765,3.363,.105,1],['酒精喷灯',-1.532,2.235,0,1]]},
+  {name:'反应管',target:[-1.53,3.205,0],height:2.65,yaw:-.211,pitch:.196,pins:[['酒精喷灯',-1.532,2.235,0,1]]},
   {name:'石灰水检验',target:[1.897,1.73,0],height:4.421,yaw:.198,pitch:.139,pins:[['长管进气',1.633,.538,.058,2],['短管出气',2.15,2.236,.041,3]]},
   {name:'尾气收集',target:[3.281,1.959,0],height:4.52,yaw:.284,pitch:.201,pins:[['剩余气体',2.806,3.656,0,3],['密闭收集袋',4.128,2.185,.218,3]]},
  ]

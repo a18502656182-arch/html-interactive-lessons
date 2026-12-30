@@ -37,7 +37,7 @@ export function historyUI({read,load,hold,describe}){
   }
   if(!frames.length){
    const {id,lessons}=it.snapshot,prior=items[at].snapshot.lessons[id],v=lessons[id]
-   if((prior.play||prior.spin)&&items[at].snapshot.id===id&&v.v===prior.v&&v.t>=prior.t&&v.p>=prior.p&&Math.abs(v.t-prior.t)+Math.abs(v.p-prior.p)+Math.abs(v.yaw-prior.yaw)>.012){
+   if((prior.play||prior.spin)&&items[at].snapshot.id===id&&v.v===prior.v&&(prior.reverse?v.p<=prior.p:v.t>=prior.t&&v.p>=prior.p)&&Math.abs(v.t-prior.t)+Math.abs(v.p-prior.p)+Math.abs(v.yaw-prior.yaw)>.012){
     for(let j=0;j<21;j++){
      const mix=k=>prior[k]+(v[k]-prior[k])*j/21
      it.frames.push([mix('yaw'),v.pitch,mix('p'),v.cut,v.weight,v.grade,v.purity,mix('t'),v.dx,v.dy])

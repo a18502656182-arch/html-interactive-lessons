@@ -1,3 +1,9 @@
+// Dimensionless demonstration timeline, no measured kinetic data.
+export function reaction({p,heat}){
+ const step=(a,b)=>{let u=Math.max(0,Math.min(1,(p-a)/(b-a)));return u*u*(3-2*u)}
+ return heat?{heat:step(.2,.215)*(1-step(.741,.75)),red:step(.227,.704),cloud:step(.31,.735)}:{heat:0,red:0,cloud:0}
+}
+export const trackingPosition=r=>.17+.67*r.red
 export function mass({weight,grade,purity}){
  const oxide=weight*grade/100,iron=oxide*112/160,pig=iron*100/purity
  return {oxide,iron,pig,other:pig-iron,gangue:weight-oxide,oxygen:oxide-iron}

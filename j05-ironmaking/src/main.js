@@ -9,14 +9,20 @@ import * as T from 'three'
 import {setup,V} from './stage.js'
 import {create as forge} from './furnace.js'
 import plant from './forge.webp'
-import {stages,furnace} from './chem.js'
+import {optics,site} from './micro.js'
+import {stages,furnace,reaction,trackingPosition} from './chem.js'
 const $=s=>document.querySelector(s),cv=$('#world'),main=$('main'),mob=()=>matchMedia('(max-aspect-ratio:5/4)').matches
 const names=['矿物辨认','还原实验','氧的去向','高炉炼铁','质量换算']
 const factories={0:stones,1:lab,2:atoms,3:forge,4:balance},models={},cl=(x,a,b)=>Math.max(a,Math.min(b,x)),copy=structuredClone
-const defaults=()=>({dx:0,dy:0,v:0,p:0,t:1.4,cut:1,tap:0,flow:true,play:false,light:false,zoom:1,yaw:0,pitch:0,which:null,heat:true,weight:1000,grade:80,purity:96,row:2,speed:1,loop:false,spin:false})
+const defaults=()=>({reverse:false,swap:false,dx:0,dy:0,v:0,p:0,t:1.4,cut:1,tap:0,flow:true,play:false,light:false,zoom:1,yaw:0,pitch:0,which:null,heat:true,weight:1000,grade:80,purity:96,row:2,speed:1,loop:false,spin:false})
 let state={id:0,lessons:names.map(defaults),clean:false,labels:true,bright:false},s=state.lessons[state.id],id=state.id
 state.lessons[3].play=true;state.lessons[1].p=.58
 let E=setup(cv),{camera,renderer,scene}=E,model,cam,goal,fly,W,H,raf=0,previous=0,drag,change,review=false
+let bounds
+const lens=optics(main,point=>{
+ const v=V(...point).project(camera)
+ return [W*(1+v.x)/2,H*(1-v.y)/2]
+})
 const button=(action,text,on=false)=>'<button data-a="'+action+'" class="'+(on?'on':'')+'">'+text+'</button>'
 const slider=(key,min,max,step,title)=>'<input type="range" aria-label="'+title+'" data-k="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+s[key]+'">'
 const text=(el,value)=>$(el).innerHTML=value
@@ -30,9 +36,12 @@ function mount(smooth=false){
   models[id]={root,targets,...factories[id]({...E,root,hit,tex:()=>{const t=new T.TextureLoader().load(room,wake);t.colorSpace=T.SRGBColorSpace;return t}})}
  }
  model=models[id];model.root.visible=true
- main.dataset.id=id;main.style.setProperty('--back',id===3?'url('+plant+')':id===1?'url('+room+')':'none')
+ main.dataset.id=id;document.body.dataset.id=id;main.style.setProperty('--back',id===3?'url('+plant+')':id===1?'url('+room+')':'none')
  scene.children[1].intensity=1.16;scene.children[2].intensity=2.15
  ui();aim(smooth)
+}
+function massHint(){
+ return s.grade===90?'矿石含铁 63%，铁只来自氧化铁。纯氧化铁中铁占 112 / 160 = 70%，故氧化铁占 63% ÷ 70% = 90%。':'假设铁全部来自氧化铁且无损失。先求氧化铁，再按 160 ∶ 112 求铁，最后换算生铁。'
 }
 function ui(){
  main.classList.toggle('detail',s.zoom>1)
@@ -55,14 +64,18 @@ function ui(){
    options=['全景','反应管','石灰水','尾气']
    extra=button('heat1','加热',s.heat)+button('heat0','不加热',!s.heat)
   }else extra=['全部','氧 ①','氧 ②','氧 ③'].map((x,i)=>button('oxygen'+i,x,(s.which??-1)===i-1)).join('')
-  hint=exp?'CO 有毒、可燃 · 仅限模拟，严禁自行实验':'只表示原子去向，不代表真实路径或晶体结构'
-  bar=button('play',s.play?'Ⅱ 暂停':'▷ 播放')+slider('p',0,1,.001,'演示位置')+button('speed',s.speed+'×')+button('loop','循环',s.loop)+button('flow',exp?'气流':'轨迹',s.flow)
+  if(!exp){
+    d[2]+='<div class="audit">核对两侧原子数　Fe 2 = 2　C 3 = 3<br>O　3 + 3 × 1 = 3 × 2 = 6</div>'
+    if(state.fromLab)extra+=button('backLab','‹ 返回实验')
+   }
+   hint=exp?'CO 有毒、可燃 · 仅限模拟，严禁自行实验':'只表示原子去向，不代表真实路径或晶体结构'
+  bar=button('play',s.play?'Ⅱ 暂停':'▷ 播放')+button('reverse',s.reverse?'倒放':'正放',s.reverse)+slider('p',0,1,.001,'演示位置')+button('speed',s.speed+'×')+button('loop','循环',s.loop)+button('flow',exp?'气流':'轨迹',s.flow)
   bar+='<div class="marks">'+(exp?['排空气','通气反应','停热冷却','结束']:['反应前','转移中','反应后']).map((x,i)=>button('mark'+i,exp&&!s.heat?['排空气','通气','继续通气','结束'][i]:x)).join('')+'</div>'
  }
  if(id===4){
   tag='含杂质计算　/　理论产量'
 
-  d=['能炼多少生铁？','假设铁全部来自氧化铁且无损失。先求氧化铁，再按 160 ∶ 112 求铁，最后换算生铁。',calc(s)]
+  d=['能炼多少生铁？',massHint(),calc(s)]
   extra='<div id="ranges">'+['weight','grade','purity'].map((k,i)=>'<label>'+rangeTitle[k]+'<output id="'+k+'">'+s[k]+(i?'%':' t')+'</output>'+slider(k,[100,0,94][i],[5000,100,98][i],[100,1,1][i],rangeTitle[k])+'</label>').join('')+'</div>'
   bar=['例题','练习 8','含铁 63%'].map((x,i)=>button('preset'+i,x,condition[i].join()===[s.weight,s.grade,s.purity].join())).join('')+button('row'+((s.row+1)%3),'下一行 ›')
   hint='横条按质量比例 · 点击任一行查看算式'
@@ -86,19 +99,27 @@ function resize(){
 }
 function aim(smooth=true){
  let v=model.views[s.v]||model.views[0],{height:h,target,yaw,pitch}=v
- let mobile=mob(),x=mobile?0:.105,y=mobile?.082:-.035
- if(id===0){h=Math.max(h,9.12*H/W);y=-.079;if(mobile){h=6.9*H/W;y=.039}}
- if(id===1){h=[8.06,2.85,4.73,5.05][s.v];x=.129;y=s.v?-.072:-.104
-  if(mobile){h=Math.max(h/.46,[11.9,4.7,4.3,5.3][s.v]*H/W);x=0;y=.09}}
- if(id===2){h=Math.max(5.85,11.36*H/W);x=.135;y=-.057;if(mobile){h=8.84*H/W;x=0;y=.035}}
- if(id===4){h=Math.max(h,16.23*H/W);x=.125;y=-.054;if(mobile){h=12.12*H/W;x=0;y=.158}}
+ if(!W)return
+ let mobile=mob(),x=.105,y=-.035
+ bounds=lens.layout(id,s,mobile,W,H)
+ if(id===0){h=Math.max(h,9.12*H/W);y=-.079}
+ if(id===1){h=[Math.max(8.23,15.82*H/W),3.15,4.73,5.05][s.v];x=.137;y=s.v?-.072:-.104}
+ if(id===2){h=Math.max(5.91,11.42*H/W);x=.138;y=-.057}
+ if(id===4){h=Math.max(h,16.23*H/W);x=.125;y=-.054}
  if(id===3){
   h=[12.97,4.96,5.42,5.65,6.7][s.v]
   if(!mobile){y=s.v?-.018:-.059;x=s.v?.137:.105}
   if(s.v===4){target=[.18,1.49,.45];pitch=.21}
-  if(mobile){h=Math.max(h/.54,[9.7,6.4,8.1,6.6,9.5][s.v]*H/W);if(s.v===4)y=.145}
+
  }
- if(s.zoom>1){x=0;y=-.054;if(id===4&&!mobile)y=0}
+ if(mobile){
+  const [,top,,height]=bounds
+  x=0;y=(top+height/2)/H-.5
+  const full=[[4,4,4,4,4,4],[6.1,2.05,3.95,4.2],[4.65],[11.3,3.6,4.1,4.25,5.4],[5.86]][id][s.v]
+  const wide=[[6.9,6.9,6.9,6.9,6.9,6.9],[11.9,4.85,4.25,5.3],[8.84],[9.7,6.4,8.1,6.6,9.5],[12.12]][id][s.v]
+  h=Math.max(full*H/height,wide*H/W)
+ }
+ if(s.zoom>1&&!mobile&&!site(id,s.v)){x=0;y=id===4?0:-.054}
  goal=[...target,h/s.zoom,yaw+s.yaw,cl(pitch+s.pitch,-.26,1.08),x+s.dx,y+s.dy]
  fly=smooth&&cam&&goal.some((v,i)=>v!==cam[i])&&!matchMedia('(prefers-reduced-motion: reduce)').matches?{from:cam,f:0}:null
  if(!fly)cam=goal
@@ -106,7 +127,7 @@ function aim(smooth=true){
 }
 function pins(){
  const box=$('#pins')
- if(!state.labels||state.clean||fly||drag||Math.abs(s.yaw)>(id===0?.42:1.2)||s.spin){box.replaceChildren();return}
+ if(main.classList.contains('swapped')||!state.labels||state.clean||fly||drag||Math.abs(s.yaw)>(id===0?.42:1.2)||s.spin){box.replaceChildren();return}
  let a=(model.views[s.v]||model.views[0]).pins||[]
  if(id===3&&s.cut<.65)a=[['装料斗',0,9.4,.5,1],['热风管',2.95,2.35,.3,2]]
  if(id===3&&s.v===4&&s.cut>=.65)a=[['出渣口',-2.4,1.65,.75,'tap1'],['炉渣',-.75,1.62,.08,'tap1'],['铁水',.87,1.05,.07,'tap2'],['出铁口',2.49,1.05,.85,'tap2']]
@@ -119,8 +140,11 @@ function pins(){
   if(id===0){tx=cl(u+dir*W*.12,width/2+8,W-width/2-8);ty=w+(i?1:-1)*(mob()?42:69)}
   if(id===1&&s.v===0&&i===1)ty=w-(mob()?38:45)
   if(id===3&&s.v===4)ty=w+([-1,-1,1,1][i])*(mob()?47:72)
-  ty=cl(ty,mob()?H*.33:26,H*(mob()?.83:.858))
-  if(!mob()&&s.zoom<=1&&tx-width/2<W*.275){if(id===0&&u>W*.315){tx=W*.30;ty=w+65}else if(id===1&&s.v===0){tx=u+6;ty=w-67}else return}
+  if(id===1&&s.v===2&&mob()&&i===0){tx+=30;ty+=26}
+  ty=cl(ty,mob()?bounds[1]+17:26,mob()?bounds[1]+bounds[3]-17:H*.858)
+  if(!mob()&&s.zoom<=1&&tx-width/2<W*.275){if(id===0&&u>W*.315){tx=bounds[0]+width/2+9;ty=w+65}else if(id===1&&s.v===0){tx=u+6;ty=w-67}else return}
+  if(id===0&&u>bounds[0])tx=Math.max(tx,bounds[0]+width/2+6)
+  if(tx-width/2<bounds[0]||ty-15<bounds[1]||ty+15>bounds[1]+bounds[3])return
   if(used.some(([xx,yy,b])=>Math.abs(tx-xx)<(b+width)/2&&Math.abs(ty-yy)<38))return
   used.push([tx,ty,width])
   let action=typeof k==='string'?k:'step'+(k??s.v)
@@ -136,22 +160,25 @@ function draw(){
  scene.children[2].position.set(s.light?6:-4,s.light?2:7,s.light?1:5)
  scene.children[2].intensity=s.light?3.5:state.bright?2.44:2.1
  if(id===1||id===2){s.t=s.p*15;const d=process(s,id)
-  if($('h1').textContent!==d[0]){text('h1',d[0]);text('#desc',d[1])}
+  if($('h1').textContent!==d[0]){text('h1',d[0]);text('#desc',d[1]);if(mob())aim(false)}
   $('[data-k=p]').value=s.p
  }
  if(id===4){
-  text('#desc',s.grade===90?'矿石含铁 63%，铁只来自氧化铁。纯氧化铁中铁占 112 / 160 = 70%，故氧化铁占 63% ÷ 70% = 90%。':'假设铁全部来自氧化铁且无损失。先求氧化铁，再按 160 ∶ 112 求铁，最后换算生铁。')
+  text('#desc',massHint())
   text('#formula',calc(s))
   for(const k of ['weight','grade','purity'])text('#'+k,s[k]+(k==='weight'?' t':'%'))
+  const a=$('article')
+  if(mob()&&a.offsetHeight&&bounds[1]!==a.offsetTop+a.offsetHeight+7)aim(false)
   condition.forEach((c,i)=>$('[data-a=preset'+i+']').classList.toggle('on',c.join()===[s.weight,s.grade,s.purity].join()))
  }
 
  const [x,y,z,height,yaw,pitch,dx,dy]=cam
  const d=height/(2*Math.tan(Math.PI*16/180))
  const eye=V(Math.sin(yaw)*d*Math.cos(pitch)+x,d*Math.sin(pitch)+y,Math.cos(yaw)*d*Math.cos(pitch)+z)
- model.update({...s,cam:eye,labels:state.labels&&!state.clean})
+ const rx=id===1?reaction(s):null
+ model.update({...s,rx,cam:eye,labels:state.labels&&!state.clean})
  E.render({target:[x,y,z],height,yaw,pitch},{x:dx,y:dy})
- pins()
+ pins();lens.draw(s,rx,mob())
 }
 function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
 function frame(now){
@@ -160,8 +187,8 @@ function frame(now){
  if(!review){
  if(s.play){
    if(id===1||id===2){
-    s.p+=dt*s.speed/(id===1?16:7)
-    if(s.p>=1){if(s.loop)s.p=0;else{s.p=1;s.play=false;ui();record('演示结束')}}
+    s.p+=dt*s.speed*(s.reverse?-1:1)/(id===1?16:7)
+    if(s.reverse?s.p<=0:s.p>=1){if(s.loop)s.p=s.reverse?1:0;else{s.p=s.reverse?0:1;s.play=false;ui();record('演示结束')}}
    }else s.t+=dt*s.speed
   }
  if(s.spin){s.yaw=(s.yaw+dt*.37)%(2*Math.PI);aim(false)}
@@ -177,10 +204,14 @@ document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=
 function resetView(){Object.assign(s,{dx:0,dy:0,zoom:1,yaw:0,pitch:0,spin:false})}
 function record(label,frames){log.record(label,frames)}
 function act(a,label=a){
- if(a.startsWith('scene')){label='进入'+names[+a.slice(5)];state.id=+a.slice(5);mount()}
+ if(a==='track'){
+  Object.assign(state.lessons[2],defaults(),{p:trackingPosition(reaction(s)),speed:s.speed})
+  state.fromLab=true;state.id=2;label='追踪氧并核对配平';mount()
+ }else if(a==='backLab'){state.id=1;state.fromLab=false;mount()}
+ else if(a.startsWith('scene')){state.fromLab=false;label='进入'+names[+a.slice(5)];state.id=+a.slice(5);mount()}
  else{
- if(a.startsWith('step')){s.v=+a.slice(4);resetView();if(id===3){s.cut=1;s.tap=0}}
- if(a.startsWith('tap')){s.tap=+a.slice(3);if(s.v!==4)resetView();s.v=4;s.cut=1}
+ if(a.startsWith('step')){s.v=+a.slice(4);if(!site(id,s.v))s.swap=false;resetView();if(id===3){s.cut=1;s.tap=0}}
+ if(a.startsWith('tap')){s.tap=+a.slice(3);if(s.v!==4)resetView();s.swap=false;s.v=4;s.cut=1}
  if(a.startsWith('heat'))s.heat=a==='heat1'
  if(a.startsWith('oxygen')){s.which=a==='oxygen0'?null:+a.slice(6)-1;label=s.which===null?'追踪全部氧':'追踪氧 '+(s.which+1)}
  if(a.startsWith('mark')){s.p=(id===1?[.1,.61,.83,1]:[0,.51,1])[+a.slice(4)];s.play=false}
@@ -188,7 +219,9 @@ function act(a,label=a){
  if(a.startsWith('preset')){[s.weight,s.grade,s.purity]=condition[+a.slice(6)];s.row=2}
  if(a==='speed')s.speed=s.speed===2?.5:s.speed*2
  if(a==='loop')s.loop=!s.loop
- if(a==='play'&&s.p>=1)s.p=0
+ if(a==='swap'){s.swap=!s.swap;label=s.swap?'放大微观示意':'放大装置'}
+ if(a==='reverse'){s.reverse=!s.reverse;label=s.reverse?'切为倒放':'切为正放'}
+ if(a==='play'&&!s.play&&(s.reverse?s.p<=0:s.p>=1))s.p=s.reverse?1:0
  if(a==='resetView')resetView()
  if(a==='reset')Object.assign(s,defaults(),{play:id===3,p:id===1?.58:0})
  if(a==='zoomIn'||a==='zoomOut'){
@@ -218,7 +251,7 @@ document.addEventListener('change',e=>{
  if(!change)return
  const k=e.target.dataset.k,unit=k==='weight'?' t':k==='grade'||k==='purity'?'%':''
  const value=n=>k==='cut'?(n<.01?'外壳':n>.99?'全剖面':'部分剖面'):k==='p'?(n<.2?'开始':n<.75?'中段':'末段'):n+unit
- record(rangeTitle[k]+'　'+value(change.start)+' → '+value(s[k]),change.frames);change=null;ui();wake()
+ record(rangeTitle[k]+'　'+value(change.start)+' → '+value(s[k]),change.frames);change=null;ui();aim(false)
 })
 function pick(e){
  const r=cv.getBoundingClientRect(),ray=new T.Raycaster()

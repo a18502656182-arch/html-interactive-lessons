@@ -8,7 +8,7 @@ body{font-size:clamp(14px,2.4vw,19px)}header{height:90px;align-content:center;fl
 main[data-id="0"] #formula{font-size:1.27em;border-top:1px solid var(--line);padding-top:1em}
 main[data-id="2"]{background:radial-gradient(ellipse at 63% 42%,#164156,#05151e 70%)}
 main[data-id="4"]{background:radial-gradient(ellipse at 63% 35%,#485556,#122327 70%)}
-main:is([data-id="1"],[data-id="2"]) footer{display:grid;grid-template-columns:auto 1fr auto auto auto;padding:.35em .6em;gap:.08em}
+main:is([data-id="1"],[data-id="2"]) footer{display:grid;grid-template-columns:auto auto 1fr auto auto auto;padding:.35em .6em;gap:.08em}
 .marks{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);font-size:.84em;color:#d0dee0}
 .marks button{flex:1}
 #ranges{width:100%}#ranges label{display:block;padding:.4em 0}#ranges input{display:block;width:100%;margin:0}output{float:right;color:var(--gold);font-weight:700}
