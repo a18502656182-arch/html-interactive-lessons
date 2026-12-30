@@ -1,0 +1,2 @@
+addEventListener('DOMContentLoaded', () => { const f = () => { if (CFG0) APP.cfg = { ...APP.cfg, ...CFG0 }; APP.init(); window.__ready = 1 }; (document.fonts?.load ? Promise.all([document.fonts.load('20px WK'), document.fonts.load('20px KS'), document.fonts.load('700 20px KS')]).catch(() => 0) : Promise.resolve()).then(f) });
+$('#modal').addEventListener('click', e => { if (e.target === e.currentTarget) MODAL.close() }); $('#modal .mx').onclick = () => MODAL.close();
