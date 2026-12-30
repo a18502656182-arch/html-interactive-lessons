@@ -15,21 +15,24 @@
 参考资料文件夹：【可不填，不填就读该分支里与课题有关的全部资料】
 特别想突出的内容：【可不填】
 
-第一步，先切换分支。当前默认分支里没有样板和交接资料，它们在 claude/wave-interference-lesson 分支上。请自己执行，不要让我手动选择：
-  git remote get-url origin || git remote add origin https://github.com/a18502656182-arch/html-interactive-lessons.git
+第一步，先切换分支。当前默认分支里没有样板和交接资料，它们在 claude/wave-interference-lesson 分支上。请自己执行，不要让我手动选择。在仓库根目录逐条运行，Windows PowerShell、macOS 和 Linux 都适用。课题英文简称只用英文、数字和连字符：
+  git remote -v        （没有 origin 时运行 git remote add origin https://github.com/a18502656182-arch/html-interactive-lessons.git）
   git fetch origin "+refs/heads/claude/wave-interference-lesson:refs/remotes/origin/claude/wave-interference-lesson"
   git switch --no-track -c codex/<课题英文简称> origin/claude/wave-interference-lesson
-  ls "交接·给Codex" "波的干涉·实验课堂"
-参考资料在其他分支时，取回后只导出到仓库外的临时目录阅读，不要合并进来，也不要提交：
+  git ls-tree --name-only HEAD codex-handoff/
+最后一条应列出 GUIDE.md、PROMPTS.md 和 reference。git 里有而磁盘上没有时，运行 git sparse-checkout disable 和 git restore codex-handoff 再看。
+如果分支已经存在，就切换到它，再运行 git merge --ff-only origin/claude/wave-interference-lesson。
+参考资料在其他分支时，检出到仓库外的独立文件夹阅读，不要合并进来，也不要提交：
   git fetch origin "+refs/heads/<资料分支>:refs/remotes/origin/<资料分支>"
-  mkdir -p /tmp/materials && git archive origin/<资料分支> | tar -x -C /tmp/materials
-如果取不到分支，或者上面的 ls 看不到这两个文件夹，就停下来把报错原文告诉我，不要在没有样板的情况下凭想象开做。
+  git worktree add --detach ../lesson-materials origin/<资料分支>
+文件名含中文或“·”而命令找不到时，用通配符，或先列出目录再使用实际名称，不要就此判断文件不存在。
+如果 git ls-tree 也列不出 codex-handoff 的内容，就停下来，把报错原文以及 git branch --show-current、git log -1 --oneline、git remote -v 的结果告诉我，不要凭想象开做。
 
 第二步，按顺序读完：
-1. 交接·给Codex/交接说明.md（全文，以此为准，重点是第 1、2 节）
-2. 互动课件新增功能与呈现规范.md（里面的工具都是可选项，按交接说明取舍）
-3. 波的干涉·实验课堂/ 的效果图和源码。只参考画面质感和技术做法，不要照搬它的界面布局、场景结构和工具组合
-4. 交接·给Codex/参考图/ 里的“怎样使用.md”和每一张图。请真正打开图片查看。它们是画质和构图的最低标杆，不照搬题材、配色和布局
+1. codex-handoff/GUIDE.md（全文，以此为准，重点是第 1、2 节）
+2. 互动课件新增功能与呈现规范.md（里面的工具都是可选项，按 GUIDE.md取舍）
+3. 名称以“波的干涉”开头的文件夹里的效果图和源码。只参考画面质感和技术做法，不要照搬它的界面布局、场景结构和工具组合
+4. codex-handoff/reference/ 里的 README.md和每一张图。请真正打开图片查看。它们是画质和构图的最低标杆，不照搬题材、配色和布局
 5. 上面的全部参考资料，包括图片和习题
 
 设计原则：
@@ -46,18 +49,18 @@
 - 内容准确，用参考资料核对。示意内容要标明。
 
 工作方式：
-- 先检查环境里能否使用 Playwright、Chromium 和 Blender（pip 的 bpy）。缺少的先尝试安装；装不上就按交接说明的替代办法做，并在最后说明。
+- 先检查环境里能否使用 Playwright、Chromium 和 Blender（pip 的 bpy）。缺少的先尝试安装；装不上就按 GUIDE.md的替代办法做，并在最后说明。
 - 先给我一段简短的设计：上面三个问题的答案，每一幕的主角、播放方式和核心操作，选用和放弃了哪些工具及理由。写完直接继续做，不用等我确认。
-- 先把最重要的一幕做到最终画质，用交接说明第 2 节的十一项测试逐条检查，通过后再做其余场景。
+- 先把最重要的一幕做到最终画质，用 GUIDE.md 第 2 节的十一项测试逐条检查，通过后再做其余场景。
 - 每一幕都与最接近的参考图左右拼图比较，有明显落后的地方就继续改。拼图随成品提交。
 - 每个场景都要截图查看，找出最假、最乱或最难懂的一处改掉，反复到没有明显问题为止。
 - 不要用占位图、空按钮或写死的动画冒充功能。
 - 不做视频导出功能，也不用测试它。样板里的相关按钮和代码不要带过来。
 - 不改动仓库里的其他课件。
 
-完成标准：交接说明第 2 节的十一项测试逐条通过，并附截图或数据；第 8 节适用的检查全部通过。功能跑通但画面不达标，不算完成。
+完成标准：GUIDE.md 第 2 节的十一项测试逐条通过，并附截图或数据；第 8 节适用的检查全部通过。功能跑通但画面不达标，不算完成。
 
-交付：在第一步新建的分支上建独立目录，放成品、源码、检查结果、效果图和 README，提交并推送这个新分支。不要推送到 main 或 claude/wave-interference-lesson。如果环境不能直接推送，就提交好并告诉我怎样取得成果。最后用简体中文告诉我：做了什么、选用和放弃了哪些工具、检查结果、资料里发现的错误、哪些没做到或没测过。
+交付：在第一步新建的分支上建独立文件夹（英文名），放成品、源码、检查结果、效果图和 README，提交并推送这个新分支。不要推送到 main 或 claude/wave-interference-lesson。如果环境不能直接推送，就提交好并告诉我怎样取得成果。最后用简体中文告诉我：做了什么、选用和放弃了哪些工具、检查结果、资料里发现的错误、哪些没做到或没测过。
 ```
 
 ## 二、看过初版后的加强提示词
@@ -69,10 +72,10 @@
 ```text
 先运行 git fetch origin "+refs/heads/【课件所在分支】:refs/remotes/origin/【课件所在分支】"，再切换到这个分支继续。
 
-请不要新增功能，先提升现有质量。重新读 交接·给Codex/交接说明.md 的第 1、2 节。
+请不要新增功能，先提升现有质量。重新读 codex-handoff/GUIDE.md 的第 1、2 节。
 
 1. 每一幕截四张图：默认视角、近景、最关键的一步、缩到 300 像素宽的缩略图。
-2. 每一幕与 交接·给Codex/参考图/ 里最接近的一张左右拼图比较，写出落后在哪里。再用第 2 节的十一项测试逐条打分，把不达标的按影响大小排序列给我。
+2. 每一幕与 codex-handoff/reference/ 里最接近的一张左右拼图比较，写出落后在哪里。再用第 2 节的十一项测试逐条打分，把不达标的按影响大小排序列给我。
 3. 从影响最大的开始改，优先顺序是：
    - 主体是否够大、够突出，界面有没有抢画面
    - 光线有没有主次，背景是否贴合课题
