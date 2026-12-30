@@ -19,7 +19,9 @@ if len(sys.argv) > 1:
 b64 = lambda f: base64.b64encode(open(D + '/字体/' + f, 'rb').read()).decode()
 face = lambda n, f, w: f"@font-face{{font-family:{n};font-weight:{w};font-display:block;src:url(data:font/woff2;base64,{b64(f)})}}"
 fonts = face('KS', 'KS-Regular.woff2', 400) + face('KS', 'KS-Bold.woff2', 700) + face('WK', 'WK.woff2', '400 700')
-libs = '<script>' + rd('three.min.js') + '</script>\n<script>' + '\n;\n'.join(rd(f) for f in JS) + '</script>'
+A = os.path.join(D, '素材'); bb = lambda f: base64.b64encode(open(os.path.join(A, f), 'rb').read()).decode()
+asset = 'const ASSET=' + json.dumps({'mesh': bb('mesh.bin'), 'meta': json.load(open(os.path.join(A, 'mesh.json'))), 'img': {f[:-5]: bb(f) for f in sorted(os.listdir(A)) if f.endswith('.webp')}}, separators=(',', ':')) + ';\n'
+libs = '<script>' + rd('three.min.js') + '</script>\n<script>' + asset + '\n;\n'.join(rd(f) for f in JS) + '</script>'
 assert not re.search(r'</script', libs.replace('</script>\n<script>', '').removesuffix('</script>').replace("(<\\/script>)", ''), re.I), '脚本内不能出现 </script'
 h = rd('shell.html').replace('{{css}}', rd('style.css').replace('{{fonts}}', fonts))
 h = h.replace('{{libs}}', libs); assert not re.search(r'(src|href)=["\']https?:', h); out = os.path.join(D, '..', '波的干涉.html'); open(out, 'w', encoding='utf8').write(h); print(os.path.normpath(out), len(h.encode()) // 1024, 'KB')
