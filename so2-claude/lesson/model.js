@@ -24,7 +24,7 @@ export const FIVE = [
   { k: 'br2', n: '溴水', c0: '#d98a1e', c1: '#f6f5f0', t: .60, p: '橙色褪去', s: '还原性', eq: 'SO₂ + Br₂ + 2H₂O = H₂SO₄ + 2HBr' }];
 export const tubeK = (i, g) => smooth(FIVE[i].t * .35, FIVE[i].t * 1.35, g);
 /* 第 9 步：ratio 为 H2S 与 SO2 的体积比，共 12 份分子。恰好反应为 2∶1 */
-export const mixS = (u, ratio) => { const so = 12 / (1 + ratio), hs = 12 - so, x = Math.min(so, hs / 2) * smooth(.08, .95, u); return { so2: so - x, h2s: hs - 2 * x, s: 3 * x, h2o: 2 * x, left: Math.abs(so - hs / 2) < 1e-6 ? '' : so > hs / 2 ? 'SO₂' : 'H₂S', x } };
+export const mixS = (u, ratio) => { const so = 12 / (1 + ratio), hs = 12 - so, x = Math.min(so, hs / 2) * smooth(.08, .95, u); const n = Math.floor(x + 1e-6); return { w: [so - n, hs - 2 * n, 3 * n], so2: so - x, h2s: hs - 2 * x, s: 3 * x, h2o: 2 * x, left: Math.abs(so - hs / 2) < 1e-6 ? '' : so > hs / 2 ? 'SO₂' : 'H₂S', x } };
 /* 第 10 步：2SO2 + O2 ⇌ 2SO3。16 个 SO2、8 个 O2，平衡时约 12 个 SO3；没有催化剂时几乎不动 */
 export const NSO2 = 16, EQ = 12; export const equil = (t, cat) => { const k = cat ? 1 - Math.exp(-5.2 * t) : .04 * t, so3 = EQ * k / (cat ? 1 - Math.exp(-5.2) : 1); return { so3, so2: NSO2 - so3, o2: (NSO2 - so3) / 2, vf: cat ? 1 - .5 * k : .04, vr: cat ? .5 * k : .0 } };
 /* 第 11 步：路径 0～4 */
