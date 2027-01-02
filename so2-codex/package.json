@@ -1,0 +1,1 @@
+{"name":"so2-lesson","private":true,"type":"module","scripts":{"build":"node build.mjs","check":"node check/chem.mjs"},"dependencies":{"esbuild":"^0.24.0","three":"0.171.0"},"devDependencies":{"playwright":"^1.57.0"}}
