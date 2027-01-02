@@ -1,0 +1,1 @@
+{ "private": true, "dependencies": { "@fontsource/lxgw-wenkai": "^5", "esbuild": "*", "three": "0.171" } }
