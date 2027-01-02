@@ -13,3 +13,5 @@ bash cut.sh 配乐文件           # 合成；不给配乐则输出无声版。S
 - `shots.cjs`：镜头表，含每镜时长、镜头运动、操作和字幕。
 - `record.cjs`：接管页面时钟，每帧固定推进 1/30 秒再截图，渲染慢也不会掉帧。
 - 录制时隐藏了部分界面元素；应用场景按倍速推进，字幕已注明示意。
+
+配乐：《Dreamer》，Kevin MacLeod（incompetech.com），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。从 0.8 秒处截取、加淡出并调整响度（`SS=0.8`）。许可要求署名，发布时须注明。
