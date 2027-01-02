@@ -1,0 +1,9 @@
+/* node check/chem.mjs —— 用独立写法核对化学计算、粒子守恒与土壤模型 */
+import { readFileSync as r, writeFileSync as w, mkdtempSync } from 'fs'; import path from 'path'; import os from 'os'; import { pathToFileURL, fileURLToPath } from 'url';
+const d = mkdtempSync(path.join(os.tmpdir(), 'chem-')); w(d + '/c.mjs', r(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/chem.js'))); const { pH, pink, count, V0, VMAX, DROP } = await import(pathToFileURL(d + '/c.mjs')); let bad = 0; const ok = (n, c, x = '') => { console.log(c ? '通过' : '不通过', n, x); c || bad++ };
+/* 电荷守恒 [Na⁺]+[H⁺]=[Cl⁻]+[OH⁻]，对 pH 二分求解 */
+const solve = (v, acid) => { const Vt = 20 + v, Na = 2 / Vt, Cl = acid ? .1 * v / Vt : 0; let a = 0, b = 14; for (let i = 0; i < 80; i++) { const m = (a + b) / 2, h = 10 ** -m; Na + h - Cl - 1e-14 / h > 0 ? a = m : b = m } return a };
+let e = 0; for (const acid of [true, false]) for (let v = 0; v <= VMAX + 1e-9; v += DROP) e = Math.max(e, Math.abs(pH(v, acid) - solve(v, acid))); ok('pH 与独立二分解一致', e < 1e-6, '最大差 ' + e.toExponential(1));
+ok('起点 pH 13.00', Math.abs(pH(0) - 13) < .001); ok('20.00 mL 时 pH 7.00', Math.abs(pH(V0) - 7) < 1e-6); ok('前后一滴', Math.abs(pH(19.95) - 10.1) < .03 && Math.abs(pH(20.05) - 3.9) < .03, pH(19.95).toFixed(2) + ' / ' + pH(20.05).toFixed(2));
+ok('19.95 mL 仍红、20.00 mL 无色', pink(19.95) > .4 && pink(20) < .001, pink(19.95).toFixed(2) + ' / ' + pink(20).toExponential(1)); ok('滴水 24 mL 仍是碱性且为红色', pH(24, false) > 12 && pink(24, false) > .4);
+let c = true; for (let v = 0; v <= VMAX; v += DROP) { const n = count(v); c &&= n.Na + n.H === n.Cl + n.OH && n.water + n.OH === 24 && n.water + n.H === n.Cl } ok('粒子数电荷守恒、原子守恒', c); const s = a => 4.6 + 11.8 * a / (a + 3.66); ok('土壤模型与源码一致', r(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/soil.js'), 'utf8').includes('4.6 + 11.8 * a / (a + 3.66)'), `${s(0)} → ${s(.72).toFixed(1)} → ${s(1.7).toFixed(1)}（示意例值）`); process.exit(bad ? 1 : 0);

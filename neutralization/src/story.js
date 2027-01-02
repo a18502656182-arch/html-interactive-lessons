@@ -1,0 +1,31 @@
+/* 讲解脚本。镜头：[看向 x, y, z, 水平角, 俯仰角, 距离]，桌面单位 cm，离子世界为示意单位 */
+import { V0, N, arrive, smooth, lerp, pH } from './chem.js';
+const DESK = [0, 3.5, 0, .10, .17, 24], CLOSE = [0, 2.5, 0, .22, .20, 12.5], SURF = [0, 3.4, 0, .35, .46, 9.5];
+const E1 = 'NaOH + HCl = NaCl + H<sub>2</sub>O', E2 = 'H<sup>+</sup> + OH<sup>−</sup> = H<sub>2</sub>O'; const ionOn = a => { a.st.label = 1 };
+export const CH = [
+  { id: 'red', title: '一杯看不出的碱', open: [0, 4.6, 0, -.25, .1, 40], enter(a) { a.st.z > .5 && a.dive(0, 2.5); a.st.ind = a.st.indT = 0; a.st.acid = true; a.st.focus = ''; a.setV(0) },
+    beats: [{ say: '这杯无色的液体是氢氧化钠溶液，一种碱。', cam: DESK, fly: 4.5, dur: 5 }, { say: '滴入酚酞，它立刻变红。', cam: [0, 2.6, 0, .28, .30, 12], dur: 5.5, on(a) { a._n = 0 }, run(a, u) { if (u > .22 && a._n < 1 || u > .36 && a._n < 2 || u > .5 && a._n < 3) { a._n++; a.drop('ind') } }, end(a) { a.st.indT = 1 } }],
+    ready(a) { a.ask('接着滴入稀盐酸，红色会怎样？', ['一点点变淡，直到消失', '一直很红，最后突然消失', '变得更红'], () => a.next()) } },
+  { id: 'drip', title: '最后一滴', hold: true, enter(a) { a.st.z > .5 && a.dive(0, 2.5); a.st.ind = a.st.indT = 1; a.st.focus = ''; a.st.acid = true; a.setV(0) },
+    beats: [{ say: '左边的碱，滴入右边的酸。', cam: [0, 3.2, 0, .10, .19, 24], dur: 3.2 }], ready(a) { a.say('按住按钮，滴入稀盐酸。'); a.todo('盯住杯底，红色什么时候消失？') },
+    onEnd(a) { if (!a.st.acid) { a.say('同样多的水滴进去，只是变淡，依然是红色。'); a.todo('所以红色消失不是被冲淡，是发生了反应。'); return } const g = a.guess().red; a.say('到第 20.00 mL，最后一滴让红色突然消失。'); a.todo(g === undefined || g < 0 ? '松开手，用 − 和 ＋ 一滴一滴地来回看。' : g === 1 ? '你猜对了。用 − 和 ＋ 一滴一滴地来回看。' : '和你猜的不一样吧？用 − 和 ＋ 一滴一滴地来回看。') },
+    opts: [{ t: '换成滴水', on: a => !a.st.acid, do(a) { a.st.acid = !a.st.acid; a.clear(); a.setV(0); a.say(a.st.acid ? '按住按钮，滴入稀盐酸。' : '现在滴的是水。按住，看它能不能让红色消失。'); a.todo('') } }, { t: '重新来', do(a) { a.clear(); a.setV(0); a.say(a.st.acid ? '按住按钮，滴入稀盐酸。' : '按住按钮，滴入水。'); a.todo('') } }] },
+  { id: 'dive', title: '放大一千万倍', enter(a) { a.st.ind = a.st.indT = 1; a.st.acid = true; a.setV(0); a.st.focus = ''; a.st.label = 0 },
+    beats: [{ say: '红色为什么会消失？钻进溶液里看。', cam: [0, 2.2, 0, .15, .16, 15], fly: 2, dur: 2.6, on(a) { a.st.z > .5 && a.dive(0, .01) } }, { say: '一直放大，直到看得见粒子。', dur: 7.5, on(a) { a.dive(1, 7); a.fly([0, 0, 0, .12, .08, 36], 7.5, 1) }, run(a, u) { a.st.label = smooth(.85, 1, u) }, end(a) { a.jump(1); a.st.label = 1 } }, { say: '半透明的是水分子。其余的，是氢氧化钠溶在水里分开的离子。', dur: 5.5 }, { say: '红白相连的是氢氧根离子 OH<sup>−</sup>。有它在，溶液显碱性，酚酞就是红的。', cam: [0, .6, 2, .35, .06, 15], dur: 6.5, on(a) { a.st.focus = 'react'; a.st.fw = 0 }, run(a, u) { a.st.fw = smooth(0, .15, u) }, end(a) { a.st.focus = '' } }],
+    ready(a) { a.say('那么酸进来以后，会发生什么？'); a.todo('拖动画面环顾四周，或点右下角继续。'); a.fly([0, 0, 0, .05, .06, 36], 2) } },
+  { id: 'meet', title: '相遇，变成水', hold: true, enter(a) { a.st.z < .5 && a.jump(1); a.st.ind = a.st.indT = 1; a.st.acid = true; a.setV(0); a.st.focus = 'one'; a.st.fw = 1; a.st.label = 1 },
+    beats: [{ say: '一滴盐酸，带进来氢离子 H<sup>+</sup>。', cam: [1, 4, 2.5, .25, .02, 25], dur: 4.5, run(a, u) { a.setV(lerp(0, arrive(0) - .5, u)) } }, { say: '它直奔 OH<sup>−</sup>。', dur: 3.4, cam: [0, 1.2, 2.5, .15, .05, 12.5], run(a, u) { a.setV(lerp(arrive(0) - .5, arrive(0) - .06, u)) } }, { say: '结合，成为一个水分子。', eq: E2, dur: 5, cam: [0, .8, 2.5, -.15, .08, 10.5], run(a, u) { a.setV(lerp(arrive(0) - .06, arrive(0) + .36, smooth(0, .75, u))) }, end(a) { a.st.focus = '' } }],
+    ready(a) { a.fly([0, 0, 0, .05, .06, 36], 2.4); a.say('按住滴加，让更多 H<sup>+</sup> 进来。'); a.todo('OH<sup>−</sup> 用完的时候，周围的红色会怎样？') },
+    onEnd(a) { a.say('OH<sup>−</sup> 全部变成了水，红色也就没了。'); a.todo('数一数：多了 24 个水分子，少了 24 个 OH<sup>−</sup>。') }, opts: [{ t: '重新来', do(a) { a.setV(0); a.say('按住滴加，让更多 H<sup>+</sup> 进来。'); a.todo('') } }] },
+  { id: 'spect', title: '谁一直没变', enter(a) { a.st.z < .5 && a.jump(1); a.st.ind = a.st.indT = 1; a.st.acid = true; a.setV(V0); a.st.focus = ''; a.st.label = 1 },
+    beats: [{ say: '钠离子和氯离子，一个也没少。', cam: [0, 0, 0, -.28, .1, 33], dur: 5, on(a) { a.st.focus = 'spect' }, run(a, u) { a.st.fw = smooth(0, .25, u) } }, { say: '它们仍然分散在水里，并没有抱成“氯化钠分子”。', cam: [3, 0, 2, .25, .05, 24], dur: 5.5 }, { say: '酸和碱作用，生成盐和水，叫作中和反应。', eq: E1, cam: [0, 0, 0, .1, .08, 36], dur: 5.5, run(a, u) { a.st.fw = 1 - smooth(.2, .5, u) }, end(a) { a.st.focus = '' } }],
+    ready(a) { a.todo('切换看看：哪些变了，哪些没变？') }, opts: [{ t: '变了的', on: a => a.st.focus === 'react', do(a) { a.st.focus = a.st.focus === 'react' ? '' : 'react'; a.st.fw = 1 } }, { t: '没变的', on: a => a.st.focus === 'spect', do(a) { a.st.focus = a.st.focus === 'spect' ? '' : 'spect'; a.st.fw = 1 } }, { t: '反应前', on: a => a.st.v === 0, do(a) { a.setV(a.st.v === 0 ? V0 : 0) } }] },
+  { id: 'exact', title: '无色，就刚刚好吗', hold: true, enter(a) { a.st.z > .5 && a.dive(0, 4.5); a.st.ind = a.st.indT = 1; a.st.acid = true; a.setV(V0); a.st.focus = '' },
+    beats: [{ say: '回到桌面。溶液已经无色。', cam: [1.9, 3.3, 0, -.02, .18, 26], fly: .01, dur: 5.5 }], ready(a) { if (a._asked) return a.reveal(); a.ask('看到酚酞褪色，能断定恰好中和了吗？', ['能', '不一定'], () => { a._asked = 1; a.reveal() }) },
+    show(a) { const g = a.guess().exact; a.say('再多滴一滴试试，看 pH。'); a.todo(''); a._t = g }, hud(a, p) { if (!a._asked) return; if (a.st.v > V0 + .04) { a.say('一样是无色，pH 却已经从 7 掉到 ' + (p < 3.95 ? p.toFixed(1) : '约 4') + '。'); a.todo((a._t === 1 ? '你说得对，' : '') + '酸过量时酚酞也无色。要确认恰好中和，得量 pH。') } else if (Math.abs(a.st.v - V0) < .01) { a.say('恰好 20.00 mL，pH 等于 7。'); a.todo('一滴之差，就是两个世界。用 − 和 ＋ 试试。') } else if (a.st.v < V0) { a.say('少一滴，红色还在，pH 约 ' + p.toFixed(1) + '。'); a.todo('') } },
+    opts: [{ t: '退回 19.90 mL', do(a) { a.clear(); a.setV(19.9) } }, { t: '恰好 20.00 mL', do(a) { a.clear(); a.setV(V0) } }] },
+  { id: 'soil', title: '救回一箱酸土', hold: true, soil: true, enter(a) { a.st.z > .5 && a.dive(0, 2.5); a.st.ind = a.st.indT = 1; a.st.lime = 0; a.setV(V0); a._say = '' },
+    beats: [{ say: '中和反应用在哪里？这箱土偏酸，苗长得又黄又弱。', cam: [-34, 4.5, 0, .20, .17, 35], fly: 4, dur: 6.5 }], ready(a) { if (a._soil) return a.lime(); a.ask('想让土壤不那么酸，可以撒什么？', ['熟石灰（一种碱）', '食盐', '更多的水'], i => { a._soil = 1; a._g = i; a.lime() }) },
+    onLime(a, p) { const s = p < 6 ? ['按住，把熟石灰撒进土里。', '碱中和了土里的酸，pH 慢慢升高。'] : p <= 7.05 ? ['刚刚好。苗绿了，根也伸开了。', '松开手。再撒下去会怎样？'] : ['撒多了，土又偏碱，苗反而受害。', '中和讲究适量。改良前要先测土壤的 pH。']; if (a._say !== s[0]) { a._say = s[0]; a.say(s[0]); a.todo(s[1]) } },
+    opts: [{ t: '重新来', do(a) { a.st.lime = 0; a._say = ''; a.lime() } }] }
+];
