@@ -27,5 +27,9 @@ export const tubeK = (i, g) => smooth(FIVE[i].t * .35, FIVE[i].t * 1.35, g);
 export const mixS = (u, ratio) => { const so = 12 / (1 + ratio), hs = 12 - so, x = Math.min(so, hs / 2) * smooth(.08, .95, u); const n = Math.floor(x + 1e-6); return { w: [so - n, hs - 2 * n, 3 * n], so2: so - x, h2s: hs - 2 * x, s: 3 * x, h2o: 2 * x, left: Math.abs(so - hs / 2) < 1e-6 ? '' : so > hs / 2 ? 'SO₂' : 'H₂S', x } };
 /* 第 10 步：2SO2 + O2 ⇌ 2SO3。16 个 SO2、8 个 O2，平衡时约 12 个 SO3；没有催化剂时几乎不动 */
 export const NSO2 = 16, EQ = 12; export const equil = (t, cat) => { const k = cat ? 1 - Math.exp(-5.2 * t) : .04 * t, so3 = EQ * k / (cat ? 1 - Math.exp(-5.2) : 1); return { so3, so2: NSO2 - so3, o2: (NSO2 - so3) / 2, vf: cat ? 1 - .5 * k : .04, vr: cat ? .5 * k : .0 } };
+/* 湖水的 pH：第 5 步随酸雨下降（示意），第 6 步接着课件的放置数据，治理后回升（示意） */
+export const townPH = s => s.set === 'rise' ? lerp(6.80, 4.70, smooth(.66, 1, s.rise)) : s.set === 'age' ? agePH(s.hours) : s.set === 'fgd' || s.fgd ? lerp(4.55, 6.20, smooth(.45, 1, s.fgd)) : lerp(6.80, 4.55, smooth(.8, 1, s.run ?? 1));
+/* 第 2 步：熔硫槽的温度，约 113 ℃ 开始熔化 */
+export const meltT = u => u < .3 ? lerp(20, 113, u / .3) : u < .85 ? lerp(113, 119, (u - .3) / .55) : lerp(119, 140, (u - .85) / .15);
 /* 第 11 步：路径 0～4 */
 export const PATH = ['S', 'SO₂', 'H₂SO₃', 'H₂SO₄'];

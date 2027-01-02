@@ -46,3 +46,5 @@ header,#say,#todo,.lens figcaption,footer,.tag,#tools button{transition:color .4
 .mask #lines .im span,.mask #lines .warn span{background:#b9c9da!important}
 @media(max-width:1000px){#note{top:62px;right:12px;max-height:calc(100% - 76px)}}@media(max-width:600px){#note{max-height:calc(100% - 180px)}}
 #rail button{font-size:clamp(11px,.80vw,15px)}[data-ch=cat] .lens.big{width:min(50vh,33vw)}
+#lenses:has(.lens.show+.lens.show) .lens:not(.big){width:clamp(140px,21.5vh,240px)}#lenses:has(.lens.show+.lens.show) .lens:not(.big) span{font-size:14px}#lenses:has(.lens.show+.lens.show) .lens:not(.big) b{font-size:13px}
+@media(max-width:760px){#lenses:has(.lens.show+.lens.show) .lens:not(.big){width:27vw}#lenses:has(.lens.show+.lens.show) .lens:not(.big) span{font-size:12px}}
