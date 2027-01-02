@@ -2,13 +2,19 @@
 
 高中化学必修二第五章第一节，一课时，12 步。双击 `硫和二氧化硫.html` 即可离线打开，5 MB 左右。
 
-主线是查明印度尼西亚伊真火山的伤害事件：蓝色火焰烧出了什么，湖水为什么是强酸。讲稿、题目、图解、化学计算和界面与 `so2-handoff/` 完全相同，可以和按同一份资料制作的其他版本直接对比画面。
+主线是查明印度尼西亚伊真火山的伤害事件：蓝色火焰烧出了什么，湖水为什么是强酸。讲稿、题目、图解、化学计算与 `so2-handoff/` 完全相同。界面的操作方式相同，配色和画面色调已改为明亮版。
 
 ## 场景
 
 - 火山口（`scenes/vol.js`）：地形、酸湖、蓝色火焰、蒸汽、硫黄矿、冷凝管道，可以从深夜拖到白天。
 - 实验台（`scenes/lab.js`、`mat.js`、`glass.js`）：八套装置。玻璃、溶液、烟雾、火焰各有自己的材质。
 - 微观世界（`scenes/mic.js`）：六个圆窗和一个主场景，原子只重新组合，数目不变。
+
+## 明亮版的色调
+
+- 最亮处能到纯白，最暗处压得住，颜色不发灰（`engine/post.js` 的 `tone`）。
+- 实验室是自己建模渲染的蓝白房间（Blender），台面是浅色石英石，玻璃有深色边缘。
+- 明亮场景用深蓝字和白色底，火焰、夜景和微观场景用深色底，自动切换。
 
 ## 构建和检查
 
@@ -35,5 +41,5 @@ PART=1 node check/shot.cjs check/play.js 1600 900
 ## 来源
 
 - 内容：仓库 `codex/g71-75-materials` 分支的 `高中化学/G01`。
-- 全景（poly_haven_studio、rogland_overcast、rogland_clear_night）、贴图（rocks_ground_05、rock_face_03、wood_table_001）、模型（wicker_basket_01、namaqualand_boulder_05）：Poly Haven，CC0。
+- 全景（kloofendal_48d_partly_cloudy_puresky、rogland_clear_night）、贴图（rocks_ground_05、rock_face_03、wood_table_001）、模型（wicker_basket_01、namaqualand_boulder_05）：Poly Haven，CC0。
 - 字体：思源黑体、霞鹜文楷，SIL OFL 1.1。三维引擎：three.js r171，MIT。
