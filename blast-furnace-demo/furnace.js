@@ -53,7 +53,7 @@ export function create({root,hit}){
     float grit=clamp(soil.r*.94+.38*fleck.b+.29*streak.r,.03,1.04);
     float soot=smoothstep(.55,.92,.55*streak.b+.45*soil.g+.23*fleck.r);
     float rust=smoothstep(.68,.98,.48*streak.g+.59*soil.b+.24*fleck.b);
-    float fresnel=pow(max(0.,1.-max(0.,dot(normal,normalize(vViewPosition)))),3.);
+    float fresnel=pow(clamp(1.-max(0.,dot(normal,normalize(vViewPosition))),0.,1.)+1e-5,3.);
     float ao=.69+.31*smoothstep(-1.6,0.,fWorld.z);
     ao*=1.-.48*smoothstep(1.65,1.99,mod(fWorld.y,2.))*(1.-smoothstep(.21,.67,fWorld.z));
     ao*=.41+.59*smoothstep(.03,.8,fWorld.y);
@@ -61,7 +61,7 @@ export function create({root,hit}){
     outgoingLight+=vec3(.141,.046,.012)*rust*.55;
     outgoingLight+=vec3(.066,.087,.115)*fresnel*grit*ao;
     float ember=clamp(1.-abs(fWorld.y-2.24)/1.92,0.,1.);
-    outgoingLight+=uB*vec3(.213,.041,.008)*pow(ember,2.)*clamp(1.5-abs(fWorld.x)*.53,0.,1.);
+    outgoingLight+=uB*vec3(.213,.041,.008)*ember*ember*clamp(1.5-abs(fWorld.x)*.53,0.,1.);
     #include <opaque_fragment>`)
   }
  }
@@ -246,15 +246,15 @@ export function create({root,hit}){
     float n=clamp((a+f+k-1.15)*1.42,0.,1.);
     vec3 c;
     ${kind===0?`c=mix(vec3(.79,.05,.001),vec3(2.5,.63,.028),clamp(n,0.,1.));
-      c+=vec3(1.,.35,.13)*smoothstep(.62,.78,k);c*=.56+.48*clamp((1.6-abs(p.x))*2.,0.,1.);c+=vec3(.8,.28,.05)*pow(abs(normalize(N).y),4.);`:
+      c+=vec3(1.,.35,.13)*smoothstep(.62,.78,k);c*=.56+.48*clamp((1.6-abs(p.x))*2.,0.,1.);c+=vec3(.8,.28,.05)*pow(abs(N.y)/(length(N)+1e-5)+1e-5,4.);`:
        kind===1?`c=mix(vec3(.031,.012,.003),vec3(.59,.161,.012),clamp(n,0.,1.)); c+=vec3(.58,.16,.01)*smoothstep(.58,.72,a);`:
        kind===2?`float fire=clamp((6.1-p.y)*.26,0.,1.)*uB;
-       c=mix(vec3(.007,.006,.006),vec3(.96,.039,.006),fire*fire)+vec3(1.08,.19,.012)*n*pow(fire,3.);
+       c=mix(vec3(.007,.006,.006),vec3(.96,.039,.006),fire*fire)+vec3(1.08,.19,.012)*n*fire*fire*fire;
        c+=uB*vec3(.24,.21,.016)*smoothstep(2.3,3.7,4.5-p.y+n);`:
-       `float m=pow(abs(normalize(N).z),1.2);
+       `float m=pow(abs(N.z)/(length(N)+1e-5)+1e-5,1.2);
        c=vec3(1.06,.24,.004)+vec3(.43,.44,.068)*n+vec3(.66,.33,.18)*m;
-       c*=.52+.6*abs(normalize(N).z);`}
-    gl_FragColor=vec4(pow(max(c,0.),vec3(1.35))*${kind===0?'2.1':kind===3?'2.6':kind===1?'1.5':'1.'},1.);
+       c*=.52+.6*abs(N.z)/(length(N)+1e-5);`}
+    gl_FragColor=vec4(pow(max(c,1e-5),vec3(1.35))*${kind===0?'2.1':kind===3?'2.6':kind===1?'1.5':'1.'},1.);
    }`
   })
  }
@@ -295,7 +295,7 @@ export function create({root,hit}){
    float depth=flameP.y>8.5?.91:.26+.9*smoothstep(.02,.18,flameP.z);
    outgoingLight*=mix(1.01,.7,h)*(.18+.56*noise+.9*grain)*depth*(.38+fleck);
    outgoingLight+=.06*smoothstep(.63,.68,noise)*max(normal.z,0.);
-   outgoingLight+=vec3(1.74,.18,.01)*pow(max(temp,0.),2.)+vec3(.43,.39,.049)*pow(max(temp-.17,0.),3.);
+   outgoingLight+=vec3(1.74,.18,.01)*max(temp,0.)*max(temp,0.)+vec3(.43,.39,.049)*pow(max(temp-.17,1e-5),3.);
    #include <opaque_fragment>`)
  }
  const loose=[],colors=[0xa8422c,0x7a331f,0xae5235,0x732e1e,0xa3432c],cokes=[0x242831,0x1c2227,0x2d3540,0x272e35],lime=[0xaa8e6c,0xc4c0a9,0xb1916c]
@@ -384,11 +384,11 @@ export function create({root,hit}){
    vec2 off=vec2(noise.x*.23*y,noise.y*.29*y);
    float plume=texture2D(u,p*1.71+off-vec2(0.,t*1.18)).r;
    float cinder=texture2D(u,p*3.01+off*1.63-vec2(0.,t*1.74)).g;
-   float core=exp(-6.*pow(abs(x-.81+y*.54),2.));
+   float core=exp(-6.*pow(abs(x-.81+y*.54)+1e-5,2.));
    float lobe=smoothstep(.14,.39,x)*smoothstep(0.,.16,1.-x);
-   float t1=exp(-pow(abs(y-.174-0.23*(1.-x)),1.25)*8.);
+   float t1=exp(-pow(abs(y-.174-0.23*(1.-x))+1e-5,1.25)*8.);
    float fire=(.43*plume+.71*cinder+noise.x*.59)*core*lobe*t1;
-   fire+=.61*exp(-pow(abs(y-.19)*17.,1.5))*smoothstep(.48,.97,x);
+   fire+=.61*exp(-pow(abs(y-.19)*17.+1e-5,1.5))*smoothstep(.48,.97,x);
    float w=clamp(fire*3.,0.,1.);
    vec3 pal=mix(vec3(.96,.033,.002),vec3(1.04,.78,.14),smoothstep(.12,.71,fire));
    gl_FragColor=vec4(pal*1.5,w*.9*uB*smoothstep(0.,.061,y));

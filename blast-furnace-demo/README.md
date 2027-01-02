@@ -13,6 +13,7 @@
 ```
 npm i three@0.171 esbuild && node build.mjs
 node t.cjs 1 ; node t.cjs 2        # 真实鼠标键盘操作检查，需 playwright
+node nan.cjs                       # 放入无效像素，确认不会扩散成黑块
 node shot.cjs 前缀 宽 高 "名称=脚本"   # 截图
 ```
 
