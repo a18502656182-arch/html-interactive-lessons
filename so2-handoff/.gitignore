@@ -1,0 +1,5 @@
+node_modules
+check/out
+__pycache__
+package-lock.json
+硫和二氧化硫.html
