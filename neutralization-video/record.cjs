@@ -1,0 +1,17 @@
+/* node record.cjs <镜头号,如 a,b> [预演比例，默认 1] —— 虚拟时钟逐帧推进课件，逐帧截图 */
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), { pathToFileURL } = require('url'), SHOTS = require('./shots.cjs'), FPS = 30, K = +process.argv[3] || 1, OUT = process.env.OUT || path.join(__dirname, 'out');
+const HIDE = 'header,#tools,#lenses,#scale,#tags,#talk,#dock,footer,#note,#eq,#ask,#tip,#ion,#kit,#clock{display:none!important}';
+const CLOCK = () => { let now = 0, id = 0, q = new Map; performance.now = () => now; window.requestAnimationFrame = f => (q.set(++id, f), id); window.cancelAnimationFrame = i => q.delete(i); const seen = new WeakSet;
+  window.__tick = ms => { now += ms; const c = q; q = new Map; for (const f of c.values()) f(now); for (const a of document.getAnimations()) { if (!seen.has(a)) { seen.add(a); a.pause(); a.currentTime = 0 } const e = a.effect.getComputedTiming().endTime, t = a.currentTime + ms; if (t >= e) a.finish(); else a.currentTime = t } } };
+(async () => { const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
+  for (const id of process.argv[2].split(',')) { const s = SHOTS.find(x => x.id === id), [W, H] = s.ui ? [1440, 1080] : [1200, 900], dpr = 1920 / W * K, dir = path.join(OUT, id); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+    const p = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: dpr, offline: true })).newPage(), ev = c => p.evaluate(c); p.on('pageerror', e => { console.log('ERR', id, e.message.slice(0, 300)); process.exitCode = 1 });
+    await p.addInitScript(CLOCK); await p.goto(pathToFileURL(path.join(__dirname, '../neutralization/中和反应及应用.html')).href); for (let i = 0; i < 300 && !await ev('!!(window.APP&&APP.ready)'); i++) { await ev('__tick(16)'); await p.waitForTimeout(60) }
+    await p.addStyleTag({ content: '#load,#talk,#tip{display:none!important}#track{outline:none!important}' }); if (!s.ui) { await p.addStyleTag({ content: HIDE }); await ev(`document.body.classList.add('nonote')`) }
+    await ev(`APP.lockQ=true;APP.q=${dpr};dispatchEvent(new Event('resize'));${s.init};void 0`); for (let i = 0; i < 3; i++) { await ev('__tick(33)'); await p.waitForTimeout(150) } if (s.after) await ev(s.after + ';void 0');
+    const n = Math.round(s.dur * FPS), t0 = Date.now(), todo = [...(s.at || [])]; let tr, down = false; if (s.drag) tr = await p.locator('#track').boundingBox();
+    for (let f = 0; f < n; f++) { const t = f / FPS; while (todo.length && t >= todo[0][0]) await ev(todo.shift()[1] + ';void 0'); if (s.frame) await ev(`{const t=${t};${s.frame}}`);
+      if (s.drag) { const D = s.drag; if (t >= D[0][0] && t <= D.at(-1)[0] + .05) { let k = 1; while (k < D.length - 1 && t > D[k][0]) k++; const u = Math.min(1, (t - D[k - 1][0]) / (D[k][0] - D[k - 1][0])), e = u * u * (3 - 2 * u), x = tr.x + tr.width * (D[k - 1][1] + (D[k][1] - D[k - 1][1]) * e); await p.mouse.move(x, tr.y + tr.height / 2); if (!down) { await p.mouse.down(); down = true } } else if (down) { await p.mouse.up(); down = false } }
+      await ev(`__tick(${1000 / FPS * s.rate})`); await p.screenshot({ path: path.join(dir, String(f).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 97 }) }
+    console.log(id, n, '帧，每帧', ((Date.now() - t0) / n | 0), 'ms', await ev('JSON.stringify({ch:APP.ch,v:ST.v,pink:+ST.pink.toFixed(2),lime:ST.lime,dose:ST.dose,pill:ST.pill,z:ST.z})')); await p.context().close() }
+  await b.close() })();
