@@ -2,13 +2,16 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>中和反应及应用 · 一滴酸的旅程</title><style>/*CSS*/</style></head>
 <body>
 <canvas id="gl" aria-label="中和反应三维场景，可拖动旋转"></canvas><div id="shade"></div>
-<header><span id="num">01</span><h1 id="title"></h1></header>
-<nav id="rail" aria-label="步骤"></nav>
-<div id="tools"><button id="num2">读数</button><button id="snd" aria-pressed="false">声音</button><button id="full">全屏</button></div>
-<section id="pan" aria-label="读数"><p class="big"><b id="phv">13.00</b><span>pH · <i id="phw">碱性</i></span></p><div id="ph"><i></i></div><canvas id="curve"></canvas><p class="note">横轴为滴入体积。按 25 ℃ 理想稀溶液计算，非实测。</p></section>
-<section id="cnt" aria-label="粒子数"><p class="oh"><i></i>OH⁻<b id="nOH">24</b></p><p class="h"><i></i>H⁺<b id="nH">0</b></p><p class="w"><i></i>新生成的水<b id="nW">0</b></p><p class="na"><i></i>Na⁺<b id="nNa">24</b></p><p class="cl"><i></i>Cl⁻<b id="nCl">0</b></p></section>
+<div id="tags"></div>
+<header><small>中和反应及应用</small><h1 id="title"></h1></header>
+<div id="tools"><button id="tg" class="on" aria-pressed="true">标注</button><button id="nt" class="on">记录本</button><button id="full">全屏</button></div>
+<div id="lenses"><figure class="lens"><div></div><figcaption><span></span><b></b></figcaption></figure><figure class="lens"><div></div><figcaption><span></span><b></b></figcaption></figure></div>
 <div id="scale"><svg id="ring" viewBox="0 0 190 380" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g id="tick" transform="translate(355,190)"></g><path d="M4 181l16 9l-16 9z" fill="#ff8dbd"/></svg><div id="ringHit" role="slider" aria-label="放大倍率" aria-valuemin="1" aria-valuemax="10000000"></div><p><b id="mag">×1</b><span id="what">烧杯</span></p><button id="in">放大 / 缩小</button></div>
-<main id="talk"><div id="eq"></div><p id="say" aria-live="polite"></p><p id="todo"></p><div id="row"><button id="pp" aria-label="暂停或继续"><span></span></button><div id="bar"></div></div></main>
-<div id="dock"><div id="hold" role="button" tabindex="0" aria-label="按住滴加"><button id="minus" aria-label="退回一滴">−</button><div id="press"><svg viewBox="0 0 48 48"><path d="M24 5C18 15 11 22 11 30a13 13 0 0 0 26 0C37 22 30 15 24 5z" fill="currentColor"/></svg><b>按住滴加</b><span><i id="vol">0.00</i> mL</span></div><button id="plus" aria-label="多加一滴">＋</button></div><div id="opts"></div></div>
-<div id="ask"></div><footer><button id="pv" aria-label="上一步">‹</button><button id="again">重播</button><button id="nx" aria-label="下一步">继续 ›</button></footer><p id="hint"></p><div id="load"><p>中和反应及应用</p><span>正在布置实验台</span></div>
+<main id="talk"><p id="say" aria-live="polite"></p><p id="todo"></p></main>
+<div id="dock"><div id="hold" role="button" tabindex="0" aria-label="按住操作"><button id="minus" aria-label="退回一滴">−</button><div id="press"><b></b><span></span></div><button id="plus" aria-label="多加一滴">＋</button></div><div id="opts"></div></div>
+<p id="eq" aria-live="polite"></p>
+<div id="ask"></div>
+<footer><button id="pp" aria-label="暂停、继续或重讲"><span></span></button><nav id="rail" aria-label="步骤"></nav><button id="sp" aria-label="讲解速度">1×</button><button id="pv" aria-label="上一步">‹</button><button id="nx">下一步</button></footer>
+<aside id="note" aria-label="实验记录本"><div id="rings"></div><div id="page"><p id="kick"></p><h2 id="q"></h2><div id="fig"></div><div id="tabs" role="tablist"><button class="on" role="tab">笔记</button><button role="tab">练习</button></div><div id="lines"></div><div id="ex" hidden></div></div></aside>
+<div id="load"><p>中和反应及应用</p><span>正在布置实验台</span></div>
 <script>/*JS*/</script></body></html>

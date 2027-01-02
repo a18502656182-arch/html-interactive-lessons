@@ -50,6 +50,24 @@ NEAR = [lathe('beaker', SH['beaker']['p'], glass)]; lv = float(os.environ.get('L
 for it in SH['items']: NEAR += [lathe('b', B, glass, it['pos']), lathe('bf', [(0, F['z0']), (F['r'] + .004, .5), (F['r'] + .004, F['z1']), (0, F['z1'])], water, it['pos']), lathe('bs', SH['stopper']['p'], glass, it['pos'])]; lab = lathe('lb', [(1.875, .9), (1.885, .9), (1.885, 3.3), (1.875, 3.3)], label, it['pos']); NEAR.append(lab)
 ip = SH['ind']['pos']; NEAR.append(lathe('ib', [(0, 0), (1.05, 0), (1.15, .1), (1.15, 2.5), (.95, 2.8), (.5, 3.0), (.5, 3.5), (0, 3.5)], mat('br', (.16, .05, .012), .1), ip)); NEAR.append(lathe('ic', [(0, 3.4), (.62, 3.4), (.62, 4.1), (.35, 4.3), (.4, 5.4), (.2, 5.7), (0, 5.72)], dark, ip))
 sp = SH['stand']['pos']; NEAR += [box('sb', (sp[0] - 2.4, sp[1] - 1.5, 0), (sp[0] + 2.4, sp[1] + 1.5, .5), dark, .15), tube('sr', (*sp, .4), (*sp, 17), .22, metal), tube('sa', (*sp, 12.4), (.35, .45, 12.4), .13, metal), tube('dr', (0, 0, 7.0), (0, 0, 13.4), .28, glass)]
+# 桌上其余器材：网页按 place.json 摆同样的东西，这里只取它们的投影。GLTF=模型目录
+PL = json.load(open(HERE + '/../src/place.json')); GL = os.environ.get('GLTF')
+if mode == 'light' and GL:
+    from mathutils import Euler
+    KEEP = {'book_encyclopedia_set_01': lambda n: n[-2:] < '10', 'binder_notebook': lambda n: n == 'binder_notebook'}
+    for it in PL['glb']:
+        old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f"{GL}/{it['m']}/{it['m']}.gltf"); new = [o for o in bpy.data.objects if o not in old]; M = Matrix.Translation((it['p'][0] * K, -it['p'][1] * K, 0)) @ Matrix.Rotation(it['r'], 4, 'Z') @ Matrix.Scale(10 * it['s'], 4)
+        for o in new:
+            if o.parent is None: o.matrix_world = M @ o.matrix_world
+            if o.type == 'MESH':
+                if it['m'] in KEEP and not KEEP[it['m']](o.name.split('.')[0]): o.hide_render = True
+                NEAR.append(o)
+    def put(o, p, r, z=0): o.location = (p[0] * K, -p[1] * K, z * K); o.rotation_euler = (0, 0, r); NEAR.append(o)
+    m = PL['meter']; put(box('m', (-3.3, -2.1, 0), (3.3, 2.1, 2.2), dark, .3), m['p'], m['r'], 1.1); r = PL['rack']
+    for z in (.3, 4.2): put(box('rk', (-6.2, -1.3, 0), (6.2, 1.3, .5), wood, .05), r['p'], r['r'], z)
+    for i in range(6): x = -5 + i * 2; put(lathe('tt', [(0, 0), (.5, .15), (.72, .7), (.72, 7.6), (.64, 7.6), (.64, .7), (0, .12)], glass), (r['p'][0] + x * math.cos(r['r']), r['p'][1] - x * math.sin(r['r'])), 0, .6)
+    put(lathe('ws', [(0, 0), (1.7, 0), (1.8, .2), (1.8, 5.4), (1.2, 6.4), (.8, 6.6), (.8, 7.6), (0, 7.7)], mat('pe', (.8, .85, .86), .4, 0, .4)), PL['wash']['p'], 0)
+    for q in PL['flask']: put(lathe('ff', [(0, 0), (2.6, 0), (2.75, .2), (.75, 4.4), (.7, 6.2), (.62, 6.2), (.66, 4.4), (2.6, .25), (0, .15)], glass, k=q['k']), q['p'], 0)
 # 灯光：左后大柔光窗（冷）、右后窄条（暖）、顶部弱补光
 def area(n, loc, to, sx, sy, e, col): L = bpy.data.lights.new(n, 'AREA'); L.shape = 'RECTANGLE'; L.size = sx * K; L.size_y = sy * K; L.energy = e; L.color = col; o = bpy.data.objects.new(n, L); C.objects.link(o); o.location = Vector(loc) * K; o.rotation_euler = (Vector(to) * K - o.location).to_track_quat('-Z', 'Y').to_euler(); return o
 key = area('key', (-34, 46, 40), (0, 0, 2), 26, 34, 1500, (.86, .94, 1)); rim = area('rim', (46, 34, 26), (0, 0, 3), 5, 30, 420, (1, .80, .58)); top = area('top', (0, -30, 70), (0, 0, 0), 60, 60, 330, (.8, .9, 1)); hard = area('hard', (-17, 30, 24), (0, 0, 1.5), 3.2, 3.2, 300, (1, .95, .88)); hard.visible_camera = False; key.visible_camera = mode == 'pano'; rim.visible_camera = mode == 'pano'; top.visible_camera = False
@@ -61,8 +79,8 @@ N = int(os.environ.get('N', 64))
 if mode == 'pano':
     for o in NEAR: o.hide_render = True
     cam.data.type = 'PANO'; cam.data.panorama_type = 'EQUIRECTANGULAR'; cam.location = (0, 0, .35); cam.rotation_euler = (R(90), 0, 0); W = int(os.environ.get('W', 4096)); go('pano', W, W // 2, N)
-if mode == 'light':      # 台面 44×30 cm 正投影：含玻璃投影与焦散
+if mode == 'light':      # 台面正投影，范围见 place.json：含器材投影与焦散
     for o in NEAR: o.visible_camera = False
-    cam.data.type = 'ORTHO'; cam.data.ortho_scale = 4.4; cam.location = (0, -.1, 6); cam.data.clip_end = 20; cy.sample_clamp_indirect = 0; go('light_' + os.environ['STATE'], int(os.environ.get('W', 2048)), int(os.environ.get('W', 2048)) * 1396 // 2048, N)
+    cam.data.type = 'ORTHO'; cam.data.ortho_scale = PL['light']['w'] * K; cam.location = (PL['light']['cx'] * K, -PL['light']['cz'] * K, 9); cam.data.clip_end = 20; cy.sample_clamp_indirect = 0; go('light_' + os.environ['STATE'], int(os.environ.get('W', 2048)), int(os.environ.get('W', 2048)) * 1396 // 2048, N)
 if mode == 'look':
     S.view_settings.view_transform = 'AgX'; cam.data.lens = 60; cam.location = (.35, -2.6, .85); cam.rotation_euler = (Vector((.02, 0, .42)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 2.6; cam.data.dof.aperture_fstop = 1.2; go('look.png', 1120, 630, N, 'PNG')
